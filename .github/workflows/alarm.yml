@@ -21,5 +21,5 @@ jobs:
         run: |
           git config user.name "alarm-bot"
           git config user.email "alarm-bot@users.noreply.github.com"
-          git add seen.json
+          git add seen.json digest.md
           git diff --cached --quiet || (git commit -m "update seen" && git push)
