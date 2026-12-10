@@ -1,4 +1,4 @@
-import os, json, statistics, datetime as dt, urllib.request, urllib.parse
+import re, os, json, statistics, datetime as dt, urllib.request, urllib.parse
 KEY=os.environ["YOUTUBE_API_KEY"]; CH=os.environ.get("CHANNEL_ID","UC-L887lbfM2DsW5RoH--Jew")
 HOOK=os.environ.get("DISCORD_WEBHOOK"); HIST="yt_history.json"; REP="yt_report.md"
 def api(path,**p):
@@ -7,7 +7,7 @@ def api(path,**p):
 now=dt.datetime.now(dt.timezone.utc)
 ch=api("channels",part="statistics,contentDetails",id=CH)["items"][0]
 up=ch["contentDetails"]["relatedPlaylists"]["uploads"]
-ids=[i["contentDetails"]["videoId"] for i in api("playlistItems",part="contentDetails",playlistId=up,maxResults=15)["items"]]
+ids=[i["contentDetails"]["videoId"] for i in api("playlistItems",part="contentDetails",playlistId=up,maxResults=50)["items"]]
 vids=api("videos",part="snippet,statistics,contentDetails",id=",".join(ids))["items"]
 H=json.load(open(HIST)) if os.path.exists(HIST) else {"snaps":[],"alerted":{}}
 snap={"t":now.isoformat(),"subs":int(ch["statistics"]["subscriberCount"]),"views":int(ch["statistics"]["viewCount"]),
@@ -38,12 +38,17 @@ for age,vid,t,v,l,c,vel,vph in rows:
     elif age>=24 and med and v<0.5*med and age<72: key=("weak",f"BELOW AVERAGE ({v} vs median {med:.0f} at >24h): note the hook/topic as weaker")
     if key and H["alerted"].get(vid+key[0]) is None:
         H["alerted"][vid+key[0]]=now.isoformat(); alerts.append(f"{key[1]} - '{t}' ({vid})")
+def secs(d):
+    m=re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",d); h,mi,sc=[int(g or 0) for g in m.groups()]; return h*3600+mi*60+sc
+sv=sum(int(x["statistics"].get("viewCount",0)) for x in vids if secs(x["contentDetails"]["duration"])<=60 and (now-dt.datetime.fromisoformat(x["snippet"]["publishedAt"].replace("Z","+00:00"))).days<=90)
+subs=int(ch["statistics"]["subscriberCount"])
+MON=["","## Monetization progress (public numbers)",f"- Subscribers: {subs} / 500 early access ({subs*100//500}%) / 1000 full ({subs*100//1000}%)",f"- Shorts views, last 90 days (public, Shorts up to 60 s, last 50 uploads): {sv:,} / 3,000,000 early access / 10,000,000 full",f"- Watch hours: not in the public API, check Studio"]
 day=[s for s in H["snaps"] if (now-dt.datetime.fromisoformat(s["t"])).total_seconds()>=23*3600]
 d_subs=snap["subs"]-day[-1]["subs"] if day else None; d_views=snap["views"]-day[-1]["views"] if day else None
 L=[f"# VoxelBrief YouTube report (UTC {now:%Y-%m-%d %H:%M})",f"Subs {snap['subs']} (24h change: {d_subs}), channel views {snap['views']} (24h change: {d_views})","",
 "| age h | video | views | likes | comments | views/h now | avg views/h |","|---|---|---|---|---|---|---|"]
 for age,vid,t,v,l,c,vel,vph in rows[:12]: L.append(f"| {age:.0f} | {t} ({vid}) | {v} | {l} | {c} | {'-' if vel is None else f'{vel:.1f}'} | {vph:.1f} |")
-L+=["","## Alerts"]+(["- "+a for a in alerts] if alerts else ["- none"])
+L+=MON+["","## Alerts"]+(["- "+a for a in alerts] if alerts else ["- none"])
 open(REP,"w").write("\n".join(L)); json.dump(H,open(HIST,"w"))
 print("\n".join(L))
 if alerts and HOOK:
