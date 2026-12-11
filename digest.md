@@ -1,51 +1,51 @@
-# VoxelBrief digest (2026-12-11 03:12 UTC)
+# VoxelBrief digest (2026-12-11 04:57 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [13] We’re Getting A BioShock Remake In 2028 | Dexerto, Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square, VGC | TRAILER,LAUNCH,LEAK,CONTROVERSY,AWARDS
-- [9] GTA 6 Star Takes Shot At AI During The Game Awards Acceptance Speech | GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, PC Gamer, Pure Xbox, VGC | CONTROVERSY,AWARDS,REWARD,STREAMER
-- [5] Fan Favourite RPG Tales of the Abyss Gets Full PS5 Remake in 2027 | Google News, Kotaku, Nintendo Life, PC Gamer, Push Square | PROBLEM->FIX
-- [4] BioShock Trilogy Upgraded with 4K, 60fps Boosts in New Legacy Versions | GameSpot, GamesRadar, PC Gamer, Push Square | -
-- [4] Xbox’s New Doombox Console Is Dressed Better Than You Are | Dexerto, GameSpot, Insider Gaming, Pure Xbox | AWARDS
-- [3] Who Was The Asshole On The Avengers: Doomsday Set? Fans Have Theories | GamesRadar, IGN, Kotaku | -
-- [3] God Of War Laufey’s TGA Trailer Delivers The Magic | GameSpot, GamesRadar, Push Square | TRAILER,AWARDS
-- [3] The Duskbloods Hits Switch 2 On March 18 | GameSpot, Google News, Nintendo Life | TRAILER,LAUNCH
+- [13] We’re Getting A BioShock Remake In 2028 | Dexerto, Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square, VGC | TRAILER,LAUNCH,LEAK,CONTROVERSY,AWARDS,REWARD,PROBLEM->FIX,STREAMER
+- [6] A new Phoenix Wright game is in development, Capcom has confirmed | GamesRadar, Google News, Kotaku, Nintendo Life, Push Square, VGC | -
+- [5] Big Walk Devs Ask You To “Boycott Xbox” After The Game Awards Win | GameSpot, Google News, Kotaku, PC Gamer, Pure Xbox | CONTROVERSY,AWARDS,REWARD
+- [4] God Of War Laufey’s TGA Trailer Delivers The Magic | GameSpot, GamesRadar, IGN, Push Square | TRAILER,AWARDS
+- [4] The Lord of the Rings: Legolas Game in the Works from Crystal Dynamics | Eurogamer, GamesRadar, Google News, IGN | AWARDS
+- [3] 007 First Light Unveils Free DLC Update 'You Only Live Once' | GamesRadar, IGN, Nintendo Life | REWARD
+- [3] Clair Obscur: Expedition 33 tour finale will be the ‘largest ever video game concert’ | GameSpot, Google News, VGC | -
+- [3] BlazBlue Shows Signs Of Life, Thanks To Guilty Gear Strive | GameSpot, Google News, Push Square | LAUNCH
 - [3] Fallout’s Next Season Arrives In Summer And Will Feature Liberty Prime | Google News, Kotaku, PC Gamer | TRAILER,AWARDS
-- [3] Control Resonant Enhanced on Base PS5 in Today's QSSR Patch | Eurogamer, PC Gamer, Push Square | REWARD,PROBLEM->FIX
-- [2] BioWare Fans Put Billboard Truck Outside Game Awards: ‘Geoff, Help Us Save Mass Effect’ | IGN, Kotaku | AWARDS
-- [2] Burger King is giving away 100,000 Snoopy beanies as scalpers sell them for hundreds | Dexerto, IGN | -
-- [2] The Makers of the Brilliant Chants of Sennaar Have Announced Their Next Game | PC Gamer, Push Square | PROBLEM->FIX
+- [3] The Makers of the Brilliant Chants of Sennaar Have Announced Their Next Game | Google News, PC Gamer, Push Square | PROBLEM->FIX
+- [2] Former BioWare VP and Studio General Manager Casey Hudson Acknowledges Save Mass Effect Campaign | Google News, IGN | AWARDS
+- [2] Final Fantasy Resonance Update Lands On Switch Soon, Here Are The Full Patch Notes | IGN, Nintendo Life | PROBLEM->FIX
+- [2] As we await BioShock 4, original trilogy gets a Legacy Collection with "lore-expanding collectibles" | GamesRadar, PC Gamer | -
 - [2] Blizzard admits the new WoW: Forever raid is "a bit harder than we expected" | GamesRadar, PC Gamer | -
-- [2] Sword & Fairy: The Twin Blades Coming to PS5 and PC in May 2027 | Insider Gaming, Push Square | -
+- [2] Control Resonant gets a free demo on Steam, plus a major update that adds photo mode and 'Story mode' difficulty | Eurogamer, PC Gamer | REWARD
 - [2] Operation Z-Day codes (December 2026) | Dexerto, GamesRadar | -
-- [2] GTA 6 took "whatever bits of DNA were appropriate" from Grand Theft Auto 4 and 5, Rockstar lead says | GamesRadar, Google News | AWARDS
-- [2] Guilty Gear Strive and BlazBlue Finally Clash as Big Guest Character Is Out Now | Google News, Push Square | LAUNCH
-- [1] 4 Reasons to Game on Samsung Galaxy Tab S12 Ultra (Australia) | IGN | -
-- [1] The Andaseat Novis Is a Solid Gaming Chair at an Already Affordable Price, and It's on Sale for the Holiday | IGN | SALE
-- [1] Avengers: Doomsday Directors Tease 'More Than One' MF Doom Reference in the Film | IGN | -
-- [1] Save 15% Off the SteelSeries Sensei Pro and Rival Pro 8K Gaming Mice With Hot-Swappable Batteries | IGN | -
-- [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
-- [1] The Debut Review | IGN | -
-- [1] Thee New Steelseries Aeon Pro Wireless Gaming Controller With Infinite Battery Life Drops Below $200 | IGN | -
-- [1] Indiana Jones and the Cult of the Impaler Begins a New Era for the Iconic Hero | IGN | -
-- [1] How to Play the Resident Evil Games in Chronological Order | IGN | -
-- [1] After A Great Debut, This Dev Is Back With Something Much Different | GameSpot | -
-- [1] The Messenger Dev Is Giving N64 Vibes With Its Next Game | GameSpot | -
-- [1] Level-5’s Harsh Professor Layton Content Rules Are Causing Consternation For Fans | GameSpot | -
-- [1] GTA 6 Online Might Not Be Here For A While, Report Says | GameSpot | -
-- [1] Embracer Boss On Lord Of The Rings: “We Have To Prove” To Fans That We Are Good Stewards | GameSpot | -
-- [1] GTA 6 Passes 60 Million Copies Sold In 21 Days, Report Says | GameSpot | -
-- [1] GameStop’s Big Crypto Bet Goes Belly-Up | GameSpot | -
+- [2] Xbox unveils ‘DOOMBOX’ Series X console that looks like Doctor Doom | Dexerto, Pure Xbox | -
+- [2] Poll: How Would You Rate The Game Awards 2026? | Pure Xbox, Push Square | AWARDS
+- [1] Warrants: A Ready or Not Story, a Single-Player Spinoff of Ready or Not, Announced | IGN | -
+- [1] Crossfire Is More Than Just A Military Shooter, Turns Out | GameSpot | -
+- [1] Final Fantasy 7 Is Coming Sooner Than We Anticipated … To Fortnite | GameSpot | -
+- [1] Crossfire‘s Director Is Happy GTA 6 Shows That People Like Building A Relationship With An NPC | Kotaku | -
 - [1] The First New Spyro Game In Nearly 20 Years Looks Pretty Dang Good | Kotaku | -
-- [1] That Was The Best Game Awards Opening Ever | Kotaku | AWARDS
-- [1] GameStop Announces Plan To Sell Up To 600 Million More Meme Stock Shares To Fund Its eBay Takeover | Kotaku | -
-- [1] Conan O’Brien Meets Biddy Blas, Falls In Love | Kotaku | -
-- [1] The 19 Best And Worst Moments In The History Of The Game Awards | Kotaku | AWARDS
 - [1] Here comes a singleplayer Ready or Not spinoff where you arrest people as a plain clothes cop | PC Gamer | -
 - [1] Back 4 Blood 2 is a ferocious follow-up to Turtle Rock's co-op zombie FPS with big maps, bigger bosses, and custom characters | PC Gamer | -
+- [1] One of the best Tales games ever is getting a remake 20 years later | PC Gamer | -
 - [1] Capcom announces a new Dead Rising, the first in 10 years | PC Gamer | -
 - [1] Who is Aurelia Vanderhoff in The Witcher 4? | PC Gamer | -
 - [1] Who is Iorveth in The Witcher 4? | PC Gamer | -
 - [1] Who is Tankred in The Witcher 4? | PC Gamer | -
+- [1] Who is Zayin in The Witcher 4? | PC Gamer | -
+- [1] The Witcher 3 just won its first Game Award in a decade | PC Gamer | -
+- [1] Besiege Together brings 4-player co-op chaos to the hit medieval destruction simulator | PC Gamer | -
+- [1] Get the world's first 'quadruple-A' game for free in the Epic Games Store's 2026 Holiday Sale | PC Gamer | REWARD,SALE
+- [1] Arkheron devs kick off a last-ditch effort to save the game after player numbers spike following closure announcement | PC Gamer | STREAMER
+- [1] Here's the Path of Exile 2 release time for your region | PC Gamer | -
+- [1] Rockstar chose GTA 6's location because 'Florida is a good place to give you a wide range of craziness' | PC Gamer | -
+- [1] PlayStation Studios CTO warns that ballooning game budgets are becoming 'dangerous' for the industry | PC Gamer | -
+- [1] Until Dawn 2's tropical horror makes a fresh splash with new trailer ahead of January's arrival | Eurogamer | TRAILER
+- [1] Dawnfire, a New Action-Adventure RPG, Revealed During The Game Awards | Insider Gaming | AWARDS
+- [1] New CROSSFIRE Story Trailer Debuts During The Game Awards | Insider Gaming | TRAILER,AWARDS
+- [1] How to switch to Discord Phoenix and what the new app changes | Dexerto | -
+- [1] GTA 6 leak claiming Chapter 5 was in “development hell” resurfaces after nailing almost every detail | Dexerto | LEAK
+- [1] Gaming regularly could make you a better athlete, according to new study | Dexerto | -
+- [1] Burger King is giving away 100,000 Snoopy beanies as scalpers sell them for hundreds | Dexerto | -
 
 ## Google Trends US (game related)
 
