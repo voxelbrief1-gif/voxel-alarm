@@ -1,34 +1,40 @@
-# VoxelBrief digest (2026-12-12 00:41 UTC)
+# VoxelBrief digest (2026-12-12 02:35 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [6] How to start Sea of Sorrow in Silksong | GamesRadar, Google News, IGN, Kotaku, PC Gamer, Push Square | LAUNCH,PROBLEM->FIX
 - [5] Why The Witcher 4 Has Lady Gaga In A Major Role | Dexerto, GameSpot, GamesRadar, Google News, IGN | TRAILER
-- [5] Star Wars KOTOR Remake Might Not Come to Game Pass - IGN Daily Fix - IGN | Dexerto, GamesRadar, Google News, Kotaku, Pure Xbox | TRAILER,LEAK,AWARDS,PROBLEM->FIX
-- [4] Poll: So, How Would You Rate The Game Awards 2026? | GameSpot, Google News, Nintendo Life, Push Square | TRAILER,AWARDS
-- [4] GTA 6 beats Clair Obsur’s record at The Game Awards, but there’s a catch | Dexerto, GamesRadar, Google News, Kotaku | TRAILER,AWARDS
-- [3] The Duskbloods Is Getting A Switch 2 Console, And It Looks Incredible | GameSpot, GamesRadar, VGC | -
+- [5] Sony Still Takes Two Game Awards in Softer Year for PS5 First-Party | Eurogamer, GameSpot, GamesRadar, Google News, Push Square | AWARDS
+- [5] Star Wars: Knights of the Old Republic Remake - IGN | Dexerto, GamesRadar, Google News, Kotaku, Pure Xbox | LEAK,AWARDS,PROBLEM->FIX
 - [3] The Newest Kingdom Hearts 4 Trailer May Have Just Confirmed A Big Leak | GameSpot, Google News, Kotaku | TRAILER,LEAK
-- [3] The GamesRadar+ Hardware Awards 2026 | GamesRadar, Google News, Kotaku | AWARDS
-- [3] The Simpsons: Hit & Run revealed with summer 2027 release window | Dexerto, GamesRadar, Push Square | -
-- [3] Microsoft responds after Big Walk dev calls for Xbox boycott at The Game Awards | Dexerto, GamesRadar, Google News | LEAK,CONTROVERSY,AWARDS,REWARD
-- [2] Path of Exile 2 Review So Far | Google News, IGN | -
+- [3] Poll: So, How Would You Rate The Game Awards 2026? | Google News, Nintendo Life, Push Square | AWARDS
 - [2] James Cameron Offers Update on Avatar 4 After Signing Movie and TV Deal With Skydance | GamesRadar, IGN | SALE
 - [2] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | Google News, IGN | SALE
 - [2] Spyro: A Realm Beyond - Here’s What Comes in Each Edition | GamesRadar, IGN | -
 - [2] Injustice 3 Trailer: Every Hero and Villain in the DC Game | Google News, IGN | TRAILER
+- [2] Nex Playground deal: Save $100 at Amazon today only - Mashable | Google News, IGN | SALE
 - [2] The 25 Best TV Shows of 2026 | GameSpot, GamesRadar | -
-- [2] GTA 6 Is Now The Biggest Winner In TGA History, But With A Big Asterisk | Eurogamer, GameSpot | AWARDS
+- [2] The GamesRadar+ Hardware Awards 2026 | GamesRadar, Kotaku | AWARDS
 - [2] Grand Theft Auto 6 No Longer Has A 99 On Metacritic And That’s Fine | Google News, Kotaku | -
+- [2] Clair Obscur: Expedition 33 Fan Just Discovered Something Wild Hidden In A New Teaser | GamesRadar, Kotaku | TRAILER,AWARDS
 - [2] Final Fantasy 7 Revelation Will Demand 250 GB ‘Or More’ Of Your SSD | GamesRadar, Kotaku | -
+- [2] Somebody Please Save The Spiritual Successor To Wild Arms | Google News, Kotaku | CONTROVERSY
 - [2] New Bioshock Momento Mori Revealed Alongside A Remake Of The Original Game - Analog Stick Gaming | Google News, PC Gamer | -
-- [2] The 6 biggest no-shows of The Game Awards | Google News, PC Gamer | AWARDS
-- [2] Exodus might not be the Mass Effect successor I'm looking for | Google News, PC Gamer | REWARD
+- [2] GOG's Winter Sale has more than 600 games on sale for less than $2 | Google News, PC Gamer | AWARDS,PROBLEM->FIX,SALE
 - [2] Roger Craig Smith Is Batman in Injustice 3, Succeeding Kevin Conroy | Google News, Insider Gaming | LEAK
-- [2] Amazon’s ToeJam & Earl Movie Gets a Writer-Director | Google News, Insider Gaming | LEAK
+- [2] Amazon’s ToeJam & Earl Movie Gets a Writer-Director | Google News, Insider Gaming | -
 - [2] NYT Connections Hints Today (#1280)—Answers for Saturday, December 12 | Google News, Insider Gaming | -
+- [2] Dont Get Tagged codes (December 2026) | Dexerto, Google News | -
+- [2] PlayStation exec thinks AI could be the cure to the games industry's budget problem | GamesRadar, Google News | -
+- [2] Blizzard nerfs Wow: Forever raids to make them "approachable for a wide variety of raid groups" | GamesRadar, Google News | -
+- [2] Big Walk developer at The Game Awards: "Cancel your Game Pass subscription. Boycott Xbox Games" | GamesRadar, Google News | CONTROVERSY,AWARDS,REWARD
 - [2] Doja Cat Is Joining the James Bond Universe in 007 First Light’s Upcoming DLC - VICE | GamesRadar, Google News | -
-- [2] Resident Evil Fragments Tells Stories From The First Nine Mainline Games | Nintendo Life, Push Square | -
-- [2] Four Xbox-Published Games Have Been Announced To Date For 2027 | Google News, Pure Xbox | -
+- [2] Dead Rising Wreckoning 2028 release: what’s planned - NeoTeo | GamesRadar, Google News | TRAILER
+- [2] Dawnfire Is a 1-3 Player Action-Adventure Coming in 2027 - Happy Gamer | Google News, Push Square | -
+- [2] Back 4 Blood 2 Is Official, with a PS5 Release in May 2027 | Google News, Push Square | LAUNCH
+- [2] Tomb Raider: Legacy Of Atlantis Is Shaping Up To Be Much More Than A Simple Remake | Google News, Nintendo Life | -
+- [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 38% Off | IGN | -
+- [1] Proton’s Holiday Deal Brings Our Favorite VPN Down to Its Lowest Price Yet | IGN | PROBLEM->FIX,SALE
+- [1] Path of Exile 2 Review So Far | IGN | -
 - [1] McDonald’s U.S. Is Getting the Uno x Anime Happy Meal — But Some Fans Aren’t Pleased With the Featured Characters | IGN | -
 - [1] This Awesome Duskbloods-Themed Switch 2 Is Now Available to Preorder | IGN | -
 - [1] Bad Day Review | IGN | -
@@ -39,13 +45,7 @@
 - [1] Get a 36V 500W Peak Adult Electric Bike for $212 Shipped With Pre-Christmas Delivery | IGN | -
 - [1] Start Your Christmas Shopping Early and Save Big During the Sonos Recertified Sale | IGN | SALE
 - [1] The Just-Discounted Apple AirPods 5 Noise Canceling Earbuds Is the Best Gift Under $100 for an iPhone User | IGN | CONTROVERSY,SALE
-- [1] Today’s Best Deals: GTA 6 for Xbox, Nex Playground, and Marvel’s Wolverine | IGN | SALE
-- [1] Percy Jackson and the Olympians Season 3 Finale Review | IGN | -
-- [1] The iBUYPOWER Ryzen X3D Edition GeForce RTX 5070 Gaming PC Drops Hits Nearly $2,000 at Best Buy | IGN | -
 - [1] Zombie Games Are So Back | GameSpot | -
-- [1] BioShock Movie Is Not A Cash Grab, Boss Says | GameSpot | -
-- [1] God Bless The Ring, Tifa Is Bringing Ehrgeiz Back In Street Fighter 6 | GameSpot | -
-- [1] Don’t Expect Future Remedy Games To Follow Control Resonant’s New Direction | GameSpot | -
 
 ## Google Trends US (game related)
 
