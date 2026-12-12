@@ -1,15 +1,21 @@
-# VoxelBrief digest (2026-12-12 16:45 UTC)
+# VoxelBrief digest (2026-12-12 17:57 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [3] Lady Gaga Cast as Cintra’s Nilfgaardian Governor in The Witcher 4 - Stevivor | GamesRadar, Google News, Kotaku | -
-- [3] Star Wars: Knights Of The Old Republic Remake Is Still A Legends Story | GamesRadar, Google News, Nintendo Life | -
-- [3] These 20+ Games Are Coming To Xbox Next Week (December 14-18) | Google News, Pure Xbox, Push Square | -
+- [3] Lady Gaga Cast as Cintra’s Nilfgaardian Governor in The Witcher 4 - Stevivor | GamesRadar, Google News, Kotaku | TRAILER
+- [3] Star Wars: Knights Of The Old Republic Remake Is Still A Legends Story | GamesRadar, Google News, Nintendo Life | TRAILER
+- [2] IGN Community Awards 2026 | Google News, IGN | -
 - [2] GTA 6 Is Nothing Like GTA 5 – and I Love It for That | Google News, IGN | -
 - [2] 007 First Light tops 5 million sales | Eurogamer, Nintendo Life | REWARD,SALE
+- [2] Free browser extension automatically claims free games on Steam and Epic Games Store | Dexerto, Google News | REWARD
 - [2] ‘GTA 6’ Needs To Let Jason And Lucia Rest, Literally - Forbes | Dexerto, Google News | -
+- [2] These 20+ Games Are Coming To Xbox Next Week (December 14-18) | Pure Xbox, Push Square | -
 - [2] Six Games Are Confirmed For Xbox Game Pass In January 2027 So Far | Google News, Pure Xbox | -
 - [2] Talking Point: What Are You Playing This Weekend? (12th December) | Nintendo Life, Pure Xbox | -
-- [2] Digimon Story Time Stranger: A Hero's Eternal Legacy 'Story Trailer' Released | Google News, Nintendo Life | TRAILER
+- [1] 'Was That in the Books?' Is Exactly the Question HBO's Harry Potter Wants You Asking | IGN | -
+- [1] Jun Maeda, Monumentally Influential Visual Novel Creator Behind Clannad, Dies At 51 | Kotaku | -
+- [1] House House pulls Untitled Goose Game from Xbox store, donates revenue to BDS movement | PC Gamer | -
+- [1] Where to find Boatbug in Silksong | PC Gamer | PROBLEM->FIX
+- [1] How much customisation is too much customisation in MMOs? | PC Gamer | -
 - [1] How to complete Reelers' Rite in Silksong | PC Gamer | -
 - [1] How to fish in Silksong | PC Gamer | -
 - [1] Resident Evil Fragments is the lore drop I've been craving from Capcom—here's what I think we'll see in the anthology series | PC Gamer | -
@@ -32,20 +38,14 @@
 - [1] Anthony Russo says Robert Downey Jr.'s Doctor Doom is "radically different" from Tony Stark | GamesRadar | PROBLEM->FIX
 - [1] GTA 6 left Rob Nelson "frustrated" during 100-hour playthroughs as he couldn't do or see everything | GamesRadar | -
 - [1] The Witcher 4 devs tease "some truly humongous choices," and CD Projekt even "tracks how you play" | GamesRadar | -
+- [1] Poll: Are You Hyped for December's 9 New PS Plus Games? | Push Square | -
+- [1] Until Dawn 2 Looks Like an Absolutely Essential PS5 Exclusive in New Gameplay | Push Square | -
 - [1] Talking Point: What Do You Think We'll See From Xbox In 2027? | Pure Xbox | -
 - [1] Review: 8BitDo Arcade Controller Pro For Switch 1 & 2 - A Near-Perfect Option For Most People | Nintendo Life | -
+- [1] Digimon Story Time Stranger: A Hero's Eternal Legacy 'Story Trailer' Released | Nintendo Life | TRAILER
 - [1] Injustice 3 Character Roster Revealed | Nintendo Life | -
-- [1] C'mon, we already have the perfect Twin Peaks video games at home - A.V. Club | Google News | -
-- [1] More than just a game? Ukrainian brings defence of Kyiv's skies to computer screens - Reuters | Google News | -
-- [1] Sonic the Hedgehog 4 Trailer Breaks Video Game Movie Record With 161 Million Views - Howl.Link | Google News | TRAILER
-- [1] How Inscryption and alcohol led to 2026’s indie hit: Drunken Goddess Reflux - GamingTrend | Google News | -
-- [1] ESA asks Congress to consider video game tax credits - TweakTown | Google News | -
-- [1] New game lets players simulate air defense of Kyiv - Taipei Times | Google News | -
-- [1] 4 reasons why Telltale’s Clementine is the best Walking Dead child ever - Undead Walking | Google News | -
-- [1] Iowa couple left newborn alone to die while they smoked weed, played video games: docs - New York Post | Google News | -
-- [1] Grand Theft Auto 6 Breaks into Top 10 Best-Selling Video Games of All Time Less Than a Month After Launch - www.levelup.com | Google News | LAUNCH
-- [1] Iraq bans Grand Theft Auto VI to protect ‘public morals’ - Egypt Independent | Google News | -
-- [1] Michael Fassbender's Sci-Fi Action Movie Based On A Video Game Is Officially Releasing On Streaming - IMDb | Google News | -
+- [1] Grand Theft Auto VI’s Satire Even Targets Video Games - The New York Times | Google News | -
+- [1] How Video Games Are Turning Forgotten Songs Into Hits Again - That Eric Alper | Google News | -
 
 ## Google Trends US (game related)
 
