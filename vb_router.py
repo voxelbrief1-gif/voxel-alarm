@@ -113,7 +113,11 @@ def _http(url, body=None, headers=None, timeout=120, raw=None, ctype="applicatio
         raise Skip("key format looks wrong (paste just the key)")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return json.loads(r.read().decode("utf-8", "replace"))
+            txt = r.read().decode("utf-8", "replace")
+        try:
+            return json.loads(txt)
+        except ValueError:
+            raise Skip("reply was not JSON: " + txt[:60].replace("\n", " "))
     except urllib.error.HTTPError as e:
         msg = e.read().decode("utf-8", "replace")[:400]
         if e.code == 429:
@@ -150,14 +154,10 @@ def _resolve(prov, model, st):
             hit = [i for i in ids if p in i]
             if hit: name = sorted(hit)[-1]; break
         name = name or (sorted(ids)[0] if ids else None)
-    elif prov == "github":
-        r = _http("https://models.github.ai/catalog/models", headers={"Authorization": "Bearer " + KEYS["github"]})
-        ids = [m.get("id", "") for m in (r if isinstance(r, list) else r.get("data", []))
-               if "text" in (m.get("supported_output_modalities") or ["text"]) and "embed" not in m.get("id", "")]
-        for p in GH_PREFER:
-            hit = [i for i in ids if i.endswith(p) or ("/" + p) in i]
-            if hit: name = hit[0]; break
-        name = name or (ids[0] if ids else None)
+    elif prov == "github":   # catalog needs extra auth; use a fixed list of small free models, tried in order
+        cands = ["openai/" + m for m in GH_PREFER[:3]]
+        st["models"][ck + ":cands"] = {"day": day, "names": cands}
+        name = cands[0]
     elif prov == "openrouter":
         r = _http("https://openrouter.ai/api/v1/models")
         free = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free") and not re.search(r"tool|vision|-vl|image|audio|embed", m["id"], re.I)
@@ -203,8 +203,8 @@ def _call_any(prov, model, st, prompt, system, max_tokens):
     """Call one target; for OpenRouter auto-free try up to 5 free models (some return nothing). Returns (text, real_model)."""
     real = _resolve(prov, model, st)
     names = [real]
-    if prov == "openrouter" and model.startswith("auto-"):
-        names = st["models"].get("openrouter:%s:cands" % model, {}).get("names") or [real]
+    if prov in ("openrouter", "github") and model.startswith("auto-"):
+        names = st["models"].get("%s:%s:cands" % (prov, model), {}).get("names") or [real]
     last = None
     for n in names:
         try:
