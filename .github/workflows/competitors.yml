@@ -1,0 +1,25 @@
+name: competitors
+on:
+  schedule:
+    - cron: "30 1 * * *"   # daily 7:00 AM IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tracker
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python competitors.py
+      - name: Save report
+        run: |
+          git config user.name "alarm-bot"
+          git config user.email "alarm-bot@users.noreply.github.com"
+          git add competitors.md ids_cache.json
+          git diff --cached --quiet || (git commit -m "update competitors" && git pull --rebase && git push)
