@@ -1,0 +1,28 @@
+name: daily-brief
+on:
+  schedule:
+    - cron: "45 1 * * *"   # daily 7:15 AM IST (after competitors at 7:00)
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make brief
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python daily_brief.py
+      - name: Save
+        run: |
+          git config user.name "alarm-bot"
+          git config user.email "alarm-bot@users.noreply.github.com"
+          git add daily_brief.md
+          git diff --cached --quiet || (git commit -m "daily brief" && git pull --rebase && git push)
