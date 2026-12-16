@@ -117,7 +117,8 @@ def _http(url, body=None, headers=None, timeout=120, raw=None, ctype="applicatio
         try:
             return json.loads(txt)
         except ValueError:
-            raise Skip("reply was not JSON: " + txt[:60].replace("\n", " "))
+            if not txt.strip(): raise Skip("empty reply")
+            return {"_raw": txt}
     except urllib.error.HTTPError as e:
         msg = e.read().decode("utf-8", "replace")[:400]
         if e.code == 429:
@@ -182,6 +183,16 @@ def _call(prov, model, prompt, system, max_tokens):
             body["max_tokens"] = max(max_tokens, 1500)
             if prov == "groq" and "gpt-oss" in model: body["reasoning_effort"] = "low"
         r = _http(url, body, {"Authorization": "Bearer " + KEYS[prov]})
+        if "_raw" in r:   # some endpoints answer as a stream or plain text
+            parts = []
+            for line in r["_raw"].splitlines():
+                if line.startswith("data:") and "{" in line:
+                    try: parts.append(json.loads(line[5:])["choices"][0].get("delta", {}).get("content") or "")
+                    except Exception: pass
+            out = ("".join(parts) or r["_raw"]).strip()
+            if out.startswith("<"): raise Skip("reply was a web page")
+            if not out: raise Skip("empty answer")
+            return out
         out = (r["choices"][0]["message"].get("content") or "").strip()
         if not out: raise Skip("empty answer")
         return out
