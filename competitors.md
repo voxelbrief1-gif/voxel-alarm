@@ -1,27 +1,27 @@
 # Competitor tracker
 
-Updated 2026-12-16 04:46 UTC. Last 10 uploads per channel. x = views compared with that channel's median of these uploads. Short = 3 min or less.
+Updated 2026-12-16 04:48 UTC. Last 10 uploads per channel. x = views compared with that channel's median of these uploads. Short = 3 min or less.
 
 
 ## Breakouts this week (highest x, all competitors)
 
 | Channel | Type | Views | x | Title |
 |---|---|---|---|---|
-| ChizzyBTW | Short | 40,793 | 30.5 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
+| ChizzyBTW | Short | 40,777 | 30.4 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
 | NorZZa | Long | 159,863 | 10.6 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/DRvf5DejAlg) |
 | The Stream Scape | Short | 18,979 | 8.2 | [13-year-old Fortnite pro Kyle Jackson says he hasn't been paid yet and can't work until 16](https://youtu.be/9o3EcTSTJGw) |
 | NorZZa | Short | 112,989 | 7.5 | [TOP 5 Reveals From The Game Awards 2026!](https://youtu.be/3YNqSjV84uc) |
 | NorZZa | Short | 70,332 | 4.7 | [MASSIVE NEW Witcher 4 Reveals... Returning Characters!](https://youtu.be/iK9pikuwoiY) |
-| ChizzyBTW | Short | 5,394 | 4.0 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
-| FNNews | Short | 39,146 | 3.0 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
+| ChizzyBTW | Short | 5,377 | 4.0 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
+| FNNews | Short | 39,079 | 3.0 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
 | Spawn Wave | Long | 359,098 | 2.8 | [The Gaming industry Just Flipped For Nintendo...](https://youtu.be/a7cYdBdqs6g) |
-| The Stream Scape | Short | 6,066 | 2.6 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
+| The Stream Scape | Short | 6,074 | 2.6 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
 | ChizzyBTW | Short | 2,793 | 2.1 | [Red Magic Pro 12 vs Red Magic Pro 11 🔥 Whos Better?](https://youtu.be/ahquC8UqLzI) |
+| Vexey | Short | 23,368 | 1.9 | [Grandpa Left Me His Dragon Lore 🐉](https://youtu.be/pnN6UrHnut4) |
+| Vexey | Short | 21,749 | 1.7 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
+| Vexey | Short | 20,457 | 1.6 | [200 Cases For THIS Knife?! 💀](https://youtu.be/qdhgVEys6fc) |
 | GameLinked | Long | 288,559 | 1.4 | [Is This The End?](https://youtu.be/_txbErY4ZNk) |
-| JorRaptor | Short | 115,643 | 1.4 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
-| The Stream Scape | Short | 3,037 | 1.3 | [Ninja's final circle play is unreal](https://youtu.be/3WlVd0AGEJs) |
-| Kreek | Long | 412,341 | 1.3 | [Welp. Fortnite is ruined.](https://youtu.be/MuTiLnBXbf8) |
-| FNNews | Short | 15,805 | 1.2 | [Fortnite’s AI Use Needs To Stop 🤖](https://youtu.be/ynoNpdCV5MI) |
+| JorRaptor | Short | 115,681 | 1.4 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
 
 ## VoxelBrief (us)
 
@@ -30,15 +30,15 @@ Updated 2026-12-16 04:46 UTC. Last 10 uploads per channel. x = views compared wi
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
 | 12-14 21:30 | Short | 0:38 | 964 | 0.8 | [Fans Waited 2 Years for This Game... Now It's Free?](https://youtu.be/0O04MPkCS8A) |
-| 12-14 18:15 | Short | 0:35 | 1,397 | 1.2 | [Iron Man Just Became a Fortnite Villain?](https://youtu.be/eNFkA-adVpk) |
-| 12-14 13:19 | Long | 5:09 | 69 | 0.1 | [Doctor Doom in Fortnite? PoE2 Goes Free & Tarkov Is Down](https://youtu.be/zNjbioFdPEY) |
-| 12-13 13:30 | Short | 0:37 | 1,189 | 1.0 | [Skull and Bones Is FREE + 3 Free Steam Games (Claim Before Dec 17)](https://youtu.be/Bg8I9ircEuM) |
+| 12-14 18:15 | Short | 0:35 | 1,398 | 1.2 | [Iron Man Just Became a Fortnite Villain?](https://youtu.be/eNFkA-adVpk) |
+| 12-14 13:19 | Long | 5:09 | 72 | 0.1 | [Doctor Doom in Fortnite? PoE2 Goes Free & Tarkov Is Down](https://youtu.be/zNjbioFdPEY) |
+| 12-13 13:30 | Short | 0:37 | 1,194 | 1.0 | [Skull and Bones Is FREE + 3 Free Steam Games (Claim Before Dec 17)](https://youtu.be/Bg8I9ircEuM) |
 | 12-13 12:30 | Short | 0:36 | 3,481 | 2.9 | [What Is Lady Gaga in The Witcher 4 (Not a Vampire)](https://youtu.be/ue7VF0sVyqc) |
 | 12-13 08:36 | Long | 6:02 | 57 | 0.0 | [GTA 6 Lost Its 99... + Silksong FREE DLC & FF7's 250GB](https://youtu.be/m-4Qx2wh7Xw) |
-| 12-12 05:11 | Short | 0:36 | 1,686 | 1.4 | [GTA 6 Game of the Year: Lucia's Actor Called Out AI on Stage](https://youtu.be/tO5zQG9gz3M) |
+| 12-12 05:11 | Short | 0:36 | 1,687 | 1.4 | [GTA 6 Game of the Year: Lucia's Actor Called Out AI on Stage](https://youtu.be/tO5zQG9gz3M) |
 | 12-12 04:57 | Long | 6:32 | 420 | 0.3 | [Game Awards 2026: GTA 6 Won 8 Awards… But Lost One to a 1998 Classic](https://youtu.be/NfB8daB9QKo) |
 | 12-10 01:01 | Short | 0:35 | 1,236 | 1.0 | [GTA 6 Online Isn't Coming in December Release Date Report](https://youtu.be/BHrA35c0X-o) |
-| 12-09 00:53 | Short | 0:44 | 1,516 | 1.3 | [​How to Play GTA 6 on Samsung TV Without Xbox (The Big Catch) #GTA 6](https://youtu.be/X4FPwJEaY-c) |
+| 12-09 00:53 | Short | 0:44 | 1,516 | 1.2 | [​How to Play GTA 6 on Samsung TV Without Xbox (The Big Catch) #GTA 6](https://youtu.be/X4FPwJEaY-c) |
 
 Tags and first description line:
 
@@ -61,13 +61,13 @@ Tags and first description line:
 |---|---|---|---|---|---|
 | 12-13 16:57 | Long | 15:47 | 97,543 | 1.2 | [The Biggest Gaming News & New Leaks...](https://youtu.be/mch8rHZVlSQ) |
 | 12-11 18:05 | Short | 1:10 | 37,402 | 0.4 | [Huge BioShock Reveals...](https://youtu.be/xf2fhemLDkU) |
-| 12-10 14:28 | Short | 1:13 | 115,643 | 1.4 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
+| 12-10 14:28 | Short | 1:13 | 115,681 | 1.4 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
 | 12-10 07:15 | Long | 4:40 | 69,662 | 0.8 | [The Next Huge Open World Game Ananta Is Even Bigger Than Expected...](https://youtu.be/N7ueLrcxArU) |
 | 12-09 17:39 | Short | 1:08 | 47,020 | 0.6 | [Big Reveals To Expect At The Game Awards 2026...](https://youtu.be/Mk6WMBHB66g) |
 | 12-08 14:49 | Short | 1:03 | 470,464 | 5.6 | [New GTA 6 Update Has Some Secret Changes...](https://youtu.be/emFO5oLgEgE) |
 | 12-06 20:15 | Short | 1:58 | 42,250 | 0.5 | [Best Trick To Get Rid Of The Cops In GTA 6...](https://youtu.be/vo9pjph9JFE) |
-| 12-06 18:30 | Short | 1:32 | 701,596 | 8.4 | [Secret Trick To Get Gloves In GTA 6...](https://youtu.be/dfyeJcOfiXc) |
-| 12-06 15:11 | Long | 12:52 | 240,576 | 2.9 | [The Biggest Gaming News & New Leaks...](https://youtu.be/1wX-yxVKi2Q) |
+| 12-06 18:30 | Short | 1:32 | 701,676 | 8.4 | [Secret Trick To Get Gloves In GTA 6...](https://youtu.be/dfyeJcOfiXc) |
+| 12-06 15:11 | Long | 12:52 | 240,578 | 2.9 | [The Biggest Gaming News & New Leaks...](https://youtu.be/1wX-yxVKi2Q) |
 | 12-05 18:49 | Short | 1:01 | 58,430 | 0.7 | [Marvel's Wolverine Adds Feature We Will See In More Big Games...](https://youtu.be/GnUUgUeRpIQ) |
 
 Tags and first description line:
@@ -120,12 +120,12 @@ Tags and first description line:
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
 | 12-11 00:32 | Long | 10:20 | 288,559 | 1.4 | [Is This The End?](https://youtu.be/_txbErY4ZNk) |
-| 11-27 23:33 | Short | 0:34 | 14,911 | 0.1 | [Razer and Durex collaborate on unexpected product](https://youtu.be/tq1IeBE0eaI) |
+| 11-27 23:33 | Short | 0:34 | 14,910 | 0.1 | [Razer and Durex collaborate on unexpected product](https://youtu.be/tq1IeBE0eaI) |
 | 11-27 00:36 | Long | 9:09 | 384,930 | 1.9 | [Well that was fast](https://youtu.be/JKeU7mWmzDk) |
 | 11-20 00:13 | Long | 8:59 | 176,590 | 0.9 | [You're Next, Rockstar.](https://youtu.be/kYEXJsm-Dl4) |
 | 11-13 01:40 | Long | 11:03 | 315,964 | 1.5 | [Nintendo’s at it again](https://youtu.be/rxrE3WkHhSI) |
 | 11-07 01:00 | Short | 0:48 | 17,266 | 0.1 | [Xbox put a Series X inside a 5-foot alligator](https://youtu.be/tKQptQpsjuY) |
-| 11-06 21:00 | Short | 0:43 | 31,443 | 0.2 | [Sony REALLY wants to buy back your old PS5](https://youtu.be/tOCg67TZVV8) |
+| 11-06 21:00 | Short | 0:43 | 31,441 | 0.2 | [Sony REALLY wants to buy back your old PS5](https://youtu.be/tOCg67TZVV8) |
 | 11-06 01:26 | Long | 9:16 | 329,054 | 1.6 | [Somehow, They Did It](https://youtu.be/3lhJCb3uHZI) |
 | 10-30 21:09 | Short | 0:32 | 14,239 | 0.1 | [Fake PS5 emulators are on the rise](https://youtu.be/et2GeKUECFg) |
 | 10-30 01:28 | Long | 8:42 | 236,230 | 1.1 | [Switch 2 Will Never Be The Same…](https://youtu.be/CQXPQe5dBNQ) |
@@ -149,12 +149,12 @@ Tags and first description line:
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-15 02:29 | Long | 11:14 | 225,695 | 0.7 | [Welp. It just got worse.](https://youtu.be/UNmnZx1kc90) |
+| 12-15 02:29 | Long | 11:14 | 225,787 | 0.7 | [Welp. It just got worse.](https://youtu.be/UNmnZx1kc90) |
 | 12-14 01:29 | Long | 9:30 | 196,017 | 0.6 | [i can't believe it.](https://youtu.be/CkAo2zyaS2I) |
 | 12-13 02:30 | Long | 9:26 | 290,155 | 0.9 | [people didn't like it.. 💔](https://youtu.be/UtphQOZ_zig) |
 | 12-12 02:20 | Long | 9:44 | 357,835 | 1.1 | [everyone is mad.](https://youtu.be/pA6GueiFlxU) |
 | 12-11 04:34 | Long | 227:44 | 256,050 | 0.8 | [THE GAME AWARDS 2026](https://youtu.be/wEkQVgu5Yow) |
-| 12-09 20:30 | Long | 19:37 | 412,341 | 1.3 | [Welp. Fortnite is ruined.](https://youtu.be/MuTiLnBXbf8) |
+| 12-09 20:30 | Long | 19:37 | 412,356 | 1.3 | [Welp. Fortnite is ruined.](https://youtu.be/MuTiLnBXbf8) |
 | 12-08 17:00 | Long | 11:54 | 594,648 | 1.8 | [welp. it got worse..](https://youtu.be/MyHDOK_gH7Y) |
 | 12-07 22:30 | Long | 11:43 | 354,650 | 1.1 | [wow. this is stupid.](https://youtu.be/ROIN6ugGxcc) |
 | 12-06 19:42 | Long | 12:24 | 893,300 | 2.8 | [Poppy Playtime Chapter 6 got leaked..](https://youtu.be/s_7YBjOvNFM) |
@@ -175,13 +175,13 @@ Tags and first description line:
 
 ## FNNews
 
-4,090 subs, 4,313,683 total views, 189 videos. Last 10: 10 Shorts, 0 longs.
+4,090 subs, 4,314,402 total views, 189 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-14 15:55 | Short | 1:06 | 2,957 | 0.2 | [Everything We Inow About The Dr Doom X Fortnite Collab 😲](https://youtu.be/OpulDhmooto) |
-| 12-13 09:44 | Short | 1:07 | 3,798 | 0.3 | [Winterfest 2026 Announced ❄️](https://youtu.be/U-_5eOG0AQQ) |
-| 12-12 09:51 | Short | 1:05 | 39,146 | 3.0 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
+| 12-14 15:55 | Short | 1:06 | 2,956 | 0.2 | [Everything We Inow About The Dr Doom X Fortnite Collab 😲](https://youtu.be/OpulDhmooto) |
+| 12-13 09:44 | Short | 1:07 | 3,799 | 0.3 | [Winterfest 2026 Announced ❄️](https://youtu.be/U-_5eOG0AQQ) |
+| 12-12 09:51 | Short | 1:05 | 39,079 | 3.0 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
 | 12-11 10:29 | Short | 1:03 | 15,805 | 1.2 | [Fortnite’s AI Use Needs To Stop 🤖](https://youtu.be/ynoNpdCV5MI) |
 | 12-09 14:49 | Short | 1:02 | 12,648 | 1.0 | [How To Get The Cate Meowdy Skin For Free 🐱](https://youtu.be/Jw-WxpzLHbw) |
 | 12-07 10:39 | Short | 1:05 | 4,517 | 0.4 | [Everything New In Fortnite Infinite ♾️](https://youtu.be/8b_BOHQKyKI) |
@@ -211,14 +211,14 @@ Tags and first description line:
 |---|---|---|---|---|---|
 | 12-16 03:59 | Short | 0:22 | 81 | 0.0 | [Reporter Joe Lynam calls gaming a multi-billion dollar business](https://youtu.be/A9NcmmavPBs) |
 | 12-15 19:27 | Short | 0:24 | 1,740 | 0.8 | [Blitz Royale is pure chaos](https://youtu.be/AgG37S6hPcM) |
-| 12-15 11:09 | Short | 0:43 | 1,503 | 0.7 | [Biso won but the scoreboard says otherwise](https://youtu.be/8HnaVnWjmCM) |
-| 12-15 02:55 | Short | 0:19 | 6,066 | 2.6 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
-| 12-14 18:33 | Short | 0:44 | 2,148 | 0.9 | [This landing was way too clean](https://youtu.be/nx_cFK30sDY) |
-| 12-14 10:57 | Short | 0:20 | 3,037 | 1.3 | [Ninja's final circle play is unreal](https://youtu.be/3WlVd0AGEJs) |
+| 12-15 11:09 | Short | 0:43 | 1,496 | 0.6 | [Biso won but the scoreboard says otherwise](https://youtu.be/8HnaVnWjmCM) |
+| 12-15 02:55 | Short | 0:19 | 6,074 | 2.6 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
+| 12-14 18:33 | Short | 0:44 | 2,146 | 0.9 | [This landing was way too clean](https://youtu.be/nx_cFK30sDY) |
+| 12-14 10:57 | Short | 0:20 | 3,039 | 1.3 | [Ninja's final circle play is unreal](https://youtu.be/3WlVd0AGEJs) |
 | 12-14 01:53 | Short | 0:34 | 18,979 | 8.2 | [13-year-old Fortnite pro Kyle Jackson says he hasn't been paid yet and can't work until 16](https://youtu.be/9o3EcTSTJGw) |
 | 12-13 19:03 | Short | 0:24 | 2,605 | 1.1 | [This chest beam is unreal](https://youtu.be/_dIBXa-W1EU) |
 | 12-13 11:08 | Short | 0:48 | 1,973 | 0.9 | [Kyle Jackson started competing at 9 with Halo and Call of Duty before going pro in Fortnite](https://youtu.be/EuCwKslaQQ8) |
-| 12-13 03:31 | Short | 0:20 | 2,468 | 1.1 | [Poki's face says it all](https://youtu.be/ARhkewvalaM) |
+| 12-13 03:31 | Short | 0:20 | 2,466 | 1.1 | [Poki's face says it all](https://youtu.be/ARhkewvalaM) |
 
 Tags and first description line:
 
@@ -233,6 +233,36 @@ Tags and first description line:
 - Kyle Jackson started competing at 9 with Halo and Call of Du: tags none. Desc: Kyle Jackson started competing at 9 with Halo and Call of Duty before going pro in Fortnite
 - Poki's face says it all: tags none. Desc: Poki's face says it all
 
+## Vexey
+
+257 subs, 633,898 total views, 59 videos. Last 10: 9 Shorts, 1 longs.
+
+| Posted (UTC) | Type | Len | Views | x | Title |
+|---|---|---|---|---|---|
+| 12-15 14:22 | Short | 0:34 | 21,749 | 1.7 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
+| 12-14 15:28 | Short | 0:31 | 16,010 | 1.3 | [He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2](https://youtu.be/BTb5ogzpNtw) |
+| 12-13 23:47 | Short | 0:30 | 1,800 | 0.1 | [He Won $5,000 For Her Ring… She Said No 💔](https://youtu.be/LbwJwuc5cag) |
+| 12-11 23:57 | Short | 0:33 | 23,368 | 1.9 | [Grandpa Left Me His Dragon Lore 🐉](https://youtu.be/pnN6UrHnut4) |
+| 12-11 15:21 | Short | 0:35 | 9,038 | 0.7 | [The R8 Broke Counter-Strike in 2 Days 🤠](https://youtu.be/kq6Vf4WaFLM) |
+| 12-10 15:17 | Short | 0:33 | 4,134 | 0.3 | [CS Has a Secret Mascot 🐔#cs2](https://youtu.be/uC_6Nt9fyRE) |
+| 12-09 14:41 | Short | 0:34 | 20,457 | 1.6 | [200 Cases For THIS Knife?! 💀](https://youtu.be/qdhgVEys6fc) |
+| 12-08 23:03 | Short | 0:27 | 2,367 | 0.2 | [Every CS Player Has Done This 💀](https://youtu.be/0GXN6yFAPgc) |
+| 12-08 22:49 | Long | 4:21 | 1,165 | 0.1 | [Why is FalleN still playing?](https://youtu.be/ovfETYPkHwU) |
+| 12-07 23:18 | Short | 0:30 | 31,113 | 2.5 | [In France, You See the Knife BEFORE You Pay 🔍 #cs2](https://youtu.be/IaJl5yjXGfc) |
+
+Tags and first description line:
+
+- He Forgot His Steam Password in 2014… Now It's Worth $100,00: tags cs2, counter strike 2, forgotten steam account, katowice 2014, ibuypower holo, m4a4 howl, cs2 inventory, csgo skins. Desc: In 2014, flintz forgot his Steam password and quit CS. Twelve years later, his mom found an old bank statement… and inside his inventory was
+- He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2: tags cs2, counter strike 2, cs2 story, silent teammate, deaf gamer, cs2 lan, cs2 shorts, toxic teammates. Desc: For three years his team called him a bot. He never said a single word, he only pinged. Then they met him at a LAN… and found out why.
+- He Won $5,000 For Her Ring… She Said No 💔: tags cs2, csgo story, gamer girlfriend, cs2 shorts, counter strike, proposal gone wrong, plot twist, sad story. Desc: She found his phone buzzing at 3 AM: "Be there at three. Don't tell her." She was sure he was cheating… but he was playing a CS tournament t
+- Grandpa Left Me His Dragon Lore 🐉: tags dragon lore, cs2, csgo story, awp dragon lore, cs2 shorts, grandpa gamer, souvenir package, emotional story. Desc: My grandpa started playing CS at 60 just to play with me. In 2014 he opened a souvenir package: a Dragon Lore. Today someone offered me $11,
+- The R8 Broke Counter-Strike in 2 Days 🤠: tags r8 revolver, cs2, csgo history, r8 nerf, counter strike, cs2 shorts, csgo revolver, gaming history. Desc: December 8, 2015: Valve dropped the R8 Revolver, a pistol that one-shot you in the chest and was accurate on the run. Everyone bought it fro
+- CS Has a Secret Mascot 🐔#cs2: tags cs2, counter strike, cs2 chicken, csgo chicken, cs2 pet chicken, cs2 facts, counter strike history, cs2 secrets. Desc: From frozen 1.6 chickens to a DreamHack wallbang… and now you can raise your own. 🥚
+- 200 Cases For THIS Knife?! 💀: tags cs2, case opening, cs2 knife, navaja knife, rust coat, cs2 unboxing, counter strike, cs2 funny. Desc: 200 cases. $500 in keys. Finally… GOLD! And then I saw what it was. 🥄
+- Every CS Player Has Done This 💀: tags cs2, counter strike, cs2 funny, every cs player, cs2 memes, csgo, cs2 relatable, gaming humor. Desc: 2 AM. "One more game." You know how this ends. 😅
+- Why is FalleN still playing?: tags fallen, fallen retirement, fallen cs2, fallen furia, furia cs2, gabriel toledo, the professor cs, fallen 247 days, fallen not retiring, fallen 2027, iem rio 2026, singapore major. Desc: He gave himself 247 days. He used 227.
+- In France, You See the Knife BEFORE You Pay 🔍 #cs2: tags Cs2, Counter strike, Cs:go, Cs skins. Desc: In France, CS cases go through an X-ray scanner: you see the skin inside before you pay. The catch? You can't scan the next case until you b
+
 ## NorZZa
 
 146,000 subs, 117,989,243 total views, 1338 videos. Last 10: 6 Shorts, 4 longs.
@@ -241,14 +271,14 @@ Tags and first description line:
 |---|---|---|---|---|---|
 | 12-15 21:53 | Short | 1:00 | 2,601 | 0.2 | [Don't Miss These SECRET UNLOCKS After The Story In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/hrmeeMtIQHc) |
 | 12-15 15:00 | Long | 13:16 | 13,023 | 0.9 | [What EVERY Player Should Do After Finishing Grand Theft Auto 6 / GTA6 Cheats & 100% Completion Guide](https://youtu.be/DAufAzv0mXQ) |
-| 12-14 23:23 | Short | 2:25 | 798 | 0.1 | [How To Get 100% Completion In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/zf0gAK5IfdM) |
+| 12-14 23:23 | Short | 2:25 | 796 | 0.1 | [How To Get 100% Completion In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/zf0gAK5IfdM) |
 | 12-11 18:00 | Short | 1:07 | 14,752 | 1.0 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/WSl5-CS_fbw) |
 | 12-11 09:17 | Short | 1:14 | 70,332 | 4.7 | [MASSIVE NEW Witcher 4 Reveals... Returning Characters!](https://youtu.be/iK9pikuwoiY) |
 | 12-11 09:13 | Short | 1:23 | 112,989 | 7.5 | [TOP 5 Reveals From The Game Awards 2026!](https://youtu.be/3YNqSjV84uc) |
 | 12-11 06:29 | Long | 20:03 | 159,863 | 10.6 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/DRvf5DejAlg) |
 | 12-06 22:21 | Short | 0:51 | 3,025 | 0.2 | [THREE TIPS Before You Get Started In Rayman Legends Retold / Rayman Legends Remake Beginners Guide](https://youtu.be/9FdB-RNe8d0) |
 | 12-05 15:00 | Long | 13:31 | 40,175 | 2.7 | [ALL 17 SECRET Tattoo Styles & Best Tattoo Shops In Grand Theft Auto 6! / GTA6 Beginners Guide & Tips](https://youtu.be/nNfctPG9Mkw) |
-| 12-04 15:00 | Long | 8:56 | 15,467 | 1.0 | [Do This Before It's TOO LATE In Chapter 4 Of Grand Theft Auto 6! / GTA6 Beginner's Guide & Tips](https://youtu.be/F7x3JMT1-SI) |
+| 12-04 15:00 | Long | 8:56 | 15,465 | 1.0 | [Do This Before It's TOO LATE In Chapter 4 Of Grand Theft Auto 6! / GTA6 Beginner's Guide & Tips](https://youtu.be/F7x3JMT1-SI) |
 
 Tags and first description line:
 
@@ -337,13 +367,13 @@ Tags and first description line:
 
 ## ChizzyBTW
 
-2,110 subs, 627,349 total views, 196 videos. Last 10: 10 Shorts, 0 longs.
+2,110 subs, 628,763 total views, 196 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-15 10:19 | Short | 0:30 | 1,262 | 0.9 | ["Look who it is" Niko Bellic GTA 6 Edit 🔥](https://youtu.be/WNAO0pD5gK8) |
-| 12-12 17:38 | Short | 0:16 | 40,793 | 30.5 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
-| 12-11 20:54 | Short | 0:19 | 5,394 | 4.0 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
+| 12-15 10:19 | Short | 0:30 | 1,272 | 0.9 | ["Look who it is" Niko Bellic GTA 6 Edit 🔥](https://youtu.be/WNAO0pD5gK8) |
+| 12-12 17:38 | Short | 0:16 | 40,777 | 30.4 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
+| 12-11 20:54 | Short | 0:19 | 5,377 | 4.0 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
 | 12-10 08:58 | Short | 0:22 | 2,793 | 2.1 | [Red Magic Pro 12 vs Red Magic Pro 11 🔥 Whos Better?](https://youtu.be/ahquC8UqLzI) |
 | 12-08 19:39 | Short | 0:22 | 1,319 | 1.0 | [Payback 3 is gonna be crazy! 🔥 #payback3 #mobilegaming](https://youtu.be/IcELXOaWVJM) |
 | 11-18 22:06 | Short | 0:46 | 955 | 0.7 | [FPS Analysis on GTA 6 (All Consoles) #gta #gta6 #shorts](https://youtu.be/C-gGv7jodAk) |
@@ -364,7 +394,3 @@ Tags and first description line:
 - Guess the video game! #gta6 #gaming #shorts: tags none. Desc: Subscribe if your excited for GTA VI
 - GTA 6 on the Xbox One! #gta6 #xboxone: tags none. Desc: Subscribe :)
 - Insane Combo 💀 / Bloxd.io @Im_Bad_At_Bw #bloxd #bloxdio: tags none. Desc: empty
-
-## Problems
-
-- Vexey: HTTP Error 404: Not Found
