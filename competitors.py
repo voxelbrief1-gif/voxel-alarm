@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 KEY = os.environ.get("YOUTUBE_API_KEY", "")
 API = "https://www.googleapis.com/youtube/v3/"
 PER_CHANNEL = 10
-# Edit this list any time: channel id (UC...) or @handle.
+# Edit this list any time: channel id (UC...), @handle, or video:VIDEOID.
 COMPETITORS = [
     ("VoxelBrief (us)", "UC-L887lbfM2DsW5RoH--Jew"),
     ("JorRaptor", "@JorRaptor"),
@@ -16,7 +16,7 @@ COMPETITORS = [
     ("Kreek", "@Kreek"),
     ("FNNews", "UCo7ct8ezcgQrg97JQpqlUTA"),
     ("The Stream Scape", "UCMYj537f7ubbqv-n8uNkKbw"),
-    ("Vexey", "@Vexey"),
+    ("Vexey", "video:07sC327hoqQ"),
     ("NorZZa", "@NorZZa"),
     ("ZOROisLIVE", "@ZOROisLIVE"),
     ("Kyroc", "@Kyroc"),
@@ -37,6 +37,12 @@ def resolve(ref, cache):
     if ref.startswith("UC"):
         return ref
     if ref in cache:
+        return cache[ref]
+    if ref.startswith("video:"):
+        items = get("videos", part="snippet", id=ref[6:]).get("items") or []
+        if not items:
+            return None
+        cache[ref] = items[0]["snippet"]["channelId"]
         return cache[ref]
     data = get("channels", part="id", forHandle=ref)
     items = data.get("items") or []
