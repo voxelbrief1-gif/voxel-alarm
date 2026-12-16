@@ -47,7 +47,25 @@ def _keys():
                 if "=" in line and not line.strip().startswith("#"):
                     a, b = line.split("=", 1); k[a.strip()] = b.strip().strip('"').strip("'")
             break
-    return {prov: (os.environ.get(name) or k.get(name, "")) for prov, name in KEYNAMES.items()}
+    return {prov: _clean(os.environ.get(name) or k.get(name, ""), name) for prov, name in KEYNAMES.items()}
+
+
+KEY_NOTES = {}
+def _clean(v, name):
+    """Tidy a pasted key: spaces/newlines, quotes, a 'NAME=' prefix. Never prints the key."""
+    raw = v or ""
+    v = raw.strip().strip('"').strip("'").strip()
+    if "=" in v and v.split("=", 1)[0].strip().upper().endswith("KEY"):
+        v = v.split("=", 1)[1].strip().strip('"').strip("'").strip()
+    toks = v.split()
+    if len(toks) > 1:
+        v = max(toks, key=len)
+    if v != raw:
+        KEY_NOTES[name] = "cleaned (had extra spaces/quotes/name)"
+    if any(ord(c) < 33 or ord(c) > 126 for c in v):
+        KEY_NOTES[name] = "has odd characters, please paste again"
+        v = "".join(c for c in v if 33 <= ord(c) <= 126)
+    return v
 KEYS = _keys()
 
 
@@ -83,6 +101,11 @@ def _http(url, body=None, headers=None, timeout=120, raw=None, ctype="applicatio
     if data is not None: h["Content-Type"] = ctype
     h.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=h, method="POST" if data is not None else "GET")
+    try:
+        for hv in h.values(): str(hv).encode("latin-1")
+        if any(c in str(hv) for hv in h.values() for c in "\r\n"): raise ValueError
+    except (ValueError, UnicodeEncodeError):
+        raise Skip("key format looks wrong (paste just the key)")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8", "replace"))
@@ -215,6 +238,10 @@ def probe(md=None):
                 rows.append((prov, real, "OK" if "ok" in out.lower() else "answered: " + out[:30].replace("\n", " ")))
             except (Limit, Skip) as e:
                 rows.append((prov, m, "FAIL " + str(e)[:80].replace("|", "/")))
+            except Exception as e:
+                rows.append((prov, m, "FAIL %s" % type(e).__name__))
+    for name, note in KEY_NOTES.items():
+        rows.append((name, "-", note))
     txt = "# Router probe %s UTC\n\n| provider | model | result |\n|---|---|---|\n" % datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     txt += "\n".join("| %s | %s | %s |" % r for r in rows) + "\n"
     print(txt)
