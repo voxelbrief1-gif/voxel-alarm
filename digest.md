@@ -1,33 +1,33 @@
-# VoxelBrief digest (2026-12-16 22:28 UTC)
+# VoxelBrief digest (2026-12-16 23:03 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [8] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, PC Gamer, Push Square | TRAILER,LAUNCH
-- [8] EA to Merge with Saudi Arabia's Savvy Games Group | Eurogamer, GameSpot, Google News, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square | -
+- [9] EA to Merge with Saudi Arabia's Savvy Games Group | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square | -
+- [8] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life, PC Gamer | TRAILER,LAUNCH
 - [7] Star Wars: KOTOR Remake Trailer Almost Got Pulled From The Game Awards, Report Says | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, Nintendo Life, Push Square | TRAILER,LEAK,AWARDS
 - [7] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, PC Gamer, Push Square | LAUNCH,LEAK,REWARD
-- [5] Ex-Bungie Creative Lead Returns to Halo Under Activision's Methodical Games | GameSpot, Google News, IGN, PC Gamer, Pure Xbox | -
+- [6] Classic Halo Lead Is Now Helping Build Activision’s New Halo | GameSpot, Google News, IGN, Kotaku, PC Gamer, Pure Xbox | -
+- [4] Path of Exile 2 is Already Getting Plenty of Updates Less Than a Week After Launch - IGN | GamesRadar, Google News, IGN, PC Gamer | LAUNCH,PROBLEM->FIX
 - [4] Pragmata has sold 3 million copies, Capcom confirms | Eurogamer, GamesRadar, Google News, PC Gamer | -
+- [4] DokeV looks like Pixar's Grand Theft Auto in new gameplay trailer | Eurogamer, GamesRadar, Google News, Push Square | TRAILER
 - [3] Kai Cenat reveals he thought Robert Downey Jr. was testing him to play Miles Morales in the MCU | Dexerto, GamesRadar, IGN | PROBLEM->FIX
-- [3] World of Warcraft Forever's Hardcore Mode Launches February 4 | Google News, IGN, PC Gamer | LAUNCH,SALE
 - [3] Somehow, Nvidia CEO Jensen Huang is still reportedly admitting to more affairs | GamesRadar, IGN, Kotaku | LEAK
-- [3] MCU Gamblers Are Crashing Out As Avengers: Doomsday Betting Market Collapses: ‘These Odds Are Insane’ | GamesRadar, IGN, Kotaku | PROBLEM->FIX
+- [3] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar, Kotaku | -
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
-- [3] Avengers: Doomsday post-credits scene won’t be shown to everyone | Dexerto, GamesRadar, Google News | PROBLEM->FIX
+- [2] The ASUS ROG Ryzen 9 X3D Edition Radeon RX 9070 XT Gaming PC with 64GB of RAM Drops to $2,800 | Google News, IGN | -
+- [2] World of Warcraft Forever's Hardcore Mode Launches February 4 | IGN, PC Gamer | LAUNCH,SALE
 - [2] The Best Shooters Of 2026 | GameSpot, Kotaku | -
-- [2] As we wait The Elder Scrolls 6, the developers of Skyrim's best imitator have knocked out a whole new game | Google News, PC Gamer | -
+- [2] MCU Gamblers Are Crashing Out As Avengers: Doomsday Betting Market Collapses: ‘These Odds Are Insane’ | GamesRadar, Kotaku | PROBLEM->FIX
 - [2] Witcher 4 devs couldn't wait to bring "red flag" Iorveth back, but "needed a bigger stage" first | GamesRadar, PC Gamer | -
-- [2] Path of Exile 2 devs fix 1.0 mission that was “just too hard,” adjust 2 classes, and more | GamesRadar, PC Gamer | LAUNCH,PROBLEM->FIX
 - [2] Arcade Archives Adds A Namco Classic With Ridge Racer 2 | Nintendo Life, VGC | -
 - [2] Where to find Domestobot in GTA 6 and how to access his hidden loot | GamesRadar, VGC | -
 - [2] Rand Miller, Creator of Myst, Departing Cyan Worlds | Google News, Insider Gaming | LEAK
 - [2] Saber’s Rideshare “Stimulator” Arrives February 9, 2027 | Google News, Insider Gaming | LEAK
 - [2] Link Start codes (December 2026) | Dexerto, GamesRadar | REWARD
-- [2] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar | -
-- [2] GTA 6 glitch lets players register a tank and they can even customize it | Dexerto, Google News | -
+- [2] Taco Bell & Grubhub unveil heated doormat to keep food deliveries warm | Dexerto, Google News | -
+- [1] The Just-Discounted Apple AirPods 5 Noise Canceling Earbuds Is the Best Gift Under $100 for an iPhone User | IGN | CONTROVERSY,SALE
 - [1] The SteelSeries Arctis Gamebuds (Gaming Earbuds) Drops to the Lowest Price Ever | IGN | SALE
 - [1] The Ultra-Slim Baseus Blade 20,000mAh 100W Power Bank Drops to $39.49 With Delivery Before Christmas | IGN | -
 - [1] Obsession Is Getting Two New Special Edition 4K Steelbooks | IGN | -
-- [1] The ASUS ROG Ryzen 9 X3D Edition Radeon RX 9070 XT Gaming PC with 64GB of RAM Drops to $2,800 | IGN | -
 - [1] This $22 Genuine Forged Damascus Steel Pocket Knife Would Make a Unique Christmas Gift | IGN | -
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
@@ -36,8 +36,6 @@
 - [1] What to Expect from GTA 6 in 2027 | IGN | -
 - [1] Today’s Top Deals: 40% Off Star Wars Toys, SteelSeries Arctis GameBuds, and Diablo IV for Switch 2 | IGN | SALE
 - [1] GTA V Is $9.99 Today Only in Best Buy’s 12 Days of Gaming Sale | IGN | SALE
-- [1] South Park Spoofs Skydance Merger and Confirms Season 30 for 2027 Release | IGN | -
-- [1] Fortnite Gets Uncanny New Paul Atreides Skin to Celebrate Dune: Part 3 | IGN | -
 - [1] People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It’s Carnage | GameSpot | -
 - [1] Solitaire Players Have Been Dealt Another Bad Hand By Microsoft | GameSpot | SALE
 - [1] A Giant Sphere Could Arrive Right By Super Nintendo World | GameSpot | -
@@ -46,6 +44,8 @@
 - [1] Riku Was Always The Best Part Of Kingdom Hearts 1 | Kotaku | -
 - [1] Sorry, Avengers: Doomsday Made Storied Actor Sir Ian McKellen Say What Now? | Kotaku | -
 - [1] One Video Game Console Actually Got A Price Cut In 2026 | Kotaku | SALE
+- [1] The State Of PlayStation 5 In 2026 | Kotaku | -
+- [1] 24 Advanced GTA 6 Tips You Probably Didn’t Know About | Kotaku | -
 
 ## Google Trends US (game related)
 
