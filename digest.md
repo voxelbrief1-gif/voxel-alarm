@@ -1,23 +1,17 @@
-# VoxelBrief digest (2026-12-16 06:24 UTC)
+# VoxelBrief digest (2026-12-16 07:33 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [3] Avengers: Doomsday Review | GamesRadar, IGN, Kotaku | -
 - [3] Xbox Will Begin Spin-Off Process In 2027, Analyst Predicts | GameSpot, GamesRadar, Google News | STREAMER
-- [3] GTA 6: How to whistle in Grand Theft Auto 6 | GamesRadar, Kotaku, VGC | -
-- [3] Tainted Grail: A King Foretold Reveal Trailer Released | Google News, Insider Gaming, Push Square | TRAILER
 - [2] Avengers: Doomsday Post-Credits Scene Is Exclusive To Certain Theaters | IGN, Kotaku | -
 - [2] Star Wars Could Rewrite Darth Vader's Fate In 2027 MTG Crossover - ScreenRant | Google News, IGN | -
 - [2] Manni L. Perez’s Game Awards Win Has Fans Going Down the Rabbit Hole of Her Past Roles | Google News, IGN | AWARDS,PROBLEM->FIX
-- [2] Oblivion Remastered: Claude AI patch for better performance - KarloBag.eu | Google News, IGN | PROBLEM->FIX
-- [2] World of Warcraft: Blizzard puts quality over quantity - Xboxygen | GameSpot, Google News | CONTROVERSY,PROBLEM->FIX
-- [2] The Witcher 4 devs say Geralt's story isn't done, but "his role is changing" as Ciri takes over | GameSpot, GamesRadar | -
 - [2] The Legend Of Zelda: Ocarina Of Time Remake — One Month Later | GamesRadar, Kotaku | AWARDS
 - [2] Tales Of The Abyss Reprise Brings Back Original Scenario Writer, Composer, and Yes, Bump Of Chicken | Google News, Kotaku | -
 - [2] Splitgate co-founders explain their failed FPS launches and why they've laid off 90% of their studio | GamesRadar, PC Gamer | LAUNCH,AWARDS,PROBLEM->FIX
-- [2] Epic’s COO Says AI Could Build a Game as Big as GTA VI in Months - Creepy Catalog | Google News, PC Gamer | -
+- [2] Epic COO Says AI Could Build a Game Like GTA 6 Game in Months - 80 Level | Google News, PC Gamer | -
+- [2] Tainted Grail: A King Foretold Reveal Trailer Released | Google News, Insider Gaming | TRAILER
 - [2] How to get your 2026 Steam Replay | Dexerto, Google News | -
-- [2] CD Projekt Red Says It's "Too Early" To Talk About The Witcher 4 On Switch 2 | GamesRadar, Nintendo Life | -
-- [2] Vampire Survivors 'Biggus Discus' Update Is Now Live, Here Are The Full Patch Notes | GamesRadar, Nintendo Life | PROBLEM->FIX
 - [2] Monster Jam Mania Looks Like Goofy PS5 Fun | Google News, Push Square | LAUNCH
 - [1] Audible's Holiday Deal Is the Best Way to Prepare For the Dungeon Crawler Carl TV Series | IGN | SALE
 - [1] New York Game Awards 2027 Nominees Revealed Alongside Three New Categories | IGN | AWARDS
@@ -30,11 +24,12 @@
 - [1] WoW Forever May Have Helped Tennis Player Taylor Fritz Win a Huge Tournament | IGN | -
 - [1] The MSI Crosshair HX 16" GeForce RTX 5070 Gaming Laptop Drops to $1,199 After a $1,000 Off Discount | IGN | SALE
 - [1] The Razer Iskur V2 X Gaming Chair Drops to $220 With Free Delivery Before Christmas | IGN | REWARD
+- [1] An AI Mod Fixed Oblivion Remastered's PC Performance. Why Didn't Bethesda? | IGN | PROBLEM->FIX
 - [1] New Alien Movie Reportedly in the Works from Evil Dead Burn Director | IGN | LEAK
 - [1] Avenged Sevenfold Frontman Responds After Slayer's Kerry King Reveals He Vetoed Bands He Didn't Like for GTA 6 Radio Station | IGN | -
 - [1] The Just-Discounted Apple AirPods 5 Noise Canceling Earbuds Is the Best Gift Under $100 for an iPhone User | IGN | CONTROVERSY,SALE
 - [1] GTA 6 Gets A $10 Discount On PS5 | GameSpot | SALE
-- [1] A New Halo Movie Is On The Way, But It’s Not What You Think | GameSpot | -
+- [1] World Of Warcraft Is Slowing Down Its Patch Cycles, As Blizzard Delays Major Update | GameSpot | CONTROVERSY,PROBLEM->FIX
 - [1] Time Spent Playing New Games On Steam Dropped For The Third Year In A Row | Kotaku | -
 - [1] Someone Had To Go Through A Lot Of Pain To Make Drunken Goddess Reflux | Kotaku | -
 - [1] The State Of Xbox And Game Pass In 2026 | Kotaku | -
@@ -44,8 +39,13 @@
 - [1] Danganronpa 2×2 Is Leaking A Month Ahead Of Launch | Kotaku | LAUNCH,LEAK
 - [1] Roblox Is Forcing Ads Into Mobile Games And Devs Are Furious: ‘I Don’t Want This Crap’ | Kotaku | -
 - [1] 10 Things We Just Learned About The Witcher 4 | Kotaku | -
-- [1] Trying To Get To The Bottom Of One Of GTA 6′s Most Debated Features | Kotaku | -
 - [1] Steam Replay returns to shame us with the number of hours we spent in idle and incremental games | PC Gamer | -
+- [1] 'We probably made an easy and fun-to-use game engine at the worst time in human history': Garry's Mod successor s&box goes free-to-play | PC Gamer | REWARD
+- [1] Subnautica 2 creative director reveals he had a contingency plan for its story if the early access launch went badly: 'If someone told me I had to end the game in 6 months, here's what I would do' | PC Gamer | LAUNCH
+- [1] Marvel Rivals has a throwing epidemic, but NetEase has acted quickly, banning 'several accounts' found guilty of intentional deranking | PC Gamer | -
+- [1] Xbox Labs' first project is a faster PC app, which the company claims improves initial load times by up to 60% | PC Gamer | -
+- [1] Total War: Warhammer's new siege rework includes gates that fight back, rats climbing walls, and ghost units ignoring them entirely | PC Gamer | -
+- [1] Spiral Abyss 7.3 (December) Guide For Genshin Impact–Best Teams, Strategy, & More | Insider Gaming | -
 
 ## Google Trends US (game related)
 
