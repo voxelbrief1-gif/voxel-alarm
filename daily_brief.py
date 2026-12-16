@@ -56,7 +56,7 @@ def default_kw(title):
 
 def llm(stories):
     """One call: keyword + 1-line angle + US fit 0-15 per story. Returns list or None."""
-    if not (ANT or GEM):
+    if not (ANT or GEM or os.environ.get("GROQ_API_KEY") or os.environ.get("OPENROUTER_API_KEY")):
         return None
     lines = "\n".join(f"{i}. {s['title']} [{','.join(s['tags'])}]" for i, s in enumerate(stories))
     prompt = ("You help a faceless US gaming-news YouTube channel. For each headline give: kw = the 2-5 word phrase US gamers "
@@ -64,6 +64,15 @@ def llm(stories):
               "what it means for THEIR game), no hype words; us = US-gamer interest 0-15; gaming = true if it is about games/gaming "
               "hardware/deals (not movies/TV/other). Reply ONLY a JSON list of objects {i,kw,angle,us,gaming}.\n" + lines)
     try:
+        try:  # free models first (Groq/Gemini/OpenRouter), Anthropic only as last resort
+            import vb_router
+            txt, who = vb_router.ask("brief", prompt, max_tokens=2500)
+            print("LLM:", who, file=sys.stderr)
+            m = re.search(r"\[.*\]", txt, re.S)
+            if m:
+                return json.loads(m.group(0))
+        except Exception as e:
+            print("router skipped:", str(e)[:150], file=sys.stderr)
         if ANT:
             r = http_json("https://api.anthropic.com/v1/messages",
                           {"model": ANT_MODEL, "max_tokens": 2000, "messages": [{"role": "user", "content": prompt}]},
