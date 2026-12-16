@@ -26,20 +26,21 @@ LOG = os.environ.get("VB_ROUTER_LOG", os.path.join(HERE, "router_log.csv"))
 # job -> providers in order (cheapest good first). "auto-*" = picked from the provider's live model list.
 ROUTES = {
     "draft":    ["gemini:auto-flash", "groq:auto-reason", "groq:auto-big", "openrouter:auto-free"],
-    "titles":   ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free"],
-    "describe": ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free"],
-    "tags":     ["groq:auto-small", "gemini:auto-flash-lite", "groq:auto-big"],
-    "score":    ["groq:auto-small", "gemini:auto-flash-lite", "openrouter:auto-free"],
+    "titles":   ["groq:auto-big", "gemini:auto-flash", "github:auto-gh", "openrouter:auto-free"],
+    "describe": ["groq:auto-big", "gemini:auto-flash", "github:auto-gh", "openrouter:auto-free"],
+    "tags":     ["groq:auto-small", "gemini:auto-flash-lite", "groq:auto-big", "github:auto-gh"],
+    "score":    ["groq:auto-small", "gemini:auto-flash-lite", "github:auto-gh", "openrouter:auto-free"],
     "qc":       ["gemini:auto-flash", "groq:auto-reason", "openrouter:auto-free"],
-    "brief":    ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free", "anthropic:claude-haiku-5-5"],
-    "council":  ["gemini:auto-flash", "groq:auto-reason", "openrouter:auto-free"],
+    "brief":    ["groq:auto-big", "gemini:auto-flash", "github:auto-gh", "openrouter:auto-free", "anthropic:claude-haiku-5-5"],
+    "council":  ["gemini:auto-flash", "groq:auto-reason", "github:auto-gh", "openrouter:auto-free"],
 }
 GROQ_PREFER = {"auto-big": ["llama-4-maverick", "llama-3.3-70b", "kimi-k2", "qwen3-32b", "gpt-oss-120b"],
                "auto-small": ["llama-3.1-8b", "llama-4-scout", "gpt-oss-20b", "qwen3-32b", "gemma"],
                "auto-reason": ["gpt-oss-120b", "deepseek-r1", "qwen3-32b", "kimi-k2"]}
+GH_PREFER = ["gpt-5-mini", "gpt-4.1-mini", "gpt-4o-mini", "llama-3.3-70b", "mistral"]
 GROQ_SKIP = r"whisper|guard|tts|playai|compound|allam|orpheus|distil|safeguard"
 OR_PREFER = ["deepseek", "llama-3.3-70b", "qwen3", "gpt-oss", "gemma-3", "mistral"]
-KEYNAMES = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
+KEYNAMES = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY", "github": "GITHUB_TOKEN"}
 
 
 def _keys():
@@ -149,22 +150,32 @@ def _resolve(prov, model, st):
             hit = [i for i in ids if p in i]
             if hit: name = sorted(hit)[-1]; break
         name = name or (sorted(ids)[0] if ids else None)
+    elif prov == "github":
+        r = _http("https://models.github.ai/catalog/models", headers={"Authorization": "Bearer " + KEYS["github"]})
+        ids = [m.get("id", "") for m in (r if isinstance(r, list) else r.get("data", []))
+               if "text" in (m.get("supported_output_modalities") or ["text"]) and "embed" not in m.get("id", "")]
+        for p in GH_PREFER:
+            hit = [i for i in ids if i.endswith(p) or ("/" + p) in i]
+            if hit: name = hit[0]; break
+        name = name or (ids[0] if ids else None)
     elif prov == "openrouter":
         r = _http("https://openrouter.ai/api/v1/models")
         free = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free") and not re.search(r"tool|vision|-vl|image|audio|embed", m["id"], re.I)
                 and (m.get("architecture") or {}).get("output_modalities", ["text"]) == ["text"]]
-        for p in OR_PREFER:
-            hit = [f for f in free if p in f]
-            if hit: name = hit[0]; break
-        name = name or (free[0] if free else None)
+        ordered = [f for p in OR_PREFER for f in free if p in f] + free
+        cands = list(dict.fromkeys(ordered))[:5]
+        st["models"][ck + ":cands"] = {"day": day, "names": cands}
+        name = cands[0] if cands else None
     if not name: raise Skip("no %s model for %s today" % (prov, model))
     st["models"][ck] = {"day": day, "name": name}; _save_state(st)
     return name
 
 
 def _call(prov, model, prompt, system, max_tokens):
-    if prov in ("groq", "openrouter"):
-        url = "https://api.groq.com/openai/v1/chat/completions" if prov == "groq" else "https://openrouter.ai/api/v1/chat/completions"
+    if prov in ("groq", "openrouter", "github"):
+        url = {"groq": "https://api.groq.com/openai/v1/chat/completions",
+               "openrouter": "https://openrouter.ai/api/v1/chat/completions",
+               "github": "https://models.github.ai/inference/chat/completions"}[prov]
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
         body = {"model": model, "messages": msgs, "max_tokens": max_tokens, "temperature": 0.7}
         if re.search(r"gpt-oss|r1|qwen3|reason", model):   # thinking models spend tokens before answering
@@ -188,6 +199,24 @@ def _call(prov, model, prompt, system, max_tokens):
     raise Skip("unknown provider " + prov)
 
 
+def _call_any(prov, model, st, prompt, system, max_tokens):
+    """Call one target; for OpenRouter auto-free try up to 5 free models (some return nothing). Returns (text, real_model)."""
+    real = _resolve(prov, model, st)
+    names = [real]
+    if prov == "openrouter" and model.startswith("auto-"):
+        names = st["models"].get("openrouter:%s:cands" % model, {}).get("names") or [real]
+    last = None
+    for n in names:
+        try:
+            out = _call(prov, n, prompt, system, max_tokens)
+            if n != real:
+                st["models"]["%s:%s" % (prov, model)]["name"] = n; _save_state(st)
+            return out, n
+        except Skip as e:
+            last = e
+    raise last or Skip("no model answered")
+
+
 def _blocked(st, prov):
     b = st["blocked"].get(prov)
     return b and time.time() < b
@@ -206,8 +235,7 @@ def ask(job, prompt, system="", max_tokens=2000, route=None, verbose=True):
         if _blocked(st, prov): errs.append(prov + ": limit, resting"); continue
         t0 = time.time()
         try:
-            m = _resolve(prov, model, st)
-            out = _call(prov, m, prompt, system, max_tokens)
+            out, m = _call_any(prov, model, st, prompt, system, max_tokens)
             if not out.strip(): raise Skip("empty answer")
             _log(job, prov + ":" + m, True, time.time() - t0, len(prompt), len(out))
             if verbose: print("[router] %s -> %s:%s" % (job, prov, m), file=sys.stderr)
@@ -246,13 +274,12 @@ def transcribe(path, model="whisper-large-v3-turbo"):
 
 def probe(md=None):
     st = _load_state(); rows = []
-    for prov in ("groq", "gemini", "openrouter", "anthropic"):
+    for prov in ("groq", "gemini", "github", "openrouter", "anthropic"):
         if not KEYS.get(prov): rows.append((prov, "no key", "-")); continue
         targets = sorted({t.split(":", 1)[1] for r in ROUTES.values() for t in r if t.startswith(prov + ":")})
         for m in targets:
             try:
-                real = _resolve(prov, m, st)
-                out = _call(prov, real, "Reply with the single word OK.", "", 60)
+                out, real = _call_any(prov, m, st, "Reply with the single word OK.", "", 60)
                 rows.append((prov, real, "OK" if "ok" in out.lower() else "answered: " + out[:30].replace("\n", " ")))
             except (Limit, Skip) as e:
                 rows.append((prov, m, "FAIL " + str(e)[:80].replace("|", "/")))
