@@ -1,11 +1,12 @@
-# Router probe 2026-12-16 06:53 UTC
+# Router probe 2026-12-16 06:54 UTC
 
 | provider | model | result |
 |---|---|---|
-| groq | llama-3.1-8b-instant | FAIL model missing: {"error":{"message":"The model `llama-3.1-8b-instant` does not ex |
-| groq | llama-3.3-70b-versatile | FAIL model missing: {"error":{"message":"The model `llama-3.3-70b-versatile` does not |
-| groq | openai/gpt-oss-120b | answered:  |
+| groq | openai/gpt-oss-120b | OK |
+| groq | openai/gpt-oss-120b | OK |
+| groq | openai/gpt-oss-20b | OK |
 | gemini | no key | - |
-| openrouter | auto-free | FAIL model missing: {"error":{"message":"The toolcall model requires a non-empty 'too |
+| openrouter | meta/muse-ember-1.1:free | OK |
 | anthropic | claude-haiku-5-5 | OK |
+| groq list | openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b | - |
 | GROQ_API_KEY | - | cleaned (had extra spaces/quotes/name) |
