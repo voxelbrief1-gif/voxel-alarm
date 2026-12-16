@@ -1,27 +1,26 @@
-# VoxelBrief daily brief (2026-12-16 11:06 IST)
+# VoxelBrief daily brief (2026-12-16 11:16 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 66 | Tainted Grail: A King Foretold Reveal Trailer Released | tainted grail king foretold reveal | 17 | 39845 | TRAILER |
-| 2 | 61 | Avengers: Doomsday Review | avengers doomsday review | 25 | 122977 | - |
-| 3 | 57 | Xbox Will Begin Spin-Off Process In 2027, Analyst Predicts | xbox will begin spin off | 2 | 215 | STREAMER |
-| 4 | 57 | The Legend Of Zelda: Ocarina Of Time Remake — One Month Later | legend zelda ocarina time remake | 25 | 6359 | AWARDS |
-| 5 | 57 | Vampire Survivors 'Biggus Discus' Update Is Now Live, Here Are The Full Patch No | vampire survivors 'biggus discus' update | 25 | 3225 | PROBLEM->FIX |
-| 6 | 55 | Avengers: Doomsday Post-Credits Scene Is Exclusive To Certain Theaters | avengers doomsday post credits scene | 25 | 89428 | - |
-| 7 | 55 | WoW Forever May Have Helped Tennis Player Taylor Fritz Win a Huge Tournament | wow forever may have helped | 1 | 446 | - |
-| 8 | 54 | Splitgate co-founders explain their failed FPS launches and why they've laid off | splitgate co founders explain their | 2 | 2 | LAUNCH,AWARDS,PROBLEM->FIX |
-| 9 | 52 | Epic’s COO Says AI Could Build a Game as Big as GTA VI in Months - Creepy Catalo | epic s coo ai could | 5 | 357 | CONTROVERSY |
-| 10 | 49 | Oblivion Remastered: Claude AI patch for better performance - KarloBag.eu | oblivion remastered claude ai patch | 0 | 0 | PROBLEM->FIX |
-| 11 | 43 | GTA 6’s Crudest Achievement Is Getting Xbox Players Banned | gta 6 s crudest achievement | 14 | 72 | CONTROVERSY,PROBLEM->FIX |
-| 12 | 42 | GTA 6: How to whistle in Grand Theft Auto 6 | gta 6 how whistle grand | 15 | 77 | - |
+| 1 | 82 | Oblivion Remastered: Claude AI patch for better performance - KarloBag.eu | oblivion remastered performance fix | 4 | 7280 | PROBLEM->FIX |
+| 2 | 65 | GTA 6’s Crudest Achievement Is Getting Xbox Players Banned | gta 6 xbox ban | 25 | 16002 | CONTROVERSY,PROBLEM->FIX |
+| 3 | 58 | Tainted Grail: A King Foretold Reveal Trailer Released | tainted grail a king foretold | 25 | 40785 | TRAILER |
+| 4 | 58 | Manni L. Perez’s Game Awards Win Has Fans Going Down the Rabbit Hole of Her Past | manni perez game awards | 25 | 97684 | AWARDS,PROBLEM->FIX |
+| 5 | 58 | Epic’s COO Says AI Could Build a Game as Big as GTA VI in Months - Creepy Catalo | epic ai game gta 6 | 25 | 14333 | CONTROVERSY |
+| 6 | 56 | Vampire Survivors 'Biggus Discus' Update Is Now Live, Here Are The Full Patch No | vampire survivors biggus discus update | 25 | 3207 | PROBLEM->FIX |
+| 7 | 55 | Splitgate co-founders explain their failed FPS launches and why they've laid off | splitgate layoffs explained | 0 | 0 | LAUNCH,AWARDS,PROBLEM->FIX |
+| 8 | 54 | World of Warcraft: Blizzard puts quality over quantity - Xboxygen | wow quality over quantity blizzard | 0 | 0 | CONTROVERSY,PROBLEM->FIX |
+| 9 | 53 | The Legend Of Zelda: Ocarina Of Time Remake — One Month Later | ocarina of time remake review | 25 | 1914 | AWARDS |
+| 10 | 49 | Xbox Will Begin Spin-Off Process In 2027, Analyst Predicts | xbox spin off 2027 | 5 | 208 | STREAMER |
+| 11 | 37 | GTA 6: How to whistle in Grand Theft Auto 6 | gta 6 whistle | 25 | 114 | - |
 
 ## Top 3 angles
-- **Tainted Grail: A King Foretold Reveal Trailer Released** (66): angle: Claude decides | top rival now: Tainted Grail: A King Foretold – Official Reveal Trailer
-- **Avengers: Doomsday Review** (61): angle: Claude decides | top rival now: AVENGERS DOOMSDAY REVIEW (No Spoilers)
-- **Xbox Will Begin Spin-Off Process In 2027, Analyst Predicts** (57): angle: Claude decides | top rival now: Analyst: Microsoft Will Spin Off Xbox
+- **Oblivion Remastered: Claude AI patch for better performance - KarloBag.eu** (82): Whether the patch actually improves frame rate and what it changes on your platform. | top rival now: Oblivion Remastered PC: Have Modders Fixed The Game? Less Stutter, Imp
+- **GTA 6’s Crudest Achievement Is Getting Xbox Players Banned** (65): Which players are getting banned and whether your Xbox account is at risk. | top rival now: Xbox Is Banning GTA 6 Players for This Achievement
+- **Tainted Grail: A King Foretold Reveal Trailer Released** (58): Shows the new story content and when the RPG releases. | top rival now: Tainted Grail: A King Foretold – Official Reveal Trailer
 
 ## Free right now (from digest)
 - Epic Free Now: Skull and Bones Deluxe Edition
