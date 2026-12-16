@@ -25,15 +25,19 @@ LOG = os.environ.get("VB_ROUTER_LOG", os.path.join(HERE, "router_log.csv"))
 
 # job -> providers in order (cheapest good first). "auto-*" = picked from the provider's live model list.
 ROUTES = {
-    "draft":    ["gemini:auto-flash", "groq:openai/gpt-oss-120b", "groq:llama-3.3-70b-versatile", "openrouter:auto-free"],
-    "titles":   ["groq:llama-3.3-70b-versatile", "gemini:auto-flash", "openrouter:auto-free"],
-    "describe": ["groq:llama-3.3-70b-versatile", "gemini:auto-flash", "openrouter:auto-free"],
-    "tags":     ["groq:llama-3.1-8b-instant", "gemini:auto-flash-lite", "groq:llama-3.3-70b-versatile"],
-    "score":    ["groq:llama-3.1-8b-instant", "gemini:auto-flash-lite", "openrouter:auto-free"],
-    "qc":       ["gemini:auto-flash", "groq:openai/gpt-oss-120b", "openrouter:auto-free"],
-    "brief":    ["groq:llama-3.3-70b-versatile", "gemini:auto-flash", "openrouter:auto-free", "anthropic:claude-haiku-5-5"],
-    "council":  ["gemini:auto-flash", "groq:openai/gpt-oss-120b", "openrouter:auto-free"],
+    "draft":    ["gemini:auto-flash", "groq:auto-reason", "groq:auto-big", "openrouter:auto-free"],
+    "titles":   ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free"],
+    "describe": ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free"],
+    "tags":     ["groq:auto-small", "gemini:auto-flash-lite", "groq:auto-big"],
+    "score":    ["groq:auto-small", "gemini:auto-flash-lite", "openrouter:auto-free"],
+    "qc":       ["gemini:auto-flash", "groq:auto-reason", "openrouter:auto-free"],
+    "brief":    ["groq:auto-big", "gemini:auto-flash", "openrouter:auto-free", "anthropic:claude-haiku-5-5"],
+    "council":  ["gemini:auto-flash", "groq:auto-reason", "openrouter:auto-free"],
 }
+GROQ_PREFER = {"auto-big": ["llama-4-maverick", "llama-3.3-70b", "kimi-k2", "qwen3-32b", "gpt-oss-120b"],
+               "auto-small": ["llama-3.1-8b", "llama-4-scout", "gpt-oss-20b", "qwen3-32b", "gemma"],
+               "auto-reason": ["gpt-oss-120b", "deepseek-r1", "qwen3-32b", "kimi-k2"]}
+GROQ_SKIP = r"whisper|guard|tts|playai|compound|allam|orpheus|distil|safeguard"
 OR_PREFER = ["deepseek", "llama-3.3-70b", "qwen3", "gpt-oss", "gemma-3", "mistral"]
 KEYNAMES = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}
 
@@ -137,9 +141,18 @@ def _resolve(prov, model, st):
             c = [n for n in names if "flash" in n and (("lite" in n) == want_lite) and not re.search(r"image|tts|live|audio", n)]
         ver = lambda n: [float(x) for x in re.findall(r"\d+(?:\.\d+)?", n)[:1]] or [0]
         name = sorted(c, key=ver)[-1] if c else None
+    elif prov == "groq":
+        r = _http("https://api.groq.com/openai/v1/models", headers={"Authorization": "Bearer " + KEYS["groq"]})
+        ids = [m["id"] for m in r.get("data", []) if m.get("active", True) and not re.search(GROQ_SKIP, m["id"], re.I)]
+        st["groq_ids"] = sorted(ids)
+        for p in GROQ_PREFER.get(model, []):
+            hit = [i for i in ids if p in i]
+            if hit: name = sorted(hit)[-1]; break
+        name = name or (sorted(ids)[0] if ids else None)
     elif prov == "openrouter":
         r = _http("https://openrouter.ai/api/v1/models")
-        free = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free")]
+        free = [m["id"] for m in r.get("data", []) if m["id"].endswith(":free") and not re.search(r"tool|vision|-vl|image|audio|embed", m["id"], re.I)
+                and (m.get("architecture") or {}).get("output_modalities", ["text"]) == ["text"]]
         for p in OR_PREFER:
             hit = [f for f in free if p in f]
             if hit: name = hit[0]; break
@@ -153,9 +166,14 @@ def _call(prov, model, prompt, system, max_tokens):
     if prov in ("groq", "openrouter"):
         url = "https://api.groq.com/openai/v1/chat/completions" if prov == "groq" else "https://openrouter.ai/api/v1/chat/completions"
         msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
-        r = _http(url, {"model": model, "messages": msgs, "max_tokens": max_tokens, "temperature": 0.7},
-                  {"Authorization": "Bearer " + KEYS[prov]})
-        return r["choices"][0]["message"]["content"] or ""
+        body = {"model": model, "messages": msgs, "max_tokens": max_tokens, "temperature": 0.7}
+        if re.search(r"gpt-oss|r1|qwen3|reason", model):   # thinking models spend tokens before answering
+            body["max_tokens"] = max(max_tokens, 1500)
+            if prov == "groq" and "gpt-oss" in model: body["reasoning_effort"] = "low"
+        r = _http(url, body, {"Authorization": "Bearer " + KEYS[prov]})
+        out = (r["choices"][0]["message"].get("content") or "").strip()
+        if not out: raise Skip("empty answer")
+        return out
     if prov == "gemini":
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": {"maxOutputTokens": max_tokens}}
         if system: body["systemInstruction"] = {"parts": [{"text": system}]}
@@ -234,12 +252,13 @@ def probe(md=None):
         for m in targets:
             try:
                 real = _resolve(prov, m, st)
-                out = _call(prov, real, "Reply with the single word OK.", "", 20)
+                out = _call(prov, real, "Reply with the single word OK.", "", 60)
                 rows.append((prov, real, "OK" if "ok" in out.lower() else "answered: " + out[:30].replace("\n", " ")))
             except (Limit, Skip) as e:
                 rows.append((prov, m, "FAIL " + str(e)[:80].replace("|", "/")))
             except Exception as e:
                 rows.append((prov, m, "FAIL %s" % type(e).__name__))
+    if st.get("groq_ids"): rows.append(("groq list", ", ".join(st["groq_ids"])[:300], "-"))
     for name, note in KEY_NOTES.items():
         rows.append((name, "-", note))
     txt = "# Router probe %s UTC\n\n| provider | model | result |\n|---|---|---|\n" % datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
