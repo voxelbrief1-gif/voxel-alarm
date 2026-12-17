@@ -12,7 +12,17 @@ for vid in ids:
     r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "18/worst[ext=mp4]/worst", "-o", mp4, url],
                        capture_output=True, text=True, timeout=600)
     if not os.path.exists(mp4):
-        out.append(f"## {vid}: DOWNLOAD FAILED: {(r.stderr or r.stdout)[-300:]}\n"); continue
+        out.append(f"## {vid}: download failed ({(r.stderr or r.stdout).strip().splitlines()[0][:120] if (r.stderr or r.stdout).strip() else '?'})")
+        try:
+            from youtube_transcript_api import YouTubeTranscriptApi
+            tr = YouTubeTranscriptApi().fetch(vid)
+            text = " ".join(f"[{int(s.start)}s] {s.text}" for s in tr)
+            dur = max((s.start + s.duration) for s in tr)
+            out.append(f"- captions OK, words/min {60*len(re.sub(r'\\[\\d+s\\]','',text).split())/max(dur,1):.0f}")
+            tx_all.append(f"=== VIDEO {vid} ({dur:.0f}s) ===\n{text[:7000]}")
+        except Exception as e:
+            out.append(f"- captions failed: {type(e).__name__}")
+        out.append(""); continue
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4],
                                capture_output=True, text=True).stdout.strip() or 0)
     subprocess.run(["scenedetect", "-q", "-i", mp4, "detect-adaptive", "list-scenes", "-f", f"{vid}_scenes.csv", "-s"],
