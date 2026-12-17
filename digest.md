@@ -1,9 +1,9 @@
-# VoxelBrief digest (2026-12-17 07:36 UTC)
+# VoxelBrief digest (2026-12-17 08:31 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [7] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, Google News, IGN, Kotaku, PC Gamer, Pure Xbox | -
-- [7] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, PC Gamer, Push Square | LAUNCH,REWARD
-- [5] Squadron 42 Sets June 30, 2027 Release Date on PC | Google News, IGN, Insider Gaming, Nintendo Life, Push Square | TRAILER,LAUNCH
+- [5] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Insider Gaming, Kotaku, PC Gamer | LAUNCH,REWARD
+- [4] Mega Man: Dual Override Gets April 23, 2027 Release Date | Google News, IGN, Nintendo Life, Push Square | TRAILER,LAUNCH
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
 - [2] Path of Exile 2 Hasn't Even Been Out for a Week, but Grinding Gear Games Is Already Supporting It With a Long List of Fixes | IGN, PC Gamer | PROBLEM->FIX
 - [2] Grand Theft Auto 6 Belpoint Island: Loot and Clues - games.gg | GamesRadar, Google News | TRAILER
@@ -29,23 +29,23 @@
 - [1] Riku Was Always The Best Part Of Kingdom Hearts 1 | Kotaku | -
 - [1] Sorry, Avengers: Doomsday Made Storied Actor Sir Ian McKellen Say What Now? | Kotaku | -
 - [1] One Video Game Console Actually Got A Price Cut In 2026 | Kotaku | SALE
-- [1] The State Of PlayStation 5 In 2026 | Kotaku | -
-- [1] 24 Advanced GTA 6 Tips You Probably Didn’t Know About | Kotaku | -
 - [1] Everything we know about Exodus, the space RPG from former Mass Effect devs | PC Gamer | -
 - [1] WoW: Forever sleuth discovers 'Dwarf lips' hidden in elf hair texture, horrifying everyone | PC Gamer | -
-- [1] As we wait The Elder Scrolls 6, the developers of Skyrim's best imitator have knocked out a whole new game | PC Gamer | -
-- [1] Big Walk's Jake Strasser on the making of PC Gamer's 2026 GOTY | PC Gamer | AWARDS
-- [1] Marathon's fantastic Symbiosis update sets the stage for a true Bungie comeback | PC Gamer | -
-- [1] Pragmata has sold over 3 million copies so far, continuing Capcom's generational hot streak | Eurogamer | -
 - [1] How to Find the Cuban Hermes from Vice City in GTA 6 | Insider Gaming | -
 - [1] Rand Miller, Creator of Myst, Departing Cyan Worlds | Insider Gaming | -
 - [1] Saber’s Rideshare “Stimulator” Arrives February 9, 2027 | Insider Gaming | -
 - [1] Matrix of Eternally Transcendent Algorithms Weekly Boss Guide in Genshin Impact | Insider Gaming | -
 - [1] Halo Studios and Methodical Games Make Major Leadership Changes | Insider Gaming | -
-- [1] LCK Awards 2026 Results: Faker Wins Nothing For First Time | Insider Gaming | -
 - [1] Harvard Law brings back Coca-Cola after years of banning Santa-themed cans for promoting Christmas | Dexerto | -
 - [1] Researchers stop AI models from hacking by distracting them with video games | Dexerto | -
 - [1] Family eats 52-year-old Christmas pudding made by their late grandmother | Dexerto | -
+- [1] Financial auditor Caleb Hammer defends selling coffee subscription that costs nearly $700 a year | Dexerto | -
+- [1] CD Projekt Red "would have had to rewrite" The Witcher 4's Aurelia if Lady Gaga didn't accept | GamesRadar | -
+- [1] Blood of Dawnwalker director says it's crucial "to not go too much into the darkness" | GamesRadar | -
+- [1] Silent Hill: Townfall's Jon McKellan on nailing 'that town' in a whole new way and painting the familiar "in a different light" | GamesRadar | -
+- [1] Ex-CDPR lead hopes "there's space" in the RPG genre for The Witcher 4 and The Blood of Dawnwalker 2 | GamesRadar | -
+- [1] Your Switch 'Year In Review' For 2026 Will Arrive Next Month | Nintendo Life | -
+- [1] Castlevania: Belmont's Curse Update (Version 1.1.5) Out Now For Switch | Nintendo Life | LAUNCH
 
 ## Google Trends US (game related)
 
