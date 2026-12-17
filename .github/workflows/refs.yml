@@ -1,0 +1,21 @@
+name: refs
+on:
+  workflow_dispatch:
+    inputs:
+      queries: { description: "Queries separated by |", required: true }
+      days: { description: "Look back days", required: false, default: "35" }
+permissions: { contents: read }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          QUERIES: ${{ inputs.queries }}
+          DAYS: ${{ inputs.days }}
+        run: python refs.py
+      - uses: actions/upload-artifact@v4
+        with: { name: refs_out, path: refs_out.json, retention-days: 3 }
