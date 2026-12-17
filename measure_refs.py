@@ -24,19 +24,42 @@ def vtt_text(path):
             out.append(f"[{t}s] {txt}"); last = txt
     return " ".join(out)
 
+print("yt-dlp", yt_dlp.version.__version__)
 for i, vid in enumerate(IDS, 1):
     print(f"[{i}/{len(IDS)}] {vid} ...", flush=True)
-    opts = {"quiet": True, "no_warnings": True, "format": "18/worst[ext=mp4][height>=240]/worst",
-            "outtmpl": f"ref_{vid}.%(ext)s", "writeautomaticsub": True, "writesubtitles": True,
-            "subtitleslangs": ["en", "en-US", "en-orig"], "subtitlesformat": "vtt"}
+    warns = []
+    class Log:
+        def debug(self, m): pass
+        def info(self, m): pass
+        def warning(self, m): warns.append(str(m))
+        def error(self, m): warns.append(str(m))
+    base = {"quiet": True, "no_warnings": False, "logger": Log(), "outtmpl": f"ref_{vid}.%(ext)s"}
+    url = f"https://www.youtube.com/watch?v={vid}"
+    # 1) captions only (no video) so tone/humor works even if the video can't be fetched
     try:
-        with yt_dlp.YoutubeDL(opts) as y:
-            info = y.extract_info(f"https://www.youtube.com/watch?v={vid}", download=True)
+        with yt_dlp.YoutubeDL({**base, "skip_download": True, "ignore_no_formats_error": True, "format": "b/bv*/worst",
+                               "writeautomaticsub": True, "writesubtitles": True,
+                               "subtitleslangs": ["en", "en-US", "en-orig"], "subtitlesformat": "vtt"}) as y:
+            info = y.extract_info(url, download=True)
     except Exception as e:
-        lines.append(f"{vid}: download failed: {str(e)[:120]}"); continue
+        lines.append(f"{vid}: info failed: {str(e)[:150]} | {' / '.join(warns)[:200]}"); continue
+    # 2) pick the smallest video-only/mp4 format >= 240p from what YouTube actually lists (no audio needed for cuts)
+    fmts = [f for f in (info.get("formats") or []) if f.get("vcodec") not in (None, "none") and f.get("url")]
+    good = sorted([f for f in fmts if 240 <= (f.get("height") or 0) <= 480],
+                  key=lambda f: ((f.get("height") or 0), 0 if f.get("ext") == "mp4" else 1, f.get("tbr") or 9999))
+    pick = (good or sorted(fmts, key=lambda f: (f.get("height") or 9999)))[:1]
+    if pick:
+        try:
+            with yt_dlp.YoutubeDL({**base, "format": pick[0]["format_id"]}) as y:
+                y.download([url])
+        except Exception as e:
+            lines.append(f"{vid}: video failed ({pick[0].get('format_id')}): {str(e)[:120]}")
+    else:
+        lines.append(f"{vid}: no video formats listed ({len(info.get('formats') or [])} total) | "
+                     f"{' / '.join(warns)[:250]}")
     dur = float(info.get("duration") or 0)
     title = (info.get("title") or "")[:60]
-    mp4 = next(iter(glob.glob(f"ref_{vid}.mp4")), None)
+    mp4 = next(iter([f for f in glob.glob(f"ref_{vid}.*") if not f.endswith((".vtt", ".part", ".ytdl"))]), None)
     shots = []
     if mp4:
         scenes = detect(mp4, AdaptiveDetector())
