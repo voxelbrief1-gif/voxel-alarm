@@ -1,0 +1,30 @@
+name: council
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Council question (plain text)"
+        required: true
+permissions:
+  contents: read
+  models: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: council
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROMPT: ${{ inputs.prompt }}
+        run: |
+          printf '%s' "$PROMPT" > prompt.txt
+          python vb_router.py all prompt.txt council_out.md || true
+          cat council_out.md
+      - uses: actions/upload-artifact@v4
+        with: { name: council_out, path: council_out.md, retention-days: 3 }
