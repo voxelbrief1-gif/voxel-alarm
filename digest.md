@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-16 23:44 UTC)
+# VoxelBrief digest (2026-12-17 00:18 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [9] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life, PC Gamer, Push Square | TRAILER,LAUNCH
@@ -10,20 +10,23 @@
 - [4] Pragmata has sold 3 million copies, Capcom confirms | Eurogamer, GamesRadar, Google News, PC Gamer | -
 - [4] DokeV looks like Pixar's Grand Theft Auto in new gameplay trailer | Eurogamer, GamesRadar, Google News, Push Square | TRAILER
 - [3] Kai Cenat reveals he thought Robert Downey Jr. was testing him to play Miles Morales in the MCU | Dexerto, GamesRadar, IGN | PROBLEM->FIX
-- [3] Somehow, Nvidia CEO Jensen Huang is still reportedly admitting to more affairs | GamesRadar, IGN, Kotaku | LEAK
 - [3] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar, Kotaku | -
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
 - [3] How to Find the Cuban Hermes from Vice City in GTA 6 | Google News, Insider Gaming, VGC | LEAK,REWARD
 - [2] World of Warcraft Forever's Hardcore Mode Launches February 4 | IGN, PC Gamer | LAUNCH,SALE
 - [2] The Best Shooters Of 2026 | GameSpot, Kotaku | -
 - [2] MCU Gamblers Are Crashing Out As Avengers: Doomsday Betting Market Collapses: ‘These Odds Are Insane’ | GamesRadar, Kotaku | PROBLEM->FIX
+- [2] Somehow, Nvidia CEO Jensen Huang is still reportedly admitting to more affairs | GamesRadar, Kotaku | LEAK
 - [2] Witcher 4 devs couldn't wait to bring "red flag" Iorveth back, but "needed a bigger stage" first | GamesRadar, PC Gamer | -
 - [2] GTA 6 Chapter 2 Mission List: Every Mission in Order & Point Of No Return | Google News, VGC | -
-- [2] Arcade Archives Adds A Namco Classic With Ridge Racer 2 | Nintendo Life, VGC | -
-- [2] Where to find Domestobot in GTA 6 and how to access his hidden loot | GamesRadar, VGC | -
 - [2] Rand Miller, Creator of Myst, Departing Cyan Worlds | Google News, Insider Gaming | LEAK
 - [2] Saber’s Rideshare “Stimulator” Arrives February 9, 2027 | Google News, Insider Gaming | LEAK
 - [2] Link Start codes (December 2026) | Dexerto, GamesRadar | REWARD
+- [2] Former H3 employee Tamara breaks silence on Ethan Klein affair | Dexerto, Google News | -
+- [1] The $1,399 MSI Claw 8 EX AI+ Intel Arc G3 Extreme Is the Most Powerful Handheld Gaming PC You Can Get | IGN | -
+- [1] Adam Scott Lands Voice Over Role for Droid in Star Wars: Starfighter | IGN | -
+- [1] Blizzard Nerfs WoW Forever Raids and Acknowledges Skyrocketing Consumable Costs | IGN | -
+- [1] Get a $16 Cordless Electric Air Duster and Say Goodbye to Diposable Compressed Air Canisters | IGN | -
 - [1] The Just-Discounted Apple AirPods 5 Noise Canceling Earbuds Is the Best Gift Under $100 for an iPhone User | IGN | CONTROVERSY,SALE
 - [1] The SteelSeries Arctis Gamebuds (Gaming Earbuds) Drops to the Lowest Price Ever | IGN | SALE
 - [1] The Ultra-Slim Baseus Blade 20,000mAh 100W Power Bank Drops to $39.49 With Delivery Before Christmas | IGN | -
@@ -34,9 +37,6 @@
 - [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
 - [1] Save 50% Off a 1-Year Paramount+ Premium (Ad-Free) Subscription With This Limited Time Coupon Code | IGN | REWARD
 - [1] GTA 6 Has Already Been Beaten in Under 24 Hours | IGN | -
-- [1] What to Expect from GTA 6 in 2027 | IGN | -
-- [1] Today’s Top Deals: 40% Off Star Wars Toys, SteelSeries Arctis GameBuds, and Diablo IV for Switch 2 | IGN | SALE
-- [1] GTA V Is $9.99 Today Only in Best Buy’s 12 Days of Gaming Sale | IGN | SALE
 - [1] People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It’s Carnage | GameSpot | -
 - [1] Solitaire Players Have Been Dealt Another Bad Hand By Microsoft | GameSpot | SALE
 - [1] A Giant Sphere Could Arrive Right By Super Nintendo World | GameSpot | -
