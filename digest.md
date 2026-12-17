@@ -1,22 +1,19 @@
-# VoxelBrief digest (2026-12-17 03:14 UTC)
+# VoxelBrief digest (2026-12-17 03:58 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [9] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life, PC Gamer, Push Square | TRAILER,LAUNCH
-- [8] EA to Merge with Saudi Arabia's Savvy Games Group | Eurogamer, GameSpot, Google News, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square | -
-- [7] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, Google News, IGN, Kotaku, PC Gamer, Pure Xbox | -
 - [7] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, PC Gamer, Push Square | LAUNCH,REWARD
+- [7] EA to Merge with Saudi Arabia's Savvy Games Group | Eurogamer, Google News, Kotaku, Nintendo Life, PC Gamer, Pure Xbox, Push Square | -
+- [6] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, IGN, Kotaku, PC Gamer, Pure Xbox | -
 - [6] Star Wars: KOTOR Remake Trailer Almost Got Pulled From The Game Awards, Report Says | Eurogamer, GameSpot, GamesRadar, Kotaku, Nintendo Life, Push Square | TRAILER,LEAK,AWARDS
 - [3] Path of Exile 2 devs fix 1.0 mission that was “just too hard,” adjust 2 classes, and more | GamesRadar, IGN, PC Gamer | LAUNCH,PROBLEM->FIX
 - [3] Kai Cenat reveals he thought Robert Downey Jr. was testing him to play Miles Morales in the MCU | Dexerto, GamesRadar, IGN | PROBLEM->FIX
 - [3] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar, Kotaku | -
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
-- [3] How to Find the Cuban Hermes from Vice City in GTA 6 | GamesRadar, Google News, Insider Gaming | LEAK
 - [3] DokeV looks like Pixar's Grand Theft Auto in new gameplay trailer | GamesRadar, Google News, Push Square | TRAILER
 - [2] MCU Gamblers Are Crashing Out As Avengers: Doomsday Betting Market Collapses: ‘These Odds Are Insane’ | IGN, Kotaku | PROBLEM->FIX
-- [2] The $1,399 MSI Claw 8 EX AI+ Intel Arc G3 Extreme Is the Most Powerful Handheld Gaming PC You Can Get | Google News, IGN | -
 - [2] World of Warcraft Forever's Hardcore Mode Launches February 4 | Google News, IGN | LAUNCH
 - [2] The Best Shooters Of 2026 | GameSpot, Kotaku | -
-- [2] Pragmata passes three million copies sold worldwide - Capcom - KarloBag.eu | Eurogamer, Google News | -
 - [2] Blood of Dawnwalker director says it's crucial "to not go too much into the darkness" | GamesRadar, Google News | -
 - [2] Castlevania: Belmont's Curse Update (Version 1.1.5) Out Now For Switch | Google News, Nintendo Life | LAUNCH
 - [2] Pikmin 4 updated to Version 2.0.1 (patch notes) - My Nintendo News | Google News, Nintendo Life | PROBLEM->FIX
@@ -24,6 +21,7 @@
 - [1] These $12 Roller Blade Style Caster Wheels Are a Big Upgrade For Your Gaming Chair | IGN | -
 - [1] 'The EA of Movies' — Marvel Fans Aren't Happy With Avengers: Doomsday's Exclusive Infinity Vision Post-Credits Scene | IGN | -
 - [1] Channing Tatum Has One Requirement for Inde Navarrette’s Rogue | IGN | -
+- [1] The $1,399 MSI Claw 8 EX AI+ Intel Arc G3 Extreme Is the Most Powerful Handheld Gaming PC You Can Get | IGN | -
 - [1] Adam Scott Lands Voice Over Role for Droid in Star Wars: Starfighter | IGN | -
 - [1] Get a $16 Cordless Electric Air Duster and Say Goodbye to Diposable Compressed Air Canisters | IGN | -
 - [1] The Just-Discounted Apple AirPods 5 Noise Canceling Earbuds Is the Best Gift Under $100 for an iPhone User | IGN | CONTROVERSY,SALE
@@ -46,6 +44,8 @@
 - [1] Everything we know about Exodus, the space RPG from former Mass Effect devs | PC Gamer | -
 - [1] WoW: Forever sleuth discovers 'Dwarf lips' hidden in elf hair texture, horrifying everyone | PC Gamer | -
 - [1] As we wait The Elder Scrolls 6, the developers of Skyrim's best imitator have knocked out a whole new game | PC Gamer | -
+- [1] Big Walk's Jake Strasser on the making of PC Gamer's 2026 GOTY | PC Gamer | AWARDS
+- [1] Marathon's fantastic Symbiosis update sets the stage for a true Bungie comeback | PC Gamer | -
 
 ## Google Trends US (game related)
 
