@@ -1,14 +1,14 @@
-# VoxelBrief digest (2026-12-17 05:38 UTC)
+# VoxelBrief digest (2026-12-17 06:25 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [9] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life, PC Gamer, Push Square | TRAILER,LAUNCH
+- [8] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, Google News, IGN, Insider Gaming, Nintendo Life, Pure Xbox, Push Square | TRAILER,LAUNCH
 - [7] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, Google News, IGN, Kotaku, PC Gamer, Pure Xbox | -
 - [7] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, PC Gamer, Push Square | LAUNCH,REWARD
-- [5] Star Wars: KOTOR Remake Trailer Almost Got Pulled From The Game Awards, Report Says | Eurogamer, GameSpot, GamesRadar, Google News, Nintendo Life | TRAILER,LEAK,AWARDS
-- [3] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar, Kotaku | -
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
+- [3] KOTOR Remake leak reportedly almost led to its dev having to pay to keep the RPG in The Game Awards | Eurogamer, GamesRadar, Google News | TRAILER,LEAK,AWARDS
 - [2] South Jersey teenager makes Marvel Cinematic Universe debut in 'Avengers: Doomsday' - 6abc Philadelphia | Google News, IGN | -
 - [2] Path of Exile 2 Hasn't Even Been Out for a Week, but Grinding Gear Games Is Already Supporting It With a Long List of Fixes | IGN, PC Gamer | PROBLEM->FIX
+- [2] Avengers: Doomsday Star Anthony Mackie Says He Played GTA 6 Months Before Release - GameRant | Google News, PC Gamer | -
 - [2] DokeV looks like Pixar's Grand Theft Auto in new gameplay trailer | GamesRadar, Google News | TRAILER
 - [2] EA joins Pokemon Go owner in new Saudi Arabian games company led by Andrew Wilson after $55b buyout | GamesRadar, Google News | -
 - [2] Pikmin 4 updated to Version 2.0.1 (patch notes) - My Nintendo News | Google News, Nintendo Life | PROBLEM->FIX
@@ -28,15 +28,14 @@
 - [1] Kai Cenat Convinced Robert Downey Jr. Tested Him For Possible Miles Morales Role After Viral Avengers: Doomsday Stream | IGN | PROBLEM->FIX
 - [1] World of Warcraft Forever's Hardcore Mode Launches February 4 | IGN | LAUNCH
 - [1] The Best RPGs Of 2026 According To Metacritic | GameSpot | -
-- [1] People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It’s Carnage | GameSpot | -
 - [1] The Russo Brothers Are Definitely Not Mad About Avengers: Doomsday Reviews | Kotaku | -
+- [1] Avengers: Secret Wars Won’t Change Based On Fan Response To Doomsday: ‘It’s Just Generally Bad Policy’ | Kotaku | -
 - [1] Viral Sim Shows What It’s Really Like Living With ADHD | Kotaku | -
 - [1] Riku Was Always The Best Part Of Kingdom Hearts 1 | Kotaku | -
 - [1] Sorry, Avengers: Doomsday Made Storied Actor Sir Ian McKellen Say What Now? | Kotaku | -
 - [1] One Video Game Console Actually Got A Price Cut In 2026 | Kotaku | SALE
 - [1] The State Of PlayStation 5 In 2026 | Kotaku | -
 - [1] 24 Advanced GTA 6 Tips You Probably Didn’t Know About | Kotaku | -
-- [1] Thief: The Dark Project Remastered Is Close To Perfect | Kotaku | -
 - [1] Everything we know about Exodus, the space RPG from former Mass Effect devs | PC Gamer | -
 - [1] WoW: Forever sleuth discovers 'Dwarf lips' hidden in elf hair texture, horrifying everyone | PC Gamer | -
 - [1] As we wait The Elder Scrolls 6, the developers of Skyrim's best imitator have knocked out a whole new game | PC Gamer | -
@@ -45,7 +44,8 @@
 - [1] The Witcher 4's game director was sad that Iorveth didn't appear in The Witcher 3, and brought him back for the sequel because 'he fits the moment' | PC Gamer | -
 - [1] Over 50 million smartphones are forecast to get refurbished memory in 2027, and here's hoping us PC gamers benefit from the initiative | PC Gamer | -
 - [1] 'Patching closes the door,' warns Bitdefender about MS server vulnerability: 'But it does not kick out attackers who already opened a window from inside the house' | PC Gamer | PROBLEM->FIX,STREAMER
-- [1] During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months before it came out' | PC Gamer | -
+- [1] Pragmata has sold over 3 million copies so far, continuing Capcom's generational hot streak | Eurogamer | -
+- [1] How to Find the Cuban Hermes from Vice City in GTA 6 | Insider Gaming | -
 
 ## Google Trends US (game related)
 
