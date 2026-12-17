@@ -1,20 +1,18 @@
-# VoxelBrief digest (2026-12-17 04:45 UTC)
+# VoxelBrief digest (2026-12-17 05:38 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [9] Squadron 42 Sets June 30, 2027 Release Date on PC | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life, PC Gamer, Push Square | TRAILER,LAUNCH
-- [7] Star Wars: KOTOR Remake Trailer Almost Got Pulled From The Game Awards, Report Says | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, Nintendo Life, Push Square | TRAILER,LEAK,AWARDS
+- [7] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, Google News, IGN, Kotaku, PC Gamer, Pure Xbox | -
 - [7] Marathon Free Starter Edition Launches March 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, PC Gamer, Push Square | LAUNCH,REWARD
-- [6] Bungie Veteran Hired By New 'Halo Studio' Methodical Games | GameSpot, GamesRadar, IGN, Kotaku, PC Gamer, Pure Xbox | -
-- [5] Electronic Arts Set To Merge With Saudi Arabia's Savvy Games Group | Eurogamer, GamesRadar, Google News, PC Gamer, Pure Xbox | -
+- [5] Star Wars: KOTOR Remake Trailer Almost Got Pulled From The Game Awards, Report Says | Eurogamer, GameSpot, GamesRadar, Google News, Nintendo Life | TRAILER,LEAK,AWARDS
 - [3] 2027 movies release calendar: All new films coming out next year | Dexerto, GamesRadar, Kotaku | -
 - [3] Google to pay record $1 billion for pushing Gemini onto kids without parents’ consent | Dexerto, Kotaku, PC Gamer | -
-- [2] MCU Gamblers Are Crashing Out As Avengers: Doomsday Betting Market Collapses: ‘These Odds Are Insane’ | IGN, Kotaku | PROBLEM->FIX
 - [2] South Jersey teenager makes Marvel Cinematic Universe debut in 'Avengers: Doomsday' - 6abc Philadelphia | Google News, IGN | -
 - [2] Path of Exile 2 Hasn't Even Been Out for a Week, but Grinding Gear Games Is Already Supporting It With a Long List of Fixes | IGN, PC Gamer | PROBLEM->FIX
-- [2] Kai Cenat reveals he thought Robert Downey Jr. was testing him to play Miles Morales in the MCU | GamesRadar, IGN | PROBLEM->FIX
-- [2] The Best Shooters Of 2026 | GameSpot, Kotaku | -
 - [2] DokeV looks like Pixar's Grand Theft Auto in new gameplay trailer | GamesRadar, Google News | TRAILER
+- [2] EA joins Pokemon Go owner in new Saudi Arabian games company led by Andrew Wilson after $55b buyout | GamesRadar, Google News | -
 - [2] Pikmin 4 updated to Version 2.0.1 (patch notes) - My Nintendo News | Google News, Nintendo Life | PROBLEM->FIX
+- [1] Wall Street Analyst Fears Avengers: Doomsday's Reception May Damage Performance of Future MCU Projects | IGN | -
 - [1] Searches for ‘Doomsday Refund’ Skyrocket on Google as Early Reviews Cause Fans to Lose Faith in Latest MCU Movie | IGN | -
 - [1] These $12 Roller Blade Style Caster Wheels Are a Big Upgrade For Your Gaming Chair | IGN | -
 - [1] Channing Tatum Has One Requirement for Inde Navarrette’s Rogue | IGN | -
@@ -27,9 +25,10 @@
 - [1] The Ultra-Slim Baseus Blade 20,000mAh 100W Power Bank Drops to $39.49 With Delivery Before Christmas | IGN | -
 - [1] Obsession Is Getting Two New Special Edition 4K Steelbooks | IGN | -
 - [1] The ASUS ROG Ryzen 9 X3D Edition Radeon RX 9070 XT Gaming PC with 64GB of RAM Drops to $2,800 | IGN | -
+- [1] Kai Cenat Convinced Robert Downey Jr. Tested Him For Possible Miles Morales Role After Viral Avengers: Doomsday Stream | IGN | PROBLEM->FIX
 - [1] World of Warcraft Forever's Hardcore Mode Launches February 4 | IGN | LAUNCH
+- [1] The Best RPGs Of 2026 According To Metacritic | GameSpot | -
 - [1] People Are Using Sticky-Bomb-Covered Deer As Weapons In GTA 6, And It’s Carnage | GameSpot | -
-- [1] Solitaire Players Have Been Dealt Another Bad Hand By Microsoft | GameSpot | SALE
 - [1] The Russo Brothers Are Definitely Not Mad About Avengers: Doomsday Reviews | Kotaku | -
 - [1] Viral Sim Shows What It’s Really Like Living With ADHD | Kotaku | -
 - [1] Riku Was Always The Best Part Of Kingdom Hearts 1 | Kotaku | -
@@ -46,6 +45,7 @@
 - [1] The Witcher 4's game director was sad that Iorveth didn't appear in The Witcher 3, and brought him back for the sequel because 'he fits the moment' | PC Gamer | -
 - [1] Over 50 million smartphones are forecast to get refurbished memory in 2027, and here's hoping us PC gamers benefit from the initiative | PC Gamer | -
 - [1] 'Patching closes the door,' warns Bitdefender about MS server vulnerability: 'But it does not kick out attackers who already opened a window from inside the house' | PC Gamer | PROBLEM->FIX,STREAMER
+- [1] During the Avengers: Doomsday press tour Anthony Mackie revealed that he had GTA 6 'months before it came out' | PC Gamer | -
 
 ## Google Trends US (game related)
 
