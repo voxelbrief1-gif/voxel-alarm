@@ -1,0 +1,35 @@
+name: ccsearch
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "queries separated by |"
+        required: true
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - name: search CC BY videos
+        env:
+          K: ${{ secrets.YOUTUBE_API_KEY }}
+          Q: ${{ github.event.inputs.queries }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          K=os.environ['K']
+          def get(u,p):
+              p['key']=K
+              return json.load(urllib.request.urlopen(u+'?'+urllib.parse.urlencode(p)))
+          for q in os.environ['Q'].split('|'):
+              r=get('https://www.googleapis.com/youtube/v3/search',{'part':'snippet','q':q,'type':'video','videoLicense':'creativeCommon','maxResults':12,'order':'relevance'})
+              ids=[i['id']['videoId'] for i in r.get('items',[])]
+              if not ids: print('##',q,'-> none'); continue
+              v=get('https://www.googleapis.com/youtube/v3/videos',{'part':'snippet,contentDetails,status','id':','.join(ids)})
+              print('##',q)
+              for it in v['items']:
+                  cd=it['contentDetails']; st=it['status']; sn=it['snippet']
+                  age='AGE' if cd.get('contentRating',{}).get('ytRating') else ''
+                  chap=[l for l in sn.get('description','').splitlines() if l[:1].isdigit() and ':' in l[:8]][:25]
+                  print(it['id'],'|',st['license'],age,'|',cd['duration'],cd['definition'],'|',sn['channelTitle'],'|',sn['title'][:90])
+                  for c in chap: print('    ',c[:90])
+          PY
