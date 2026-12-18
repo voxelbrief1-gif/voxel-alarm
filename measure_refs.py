@@ -44,7 +44,7 @@ def whisper(path):
         f"--{bnd}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"a{os.path.splitext(path)[1]}\"\r\n"
         f"Content-Type: application/octet-stream\r\n\r\n".encode(), data, f"\r\n--{bnd}--\r\n".encode()])
     req = urllib.request.Request("https://api.groq.com/openai/v1/audio/transcriptions", data=body,
-                                 headers={"Authorization": "Bearer " + key,
+                                 headers={"Authorization": "Bearer " + key, "User-Agent": "vb-measure/1.0",
                                           "Content-Type": f"multipart/form-data; boundary={bnd}"})
     r = json.load(urllib.request.urlopen(req, timeout=180))
     return " ".join(f"[{int(s['start'])}s] {s['text'].strip()}" for s in r.get("segments", []))
@@ -147,7 +147,7 @@ if tx and key:
     body = json.dumps({"model": "llama-3.3-70b-versatile", "max_tokens": 1500, "temperature": 0.2,
                        "messages": [{"role": "user", "content": prompt[:28000]}]}).encode()
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body,
-                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+                                 headers={"Authorization": "Bearer " + key, "User-Agent": "vb-measure/1.0", "Content-Type": "application/json"})
     try:
         r = json.load(urllib.request.urlopen(req, timeout=120))
         lines.append("\nTONE / HUMOR:\n" + r["choices"][0]["message"]["content"].strip())
