@@ -1,27 +1,26 @@
-# VoxelBrief digest (2026-12-18 05:24 UTC)
+# VoxelBrief digest (2026-12-18 06:08 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] Sony Is In No Rush For PS6, As It Says PS5 Is Doing “Very Well” | GameSpot, GamesRadar, IGN, Kotaku, Push Square | SALE
 - [4] Outlast Movie in the Works From NEON, JT Petty to Write Script | GameSpot, GamesRadar, Google News, IGN | -
 - [3] Sideshow and Rockstar Announce Official GTA 6 Figures | Google News, IGN, Insider Gaming | -
 - [3] The Steam Winter Sale returns for 2026 | Google News, Kotaku, PC Gamer | SALE
-- [3] Grand Theft Auto VI has arrived - The Verge | GamesRadar, Google News, Kotaku | -
 - [3] Best GTA 6 Mods on PS5, XBOX & PC | Google News, Insider Gaming, Pure Xbox | -
+- [3] Injustice 3 Teases New Reveal for January 2027 | Google News, Insider Gaming, Nintendo Life | -
 - [2] Avengers: Doomsday Post-Credits Scenes, Explained | IGN, Kotaku | -
 - [2] Game Informer: RGG boss said losing all female fans would be fine if men replaced them - Digg | Google News, IGN | CONTROVERSY
 - [2] Paradox Reportedly Tells Employees 'AI is Mandatory' After Crusader Kings 3 DLC Controversy | IGN, Kotaku | LEAK,CONTROVERSY
 - [2] Witcher 4 Dev “In Awe” Of GTA 6, Won’t Try To Replicate It | GameSpot, GamesRadar | -
 - [2] New Twitch CEO Is Already Getting Pestered About Banning Certain Streamers | Dexerto, Kotaku | STREAMER
 - [2] Yakuza boss doesn't care if women drop the series "as long as men were able to take their place" | GamesRadar, Kotaku | -
-- [2] Two charged after police recover $200 million worth of Nvidia chips from stolen trailers | Dexerto, PC Gamer | TRAILER
 - [2] Preview: 7 Ways Open World Racer Clutch Is Driving in Its Own Lane on PS5 | Eurogamer, Push Square | -
-- [2] Dwayne Johnson Would ‘Run Towards’ a GTA Movie Role | Google News, Insider Gaming | -
 - [2] Chinese Studios Pay Africans Rs 13,000 A Month To Play Video Games For Rich Players - NDTV | Dexerto, Google News | -
 - [2] Grimwilds codes (December 2026) | Dexerto, Google News | -
+- [2] You can thank Red Dead Redemption 2 for The Witcher 4's hopefully excellent side content | GamesRadar, Google News | -
+- [2] Grand Theft Auto VI has arrived - The Verge | GamesRadar, Google News | -
 - [2] Sony CEO Says 'Human Stories' Are Key to PlayStation's Success | GamesRadar, Push Square | -
 - [2] Dungeon Crawler Carl Unstoppable review | GamesRadar, Google News | REWARD
 - [2] "Your head is up your ass" if you think GTA 5's story is better than GTA 6, Michael actor says | GamesRadar, Google News | -
-- [2] Six Bethesda DLCs Are Now Available On Xbox Game Pass | Google News, Pure Xbox | -
 - [1] Dune: Part 3 Ending Explained | IGN | -
 - [1] The Best Tabletop Games You Can Actually Stuff Into a Stocking for Christmas | IGN | -
 - [1] The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month | IGN | REWARD,SALE
@@ -43,9 +42,10 @@
 - [1] Clutch Devs Say No Generative AI Was Used To Make The Game: ‘I Think That The Human-Made Stuff Is Better’ | Kotaku | -
 - [1] Clutch Is Trying To Break The Mold Of Forza Horizon By Focusing On Story And Giving You A Sick Hookshot | Kotaku | -
 - [1] It’s The Perfect Time To Watch The Green Knight, An Excellent Christmas Film | Kotaku | -
-- [1] Google Breaks Even More Of The Internet By Forcing Users To Sign In For Search Results | Kotaku | -
 - [1] Paradox employees told to embrace AI or else: 'Be ready to show where AI is part of your work and to explain where it is not' | PC Gamer | -
 - [1] 'This is going to be a bloodbath': WoW: Forever's upcoming permadeath mode has players worried Blizzard is dropping it too early | PC Gamer | -
+- [1] The first 10 GTA 6 mods we want when it comes to PC | PC Gamer | -
+- [1] A notorious puzzle stumped this roguelike's community for 7 years, then it was solved using AI: 'It's like running a marathon 90% of the way and then I pick you up with a golf cart' | PC Gamer | -
 
 ## Google Trends US (game related)
 
