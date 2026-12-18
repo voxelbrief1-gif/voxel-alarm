@@ -1,31 +1,28 @@
-# VoxelBrief digest (2026-12-18 02:12 UTC)
+# VoxelBrief digest (2026-12-18 02:59 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [6] Watching People React To Grand Theft Auto 6’s Ending Is The Best | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, VGC | LAUNCH,SALE
 - [5] Sony Is In No Rush For PS6, As It Says PS5 Is Doing “Very Well” | GameSpot, GamesRadar, IGN, Kotaku, Push Square | SALE
 - [4] The Rock is pitching himself for a GTA movie | GameSpot, GamesRadar, Google News, Insider Gaming | LEAK
-- [4] Best GTA 6 Mods on PS5, XBOX & PC | Google News, Insider Gaming, Pure Xbox, Push Square | SALE
 - [3] Sideshow and Rockstar Announce Official GTA 6 Figures | Google News, IGN, Insider Gaming | -
 - [3] Avengers: Doomsday Post-Credits Scenes, Explained | Google News, IGN, Kotaku | -
 - [3] Witcher 4 Dev “In Awe” Of GTA 6, Won’t Try To Replicate It | GameSpot, GamesRadar, Google News | -
+- [3] The Steam Winter Sale returns for 2026 | Google News, Kotaku, PC Gamer | SALE
+- [3] Best GTA 6 Mods on PS5, XBOX & PC | Insider Gaming, Pure Xbox, Push Square | -
 - [2] RGG Studio Head Says It Would Be Fine If Female Fans Were Replaced By Male Fans - Game Informer | Google News, IGN | CONTROVERSY
 - [2] Paradox Reportedly Tells Employees 'AI is Mandatory' After Crusader Kings 3 DLC Controversy | IGN, Kotaku | LEAK,CONTROVERSY
 - [2] Attack on Titan Live-Action Movie in the Works for Warner Bros. | GamesRadar, IGN | -
 - [2] After Resident Evil’s Huge Success, Its Producer’s Next Gaming Movie Has New Life | GameSpot, Google News | -
-- [2] The Steam Winter Sale returns for 2026 | Kotaku, PC Gamer | SALE
-- [2] The State Of Nintendo Switch 2 (And 1, I Guess) In 2026 | Google News, Kotaku | -
-- [2] Oh No, After 70 Hours I Think I Have To Start Fire Emblem: Fortune’s Weave Over | Google News, Kotaku | -
 - [2] New Twitch CEO Is Already Getting Pestered About Banning Certain Streamers | Dexerto, Kotaku | STREAMER
 - [2] Yakuza boss doesn't care if women drop the series "as long as men were able to take their place" | GamesRadar, Kotaku | -
+- [2] Crimson Desert Studio’s Pokémon-Like Open-World Game Shows Signs Of Life | Google News, Kotaku | -
 - [2] Blizzard's WoW Forever raid nerfs have accidentally left one boss with a major buff, fans say | GamesRadar, PC Gamer | -
 - [2] Two charged after police recover $200 million worth of Nvidia chips from stolen trailers | Dexerto, PC Gamer | TRAILER
-- [2] Blackfrost The Long Dark 2 will show its first gameplay on December 16 - Foro3D | Google News, PC Gamer | REWARD
 - [2] Overcooked dev's latest, Stage Fright, trades kitchen chaos for co-op adventure | GamesRadar, VGC | -
 - [2] Mega Man has a new voice actor as Capcom confirms Dual Override cast | Nintendo Life, VGC | -
 - [2] Preview: 7 Ways Open World Racer Clutch Is Driving in Its Own Lane on PS5 | Eurogamer, Push Square | -
-- [2] Paradox Forcing Generative AI Into Development, It’s Claimed | Google News, Insider Gaming | LEAK
-- [2] Grimwilds codes (December 2026) | Dexerto, Google News | -
-- [2] Avengers Doomsday director tells fans to “form your opinons” amid record-low review scores | Dexerto, Google News | -
+- [2] Who Plays Vicki In GTA 6? - SVG | Dexerto, Google News | -
+- [2] Chinese Studios Pay Africans Rs 13,000 A Month To Play Video Games For Rich Players - NDTV | Dexerto, Google News | -
 - [2] GTA 6 players uncover more cut locations that were removed before launch | Dexerto, Google News | LAUNCH
 - [2] You can thank Red Dead Redemption 2 for The Witcher 4's hopefully excellent side content | GamesRadar, Google News | -
 - [2] Sony CEO Says 'Human Stories' Are Key to PlayStation's Success | GamesRadar, Push Square | -
@@ -46,6 +43,9 @@
 - [1] This $22 Genuine Forged Damascus Steel Pocket Knife Would Make a Unique Christmas Gift | IGN | -
 - [1] Today’s Top Deals: MGS Master Collection Vol. 2, LEGO Fortnite, and Shokz Open-Ear Clip-On Earbuds | IGN | SALE
 - [1] Clair Obscur’s Live Concert Sold Out An 81,338-Seat Arena, So It’s Getting Another Date | GameSpot | -
+- [1] China’s GTA 6 Ban Expands After Taiwan Flag Controversy | GameSpot | CONTROVERSY
+- [1] Dinosaur Santa Returns In Ark: Survival Ascended For The Holidays | GameSpot | -
+- [1] Sony Has A Surprisingly Disgusting Way Of Making Sure PS5 Consoles Work | GameSpot | -
 
 ## Google Trends US (game related)
 
