@@ -27,10 +27,11 @@ jobs:
           pip -q install -U kaggle six
           if [ -z "$KU" ]; then echo "STOP: secret KAGGLE_USERNAME missing"; exit 1; fi
           echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
-          if [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"
+          if [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
           elif [ -n "$KK" ]; then case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
           else echo "STOP: secret KAGGLE_API_TOKEN missing"; exit 1; fi
-          kaggle --version
+          pip show kaggle | grep -i '^version'
+          kaggle kernels list --mine --page-size 1 >/dev/null && echo 'KAGGLE LOGIN OK'
       - name: push + run on Kaggle
         run: |
           python - <<'EOF'
