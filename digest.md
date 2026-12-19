@@ -1,7 +1,7 @@
-# VoxelBrief digest (2026-12-19 07:46 UTC)
+# VoxelBrief digest (2026-12-19 08:33 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [7] Vampire Survivors developer Shadow Drops New Game, Vampire Party | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Nintendo Life | REWARD
+- [5] Vampire Survivors developer Shadow Drops New Game, Vampire Party | Eurogamer, GamesRadar, IGN, Insider Gaming, Nintendo Life | REWARD
 - [4] XBOX and Skydance Partner for Halo Film and Warcraft Series | Google News, IGN, Insider Gaming, Kotaku | -
 - [4] Valve Won’t Accept Demo Events Post-Next Fest Cancellation | GamesRadar, Insider Gaming, Kotaku, PC Gamer | CONTROVERSY
 - [3] Avengers: Doomsday Is Fantastic For The First 15 Minutes | GamesRadar, IGN, Kotaku | -
@@ -27,15 +27,9 @@
 - [1] Warhammer 40,000: Dawn of War 4 Is The Best At Forcing You Out Of Your Strategy Comfort Zone | Kotaku | -
 - [1] Avengers: Doomsday: The Kotaku Review | Kotaku | -
 - [1] Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There | Kotaku | -
-- [1] GTA 6′s Unofficial PC Ports Already Have Mods Adding Home Ownership, Star Wars Vehicles, And More | Kotaku | -
-- [1] A PS1 RPG Classic Has Mysteriously Appeared On Steam And Everyone’s Worried It’s A Rogue AI Port | Kotaku | -
 - [1] Dean Hall has a new submarine management game out, and a new games store to launch it on | PC Gamer | LAUNCH
 - [1] Ace Combat 8: Wings of Theve launches a free demo on Steam | PC Gamer | LAUNCH,REWARD
-- [1] 'We messed something up,' Epic says, as it removes Palworld from its store just 3 days after launch and cancels a planned Fortnite crossover | PC Gamer | LAUNCH,CONTROVERSY
-- [1] The spirit of '90s FMV games is alive and well in China | PC Gamer | -
-- [1] Hipfire is the best-fire: How 'aim-down-sights' made shooters boring | PC Gamer | PROBLEM->FIX
 - [1] BioShock co-creator Ken Levine reckons AI can remove "incredibly tedious steps" of game dev, but is less interested in the tech as a creative tool | Eurogamer | -
-- [1] PlayStation's in no rush to release a PS6 and "push a generational transition aggressively" as PS5 sales remain strong, Sony CEO says | Eurogamer | SALE
 - [1] Steam Goes Down Globally as Winter Sale Kicks Off | Insider Gaming | PROBLEM->FIX,SALE,STREAMER
 - [1] Is Steam Down? Find Out If Steam Is Offline Now and Check Server Status | Insider Gaming | PROBLEM->FIX
 - [1] Capcom Wants Faster Onimusha Releases After Way of the Sword | Insider Gaming | -
@@ -46,6 +40,12 @@
 - [1] Tyrese Haliburton to miss extended time due to aggravated hamstring injury | Dexerto | -
 - [1] Sea lion wanders onto California highway before relaxing on someone’s couch | Dexerto | -
 - [1] HR company apologizes after using party emoji to announce product that helps fire people | Dexerto | -
+- [1] Japanese aquarium’s real-life penguin relationship drama is being turned into an anime | Dexerto | -
+- [1] "Warframe had its best financial year of all time," says creative director Rebecca Ford | GamesRadar | -
+- [1] Fields of Mistria is still the best farming simulator since Stardew Valley | GamesRadar | -
+- [1] Capcom doesn't want you to wait so long for the next Onimusha: "Hopefully it won't take another 20 years" | GamesRadar | -
+- [1] Players stunned as "no wish" Genshin Impact fan cashes in 6 years of grinding: 730,000 Primogems | GamesRadar | -
+- [1] Talking Point: What Are You Playing This Weekend? - Issue 663 | Push Square | -
 
 ## Google Trends US (game related)
 
