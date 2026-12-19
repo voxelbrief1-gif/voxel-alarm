@@ -1,11 +1,13 @@
-# VoxelBrief digest (2026-12-19 17:04 UTC)
+# VoxelBrief digest (2026-12-19 17:40 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] New Halo Movie And Warcraft TV Series Announced By Skydance | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | SALE
+- [3] Xbox's Forza Horizon 6 and Fable are two of the most pre-ordered games on PS5 | GamesRadar, Google News, PC Gamer | -
 - [2] The Best Deals Today: Modern Warfare 4, Ocarina of Time Remake, Silent Hill Townfall, and More | Google News, IGN | SALE
 - [2] Until Dawn 2: First Impressions of Sony's Choice-Driven Horror Game Sequel | IGN Preview | Google News, IGN | -
-- [2] Doom's game director thinks there's still potential in the series' current design philosophy: 'There's definitely another one in there for sure, probably two or six' | Google News, PC Gamer | -
 - [2] Vampire Survivors dev surprise launches a party game where you throw rocks as each other, and it's free until Sunday | Nintendo Life, PC Gamer | LAUNCH,REWARD
+- [2] BioShock remake 2028: one million wishlists and Rapture - KarloBag.eu | Eurogamer, Google News | AWARDS
+- [2] ‘Call of Duty: Modern Warfare 4’ Is Free-To-Play This Weekend - Hip-Hop Wired | Eurogamer, Google News | REWARD
 - [2] RGG Studio boss says it would be "fine" if Like a Dragon's growing female fanbase disappeared | Eurogamer, GamesRadar | -
 - [2] GTA 6 speedrunner becomes first to beat the game in under 24 hours | Dexerto, Google News | -
 - [2] YouTuber Dani returns after four years to reveal he made Megabonk and encourages fans to pirate it | Dexerto, Google News | STREAMER
@@ -21,8 +23,6 @@
 - [1] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | PC Gamer | AWARDS
 - [1] My Christmas list of dream MMOs that'll probably never happen | PC Gamer | -
 - [1] Four years since it left early access, popular survival sim Raft is getting its first expansion | PC Gamer | -
-- [1] BioShock remake passes 1 million wishlists less than a week after its Game Awards reveal | Eurogamer | AWARDS
-- [1] Call of Duty: Modern Warfare 4 is free to play this weekend, including the full DMZ mode | Eurogamer | REWARD
 - [1] An Outlast movie is once again in the works | Eurogamer | -
 - [1] What we've been playing - "I liked the talking frogs" | Eurogamer | -
 - [1] Best Mobile Games That Are Actually Good (Including Free Games) | Insider Gaming | REWARD
@@ -35,7 +35,6 @@
 - [1] Fortnite’s new terms hold parents responsible for everything their kids do on their accounts | Dexerto | -
 - [1] League of Legends player banned after letting AI win a match for him | Dexerto | CONTROVERSY
 - [1] Resident Evil's Shinji Mikami loved GTA 3 so much he "begged" Capcom to localize it for Japan | GamesRadar | -
-- [1] Xbox's Forza Horizon 6 and Fable are two of the most pre-ordered games on PS5 | GamesRadar | -
 - [1] The Witcher 4 will tease future Witcher games, CD Projekt Red says | GamesRadar | -
 - [1] Samuel L. Jackson questions why Nick Fury wasn't in Avengers: Doomsday | GamesRadar | -
 - [1] Avengers: Doomsday fails the Multiverse Saga because it ignores too much of Marvel's last seven years | GamesRadar | -
@@ -44,8 +43,9 @@
 - [1] Poll: It's Time To Vote For The Pure Xbox Game Of The Year! | Pure Xbox | -
 - [1] Guide: Best Nintendo Switch 1 & 2 Party Games | Nintendo Life | -
 - [1] Books are borrowing video games’ addictive tricks to get Americans reading - New York Post | Google News | -
+- [1] 5 Best Video Games Like Crimson Desert - SVG | Google News | -
 - [1] The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings - GameSpot | Google News | -
-- [1] VW Is Using Video Games to Make More Money From Cars It Already Sold - Autoblog | Google News | -
+- [1] A video game store or a vintage Japanese arcade? Modesto store offers a bit of both - Modesto Bee | Google News | -
 
 ## Google Trends US (game related)
 
