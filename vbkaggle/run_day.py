@@ -119,7 +119,14 @@ def run_cell(code, label):
 
 STATUS = 'STOP'
 ok = True
-for i in range(i6):
+# early check (seconds): which real file every local clip uses, two clips on the same footage = stop now, not 20 min in
+_wk = sorted(os.path.dirname(p) for p in glob.glob(MY + '/**/work/engine.py', recursive=True))
+_cd = sorted(d for d in glob.glob(MY + '/**/VB_clips_*', recursive=True) if os.path.isdir(d))
+if _wk and _cd and STAGE != 'B':
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'vbstage_a.py'), _wk[-1]] + _cd, capture_output=True, text=True)
+    for l in (r.stdout + r.stderr).strip().splitlines(): say(l)
+    if r.returncode: ok = False; STATUS = 'STOP at early check (local clips)'
+for i in (range(i6) if ok else []):
     if not run_cell(cells[i], 'cell %d' % (i + 1)): ok = False; break
     if i == i5 and not run_cell(PAR, 'VB parallel setup'): ok = False; break
 
@@ -138,7 +145,7 @@ if ok:
         if any(not v.startswith('OK') for v in R.values()):
             STATUS = 'STOP at stage %s' % st; break
         STATUS = 'CHECKS OK' if st == 'A' else 'ALL BUILT'
-else:
+elif STATUS == 'STOP':
     STATUS = 'STOP before the one run'
 
 # ------------------------------------------------------------------ 5 join + A/V check of every finished video, keep finished shots
