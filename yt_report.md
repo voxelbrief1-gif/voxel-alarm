@@ -1,24 +1,24 @@
-# VoxelBrief YouTube report (UTC 2026-12-19 09:07)
+# VoxelBrief YouTube report (UTC 2026-12-19 09:58)
 Subs 48 (24h change: 2), channel views 67235 (24h change: 3499)
 
 | age h | video | views | likes | comments | views/h now | avg views/h |
 |---|---|---|---|---|---|---|
-| 15 | Why China Banned GTA 6 Streams Over ONE Flag 😳 # (xi5HDWXvlkI) | 1576 | 18 | 0 | 3.0 | 106.0 |
-| 18 | GTA 6 PC Download = Malware ⚠️ Don't Click It #G (DuLwSnvT8Zg) | 1214 | 4 | 1 | 3.0 | 68.9 |
-| 20 | GTA 6 Is Already on PC? How Is That Possible? (wjLfoLnf89U) | 34 | 2 | 1 | -0.3 | 1.7 |
-| 33 | GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fa (YiSPzsEdRdM) | 1058 | 17 | 1 | 0.3 | 32.4 |
-| 35 | GTA 6 MONTHS Early? Captain America Says Yes (2S7zOWAAOfw) | 1302 | 20 | 1 | 1.3 | 37.6 |
-| 37 | Steam Winter Sale 2026: What Should You Buy, and (WpHQSjU1PFc) | 383 | 3 | 1 | 0.7 | 10.4 |
-| 45 | Don't Buy A Game This Week Until You See This (F (msDwNgELxNs) | 451 | 3 | 0 | 0.7 | 10.1 |
-| 47 | EA Is Becoming Savvy Entertainment? Here's What  (eedPHwGItek) | 392 | 4 | 2 | 4.0 | 8.4 |
-| 48 | KOTOR Remake Almost Pulled From TGA?! + GTA 6 Ea (-NmXqhMXcXo) | 31 | 1 | 1 | 0.0 | 0.6 |
-| 63 | Why Are GTA 6 Xbox Players Getting Banned? (q8fv-8EONnY) | 1231 | 26 | 1 | 0.3 | 19.6 |
-| 68 | Can AI Make GTA 6 in Months? Epic's Boss Thinks  (BT7kTdqimuU) | 37 | 1 | 1 | 0.0 | 0.5 |
-| 68 | Can AI Really Make GTA 6 in Months? (g7GgJL1Uv0g) | 1354 | 28 | 6 | 0.0 | 19.9 |
+| 16 | Why China Banned GTA 6 Streams Over ONE Flag 😳 # (xi5HDWXvlkI) | 1587 | 18 | 0 | 6.7 | 100.9 |
+| 18 | GTA 6 PC Download = Malware ⚠️ Don't Click It #G (DuLwSnvT8Zg) | 1214 | 4 | 1 | 4.3 | 65.7 |
+| 20 | GTA 6 Is Already on PC? How Is That Possible? (wjLfoLnf89U) | 36 | 2 | 1 | 0.3 | 1.8 |
+| 33 | GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fa (YiSPzsEdRdM) | 1058 | 17 | 1 | 0.3 | 31.6 |
+| 35 | GTA 6 MONTHS Early? Captain America Says Yes (2S7zOWAAOfw) | 1302 | 20 | 1 | 1.0 | 36.7 |
+| 38 | Steam Winter Sale 2026: What Should You Buy, and (WpHQSjU1PFc) | 383 | 3 | 1 | 0.7 | 10.2 |
+| 45 | Don't Buy A Game This Week Until You See This (F (msDwNgELxNs) | 470 | 3 | 0 | 3.0 | 10.3 |
+| 47 | EA Is Becoming Savvy Entertainment? Here's What  (eedPHwGItek) | 392 | 4 | 2 | 2.0 | 8.3 |
+| 49 | KOTOR Remake Almost Pulled From TGA?! + GTA 6 Ea (-NmXqhMXcXo) | 31 | 1 | 1 | 0.0 | 0.6 |
+| 64 | Why Are GTA 6 Xbox Players Getting Banned? (q8fv-8EONnY) | 1231 | 26 | 1 | 0.3 | 19.3 |
+| 69 | Can AI Make GTA 6 in Months? Epic's Boss Thinks  (BT7kTdqimuU) | 37 | 1 | 1 | 0.0 | 0.5 |
+| 69 | Can AI Really Make GTA 6 in Months? (g7GgJL1Uv0g) | 1354 | 28 | 6 | 0.0 | 19.6 |
 
 ## Monetization progress (public numbers)
 - Subscribers: 48 / 500 early access (9%) / 1000 full (4%)
-- Shorts views, last 90 days (public, Shorts up to 60 s, last 50 uploads): 59,915 / 3,000,000 early access / 10,000,000 full
+- Shorts views, last 90 days (public, Shorts up to 60 s, last 50 uploads): 59,945 / 3,000,000 early access / 10,000,000 full
 - Watch hours: not in the public API, check Studio
 
 ## Alerts
