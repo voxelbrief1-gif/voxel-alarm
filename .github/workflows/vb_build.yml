@@ -1,0 +1,88 @@
+name: vb-build
+# VoxelBrief day build run by Claude, no user steps: Drive -> build machine -> Drive.
+#   1st choice Kaggle (2 x T4, private kernel + private dataset), if Kaggle fails or is busy -> this GitHub runner (CPU).
+#   The Drive token lives ONLY in this repo's secret RCLONE_DRIVE_TOKEN (never sent to Kaggle; the runner copies files in and out).
+#   Logs here are public: they show only a status line. The full report goes to Drive: <out folder>/AUTO_BUILD_REPORT.txt
+on:
+  workflow_dispatch:
+    inputs:
+      src:
+        description: "day folder in My Drive (as in the notebook, e.g. VB_2026-12-18_night)"
+        required: true
+      notebook:
+        description: "notebook file name inside the day folder (empty = newest .ipynb there)"
+        required: false
+        default: ""
+      stage:
+        description: "A = checks only, B = build, AB = checks then build"
+        required: false
+        default: "AB"
+      machine:
+        description: "auto (Kaggle, then GitHub runner) | kaggle | github"
+        required: false
+        default: "auto"
+permissions:
+  contents: read
+concurrency:
+  group: vb-build
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: rclone + Drive token
+        env:
+          TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+        run: |
+          if [ -z "$TOK" ]; then echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; exit 1; fi
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          rclone version | head -1
+          mkdir -p ~/.config/rclone
+          T="$(printf '%s' "$TOK" | tr -d '\r\n' | grep -oE '\{.*\}' | head -1)"
+          if [ -z "$T" ]; then echo "VB STOP: the secret does not hold the {...} token from rclone authorize"; exit 1; fi
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          chmod 600 ~/.config/rclone/rclone.conf
+          rclone lsf gd: --max-depth 1 --dirs-only >/dev/null && echo "Drive OK"
+      - name: copy the day's Drive folders in
+        env:
+          SRC: ${{ inputs.src }}
+          NBN: ${{ inputs.notebook }}
+        run: |
+          set -e
+          python vbkaggle/pull_drive.py "$SRC" "$NBN" pkg
+          du -sh pkg/drive | tail -1
+      - name: build on Kaggle (2 x T4)
+        id: kaggle
+        if: inputs.machine != 'github'
+        continue-on-error: true
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
+          STAGE: ${{ inputs.stage }}
+        run: |
+          set -e
+          pip -q install -U kaggle
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"
+          echo "::add-mask::$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"
+          python vbkaggle/kaggle_go.py pkg "$STAGE" kout
+          cp -r kout/vbout vbout
+      - name: build on this GitHub runner (CPU) if Kaggle did not finish
+        if: inputs.machine == 'github' || steps.kaggle.outcome != 'success'
+        env:
+          STAGE: ${{ inputs.stage }}
+        run: |
+          echo "VB: building on the GitHub runner (CPU)"
+          sudo apt-get -qq update && sudo apt-get -qq install -y tesseract-ocr ffmpeg >/dev/null
+          pip -q install ipython numpy pillow imageio-ffmpeg opencv-python-headless
+          sudo mkdir -p /content && sudo chown "$USER" /content
+          rm -rf vbout; VB_STAGE="$STAGE" VB_MACHINE=github VB_OUTDIR=vbout python vbkaggle/run_day.py pkg || true
+      - name: copy results back to Drive + status
+        if: always()
+        run: |
+          if [ -d vbout/drive ]; then rclone copy vbout/drive gd: --transfers 4 --stats-one-line -q && echo "VB: results copied to Drive"; fi
+          echo "========"; cat vbout/status.txt 2>/dev/null || echo "VB: no status (see the earlier steps)"
