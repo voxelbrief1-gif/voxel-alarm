@@ -31,7 +31,14 @@ jobs:
           elif [ -n "$KK" ]; then case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
           else echo "STOP: secret KAGGLE_API_TOKEN missing"; exit 1; fi
           pip show kaggle | grep -i '^version'
-          kaggle kernels list --mine --page-size 1 >/dev/null && echo 'KAGGLE LOGIN OK'
+          python - <<'EOF2'
+          import os, re
+          for n in ("KT", "KU"):
+              v = os.environ.get(n, "")
+              print(n, "len", len(v), "starts", re.sub(r"[A-Za-z0-9]", "x", v[:5]) if n == "KT" else "", "has space/quote/=/newline:",
+                    any(c in v for c in " '\"=\n\r"), "prefix KGAT_:", v.startswith("KGAT_"))
+          EOF2
+          kaggle kernels list --mine --page-size 1 2>&1 | tail -3 || true
       - name: push + run on Kaggle
         run: |
           python - <<'EOF'
