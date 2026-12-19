@@ -1,16 +1,15 @@
-# VoxelBrief digest (2026-12-19 08:33 UTC)
+# VoxelBrief digest (2026-12-19 09:17 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [5] Vampire Survivors developer Shadow Drops New Game, Vampire Party | Eurogamer, GamesRadar, IGN, Insider Gaming, Nintendo Life | REWARD
 - [4] XBOX and Skydance Partner for Halo Film and Warcraft Series | Google News, IGN, Insider Gaming, Kotaku | -
+- [4] Vampire Survivors developer Shadow Drops New Game, Vampire Party | GamesRadar, IGN, Insider Gaming, Nintendo Life | REWARD
 - [4] Valve Won’t Accept Demo Events Post-Next Fest Cancellation | GamesRadar, Insider Gaming, Kotaku, PC Gamer | CONTROVERSY
-- [3] Avengers: Doomsday Is Fantastic For The First 15 Minutes | GamesRadar, IGN, Kotaku | -
-- [2] Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews | IGN, Kotaku | -
-- [2] You can now play 'GTA 6' on Samsung TVs without a console - Mashable | GamesRadar, Google News | -
 - [1] Planning a Trip for 2027? Maya Mobile’s Helpful eSIM Plans Now Can Cater to Single-Destination Trips | IGN | -
 - [1] Professor Layton and the New World of Steam Review | IGN | -
 - [1] Toshiba’s G700 Series ArtVision TVs Are Ready to Remodel Your Living Room | IGN | -
+- [1] 'Endgame, How the F**k Did I Miss That?' — Samuel L. Jackson Doesn't Know Why Marvel Left Nick Fury Out of Avengers Movies Like Doomsday, Either | IGN | -
 - [1] Physical Media Sales Are the Highest They've Been in Years Amid PlayStation's Decision to Kill Discs in 2028 | IGN | SALE
+- [1] Avengers: Doomsday and Our Biggest Burning Questions (and Answers) | IGN | -
 - [1] China Reportedly Cancels Early Dune: Part 3 Showings After Dalai Lama Mentioned as Inspiration by Costume Designer | IGN | LEAK,CONTROVERSY
 - [1] Avengers: Doomsday Post-Credits Scene Hilariously Recreated by Theater Without Infinity Vision | IGN | -
 - [1] Score This HSA-Eligible OSIM Massage Chair for Half Off | IGN | -
@@ -19,14 +18,14 @@
 - [1] The Sabrent Voltik 8-Port 252W USB Desktop Charging Station Drops to $69.99 After a 33% Off Discount | IGN | SALE
 - [1] The Ultra-Slim Baseus Blade 20,000mAh 100W Power Bank Drops to $39.49 With Delivery Before Christmas | IGN | -
 - [1] The Apple AirPods Max 2 Noise Canceling Headphones Drops to Its Lowest Price Ever | IGN | CONTROVERSY,SALE
+- [1] Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews | IGN | -
 - [1] Simu Liu Says He Taught Angelina Jolie About League of Legends at an Avengers: Endgame Cast Dinner | IGN | -
 - [1] The '3 Select 4K Movies for $33' Sale Is Back at Amazon | IGN | SALE
-- [1] New Sony Patent Suggests PS6 May Go Even Harder on Ray Tracing | IGN | -
-- [1] Spligate Dev Teases New Games After Last Projects Failed, And They Won’t Be Live-Service | GameSpot | -
 - [1] GTA 6′s Rubber-Banding Problem Has Ruined Racing For Me | Kotaku | -
 - [1] Warhammer 40,000: Dawn of War 4 Is The Best At Forcing You Out Of Your Strategy Comfort Zone | Kotaku | -
 - [1] Avengers: Doomsday: The Kotaku Review | Kotaku | -
 - [1] Sony Tests Very Dirty PS5 Consoles Because It Knows You Never Dust Back There | Kotaku | -
+- [1] Avengers: Doomsday Is Fantastic For The First 15 Minutes | Kotaku | -
 - [1] Dean Hall has a new submarine management game out, and a new games store to launch it on | PC Gamer | LAUNCH
 - [1] Ace Combat 8: Wings of Theve launches a free demo on Steam | PC Gamer | LAUNCH,REWARD
 - [1] BioShock co-creator Ken Levine reckons AI can remove "incredibly tedious steps" of game dev, but is less interested in the tech as a creative tool | Eurogamer | -
@@ -35,17 +34,18 @@
 - [1] Capcom Wants Faster Onimusha Releases After Way of the Sword | Insider Gaming | -
 - [1] NYT Connections Hints Today (#1287)—Answers for Saturday, December 19 | Insider Gaming | -
 - [1] Stage Tour Gets Wave Two Shipping Estimates After Delays | Insider Gaming | CONTROVERSY
-- [1] 1047 Games Shifts Away From Live-Service Shooters | Insider Gaming | -
-- [1] Blacklyte Kraken Pro Gaming Chair Review – Premium Comfort at a Premium Price | Insider Gaming | SALE
 - [1] Tyrese Haliburton to miss extended time due to aggravated hamstring injury | Dexerto | -
 - [1] Sea lion wanders onto California highway before relaxing on someone’s couch | Dexerto | -
 - [1] HR company apologizes after using party emoji to announce product that helps fire people | Dexerto | -
-- [1] Japanese aquarium’s real-life penguin relationship drama is being turned into an anime | Dexerto | -
 - [1] "Warframe had its best financial year of all time," says creative director Rebecca Ford | GamesRadar | -
+- [1] Hacker turns GTA 6's in-game console into a real PS2 emulator so Jason can play Vice City Stories | GamesRadar | -
 - [1] Fields of Mistria is still the best farming simulator since Stardew Valley | GamesRadar | -
 - [1] Capcom doesn't want you to wait so long for the next Onimusha: "Hopefully it won't take another 20 years" | GamesRadar | -
-- [1] Players stunned as "no wish" Genshin Impact fan cashes in 6 years of grinding: 730,000 Primogems | GamesRadar | -
 - [1] Talking Point: What Are You Playing This Weekend? - Issue 663 | Push Square | -
+- [1] PSA: Call Of Duty: Modern Warfare 4 Free Trial Now Live On Switch 2 | Nintendo Life | REWARD
+- [1] Final Fantasy 40th Anniversary Uniqlo Range Officially Announced | Nintendo Life | -
+- [1] Cakehoarder Games store brings retro gaming joy (Video) - Modesto Bee | Google News | -
+- [1] Inside Poland’s booming video game industry - TVP World | Google News | -
 
 ## Google Trends US (game related)
 
