@@ -1,0 +1,19 @@
+name: comments
+on:
+  workflow_dispatch:
+    inputs:
+      vids: { description: "Video ids separated by |", required: true }
+      words: { description: "Words to find, separated by |", required: false, default: "" }
+      pages: { description: "Pages of 100", required: false, default: "5" }
+permissions: { contents: read }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIDS: ${{ inputs.vids }}
+          WORDS: ${{ inputs.words }}
+          PAGES: ${{ inputs.pages }}
+        run: python3 comments.py
