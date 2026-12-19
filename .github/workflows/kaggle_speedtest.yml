@@ -1,6 +1,6 @@
 name: kaggle-speedtest
 # Runs kaggle_test/vb_speedtest.py on a free Kaggle GPU (background run, no browser tab) and brings back the timings.
-# Needs repo secrets KAGGLE_USERNAME and KAGGLE_KEY (the key from Kaggle > Settings > API; a new-style KGAT_ token also works).
+# Needs repo secrets KAGGLE_USERNAME + KAGGLE_API_TOKEN (new-style token from Kaggle > Settings > API). Old KAGGLE_KEY also works.
 on:
   workflow_dispatch:
     inputs:
@@ -21,12 +21,16 @@ jobs:
       - name: kaggle cli + credentials
         env:
           KU: ${{ secrets.KAGGLE_USERNAME }}
+          KT: ${{ secrets.KAGGLE_API_TOKEN }}
           KK: ${{ secrets.KAGGLE_KEY }}
         run: |
           pip -q install -U kaggle
-          if [ -z "$KU" ] || [ -z "$KK" ]; then echo "STOP: secrets KAGGLE_USERNAME / KAGGLE_KEY missing"; exit 1; fi
+          if [ -z "$KU" ]; then echo "STOP: secret KAGGLE_USERNAME missing"; exit 1; fi
           echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
-          case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
+          if [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"
+          elif [ -n "$KK" ]; then case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
+          else echo "STOP: secret KAGGLE_API_TOKEN missing"; exit 1; fi
+          kaggle --version
       - name: push + run on Kaggle
         run: |
           python - <<'EOF'
