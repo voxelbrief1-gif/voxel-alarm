@@ -1,15 +1,14 @@
-# VoxelBrief digest (2026-12-19 22:46 UTC)
+# VoxelBrief digest (2026-12-19 23:23 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [5] Well, we're getting a Halo movie - Yahoo | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | TRAILER,SALE
+- [6] Well, we're getting a Halo movie - Yahoo | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, PC Gamer | TRAILER,SALE
 - [3] Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev | Dexerto, Google News, IGN | STREAMER
+- [3] New Resident Evil Remakes Teased Following Veronica - ScreenRant | GamesRadar, Google News, IGN | -
 - [3] These Nine Games Are Coming To Xbox Next Week (December 21-25) | Google News, Pure Xbox, Push Square | REWARD
 - [2] 'Think About It as a Season of TV,' Matsuno On Why Lost Order is a Live Service RPG | IGN Interview | Google News, IGN | -
-- [2] Resident Evil's Shinji Mikami loved GTA 3 so much he "begged" Capcom to localize it for Japan | GamesRadar, IGN | -
 - [2] Ken Levine’s BioShock remake involvement has a half-hour asterisk - Digg | Google News, IGN | -
 - [2] Until Dawn 2: First Impressions of Sony's Choice-Driven Horror Game Sequel | IGN Preview | Google News, IGN | -
 - [2] Newly Discovered GTA 6 Glitch Lets You Keep And Customize The Tank | Google News, Kotaku | -
-- [2] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | Google News, PC Gamer | AWARDS
 - [2] Bioshock Remake already at 1 million wishlists - GamingTrend | Eurogamer, Google News | AWARDS
 - [2] Call Of Duty Zombies Meets Minecraft In New Shooter You Can Play Free Now - ScreenRant | Eurogamer, Google News | REWARD
 - [2] RGG Studio boss says it would be "fine" if Like a Dragon's growing female fanbase disappeared | Eurogamer, GamesRadar | -
@@ -32,9 +31,10 @@
 - [1] The Witcher 4's game director is still grieving the death of BioWare: 'It's a big loss to me and to the industry' | PC Gamer | -
 - [1] Guild Wars 3 reveals final playable race: glowing elves with a 'sorrowful' history that ended 'well before the age of Guild Wars 1 and 2' | PC Gamer | -
 - [1] The Witcher 4 is still all about cool sidequests: 'This is something that people really like in our games' | PC Gamer | -
-- [1] How one of the world's first internet gaming services came to own one of Japan's most famous developers | PC Gamer | -
 - [1] Metal Gear Solid 1 gets 60fps rendering as heroic fans hit a new mod milestone | PC Gamer | -
 - [1] The best game I played all year was a puzzling horror fever dream full of clowns, musicals, and legally-distinct Animal Crossing characters | PC Gamer | -
+- [1] How one of the world's first internet gaming services came to own one of Japan's most famous developers | PC Gamer | -
+- [1] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | PC Gamer | AWARDS
 - [1] My Christmas list of dream MMOs that'll probably never happen | PC Gamer | -
 - [1] Doom's game director thinks there's still potential in the series' current design philosophy: 'There's definitely another one in there for sure, probably two or six' | PC Gamer | -
 - [1] Four years since it left early access, popular survival sim Raft is getting its first expansion | PC Gamer | -
