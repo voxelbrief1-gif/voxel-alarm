@@ -1,0 +1,63 @@
+name: kaggle-speedtest
+# Runs kaggle_test/vb_speedtest.py on a free Kaggle GPU (background run, no browser tab) and brings back the timings.
+# Needs repo secrets KAGGLE_USERNAME and KAGGLE_KEY (the key from Kaggle > Settings > API; a new-style KGAT_ token also works).
+on:
+  workflow_dispatch:
+    inputs:
+      accelerator:
+        description: "Kaggle accelerator id"
+        required: false
+        default: "NvidiaTeslaT4"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: kaggle cli + credentials
+        env:
+          KU: ${{ secrets.KAGGLE_USERNAME }}
+          KK: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip -q install -U kaggle
+          if [ -z "$KU" ] || [ -z "$KK" ]; then echo "STOP: secrets KAGGLE_USERNAME / KAGGLE_KEY missing"; exit 1; fi
+          echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
+          case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
+      - name: push + run on Kaggle
+        run: |
+          python - <<'EOF'
+          import json, os
+          u = os.environ['KAGGLE_USERNAME'].strip().lower()
+          json.dump({"id": u + "/vb-speedtest", "title": "vb-speedtest", "code_file": "vb_speedtest.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []},
+                    open("kaggle_test/kernel-metadata.json", "w"), indent=1)
+          EOF
+          kaggle kernels push -p kaggle_test --accelerator "${{ inputs.accelerator }}" || kaggle kernels push -p kaggle_test
+      - name: wait for the run (max ~130 min)
+        run: |
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-speedtest"
+          for i in $(seq 1 130); do
+            s="$(kaggle kernels status "$K" 2>&1 | tail -1)"; echo "$(date -u +%H:%M) $s"
+            case "$s" in *COMPLETE*|*complete*) exit 0 ;; *ERROR*|*error*|*CANCEL*|*cancel*) exit 0 ;; esac
+            sleep 60
+          done
+      - name: results
+        if: always()
+        run: |
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-speedtest"
+          mkdir -p out && kaggle kernels output "$K" -p out || true
+          ls -la out; echo "======"; cat out/summary.txt 2>/dev/null || (echo "no summary, log tail:"; tail -c 6000 out/*.log 2>/dev/null)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: speedtest
+          path: |
+            out/*.txt
+            out/*.json
+            out/*.jpg
+            out/*.log
