@@ -1,74 +1,74 @@
 # Competitor tracker
 
-Updated 2026-12-18 02:07 UTC. Last 10 uploads per channel. x = views compared with that channel's median of these uploads. Short = 3 min or less.
+Updated 2026-12-19 02:06 UTC. Last 10 uploads per channel. x = views compared with that channel's median of these uploads. Short = 3 min or less.
 
 
 ## Breakouts this week (highest x, all competitors)
 
 | Channel | Type | Views | x | Title |
 |---|---|---|---|---|
-| ChizzyBTW | Short | 41,786 | 30.5 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
-| NorZZa | Long | 161,208 | 13.1 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/DRvf5DejAlg) |
-| NorZZa | Short | 114,609 | 9.3 | [TOP 5 Reveals From The Game Awards 2026!](https://youtu.be/3YNqSjV84uc) |
-| NorZZa | Short | 71,848 | 5.9 | [MASSIVE NEW Witcher 4 Reveals... Returning Characters!](https://youtu.be/iK9pikuwoiY) |
-| FNNews | Short | 39,358 | 5.6 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
-| The Stream Scape | Short | 8,382 | 4.9 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
-| ChizzyBTW | Short | 5,571 | 4.1 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
-| Spawn Wave | Long | 389,106 | 3.2 | [The Gaming industry Just Flipped For Nintendo...](https://youtu.be/a7cYdBdqs6g) |
-| Vexey | Short | 39,420 | 2.8 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
-| FNNews | Short | 15,833 | 2.2 | [Fortnite’s AI Use Needs To Stop 🤖](https://youtu.be/ynoNpdCV5MI) |
-| NorZZa | Long | 26,480 | 2.2 | [What EVERY Player Should Do After Finishing Grand Theft Auto 6 / GTA6 Cheats & 100% Completion Guide](https://youtu.be/DAufAzv0mXQ) |
-| Vexey | Short | 27,333 | 2.0 | [He Sold His $20,000 Knife for $2… Then a 12-Year-Old Did This](https://youtu.be/QqifOrSv7Rw) |
-| Vexey | Short | 23,487 | 1.7 | [Grandpa Left Me His Dragon Lore 🐉](https://youtu.be/pnN6UrHnut4) |
-| The Stream Scape | Short | 2,517 | 1.5 | [Blitz Royale is pure chaos](https://youtu.be/AgG37S6hPcM) |
-| The Stream Scape | Short | 2,479 | 1.4 | [This landing was way too clean](https://youtu.be/nx_cFK30sDY) |
+| ChizzyBTW | Short | 42,497 | 30.6 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
+| FNNews | Short | 39,366 | 5.3 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
+| Spawn Wave | Long | 396,122 | 3.5 | [The Gaming industry Just Flipped For Nintendo...](https://youtu.be/a7cYdBdqs6g) |
+| Vexey | Short | 39,549 | 2.8 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
+| Vexey | Short | 31,534 | 2.3 | [He Sold His $20,000 Knife for $2… Then a 12-Year-Old Did This](https://youtu.be/QqifOrSv7Rw) |
+| NorZZa | Long | 27,954 | 2.1 | [What EVERY Player Should Do After Finishing Grand Theft Auto 6 / GTA6 Cheats & 100% Completion Guide](https://youtu.be/DAufAzv0mXQ) |
+| Kreek | Long | 556,684 | 1.6 | [Finally.. it's time.](https://youtu.be/wq5qpXnps0Y) |
+| The Stream Scape | Short | 3,160 | 1.6 | [Ninja's tracking is actually insane](https://youtu.be/b5ycstSO-ho) |
+| The Stream Scape | Short | 2,835 | 1.4 | [Ninja's ultra instinct build fight](https://youtu.be/aJ8WFw0IFv8) |
+| The Stream Scape | Short | 2,701 | 1.4 | [Blitz Royale is pure chaos](https://youtu.be/AgG37S6hPcM) |
+| Vexey | Short | 18,898 | 1.4 | [He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2](https://youtu.be/BTb5ogzpNtw) |
+| Spawn Wave | Long | 145,785 | 1.3 | [Nintendo Is Officially Cracking Down & Sony's Next Generation Features Get Revealed? / News Wave](https://youtu.be/OcM9t2AZLT0) |
+| FNNews | Short | 8,939 | 1.2 | [New Dr Doom Update Just Got Fully Revealed 😱](https://youtu.be/JKuAv5agyjQ) |
+| Spawn Wave | Long | 134,416 | 1.2 | [A New Switch 2 System Gets Revealed & The GTA 6 Mods Are Out Of Control / News Wave](https://youtu.be/kwPNaWuHpVY) |
+| Kreek | Long | 400,465 | 1.2 | [everyone is mad.](https://youtu.be/pA6GueiFlxU) |
 
 ## VoxelBrief (us)
 
-46 subs, 63,016 total views, 47 videos. Last 10: 7 Shorts, 3 longs.
+48 subs, 66,753 total views, 50 videos. Last 10: 7 Shorts, 3 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-18 00:30 | Short | 0:34 | 251 | 0.9 | [GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fame?](https://youtu.be/YiSPzsEdRdM) |
-| 12-17 22:30 | Short | 0:36 | 1,208 | 4.2 | [GTA 6 MONTHS Early? Captain America Says Yes](https://youtu.be/2S7zOWAAOfw) |
-| 12-17 20:24 | Long | 3:31 | 61 | 0.2 | [Steam Winter Sale 2026: Which Deals Are Really the Lowest Ever?](https://youtu.be/WpHQSjU1PFc) |
-| 12-17 12:30 | Short | 0:38 | 199 | 0.7 | [Don't Buy A Game This Week Until You See This (Free Games)](https://youtu.be/msDwNgELxNs) |
-| 12-17 10:30 | Short | 0:30 | 325 | 1.1 | [EA Is Becoming Savvy Entertainment? Here's What Changes](https://youtu.be/eedPHwGItek) |
-| 12-17 09:04 | Long | 5:08 | 27 | 0.1 | [KOTOR Remake Almost Pulled From TGA?! + GTA 6 Easter Egg & Free Epic Games](https://youtu.be/-NmXqhMXcXo) |
-| 12-16 18:15 | Short | 0:37 | 1,213 | 4.2 | [Why Are GTA 6 Xbox Players Getting Banned?](https://youtu.be/q8fv-8EONnY) |
-| 12-16 13:12 | Long | 4:58 | 35 | 0.1 | [Can AI Make GTA 6 in Months? Epic's Boss Thinks So](https://youtu.be/BT7kTdqimuU) |
-| 12-16 13:00 | Short | 0:36 | 1,340 | 4.7 | [Can AI Really Make GTA 6 in Months?](https://youtu.be/g7GgJL1Uv0g) |
-| 12-14 21:30 | Short | 0:38 | 967 | 3.4 | [Fans Waited 2 Years for This Game... Now It's Free?](https://youtu.be/0O04MPkCS8A) |
+| 12-18 18:15 | Short | 0:33 | 1,344 | 1.8 | [Why China Banned GTA 6 Streams Over ONE Flag 😳 #GTA6 #shorts](https://youtu.be/xi5HDWXvlkI) |
+| 12-18 15:30 | Short | 0:33 | 1,174 | 1.6 | [GTA 6 PC Download = Malware ⚠️ Don't Click It #GTA6 #shorts](https://youtu.be/DuLwSnvT8Zg) |
+| 12-18 13:30 | Long | 3:01 | 31 | 0.0 | [GTA 6 Is Already on PC? How Is That Possible?](https://youtu.be/wjLfoLnf89U) |
+| 12-18 00:30 | Short | 0:34 | 1,055 | 1.4 | [GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fame?](https://youtu.be/YiSPzsEdRdM) |
+| 12-17 22:30 | Short | 0:36 | 1,295 | 1.7 | [GTA 6 MONTHS Early? Captain America Says Yes](https://youtu.be/2S7zOWAAOfw) |
+| 12-17 20:24 | Long | 3:31 | 380 | 0.5 | [Steam Winter Sale 2026: What Should You Buy, and What Can Wait?](https://youtu.be/WpHQSjU1PFc) |
+| 12-17 12:30 | Short | 0:38 | 427 | 0.6 | [Don't Buy A Game This Week Until You See This (Free Games)](https://youtu.be/msDwNgELxNs) |
+| 12-17 10:30 | Short | 0:30 | 377 | 0.5 | [EA Is Becoming Savvy Entertainment? Here's What Changes](https://youtu.be/eedPHwGItek) |
+| 12-17 09:04 | Long | 5:08 | 31 | 0.0 | [KOTOR Remake Almost Pulled From TGA?! + GTA 6 Easter Egg & Free Epic Games](https://youtu.be/-NmXqhMXcXo) |
+| 12-16 18:15 | Short | 0:37 | 1,226 | 1.7 | [Why Are GTA 6 Xbox Players Getting Banned?](https://youtu.be/q8fv-8EONnY) |
 
 Tags and first description line:
 
+- Why China Banned GTA 6 Streams Over ONE Flag 😳 #GTA6 #shorts: tags gaming news, voxelbrief, gaming news today. Desc: GTA 6 just vanished from China's biggest streaming apps because of one flag in an in-game garage. Bilibili and Douyin blocked every GTA 6 li
+- GTA 6 PC Download = Malware ⚠️ Don't Click It #GTA6 #shorts: tags gaming news, voxelbrief, gaming news today, gta 6 pc download, gta 6 pc, gta 6 fake download, gta 6 malware, gta 6 pc download free, gta 6 steam, gta 6 pc release date, gta vi, gta 6 news. Desc: That GTA 6 PC download could steal your Steam account. Fake GTA 6 PC installers are spreading malware that takes saved passwords, Steam sess
+- GTA 6 Is Already on PC? How Is That Possible?: tags gta 6 pc, gta 6 on pc, is gta 6 on pc, when is gta 6 coming to pc, gta 6 pc release date, gta 6 pc download, gta 6 pc port, gta 6 fake download, gta 6 malware, gta 6 pc 2027, gta vi pc, gta 6 news. Desc: GTA 6 on PC: is it really out, are those GTA 6 PC downloads safe, and when is the official GTA 6 PC release date? Here's everything we know.
 - GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fame?: tags steam game of the decade, steam hall of fame, steam awards 2026, steam awards, GTA 5, Elden Ring, The Witcher 3, Baldur's Gate 3, Red Dead Redemption 2, steam winter sale 2026, gaming news, VoxelBrief. Desc: For its 10th Steam Awards, Steam is reportedly putting every past Game of the Year winner into one Hall of Fame vote. GTA 5 and The Witcher 
 - GTA 6 MONTHS Early? Captain America Says Yes: tags GTA 6, GTA 6 early, Anthony Mackie GTA 6, Captain America GTA 6, Anthony Mackie, Simu Liu, Danny Ramirez, Avengers Doomsday, Twisted Metal, PlayStation, Rockstar Games, gaming news. Desc: Anthony Mackie says he got GTA 6 months before it came out, straight from PlayStation, during the Avengers: Doomsday press tour. Simu Liu di
-- Steam Winter Sale 2026: Which Deals Are Really the Lowest Ev: tags steam winter sale 2026, steam winter sale, steam sale 2026, steam winter sale best deals, steam sale lowest price, steam game of the decade, steam awards 2026, steam hall of fame, cyberpunk 2077 sale, red dead redemption 2 sale, elden ring sale, baldurs gate 3 sale. Desc: The Steam Winter Sale 2026 runs December 17 to January 4 (10 AM Pacific). There are no flash or daily deals, so the day one price stays for 
+- Steam Winter Sale 2026: What Should You Buy, and What Can Wa: tags steam winter sale 2026, steam winter sale, steam sale 2026, steam winter sale best deals, steam sale lowest price, steam game of the decade, steam awards 2026, steam hall of fame, cyberpunk 2077 sale, red dead redemption 2 sale, elden ring sale, baldurs gate 3 sale. Desc: The Steam Winter Sale 2026 runs December 17 to January 4 (10 AM Pacific). There are no flash or daily deals, so the day one price stays for 
 - Don't Buy A Game This Week Until You See This (Free Games): tags gaming news, voxelbrief, gaming news today, free games, free epic games, epic games free game, free steam games, fortnite winterfest, prime gaming, amazon luna, ps plus extra, game pass. Desc: FREE GAMES THIS WEEK (all opened and checked Dec 16, 2026; check again just before upload):
 - EA Is Becoming Savvy Entertainment? Here's What Changes: tags EA, Savvy Games, Savvy Entertainment, EA merger, Pokemon GO, The Sims, Battlefield, EA FC, Scopely, gaming news. Desc: Saudi Arabia's PIF plans to merge EA with Savvy Games Group into "Savvy Entertainment": EA, Scopely (Pokemon GO, Monopoly GO) and ESL FACEIT
 - KOTOR Remake Almost Pulled From TGA?! + GTA 6 Easter Egg & F: tags KOTOR remake trailer, GTA 6 easter egg, free epic games, free steam games, EA, Savvy Games, Savvy Entertainment, PIF, The Sims, Pokemon GO, KOTOR remake, Knights of the Old Republic. Desc: KOTOR remake trailer drama, a hidden GTA 6 easter egg, and free Epic Games + free Steam games this week. EA could merge with Saudi-backed Sa
 - Why Are GTA 6 Xbox Players Getting Banned?: tags gta 6, gta 6 xbox ban, gta 6 banned, xbox ban, gta 6 achievement, gta 6 chapter 2, xbox suspension, gta 6 news, xbox auto moderation, gaming news, gta vi, rockstar games. Desc: Finishing GTA 6's second chapter got some Xbox players banned from messages, party chat and sharing. The reason is an achievement with a rud
-- Can AI Make GTA 6 in Months? Epic's Boss Thinks So: tags GTA 6, GTA 6 AI, can AI make GTA 6, Epic Games AI, Daniel Vogel, GTA 6 Xbox ban, GTA 6 banned, GTA 6 achievement ban, Oblivion Remastered stutter fix, Oblivion AI mod, The Witcher 4, Witcher 4 Geralt. Desc: Epic Games' Daniel Vogel says AI could build a game like GTA 6 in months. Is he right? Plus: GTA 6 players on Xbox getting banned for a stor
-- Can AI Really Make GTA 6 in Months?: tags Daniel Vogel, David Goldfarb, Epic Games AI, GTA 6, GTA 6 AI, Rockstar Games, VoxelBrief, gaming news. Desc: An Epic Games boss says AI could build a game like GTA 6 in months. A veteran developer says the pieces maybe, the masterpiece no. Who's rig
-- Fans Waited 2 Years for This Game... Now It's Free?: tags #FreeGames, #PathOfExile2, #PrimeGaming, #EpicGames, #Fortnite, #FreeGamesThisWeek, #Shorts. Desc: Subscribe for daily gaming news 🔔
 
 ## JorRaptor
 
-1,080,000 subs, 756,340,807 total views, 5075 videos. Last 10: 7 Shorts, 3 longs.
+1,080,000 subs, 756,593,207 total views, 5075 videos. Last 10: 7 Shorts, 3 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-13 16:57 | Long | 15:47 | 103,456 | 0.9 | [The Biggest Gaming News & New Leaks...](https://youtu.be/mch8rHZVlSQ) |
-| 12-11 18:05 | Short | 1:10 | 38,348 | 0.3 | [Huge BioShock Reveals...](https://youtu.be/xf2fhemLDkU) |
-| 12-10 14:28 | Short | 1:13 | 136,079 | 1.1 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
-| 12-10 07:15 | Long | 4:40 | 138,142 | 1.2 | [The Next Huge Open World Game Ananta Is Even Bigger Than Expected...](https://youtu.be/N7ueLrcxArU) |
-| 12-09 17:39 | Short | 1:08 | 47,230 | 0.4 | [Big Reveals To Expect At The Game Awards 2026...](https://youtu.be/Mk6WMBHB66g) |
-| 12-08 14:49 | Short | 1:03 | 497,215 | 4.2 | [New GTA 6 Update Has Some Secret Changes...](https://youtu.be/emFO5oLgEgE) |
-| 12-06 20:15 | Short | 1:58 | 43,254 | 0.4 | [Best Trick To Get Rid Of The Cops In GTA 6...](https://youtu.be/vo9pjph9JFE) |
-| 12-06 18:30 | Short | 1:32 | 755,860 | 6.3 | [Secret Trick To Get Gloves In GTA 6...](https://youtu.be/dfyeJcOfiXc) |
-| 12-06 15:11 | Long | 12:52 | 241,408 | 2.0 | [The Biggest Gaming News & New Leaks...](https://youtu.be/1wX-yxVKi2Q) |
-| 12-05 18:49 | Short | 1:01 | 58,838 | 0.5 | [Marvel's Wolverine Adds Feature We Will See In More Big Games...](https://youtu.be/GnUUgUeRpIQ) |
+| 12-13 16:57 | Long | 15:47 | 105,410 | 0.8 | [The Biggest Gaming News & New Leaks...](https://youtu.be/mch8rHZVlSQ) |
+| 12-11 18:05 | Short | 1:10 | 38,586 | 0.3 | [Huge BioShock Reveals...](https://youtu.be/xf2fhemLDkU) |
+| 12-10 14:28 | Short | 1:13 | 147,116 | 1.2 | [This Will Be The Next Big Open World Game... (Ananta Gameplay)](https://youtu.be/xdmBIUpFHjw) |
+| 12-10 07:15 | Long | 4:40 | 152,449 | 1.2 | [The Next Huge Open World Game Ananta Is Even Bigger Than Expected...](https://youtu.be/N7ueLrcxArU) |
+| 12-09 17:39 | Short | 1:08 | 47,277 | 0.4 | [Big Reveals To Expect At The Game Awards 2026...](https://youtu.be/Mk6WMBHB66g) |
+| 12-08 14:49 | Short | 1:03 | 509,755 | 4.0 | [New GTA 6 Update Has Some Secret Changes...](https://youtu.be/emFO5oLgEgE) |
+| 12-06 20:15 | Short | 1:58 | 43,907 | 0.3 | [Best Trick To Get Rid Of The Cops In GTA 6...](https://youtu.be/vo9pjph9JFE) |
+| 12-06 18:30 | Short | 1:32 | 787,028 | 6.2 | [Secret Trick To Get Gloves In GTA 6...](https://youtu.be/dfyeJcOfiXc) |
+| 12-06 15:11 | Long | 12:52 | 241,863 | 1.9 | [The Biggest Gaming News & New Leaks...](https://youtu.be/1wX-yxVKi2Q) |
+| 12-05 18:49 | Short | 1:01 | 58,992 | 0.5 | [Marvel's Wolverine Adds Feature We Will See In More Big Games...](https://youtu.be/GnUUgUeRpIQ) |
 
 Tags and first description line:
 
@@ -85,23 +85,25 @@ Tags and first description line:
 
 ## Spawn Wave
 
-774,000 subs, 506,453,192 total views, 5634 videos. Last 10: 0 Shorts, 10 longs.
+774,000 subs, 506,499,594 total views, 5636 videos. Last 10: 0 Shorts, 10 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 13:00 | Long | 21:18 | 94,781 | 0.8 | [Nintendo Switch 2 Games Get Big Upgrades & RAM Prices Take A Surprising Turn / News Wave](https://youtu.be/e1uza9UoizI) |
-| 12-16 13:00 | Long | 20:12 | 115,876 | 1.0 | [Nintendo Just Announced A New Direct & Sony Is Facing Another 30FPS Controversy / News Wave](https://youtu.be/LNGZ8ofCfLs) |
-| 12-15 13:00 | Long | 21:12 | 144,779 | 1.2 | [Nintendo Is Officially Cracking Down & Sony's Next Generation Features Get Revealed? / News Wave](https://youtu.be/OcM9t2AZLT0) |
-| 12-14 13:00 | Long | 21:29 | 133,318 | 1.1 | [A New Switch 2 System Gets Revealed & The GTA 6 Mods Are Out Of Control / News Wave](https://youtu.be/kwPNaWuHpVY) |
-| 12-13 23:24 | Long | 17:05 | 389,106 | 3.2 | [The Gaming industry Just Flipped For Nintendo...](https://youtu.be/a7cYdBdqs6g) |
-| 12-13 04:33 | Long | 145:51 | 62,693 | 0.5 | [The Game Awards Reactions, Bioshock, Star Wars KOTOR, Simpsons Hit & Run / Spawncast #492](https://youtu.be/2JA_PaMyod4) |
-| 12-12 13:00 | Long | 14:35 | 108,453 | 0.9 | [Sony Is Hiding Something…](https://youtu.be/7rvksWgxOhE) |
-| 12-11 13:00 | Long | 22:33 | 113,462 | 0.9 | [A TON of Huge Games Just Got Revealed / News Wave](https://youtu.be/hUPZzavB1hc) |
-| 12-11 05:56 | Long | 15:01 | 148,489 | 1.2 | [The Game Awards Just Went Crazy](https://youtu.be/-2S__dEFSQI) |
-| 12-10 13:00 | Long | 21:57 | 126,194 | 1.0 | [Nintendo's Secret Switch 2 Tech Gets Revealed & Another Big Game Just Leaked Early / News Wave](https://youtu.be/2e706bws7YI) |
+| 12-18 21:16 | Long | 11:11 | 12,018 | 0.1 | [They Actually Made This Controller In 2026...](https://youtu.be/riinLP6oyWE) |
+| 12-18 13:00 | Long | 23:23 | 86,057 | 0.7 | [GTA VI + Zelda Switch 2 Sales Go Crazy & Sony Talks PS6 Release Concerns / News Wave](https://youtu.be/sj8z5H56ioY) |
+| 12-17 13:00 | Long | 21:18 | 115,583 | 1.0 | [Nintendo Switch 2 Games Get Big Upgrades & RAM Prices Take A Surprising Turn / News Wave](https://youtu.be/e1uza9UoizI) |
+| 12-16 13:00 | Long | 20:12 | 118,430 | 1.0 | [Nintendo Just Announced A New Direct & Sony Is Facing Another 30FPS Controversy / News Wave](https://youtu.be/LNGZ8ofCfLs) |
+| 12-15 13:00 | Long | 21:12 | 145,785 | 1.3 | [Nintendo Is Officially Cracking Down & Sony's Next Generation Features Get Revealed? / News Wave](https://youtu.be/OcM9t2AZLT0) |
+| 12-14 13:00 | Long | 21:29 | 134,416 | 1.2 | [A New Switch 2 System Gets Revealed & The GTA 6 Mods Are Out Of Control / News Wave](https://youtu.be/kwPNaWuHpVY) |
+| 12-13 23:24 | Long | 17:05 | 396,122 | 3.5 | [The Gaming industry Just Flipped For Nintendo...](https://youtu.be/a7cYdBdqs6g) |
+| 12-13 04:33 | Long | 145:51 | 63,400 | 0.6 | [The Game Awards Reactions, Bioshock, Star Wars KOTOR, Simpsons Hit & Run / Spawncast #492](https://youtu.be/2JA_PaMyod4) |
+| 12-12 13:00 | Long | 14:35 | 108,714 | 0.9 | [Sony Is Hiding Something…](https://youtu.be/7rvksWgxOhE) |
+| 12-11 13:00 | Long | 22:33 | 113,927 | 1.0 | [A TON of Huge Games Just Got Revealed / News Wave](https://youtu.be/hUPZzavB1hc) |
 
 Tags and first description line:
 
+- They Actually Made This Controller In 2026...: tags none. Desc: A new PS4 controller with this tech inside was not on my bingo card for 2026, but it's cool that it's a thing so check out the AceGamer Hype
+- GTA VI + Zelda Switch 2 Sales Go Crazy & Sony Talks PS6 Rele: tags none. Desc: Grand Theft Auto 6 and Zelda with the Switch 2 took over November with some massive numbers and Sony is starting to talk about the PS6 relea
 - Nintendo Switch 2 Games Get Big Upgrades & RAM Prices Take A: tags none. Desc: G.I. Joe needs a commander. Play Supremacy World War 3 for FREE on PC, iOS or Android and join the fight against Cobra!
 - Nintendo Just Announced A New Direct & Sony Is Facing Anothe: tags none. Desc: Nintendo announced their next Direct way in advance and Sony is facing another controversy.
 - Nintendo Is Officially Cracking Down & Sony's Next Generatio: tags none. Desc: It looks like Nintendo is going to be a bit more strict going forward and Sony continues to prepare for next generation.
@@ -110,25 +112,23 @@ Tags and first description line:
 - The Game Awards Reactions, Bioshock, Star Wars KOTOR, Simpso: tags none. Desc: We're on Spotify!: https://open.spotify.com/show/41qKKRu9Denw5Ag14vGxfG?si=cIW7-Ca-RHWI1I_n3ocM5w
 - Sony Is Hiding Something…: tags none. Desc: Sony released some new hardware this week, but is being very weird when asked to explain it.
 - A TON of Huge Games Just Got Revealed / News Wave: tags none. Desc: A ton of games just got announced, so let's go over everything we saw at the show.
-- The Game Awards Just Went Crazy: tags none. Desc: The Game Awards just wrapped up and it was a crazy show with announcements all over the place.
-- Nintendo's Secret Switch 2 Tech Gets Revealed & Another Big : tags none. Desc: In an interesting discovery it looks like Nintendo has some big plans for their own graphics technology with the Switch 2. Leading into The 
 
 ## GameLinked
 
-473,000 subs, 42,278,665 total views, 213 videos. Last 10: 4 Shorts, 6 longs.
+473,000 subs, 42,369,203 total views, 213 videos. Last 10: 4 Shorts, 6 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-18 01:05 | Long | 8:11 | 5,352 | 0.1 | [Man, What Happened to EA?](https://youtu.be/p-1vojf3qqg) |
-| 12-11 00:32 | Long | 10:20 | 293,329 | 2.8 | [Is This The End?](https://youtu.be/_txbErY4ZNk) |
-| 11-27 23:33 | Short | 0:34 | 14,935 | 0.1 | [Razer and Durex collaborate on unexpected product](https://youtu.be/tq1IeBE0eaI) |
-| 11-27 00:36 | Long | 9:09 | 385,503 | 3.7 | [Well that was fast](https://youtu.be/JKeU7mWmzDk) |
-| 11-20 00:13 | Long | 8:59 | 176,637 | 1.7 | [You're Next, Rockstar.](https://youtu.be/kYEXJsm-Dl4) |
-| 11-13 01:40 | Long | 11:03 | 316,022 | 3.0 | [Nintendo’s at it again](https://youtu.be/rxrE3WkHhSI) |
-| 11-07 01:00 | Short | 0:48 | 17,269 | 0.2 | [Xbox put a Series X inside a 5-foot alligator](https://youtu.be/tKQptQpsjuY) |
-| 11-06 21:00 | Short | 0:43 | 31,450 | 0.3 | [Sony REALLY wants to buy back your old PS5](https://youtu.be/tOCg67TZVV8) |
-| 11-06 01:26 | Long | 9:16 | 329,120 | 3.2 | [Somehow, They Did It](https://youtu.be/3lhJCb3uHZI) |
-| 10-30 21:09 | Short | 0:32 | 14,247 | 0.1 | [Fake PS5 emulators are on the rise](https://youtu.be/et2GeKUECFg) |
+| 12-18 01:05 | Long | 8:11 | 136,848 | 0.9 | [Man, What Happened to EA?](https://youtu.be/p-1vojf3qqg) |
+| 12-11 00:32 | Long | 10:20 | 294,722 | 1.9 | [Is This The End?](https://youtu.be/_txbErY4ZNk) |
+| 11-27 23:33 | Short | 0:34 | 14,942 | 0.1 | [Razer and Durex collaborate on unexpected product](https://youtu.be/tq1IeBE0eaI) |
+| 11-27 00:36 | Long | 9:09 | 385,675 | 2.5 | [Well that was fast](https://youtu.be/JKeU7mWmzDk) |
+| 11-20 00:13 | Long | 8:59 | 176,679 | 1.1 | [You're Next, Rockstar.](https://youtu.be/kYEXJsm-Dl4) |
+| 11-13 01:40 | Long | 11:03 | 316,066 | 2.0 | [Nintendo’s at it again](https://youtu.be/rxrE3WkHhSI) |
+| 11-07 01:00 | Short | 0:48 | 17,271 | 0.1 | [Xbox put a Series X inside a 5-foot alligator](https://youtu.be/tKQptQpsjuY) |
+| 11-06 21:00 | Short | 0:43 | 31,453 | 0.2 | [Sony REALLY wants to buy back your old PS5](https://youtu.be/tOCg67TZVV8) |
+| 11-06 01:26 | Long | 9:16 | 329,169 | 2.1 | [Somehow, They Did It](https://youtu.be/3lhJCb3uHZI) |
+| 10-30 21:09 | Short | 0:32 | 14,251 | 0.1 | [Fake PS5 emulators are on the rise](https://youtu.be/et2GeKUECFg) |
 
 Tags and first description line:
 
@@ -145,23 +145,25 @@ Tags and first description line:
 
 ## Kreek
 
-692,000 subs, 90,260,194 total views, 242 videos. Last 10: 0 Shorts, 10 longs.
+693,000 subs, 91,029,226 total views, 244 videos. Last 10: 0 Shorts, 10 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 03:20 | Long | 10:40 | 432,035 | 1.2 | [Finally.. it's time.](https://youtu.be/wq5qpXnps0Y) |
-| 12-15 02:29 | Long | 11:14 | 251,308 | 0.7 | [Welp. It just got worse.](https://youtu.be/UNmnZx1kc90) |
-| 12-14 01:29 | Long | 9:30 | 204,169 | 0.5 | [Ah sh*t, here we go again.](https://youtu.be/CkAo2zyaS2I) |
-| 12-13 02:30 | Long | 9:26 | 296,746 | 0.8 | [people didn't like it.. 💔](https://youtu.be/UtphQOZ_zig) |
-| 12-12 02:20 | Long | 9:44 | 392,934 | 1.0 | [everyone is mad.](https://youtu.be/pA6GueiFlxU) |
-| 12-11 04:34 | Long | 227:44 | 257,748 | 0.7 | [THE GAME AWARDS 2026](https://youtu.be/wEkQVgu5Yow) |
-| 12-09 20:30 | Long | 19:37 | 415,201 | 1.1 | [Welp. Fortnite is ruined.](https://youtu.be/MuTiLnBXbf8) |
-| 12-08 17:00 | Long | 11:54 | 604,104 | 1.6 | [welp. it got worse..](https://youtu.be/MyHDOK_gH7Y) |
-| 12-07 22:30 | Long | 11:43 | 358,166 | 1.0 | [wow. this is stupid.](https://youtu.be/ROIN6ugGxcc) |
-| 12-06 19:42 | Long | 12:24 | 897,503 | 2.4 | [Poppy Playtime Chapter 6 got leaked..](https://youtu.be/s_7YBjOvNFM) |
+| 12-19 02:06 | Long | 17:59 | 1 | 0.0 | [i'm so sad man. 💔](https://youtu.be/jXu2siPgL5E) |
+| 12-18 03:04 | Long | 15:48 | 395,882 | 1.1 | [i'm so upset. 💔](https://youtu.be/jpjvKp1hXAQ) |
+| 12-17 03:20 | Long | 10:40 | 556,684 | 1.6 | [Finally.. it's time.](https://youtu.be/wq5qpXnps0Y) |
+| 12-15 02:29 | Long | 11:14 | 255,169 | 0.7 | [Welp. It just got worse.](https://youtu.be/UNmnZx1kc90) |
+| 12-14 01:29 | Long | 9:30 | 205,642 | 0.6 | [Ah sh*t, here we go again.](https://youtu.be/CkAo2zyaS2I) |
+| 12-13 02:30 | Long | 9:26 | 298,428 | 0.9 | [people didn't like it.. 💔](https://youtu.be/UtphQOZ_zig) |
+| 12-12 02:20 | Long | 9:44 | 400,465 | 1.2 | [everyone is mad.](https://youtu.be/pA6GueiFlxU) |
+| 12-11 04:34 | Long | 227:44 | 258,519 | 0.7 | [THE GAME AWARDS 2026](https://youtu.be/wEkQVgu5Yow) |
+| 12-09 20:30 | Long | 19:37 | 416,521 | 1.2 | [Welp. Fortnite is ruined.](https://youtu.be/MuTiLnBXbf8) |
+| 12-08 17:00 | Long | 11:54 | 614,658 | 1.8 | [welp. it got worse..](https://youtu.be/MyHDOK_gH7Y) |
 
 Tags and first description line:
 
+- i'm so sad man. 💔: tags avengers doomsday review, avengers doomsday, avengers doomsday movie review, avengers doomsday ending explained, avengers doomsday breakdown, avengers doomsday spoilers, avengers doomsday reaction, avengers doomsday worth watching, doctor doom, robert downey jr doctor doom, mcu phase 6, marvel studios. Desc: Let's talk Avengers Doomsday spoilers.
+- i'm so upset. 💔: tags avengers doomsday review, avengers doomsday, avengers doomsday movie review, avengers doomsday ending explained, avengers doomsday breakdown, avengers doomsday spoilers, avengers doomsday reaction, avengers doomsday worth watching, doctor doom, robert downey jr doctor doom, mcu phase 6, marvel studios. Desc: Let's talk about Avengers Doomsday.
 - Finally.. it's time.: tags fnaf security breach 2, security breach 2, five nights at freddys security breach 2, fnaf sb 2, fnaf, five nights at freddys, security breach, fnaf security breach, fnaf security breach ruin, fnaf 2, steel wool studios, fnaf news. Desc: We need to talk about FNAF Security Breach 2.
 - Welp. It just got worse.: tags tim sweeney, tim sweeney drama, tim sweeney ai, tim sweeney fortnite, fortnite, fortnite drama, fortnite news, fortnite ai, fortnite ai drama, epic games, epic games drama, epic games ai. Desc: The Fortnite AI situation just got worse..
 - Ah sh*t, here we go again.: tags tung tung tung sahur, tung tung tung sahir, tung tung tung sahur lawsuit, tung tung tung sahur legal battle, tung tung tung sahur copyright, who owns tung tung tung sahur, triple t meme, italian brainrot, steal a brainrot, steal a brainrot lawsuit, roblox steal a brainrot, mementum lab. Desc: We need to talk about Tung Tung Tung Sahur..
@@ -170,28 +172,27 @@ Tags and first description line:
 - THE GAME AWARDS 2026: tags the game awards 2026, tga 2026, game awards 2026, the game awards 2026 live, tga 2026 reaction, game of the year 2026, goty 2026, gta 6 goty, grand theft auto vi, gta 6, the game awards 2026 winners, tga 2026 trailers. Desc: THE GAME AWARDS 2026 LIVE
 - Welp. Fortnite is ruined.: tags tim sweeney, tim sweeney drama, tim sweeney ai, tim sweeney fortnite, fortnite, fortnite drama, fortnite news, fortnite ai, fortnite ai drama, epic games, epic games drama, epic games ai. Desc: We need to talk about Tim Sweeney and Fortnite.
 - welp. it got worse..: tags poppy playtime chapter 6 leak, poppy playtime chapter 6, poppy playtime chapter 6 leaks, poppy playtime chapter 6 trailer, poppy playtime chapter 6 release date, poppy playtime chapter 6 gameplay, poppy playtime chapter 6 news, poppy playtime ch 6 leak, poppy playtime 6 leak, poppy playtime chapter 6 a slow turn, poppy playtime, poppy playtime chapter 6 ending. Desc: Update on the Poppy Playtime Chapter 6 leaks
-- wow. this is stupid.: tags toby fox drama, toby fox, toby fox controversy, toby fox cancelled, undertale drama, deltarune drama, toby fox news, toby fox update, toby fox exposed, toby fox situation, undertale, deltarune. Desc: Toby Fox is getting cancelled.
-- Poppy Playtime Chapter 6 got leaked..: tags poppy playtime chapter 6 leak, poppy playtime chapter 6, poppy playtime chapter 6 leaks, poppy playtime chapter 6 trailer, poppy playtime chapter 6 release date, poppy playtime chapter 6 gameplay, poppy playtime chapter 6 news, poppy playtime ch 6 leak, poppy playtime 6 leak, poppy playtime chapter 6 a slow turn, poppy playtime, poppy playtime chapter 6 ending. Desc: So Poppy Playtime Chapter 6 got leaked..
 
 ## FNNews
 
-4,090 subs, 4,322,820 total views, 191 videos. Last 10: 10 Shorts, 0 longs.
+4,080 subs, 4,329,356 total views, 192 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 10:36 | Short | 1:03 | 3,394 | 0.5 | [Everything We Currently Know About Winterfest ☃️](https://youtu.be/kNvJY-KMCWY) |
-| 12-16 10:37 | Short | 1:08 | 8,681 | 1.2 | [New Dr Doom Update Just Got Fully Revealed 😱](https://youtu.be/JKuAv5agyjQ) |
-| 12-14 15:55 | Short | 1:06 | 3,548 | 0.5 | [Everything We Inow About The Dr Doom X Fortnite Collab 😲](https://youtu.be/OpulDhmooto) |
-| 12-13 09:44 | Short | 1:07 | 3,927 | 0.6 | [Winterfest 2026 Announced ❄️](https://youtu.be/U-_5eOG0AQQ) |
-| 12-12 09:51 | Short | 1:05 | 39,358 | 5.6 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
-| 12-11 10:29 | Short | 1:03 | 15,833 | 2.2 | [Fortnite’s AI Use Needs To Stop 🤖](https://youtu.be/ynoNpdCV5MI) |
-| 12-09 14:49 | Short | 1:02 | 12,667 | 1.8 | [How To Get The Cate Meowdy Skin For Free 🐱](https://youtu.be/Jw-WxpzLHbw) |
+| 12-18 19:51 | Short | 1:09 | 1,828 | 0.2 | [Everything Coming To The Item Shop This Week 🤩](https://youtu.be/YZTQ--_AibA) |
+| 12-17 10:36 | Short | 1:03 | 6,054 | 0.8 | [Everything We Currently Know About Winterfest ☃️](https://youtu.be/kNvJY-KMCWY) |
+| 12-16 10:37 | Short | 1:08 | 8,939 | 1.2 | [New Dr Doom Update Just Got Fully Revealed 😱](https://youtu.be/JKuAv5agyjQ) |
+| 12-14 15:55 | Short | 1:06 | 3,573 | 0.5 | [Everything We Inow About The Dr Doom X Fortnite Collab 😲](https://youtu.be/OpulDhmooto) |
+| 12-13 09:44 | Short | 1:07 | 3,937 | 0.5 | [Winterfest 2026 Announced ❄️](https://youtu.be/U-_5eOG0AQQ) |
+| 12-12 09:51 | Short | 1:05 | 39,366 | 5.3 | [Infinite Hours Explained ♾️](https://youtu.be/fJe74V76RFc) |
+| 12-11 10:29 | Short | 1:03 | 15,848 | 2.1 | [Fortnite’s AI Use Needs To Stop 🤖](https://youtu.be/ynoNpdCV5MI) |
+| 12-09 14:49 | Short | 1:02 | 12,671 | 1.7 | [How To Get The Cate Meowdy Skin For Free 🐱](https://youtu.be/Jw-WxpzLHbw) |
 | 12-07 10:39 | Short | 1:05 | 4,517 | 0.6 | [Everything New In Fortnite Infinite ♾️](https://youtu.be/8b_BOHQKyKI) |
-| 12-05 10:22 | Short | 1:03 | 13,102 | 1.9 | [Captain X Identity Revealed 😱](https://youtu.be/z_0JyO_-kjQ) |
-| 12-04 11:18 | Short | 1:02 | 5,407 | 0.8 | [New Teasers Before Fortnite Infinite ♾️](https://youtu.be/AP__66j4Aqw) |
+| 12-05 10:22 | Short | 1:03 | 13,103 | 1.7 | [Captain X Identity Revealed 😱](https://youtu.be/z_0JyO_-kjQ) |
 
 Tags and first description line:
 
+- Everything Coming To The Item Shop This Week 🤩: tags fortnite item shop this week, everything coming to fortnite item shop, fortnite upcoming item shop skins, fortnite item shop leaks, new fortnite skins, upcoming fortnite cosmetics, fortnite shop rotation, fortnite item shop update, fortnite leaked skins, fortnite bundles, fortnite emotes, fortnite winterfest 2026. Desc: Everything Coming To The Item Shop This Week..
 - Everything We Currently Know About Winterfest ☃️: tags everything we know about winterfest, fortnite winterfest 2026, winterfest 2026, fortnite winterfest rewards, winterfest presents, fortnite free skins, winterfest free rewards, fortnite christmas event, winterfest quests, fortnite christmas skins, winterfest leaks, fortnite winterfest update. Desc: Everything We Currently Know About Winterfest..
 - New Dr Doom Update Just Got Fully Revealed 😱: tags fortnite dr doom update, dr doom update revealed, fortnite doctor doom, dr doom x fortnite, fortnite marvel collab, marvel x fortnite, dr doom fortnite skin, fortnite new update, dr doom cosmetics, fortnite upcoming collabs, fortnite crossover, fortnite infinite. Desc: New Dr Doom Update Just Got Fully Revealed..
 - Everything We Inow About The Dr Doom X Fortnite Collab 😲: tags fortnite dr doom collab, dr doom x fortnite, fortnite doctor doom, doctor doom fortnite, fortnite marvel collab, marvel x fortnite, dr doom fortnite skin, fortnite marvel skins, dr doom cosmetics, fortnite upcoming collabs, fortnite crossover, fortnite infinite. Desc: Everything We Inow About The Dr Doom X Fortnite Collab..
@@ -201,27 +202,29 @@ Tags and first description line:
 - How To Get The Cate Meowdy Skin For Free 🐱: tags how to get cate meowdy skin for free, cate meowdy fortnite, free cate meowdy skin, fortnite free skin, how to unlock cate meowdy, cate meowdy free reward, fortnite free rewards, fortnite skin guide, fortnite free cosmetics, cate meowdy outfit, fortnite infinite, fortnite infinite season 1. Desc: How To Get The Cate Meowdy Skin For Free..
 - Everything New In Fortnite Infinite ♾️: tags everything new in fortnite infinite, fortnite infinite update, fortnite infinite season 1, fortnite infinite, all new fortnite content, fortnite new season, fortnite new map, fortnite new weapons, fortnite new skins, fortnite battle pass, fortnite new features, fortnite update 2026. Desc: Everything New In Fortnite Infinite..
 - Captain X Identity Revealed 😱: tags captain x identity revealed, who is captain x, captain x fortnite, fortnite captain x, captain x reveal, captain x lore, captain x backstory, fortnite treasure hunters, treasure hunters storyline, fortnite chapter 7 story, captain x secrets, fortnite mystery revealed. Desc: Captain X Identity Revealed..
-- New Teasers Before Fortnite Infinite ♾️: tags fortnite infinite teasers, new fortnite teasers, fortnite infinite, fortnite infinite season 1, fortnite season 1 teasers, fortnite new season, fortnite chapter 8, fortnite chapter 8 teasers, fortnite upcoming skins, fortnite new map, fortnite new battle pass, fortnite teaser breakdown. Desc: New Teasers Before Fortnite Infinite..
 
 ## The Stream Scape
 
-91 subs, 1,037,506 total views, 224 videos. Last 10: 10 Shorts, 0 longs.
+91 subs, 1,044,481 total views, 227 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 20:47 | Short | 0:23 | 1,199 | 0.7 | [Ninja's tracking is actually insane](https://youtu.be/b5ycstSO-ho) |
-| 12-17 12:14 | Short | 0:28 | 1,465 | 0.8 | [Ninja's heavy sniper switch was filthy](https://youtu.be/xRQZFM32GcA) |
-| 12-17 04:13 | Short | 0:23 | 1,676 | 1.0 | [Ninja's edit play is still undefeated](https://youtu.be/pB6Dzcyh0GM) |
-| 12-16 21:06 | Short | 0:26 | 1,010 | 0.6 | [Ninja's ultra instinct finish is unreal](https://youtu.be/TknEjAJyxPI) |
-| 12-16 12:36 | Short | 0:21 | 1,880 | 1.1 | [Ninja's final circle edit was filthy](https://youtu.be/g8h0Fd-zibs) |
-| 12-16 03:59 | Short | 0:22 | 301 | 0.2 | [Reporter Joe Lynam calls gaming a multi-billion dollar business](https://youtu.be/A9NcmmavPBs) |
-| 12-15 19:27 | Short | 0:24 | 2,517 | 1.5 | [Blitz Royale is pure chaos](https://youtu.be/AgG37S6hPcM) |
-| 12-15 11:09 | Short | 0:43 | 1,780 | 1.0 | [Biso won but the scoreboard says otherwise](https://youtu.be/8HnaVnWjmCM) |
-| 12-15 02:55 | Short | 0:19 | 8,382 | 4.9 | [Ninja's second place finish is brutal](https://youtu.be/uVohy1Pw2E0) |
-| 12-14 18:33 | Short | 0:44 | 2,479 | 1.4 | [This landing was way too clean](https://youtu.be/nx_cFK30sDY) |
+| 12-18 20:24 | Short | 0:20 | 1,247 | 0.6 | [Ninja's box fight edits are unreal](https://youtu.be/Hjvqp9Fzf1c) |
+| 12-18 13:25 | Short | 0:26 | 1,446 | 0.7 | [Ninja's landing spot is a death trap](https://youtu.be/rfeSL6nvOrM) |
+| 12-18 05:36 | Short | 0:25 | 2,835 | 1.4 | [Ninja's ultra instinct build fight](https://youtu.be/aJ8WFw0IFv8) |
+| 12-17 20:47 | Short | 0:23 | 3,160 | 1.6 | [Ninja's tracking is actually insane](https://youtu.be/b5ycstSO-ho) |
+| 12-17 12:14 | Short | 0:28 | 2,075 | 1.0 | [Ninja's heavy sniper switch was filthy](https://youtu.be/xRQZFM32GcA) |
+| 12-17 04:13 | Short | 0:23 | 2,022 | 1.0 | [Ninja's edit play is still undefeated](https://youtu.be/pB6Dzcyh0GM) |
+| 12-16 21:06 | Short | 0:26 | 1,019 | 0.5 | [Ninja's ultra instinct finish is unreal](https://youtu.be/TknEjAJyxPI) |
+| 12-16 12:36 | Short | 0:21 | 1,943 | 1.0 | [Ninja's final circle edit was filthy](https://youtu.be/g8h0Fd-zibs) |
+| 12-16 03:59 | Short | 0:22 | 322 | 0.2 | [Reporter Joe Lynam calls gaming a multi-billion dollar business](https://youtu.be/A9NcmmavPBs) |
+| 12-15 19:27 | Short | 0:24 | 2,701 | 1.4 | [Blitz Royale is pure chaos](https://youtu.be/AgG37S6hPcM) |
 
 Tags and first description line:
 
+- Ninja's box fight edits are unreal: tags none. Desc: Ninja's box fight edits are unreal
+- Ninja's landing spot is a death trap: tags none. Desc: Ninja's landing spot is a death trap
+- Ninja's ultra instinct build fight: tags none. Desc: Ninja's ultra instinct build fight
 - Ninja's tracking is actually insane: tags none. Desc: Ninja's tracking is actually insane
 - Ninja's heavy sniper switch was filthy: tags none. Desc: Ninja's heavy sniper switch was filthy
 - Ninja's edit play is still undefeated: tags none. Desc: Ninja's edit play is still undefeated
@@ -229,29 +232,27 @@ Tags and first description line:
 - Ninja's final circle edit was filthy: tags none. Desc: Ninja's final circle edit was filthy
 - Reporter Joe Lynam calls gaming a multi-billion dollar busin: tags none. Desc: Reporter Joe Lynam calls gaming a multi-billion dollar business
 - Blitz Royale is pure chaos: tags none. Desc: Blitz Royale is pure chaos
-- Biso won but the scoreboard says otherwise: tags none. Desc: Biso won but the scoreboard says otherwise
-- Ninja's second place finish is brutal: tags none. Desc: Ninja's second place finish is brutal
-- This landing was way too clean: tags none. Desc: This landing was way too clean
 
 ## Vexey
 
-267 subs, 670,990 total views, 60 videos. Last 10: 9 Shorts, 1 longs.
+267 subs, 701,323 total views, 61 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 09:53 | Short | 0:35 | 27,333 | 2.0 | [He Sold His $20,000 Knife for $2… Then a 12-Year-Old Did This](https://youtu.be/QqifOrSv7Rw) |
-| 12-15 14:22 | Short | 0:34 | 39,420 | 2.8 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
-| 12-14 15:28 | Short | 0:31 | 18,731 | 1.3 | [He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2](https://youtu.be/BTb5ogzpNtw) |
+| 12-18 13:35 | Short | 1:01 | 1,276 | 0.1 | [FalleN Beat NAVI in a Major Final… Then Did It Again 10 Years Later](https://youtu.be/LDdwntojosE) |
+| 12-17 09:53 | Short | 0:35 | 31,534 | 2.3 | [He Sold His $20,000 Knife for $2… Then a 12-Year-Old Did This](https://youtu.be/QqifOrSv7Rw) |
+| 12-15 14:22 | Short | 0:34 | 39,549 | 2.8 | [He Forgot His Steam Password in 2014… Now It's Worth $100,000 😳 #cs2](https://youtu.be/07sC327hoqQ) |
+| 12-14 15:28 | Short | 0:31 | 18,898 | 1.4 | [He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2](https://youtu.be/BTb5ogzpNtw) |
 | 12-13 23:47 | Short | 0:30 | 1,998 | 0.1 | [He Won $5,000 For Her Ring… She Said No 💔](https://youtu.be/LbwJwuc5cag) |
-| 12-11 23:57 | Short | 0:33 | 23,487 | 1.7 | [Grandpa Left Me His Dragon Lore 🐉](https://youtu.be/pnN6UrHnut4) |
-| 12-11 15:21 | Short | 0:35 | 9,075 | 0.7 | [The R8 Broke Counter-Strike in 2 Days 🤠](https://youtu.be/kq6Vf4WaFLM) |
-| 12-10 15:17 | Short | 0:33 | 4,140 | 0.3 | [CS Has a Secret Mascot 🐔#cs2](https://youtu.be/uC_6Nt9fyRE) |
-| 12-09 14:41 | Short | 0:34 | 20,481 | 1.5 | [200 Cases For THIS Knife?! 💀](https://youtu.be/qdhgVEys6fc) |
+| 12-11 23:57 | Short | 0:33 | 23,536 | 1.7 | [Grandpa Left Me His Dragon Lore 🐉](https://youtu.be/pnN6UrHnut4) |
+| 12-11 15:21 | Short | 0:35 | 9,098 | 0.6 | [The R8 Broke Counter-Strike in 2 Days 🤠](https://youtu.be/kq6Vf4WaFLM) |
+| 12-10 15:17 | Short | 0:33 | 4,146 | 0.3 | [CS Has a Secret Mascot 🐔#cs2](https://youtu.be/uC_6Nt9fyRE) |
+| 12-09 14:41 | Short | 0:34 | 20,484 | 1.5 | [200 Cases For THIS Knife?! 💀](https://youtu.be/qdhgVEys6fc) |
 | 12-08 23:03 | Short | 0:27 | 2,370 | 0.2 | [Every CS Player Has Done This 💀](https://youtu.be/0GXN6yFAPgc) |
-| 12-08 22:49 | Long | 4:21 | 1,172 | 0.1 | [Why is FalleN still playing?](https://youtu.be/ovfETYPkHwU) |
 
 Tags and first description line:
 
+- FalleN Beat NAVI in a Major Final… Then Did It Again 10 Year: tags fallen, furia, cs2 major, furia major win, fallen 2016 vs 2026, pgl major singapore 2026, furia vs navi, cs2 shorts. Desc: April 2016, Columbus: a 24-year-old Brazilian captain beats NAVI in a Major final.
 - He Sold His $20,000 Knife for $2… Then a 12-Year-Old Did Thi: tags cs2, cs2 skins, blue gem talon, cs2 knife, sold for 2 dollars, honest kid, cs2 story, b the monster. Desc: He typed a 2 and forgot the zeros. 4 seconds later, his $20,000 Blue Gem Talon was gone… until a 12-year-old sent it back.
 - He Forgot His Steam Password in 2014… Now It's Worth $100,00: tags cs2, counter strike 2, forgotten steam account, katowice 2014, ibuypower holo, m4a4 howl, cs2 inventory, csgo skins. Desc: In 2014, flintz forgot his Steam password and quit CS. Twelve years later, his mom found an old bank statement… and inside his inventory was
 - He Never Spoke on Voice Chat for 3 Years… 🤫 #cs2: tags cs2, counter strike 2, cs2 story, silent teammate, deaf gamer, cs2 lan, cs2 shorts, toxic teammates. Desc: For three years his team called him a bot. He never said a single word, he only pinged. Then they met him at a LAN… and found out why.
@@ -261,24 +262,23 @@ Tags and first description line:
 - CS Has a Secret Mascot 🐔#cs2: tags cs2, counter strike, cs2 chicken, csgo chicken, cs2 pet chicken, cs2 facts, counter strike history, cs2 secrets. Desc: From frozen 1.6 chickens to a DreamHack wallbang… and now you can raise your own. 🥚
 - 200 Cases For THIS Knife?! 💀: tags cs2, case opening, cs2 knife, navaja knife, rust coat, cs2 unboxing, counter strike, cs2 funny. Desc: 200 cases. $500 in keys. Finally… GOLD! And then I saw what it was. 🥄
 - Every CS Player Has Done This 💀: tags cs2, counter strike, cs2 funny, every cs player, cs2 memes, csgo, cs2 relatable, gaming humor. Desc: 2 AM. "One more game." You know how this ends. 😅
-- Why is FalleN still playing?: tags fallen, fallen retirement, fallen cs2, fallen furia, furia cs2, gabriel toledo, the professor cs, fallen 247 days, fallen not retiring, fallen 2027, iem rio 2026, singapore major. Desc: He gave himself 247 days. He used 227.
 
 ## NorZZa
 
-146,000 subs, 118,181,883 total views, 1340 videos. Last 10: 8 Shorts, 2 longs.
+147,000 subs, 118,287,867 total views, 1341 videos. Last 10: 8 Shorts, 2 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-17 19:00 | Short | 1:37 | 1,742 | 0.1 | [Lord Of The Rings Legolas Isn't What You Think It Is... / Crystal Dynamics Middle-earth Game](https://youtu.be/a2K8oTdWEIQ) |
-| 12-16 19:00 | Short | 1:13 | 2,677 | 0.2 | [Aurelia MIGHT Be An Important Character For Witcher 4 / Witcher 4 Trailer Breakdown](https://youtu.be/uBo2jD-0xT8) |
-| 12-15 21:53 | Short | 1:00 | 9,672 | 0.8 | [Don't Miss These SECRET UNLOCKS After The Story In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/hrmeeMtIQHc) |
-| 12-15 15:00 | Long | 13:16 | 26,480 | 2.2 | [What EVERY Player Should Do After Finishing Grand Theft Auto 6 / GTA6 Cheats & 100% Completion Guide](https://youtu.be/DAufAzv0mXQ) |
-| 12-14 23:23 | Short | 2:25 | 1,246 | 0.1 | [How To Get 100% Completion In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/zf0gAK5IfdM) |
-| 12-11 18:00 | Short | 1:07 | 14,879 | 1.2 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/WSl5-CS_fbw) |
-| 12-11 09:17 | Short | 1:14 | 71,848 | 5.9 | [MASSIVE NEW Witcher 4 Reveals... Returning Characters!](https://youtu.be/iK9pikuwoiY) |
-| 12-11 09:13 | Short | 1:23 | 114,609 | 9.3 | [TOP 5 Reveals From The Game Awards 2026!](https://youtu.be/3YNqSjV84uc) |
-| 12-11 06:29 | Long | 20:03 | 161,208 | 13.1 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/DRvf5DejAlg) |
-| 12-06 22:21 | Short | 0:51 | 3,044 | 0.2 | [THREE TIPS Before You Get Started In Rayman Legends Retold / Rayman Legends Remake Beginners Guide](https://youtu.be/9FdB-RNe8d0) |
+| 12-17 19:00 | Short | 1:37 | 2,374 | 0.2 | [Lord Of The Rings Legolas Isn't What You Think It Is... / Crystal Dynamics Middle-earth Game](https://youtu.be/a2K8oTdWEIQ) |
+| 12-16 19:00 | Short | 1:13 | 3,258 | 0.2 | [Aurelia MIGHT Be An Important Character For Witcher 4 / Witcher 4 Trailer Breakdown](https://youtu.be/uBo2jD-0xT8) |
+| 12-15 21:53 | Short | 1:00 | 11,455 | 0.9 | [Don't Miss These SECRET UNLOCKS After The Story In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/hrmeeMtIQHc) |
+| 12-15 15:00 | Long | 13:16 | 27,954 | 2.1 | [What EVERY Player Should Do After Finishing Grand Theft Auto 6 / GTA6 Cheats & 100% Completion Guide](https://youtu.be/DAufAzv0mXQ) |
+| 12-14 23:23 | Short | 2:25 | 1,383 | 0.1 | [How To Get 100% Completion In Grand Theft Auto 6! / GTA6 Beginners Guide](https://youtu.be/zf0gAK5IfdM) |
+| 12-11 18:00 | Short | 1:07 | 14,928 | 1.1 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/WSl5-CS_fbw) |
+| 12-11 09:17 | Short | 1:14 | 72,411 | 5.5 | [MASSIVE NEW Witcher 4 Reveals... Returning Characters!](https://youtu.be/iK9pikuwoiY) |
+| 12-11 09:13 | Short | 1:23 | 115,042 | 8.7 | [TOP 5 Reveals From The Game Awards 2026!](https://youtu.be/3YNqSjV84uc) |
+| 12-11 06:29 | Long | 20:03 | 161,573 | 12.2 | [We NEED To Talk About That New Witcher 4 Trailer...](https://youtu.be/DRvf5DejAlg) |
+| 12-06 22:21 | Short | 0:51 | 3,057 | 0.2 | [THREE TIPS Before You Get Started In Rayman Legends Retold / Rayman Legends Remake Beginners Guide](https://youtu.be/9FdB-RNe8d0) |
 
 Tags and first description line:
 
@@ -367,14 +367,14 @@ Tags and first description line:
 
 ## ChizzyBTW
 
-2,110 subs, 629,639 total views, 196 videos. Last 10: 10 Shorts, 0 longs.
+2,110 subs, 630,589 total views, 196 videos. Last 10: 10 Shorts, 0 longs.
 
 | Posted (UTC) | Type | Len | Views | x | Title |
 |---|---|---|---|---|---|
-| 12-15 10:19 | Short | 0:30 | 1,384 | 1.0 | ["Look who it is" Niko Bellic GTA 6 Edit 🔥](https://youtu.be/WNAO0pD5gK8) |
-| 12-12 17:38 | Short | 0:16 | 41,786 | 30.5 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
-| 12-11 20:54 | Short | 0:19 | 5,571 | 4.1 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
-| 12-10 08:58 | Short | 0:22 | 2,808 | 2.0 | [Red Magic Pro 12 vs Red Magic Pro 11 🔥 Whos Better?](https://youtu.be/ahquC8UqLzI) |
+| 12-15 10:19 | Short | 0:30 | 1,418 | 1.0 | ["Look who it is" Niko Bellic GTA 6 Edit 🔥](https://youtu.be/WNAO0pD5gK8) |
+| 12-12 17:38 | Short | 0:16 | 42,497 | 30.6 | ["The only survivor after the Jupiter Incident" CHOD L #jupiterincident #memes #edit #viral](https://youtu.be/L7TCeh9EG9Y) |
+| 12-11 20:54 | Short | 0:19 | 5,677 | 4.1 | ["Return of the Legend" 🔥 #metroman #megamind #edit #viral](https://youtu.be/inkNVtflx-M) |
+| 12-10 08:58 | Short | 0:22 | 2,814 | 2.0 | [Red Magic Pro 12 vs Red Magic Pro 11 🔥 Whos Better?](https://youtu.be/ahquC8UqLzI) |
 | 12-08 19:39 | Short | 0:22 | 1,321 | 1.0 | [Payback 3 is gonna be crazy! 🔥 #payback3 #mobilegaming](https://youtu.be/IcELXOaWVJM) |
 | 11-18 22:06 | Short | 0:46 | 955 | 0.7 | [FPS Analysis on GTA 6 (All Consoles) #gta #gta6 #shorts](https://youtu.be/C-gGv7jodAk) |
 | 11-15 21:09 | Short | 0:14 | 1,360 | 1.0 | [We waited too long for this game... GTA 6 #gta6 #gta #gaming](https://youtu.be/V4_FTe9mfgA) |
