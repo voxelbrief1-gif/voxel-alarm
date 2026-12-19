@@ -1,17 +1,20 @@
-# VoxelBrief digest (2026-12-19 17:40 UTC)
+# VoxelBrief digest (2026-12-19 18:09 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] New Halo Movie And Warcraft TV Series Announced By Skydance | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | SALE
-- [3] Xbox's Forza Horizon 6 and Fable are two of the most pre-ordered games on PS5 | GamesRadar, Google News, PC Gamer | -
+- [3] These Nine Games Are Coming To Xbox Next Week (December 21-25) | Google News, Pure Xbox, Push Square | REWARD
 - [2] The Best Deals Today: Modern Warfare 4, Ocarina of Time Remake, Silent Hill Townfall, and More | Google News, IGN | SALE
 - [2] Until Dawn 2: First Impressions of Sony's Choice-Driven Horror Game Sequel | IGN Preview | Google News, IGN | -
+- [2] How one of the world's first internet gaming services came to own one of Japan's most famous developers | Google News, PC Gamer | -
+- [2] Four years since it left early access, popular survival sim Raft is getting its first expansion | Google News, PC Gamer | -
 - [2] Vampire Survivors dev surprise launches a party game where you throw rocks as each other, and it's free until Sunday | Nintendo Life, PC Gamer | LAUNCH,REWARD
 - [2] BioShock remake 2028: one million wishlists and Rapture - KarloBag.eu | Eurogamer, Google News | AWARDS
 - [2] ‘Call of Duty: Modern Warfare 4’ Is Free-To-Play This Weekend - Hip-Hop Wired | Eurogamer, Google News | REWARD
 - [2] RGG Studio boss says it would be "fine" if Like a Dragon's growing female fanbase disappeared | Eurogamer, GamesRadar | -
 - [2] GTA 6 speedrunner becomes first to beat the game in under 24 hours | Dexerto, Google News | -
 - [2] YouTuber Dani returns after four years to reveal he made Megabonk and encourages fans to pirate it | Dexerto, Google News | STREAMER
-- [2] These Nine Games Are Coming To Xbox Next Week (December 21-25) | Pure Xbox, Push Square | -
+- [2] How the devs of Saros learned from Returnal in creating the ruthless world of Carcosa - GamesRadar+ | GamesRadar, Google News | -
+- [2] PS5's Most Pre-Ordered 2027 Games Puts God of War Laufey on Top | GamesRadar, Push Square | -
 - [2] Guide: Xbox Game Pass In 2027: The Full List Of Everything Announced So Far | Google News, Pure Xbox | -
 - [2] Talking Point: What Are You Playing This Weekend? (19th December) | Nintendo Life, Pure Xbox | -
 - [2] Feature: A Public Apology To Rex From Xenoblade Chronicles 2 | Google News, Nintendo Life | -
@@ -20,9 +23,11 @@
 - [1] Every Avengers: Doomsday Character Ranked By Usefulness | IGN | -
 - [1] What Exactly Is Going on With Spider-Man in Avengers: Doomsday? | IGN | -
 - [1] Cinema Protests Avengers: Doomsday’s Infinity Vision DLC Post-Credits Scene By Producing Cardboard Cut-Out Recreation | Kotaku | -
+- [1] Metal Gear Solid 1 gets 60fps rendering as heroic fans hit a new mod milestone | PC Gamer | -
+- [1] The best game I played all year was a puzzling horror fever dream full of clowns, musicals, and legally-distinct Animal Crossing characters | PC Gamer | -
 - [1] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | PC Gamer | AWARDS
 - [1] My Christmas list of dream MMOs that'll probably never happen | PC Gamer | -
-- [1] Four years since it left early access, popular survival sim Raft is getting its first expansion | PC Gamer | -
+- [1] Doom's game director thinks there's still potential in the series' current design philosophy: 'There's definitely another one in there for sure, probably two or six' | PC Gamer | -
 - [1] An Outlast movie is once again in the works | Eurogamer | -
 - [1] What we've been playing - "I liked the talking frogs" | Eurogamer | -
 - [1] Best Mobile Games That Are Actually Good (Including Free Games) | Insider Gaming | REWARD
@@ -41,11 +46,6 @@
 - [1] Letitia Wright says she "always wants more for" Shuri after Avengers: Doomsday, but she's "trusting the process" | GamesRadar | -
 - [1] Marvel fans are seriously confused about Daredevil: Born Again season 3 | GamesRadar | -
 - [1] Poll: It's Time To Vote For The Pure Xbox Game Of The Year! | Pure Xbox | -
-- [1] Guide: Best Nintendo Switch 1 & 2 Party Games | Nintendo Life | -
-- [1] Books are borrowing video games’ addictive tricks to get Americans reading - New York Post | Google News | -
-- [1] 5 Best Video Games Like Crimson Desert - SVG | Google News | -
-- [1] The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings - GameSpot | Google News | -
-- [1] A video game store or a vintage Japanese arcade? Modesto store offers a bit of both - Modesto Bee | Google News | -
 
 ## Google Trends US (game related)
 
