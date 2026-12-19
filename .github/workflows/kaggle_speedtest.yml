@@ -24,7 +24,7 @@ jobs:
           KT: ${{ secrets.KAGGLE_API_TOKEN }}
           KK: ${{ secrets.KAGGLE_KEY }}
         run: |
-          pip -q install -U kaggle
+          pip -q install -U kaggle six
           if [ -z "$KU" ]; then echo "STOP: secret KAGGLE_USERNAME missing"; exit 1; fi
           echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
           if [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"
