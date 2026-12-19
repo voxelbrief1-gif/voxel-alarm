@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-19 21:12 UTC)
+# VoxelBrief digest (2026-12-19 21:44 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] New Halo Movie And Warcraft TV Series Announced By Skydance | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | TRAILER,SALE
@@ -12,9 +12,12 @@
 - [2] Newly Discovered GTA 6 Glitch Lets You Keep And Customize The Tank | Google News, Kotaku | -
 - [2] How one of the world's first internet gaming services came to own one of Japan's most famous developers | Google News, PC Gamer | -
 - [2] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | Google News, PC Gamer | AWARDS
-- [2] Xbox Free Play Days brings 13 games this weekend - Daily Voice Of Asia | Eurogamer, Google News | REWARD
+- [2] Four years since it left early access, popular survival sim Raft is getting its first expansion | Google News, PC Gamer | -
+- [2] Bioshock Remake already at 1 million wishlists - GamingTrend | Eurogamer, Google News | AWARDS
+- [2] Call Of Duty Zombies Meets Minecraft In New Shooter You Can Play Free Now - ScreenRant | Eurogamer, Google News | REWARD
 - [2] RGG Studio boss says it would be "fine" if Like a Dragon's growing female fanbase disappeared | Eurogamer, GamesRadar | -
 - [2] The Witcher 4 Teases Future Sequels in New Trilogy | Google News, Insider Gaming | LEAK
+- [2] Free browser game guesses where you’re from based on how you write numbers | Dexerto, Google News | REWARD
 - [2] "I've played a lot of sweethearts in my time": Saros lead Rahul Kohli on starring as its flawed protagonist | GamesRadar, Google News | -
 - [2] How the devs of Saros learned from Returnal in creating the ruthless world of Carcosa - GamesRadar+ | GamesRadar, Google News | -
 - [2] The Witcher 4 will tease future Witcher games, CD Projekt Red says | GamesRadar, Google News | -
@@ -31,9 +34,7 @@
 - [1] The best game I played all year was a puzzling horror fever dream full of clowns, musicals, and legally-distinct Animal Crossing characters | PC Gamer | -
 - [1] My Christmas list of dream MMOs that'll probably never happen | PC Gamer | -
 - [1] Doom's game director thinks there's still potential in the series' current design philosophy: 'There's definitely another one in there for sure, probably two or six' | PC Gamer | -
-- [1] Four years since it left early access, popular survival sim Raft is getting its first expansion | PC Gamer | -
 - [1] Vampire Survivors dev surprise launches a party game where you throw rocks as each other, and it's free until Sunday | PC Gamer | LAUNCH,REWARD
-- [1] BioShock remake passes 1 million wishlists less than a week after its Game Awards reveal | Eurogamer | AWARDS
 - [1] An Outlast movie is once again in the works | Eurogamer | -
 - [1] What we've been playing - "I liked the talking frogs" | Eurogamer | -
 - [1] Best Mobile Games That Are Actually Good (Including Free Games) | Insider Gaming | REWARD
@@ -45,7 +46,6 @@
 - [1] Roblox and Fortnite turn The Rock and Jack Black into Brainrot in bizarre Jumanji crossover | Dexerto | -
 - [1] TeamSpeak faces backlash over plans to axe free community server licenses | Dexerto | CONTROVERSY,REWARD
 - [1] Free browser extension completely removes AI summaries from Google and Bing search results | Dexerto | REWARD
-- [1] Free browser game guesses where you’re from based on how you write numbers | Dexerto | REWARD
 
 ## Google Trends US (game related)
 
