@@ -26,6 +26,10 @@ jobs:
         run: |
           pip -q install -U kaggle six
           if [ -z "$KU" ]; then echo "STOP: secret KAGGLE_USERNAME missing"; exit 1; fi
+          # the secret may hold a whole pasted line (e.g. "export KAGGLE_API_TOKEN=KGAT_..."): keep only the token itself
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"
+          if [ -n "$T2" ]; then KT="$T2"; echo "token found inside the secret (len ${#KT})"; fi
+          echo "::add-mask::$KT"
           echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
           if [ -n "$KT" ] && echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$KT" >> "$GITHUB_ENV"   # an old-style key pasted into the token secret
           elif [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
