@@ -1,26 +1,26 @@
-# VoxelBrief digest (2026-12-19 20:35 UTC)
+# VoxelBrief digest (2026-12-19 21:12 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] New Halo Movie And Warcraft TV Series Announced By Skydance | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | TRAILER,SALE
-- [3] Capcom and Konami have begun talks on a Resident Evil and Silent Hill crossover. - GameGPU | GamesRadar, Google News, IGN | -
+- [3] Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev | Dexerto, Google News, IGN | STREAMER
+- [3] One of Resident Evil’s Most Flawed Games Is Getting the Makeover It Deserves in 2027 - IGN | GamesRadar, Google News, IGN | -
 - [3] PS5's Most Pre-Ordered 2027 Games Puts God of War Laufey on Top | GamesRadar, Google News, Push Square | -
 - [3] These Nine Games Are Coming To Xbox Next Week (December 21-25) | Google News, Pure Xbox, Push Square | REWARD
 - [2] Nintendo blocks Boundary Break's Zelda: Ocarina of Time remake videos - GoNintendo | Google News, IGN | SALE
+- [2] Ken Levine’s BioShock remake involvement has a half-hour asterisk - Digg | Google News, IGN | -
 - [2] Until Dawn 2: First Impressions of Sony's Choice-Driven Horror Game Sequel | IGN Preview | Google News, IGN | -
 - [2] Newly Discovered GTA 6 Glitch Lets You Keep And Customize The Tank | Google News, Kotaku | -
 - [2] How one of the world's first internet gaming services came to own one of Japan's most famous developers | Google News, PC Gamer | -
 - [2] Of course The Blood of Dawnwalker won Best RPG at The Game Awards—it's the conventional pick | Google News, PC Gamer | AWARDS
-- [2] BioShock remake 2028: one million wishlists and Rapture - KarloBag.eu | Eurogamer, Google News | AWARDS
 - [2] Xbox Free Play Days brings 13 games this weekend - Daily Voice Of Asia | Eurogamer, Google News | REWARD
 - [2] RGG Studio boss says it would be "fine" if Like a Dragon's growing female fanbase disappeared | Eurogamer, GamesRadar | -
 - [2] The Witcher 4 Teases Future Sequels in New Trilogy | Google News, Insider Gaming | LEAK
-- [2] YouTuber Dani returns after four years to reveal he made Megabonk and encourages fans to pirate it | Dexerto, Google News | STREAMER
+- [2] "I've played a lot of sweethearts in my time": Saros lead Rahul Kohli on starring as its flawed protagonist | GamesRadar, Google News | -
 - [2] How the devs of Saros learned from Returnal in creating the ruthless world of Carcosa - GamesRadar+ | GamesRadar, Google News | -
 - [2] The Witcher 4 will tease future Witcher games, CD Projekt Red says | GamesRadar, Google News | -
 - [2] 5 Best Marvel Games Featuring Doctor Doom to Play After Seeing Avengers: Doomsday - ComicBook.com | GamesRadar, Google News | -
 - [2] Talking Point: What Are You Playing This Weekend? (19th December) | Nintendo Life, Pure Xbox | -
 - [1] Naruto Creator Reveals Story Details for New Manga, Promises 2027 Release | IGN | -
-- [1] BioShock Creator Ken Levine Not Involved With Remake: "You Can't Really Be Involved at [a] Half-an-Hour Level" | IGN | -
 - [1] Every Avengers: Doomsday Character Ranked By Usefulness | IGN | -
 - [1] What Exactly Is Going on With Spider-Man in Avengers: Doomsday? | IGN | -
 - [1] Long-Rumored, Extra-Violent Assembly Cut Of Gremlins Leaks Online | Kotaku | LEAK
@@ -33,6 +33,7 @@
 - [1] Doom's game director thinks there's still potential in the series' current design philosophy: 'There's definitely another one in there for sure, probably two or six' | PC Gamer | -
 - [1] Four years since it left early access, popular survival sim Raft is getting its first expansion | PC Gamer | -
 - [1] Vampire Survivors dev surprise launches a party game where you throw rocks as each other, and it's free until Sunday | PC Gamer | LAUNCH,REWARD
+- [1] BioShock remake passes 1 million wishlists less than a week after its Game Awards reveal | Eurogamer | AWARDS
 - [1] An Outlast movie is once again in the works | Eurogamer | -
 - [1] What we've been playing - "I liked the talking frogs" | Eurogamer | -
 - [1] Best Mobile Games That Are Actually Good (Including Free Games) | Insider Gaming | REWARD
@@ -45,7 +46,6 @@
 - [1] TeamSpeak faces backlash over plans to axe free community server licenses | Dexerto | CONTROVERSY,REWARD
 - [1] Free browser extension completely removes AI summaries from Google and Bing search results | Dexerto | REWARD
 - [1] Free browser game guesses where you’re from based on how you write numbers | Dexerto | REWARD
-- [1] Fortnite’s new terms hold parents responsible for everything their kids do on their accounts | Dexerto | -
 
 ## Google Trends US (game related)
 
