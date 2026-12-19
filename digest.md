@@ -1,27 +1,24 @@
-# VoxelBrief digest (2026-12-19 04:33 UTC)
+# VoxelBrief digest (2026-12-19 05:16 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [6] Vampire Survivors developer Shadow Drops New Game, Vampire Party | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming | LAUNCH,REWARD,PROBLEM->FIX
-- [6] 007 First Light Sequel Is Now In Development At IO Interactive | Eurogamer, GameSpot, Google News, Nintendo Life, PC Gamer, Pure Xbox | -
+- [4] XBOX and Skydance Partner for Halo Film and Warcraft Series | Google News, IGN, Insider Gaming, Kotaku | LEAK,SALE
 - [4] Avengers: Doomsday Is The MCU’s Rise Of Skywalker | Dexerto, GamesRadar, IGN, Kotaku | -
+- [4] 007 First Light Sequel Underway - Gamers Heroes | GameSpot, Google News, PC Gamer, Pure Xbox | -
 - [4] Valve Won’t Accept Demo Events Post-Next Fest Cancellation | GamesRadar, Insider Gaming, Kotaku, PC Gamer | CONTROVERSY
-- [4] Sony's Live Action Zelda Movie to Get First Trailer Before Xmas | Eurogamer, GamesRadar, Google News, Push Square | TRAILER
-- [3] XBOX and Skydance Partner for Halo Film and Warcraft Series | Google News, IGN, Insider Gaming | LEAK,SALE
-- [2] Professor Layton and the New World of Steam Review | Google News, IGN | -
 - [2] Avengers: Doomsday Breaks Box Office Record With $75 Million in Previews | IGN, Kotaku | -
 - [2] The Best RPGs Of 2026 | GameSpot, Kotaku | -
 - [2] Ace Combat 8: Wings of Theve launches a free demo on Steam | Eurogamer, PC Gamer | LAUNCH,REWARD
 - [2] Epic refunds Palworld players after Fortnite Depresso skin is canceled | Dexerto, PC Gamer | LAUNCH,CONTROVERSY
-- [2] NYT Connections Hints Today (#1287)—Answers for Saturday, December 19 | Google News, Insider Gaming | -
 - [2] High school basketball coach suspended after annihilating opponent by 111 points | Dexerto, Google News | -
-- [2] Snipe For Cars codes (December 2026) | Dexerto, Google News | -
 - [2] Stranger Than Heaven's PS5 Demo Roasted, as RGG Studio Boss Is Put on Blast | Google News, Push Square | LAUNCH
-- [2] Poll: What Are Your Most Anticipated Xbox Games Of 2027? | Google News, Pure Xbox | -
 - [2] Final Fantasy 40th Anniversary Uniqlo Range Officially Announced | Google News, Nintendo Life | -
 - [1] Planning a Trip for 2027? Maya Mobile’s Helpful eSIM Plans Now Can Cater to Single-Destination Trips | IGN | -
+- [1] Professor Layton and the New World of Steam Review | IGN | -
 - [1] Toshiba’s G700 Series ArtVision TVs Are Ready to Remodel Your Living Room | IGN | -
 - [1] Physical Media Sales Are the Highest They've Been in Years Amid PlayStation's Decision to Kill Discs in 2028 | IGN | SALE
 - [1] China Reportedly Cancels Early Dune: Part 3 Showings After Dalai Lama Mentioned as Inspiration by Costume Designer | IGN | LEAK,CONTROVERSY
+- [1] Avengers: Doomsday Post-Credits Scene Hilariously Recreated by Theater Without Infinity Vision | IGN | -
 - [1] Score This HSA-Eligible OSIM Massage Chair for Half Off | IGN | -
 - [1] How to Play the Grand Theft Auto Games in Order | IGN | -
 - [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
@@ -34,7 +31,6 @@
 - [1] Spligate Dev Teases New Games After Last Projects Failed, And They Won’t Be Live-Service | GameSpot | -
 - [1] GTA 6 Players Are Getting Very Serious About Their Mafia Role-Playing | GameSpot | -
 - [1] James Bond And Lara Croft In The Same Game? Never Say Never, IO Says | GameSpot | -
-- [1] GTA 5 Saw Sales Surge During GTA 6 Launch Month | GameSpot | LAUNCH,SALE
 - [1] GTA 6′s Rubber-Banding Problem Has Ruined Racing For Me | Kotaku | -
 - [1] Warhammer 40,000: Dawn of War 4 Is The Best At Forcing You Out Of Your Strategy Comfort Zone | Kotaku | -
 - [1] Avengers: Doomsday: The Kotaku Review | Kotaku | -
@@ -43,9 +39,13 @@
 - [1] A PS1 RPG Classic Has Mysteriously Appeared On Steam And Everyone’s Worried It’s A Rogue AI Port | Kotaku | -
 - [1] Pokémon Is Selling $100 Blobs Of Glass And I Want One | Kotaku | -
 - [1] Scrapscrap Is A Gloriously Compelling Incremental Game About Smashing Up Trash | Kotaku | -
-- [1] Hitman Studio Says ‘Everything We Do Is With A Soul,’ But Is Exploring Using AI To ‘Boost Some Workflows’ | Kotaku | -
-- [1] The State Of Steam In 2026 | Kotaku | -
 - [1] Dean Hall has a new submarine management game out, and a new games platform to launch it on | PC Gamer | LAUNCH
+- [1] The spirit of '90s FMV games is alive and well in China | PC Gamer | -
+- [1] Hipfire is the best-fire: How 'aim-down-sights' made shooters boring | PC Gamer | PROBLEM->FIX
+- [1] CD Projekt will introduce whole new monsters in The Witcher 4 and is redesigning the old ones: 'We've made the entire beauty pass over them' | PC Gamer | -
+- [1] The producer behind Cregger's Resident Evil film and the distributor of Exit 8 are joining forces with Red Barrels for an Outlast film | PC Gamer | -
+- [1] Queen's Domain, 2026's best metroidvania, has sold half a million copies | PC Gamer | -
+- [1] BioShock co-creator Ken Levine reckons AI can remove "incredibly tedious steps" of game dev, but is less interested in the tech as a creative tool | Eurogamer | -
 
 ## Google Trends US (game related)
 
