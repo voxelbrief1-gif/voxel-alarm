@@ -1,0 +1,17 @@
+name: topic-count
+on:
+  workflow_dispatch:
+    inputs:
+      vids: { required: true }
+      topics: { required: true }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIDS: ${{ inputs.vids }}
+          TOPICS: ${{ inputs.topics }}
+        run: python3 topic_count.py
