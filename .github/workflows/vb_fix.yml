@@ -1,0 +1,45 @@
+name: vb-fix
+# Fix wrong shots of a finished VoxelBrief video in minutes: only the changed shots render again (GitHub runner, no Kaggle queue),
+# the rest come from the shot cache on Drive; captions/pops of a shot are drawn inside it, so they come back in the same style.
+# The new final replaces the old one in <out folder>/FINAL on Drive. Logs here show only a status line.
+on:
+  workflow_dispatch:
+    inputs:
+      src: { description: "day folder in My Drive (e.g. VB_2026-12-18_night)", required: true }
+      video: { description: "s1 | s2 | long", required: true }
+      fixes: { description: 'JSON {"<line>,<shot>": ["c12", 31.5]} (0-based; start null = engine picks)', required: true }
+permissions:
+  contents: read
+concurrency:
+  group: vb-build
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: tools + Drive token
+        env:
+          TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+        run: |
+          if [ -z "$TOK" ]; then echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; exit 1; fi
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg tesseract-ocr >/dev/null
+          pip -q install numpy pillow imageio-ffmpeg opencv-python-headless faster-whisper
+          mkdir -p ~/.config/rclone; T="$(printf '%s' "$TOK" | tr -d '\r\n' | grep -oE '\{.*\}' | head -1)"
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          sudo mkdir -p /content && sudo chown "$USER" /content
+      - name: copy in, fix, copy back
+        env:
+          SRC: ${{ inputs.src }}
+          VID: ${{ inputs.video }}
+          FIXES: ${{ inputs.fixes }}
+        run: |
+          python vbkaggle/pull_drive.py "$SRC" "" pkg >/dev/null
+          VB_ENC=x264 VB_OUTDIR=vbout python vbkaggle/stage_fix.py pkg "$SRC" "$VID" "$FIXES" > fix_log.txt 2>&1 || true
+          grep -E "^VBFIX|^VBCHECK|^FIXED|STOP" fix_log.txt | sed -E 's/@ [0-9.]+//' | tail -12
+          if [ -d vbout/drive ]; then rclone copy vbout/drive gd: --transfers 4 -q && echo "VB: copied back to Drive"; fi
+          cat vbout/status.txt 2>/dev/null || echo "VB: no status"
