@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-19 22:13 UTC)
+# VoxelBrief digest (2026-12-19 22:46 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] Well, we're getting a Halo movie - Yahoo | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku | TRAILER,SALE
@@ -25,8 +25,11 @@
 - [1] The Best Deals Today: Modern Warfare 4, Ocarina of Time Remake, Silent Hill Townfall, and More | IGN | SALE
 - [1] Every Avengers: Doomsday Character Ranked By Usefulness | IGN | -
 - [1] What Exactly Is Going on With Spider-Man in Avengers: Doomsday? | IGN | -
+- [1] Avengers: Doomsday Stars Describe Film’s Production As Expensive, Confusing Mess In New Report | Kotaku | -
 - [1] Long-Rumored, Extra-Violent Assembly Cut Of Gremlins Leaks Online | Kotaku | LEAK
 - [1] Cinema Protests Avengers: Doomsday’s Infinity Vision DLC Post-Credits Scene By Producing Cardboard Cut-Out Recreation | Kotaku | -
+- [1] Persona 4 Revival's new graphics come with some beefy recommended hardware | PC Gamer | -
+- [1] The Witcher 4's game director is still grieving the death of BioWare: 'It's a big loss to me and to the industry' | PC Gamer | -
 - [1] Guild Wars 3 reveals final playable race: glowing elves with a 'sorrowful' history that ended 'well before the age of Guild Wars 1 and 2' | PC Gamer | -
 - [1] The Witcher 4 is still all about cool sidequests: 'This is something that people really like in our games' | PC Gamer | -
 - [1] How one of the world's first internet gaming services came to own one of Japan's most famous developers | PC Gamer | -
@@ -43,9 +46,6 @@
 - [1] Asmongold finally gets house deep-cleaned after years of cockroach horror stories | Dexerto | -
 - [1] Viral trivia game pits strangers against each other to crown the world’s smartest country | Dexerto | -
 - [1] CS2 streamer makes his own Operation with it’s own battle pass while waiting for Valve’s first | Dexerto | STREAMER
-- [1] Roblox and Fortnite turn The Rock and Jack Black into Brainrot in bizarre Jumanji crossover | Dexerto | -
-- [1] TeamSpeak faces backlash over plans to axe free community server licenses | Dexerto | CONTROVERSY,REWARD
-- [1] Free browser extension completely removes AI summaries from Google and Bing search results | Dexerto | REWARD
 
 ## Google Trends US (game related)
 
