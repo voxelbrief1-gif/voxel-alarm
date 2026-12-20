@@ -1,0 +1,62 @@
+name: vb-backup-render
+# VoxelBrief backup lane (Dec 21): renders the day's kit on this free CPU runner (libx264 veryfast, crf 22) when Kaggle is
+# queued or out. Reads the SAME private Kaggle datasets cell 5b made (kit + vb-clips-*), nothing new uploaded.
+# Voice must already be made (voice never on CPU): a kit that still needs voice stops in seconds.
+# This repo is public -> logs show only one status line; results go to Drive (secret RCLONE_DRIVE_FILE_TOKEN, drive.file scope:
+# it can only see folders it made) or, without that secret, to a PRIVATE Kaggle dataset vb-backup-out-<run>.
+on:
+  workflow_dispatch:
+    inputs:
+      kit:    { description: "kit dataset owner/slug (from cell 5b)", required: true }
+      clips:  { description: "clip datasets, comma separated owner/slug", required: false, default: "" }
+      videos: { description: "only these videos, comma separated (empty = all in the kit)", required: false, default: "" }
+permissions: { contents: read }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: kaggle login (secrets only)
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
+        run: |
+          pip -q install -U kaggle >/dev/null
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"
+          echo "::add-mask::$KT"; if [ -z "$KU" ] || [ -z "$KT" ]; then echo "VB STOP: Kaggle secrets missing"; exit 1; fi
+          echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"; echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"
+          mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+      - name: inputs
+        env: { KIT: "${{ inputs.kit }}", CLIPS: "${{ inputs.clips }}" }
+        run: |
+          set -e; IN="$RUNNER_TEMP/input"; mkdir -p "$IN"
+          for d in $KIT $(echo "$CLIPS" | tr ',' ' '); do
+            case "$d" in */*) ;; *) echo "VB STOP: bad dataset name"; exit 1;; esac
+            kaggle datasets download -d "$d" -p "$IN/$(basename "$d")" --unzip -q >/dev/null 2>&1 || { echo "VB STOP: could not download a dataset"; exit 1; }
+          done
+          sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1; echo "VB: inputs ready"
+      - name: render on CPU (log kept private)
+        env: { VB_KG_ONLY: "${{ inputs.videos }}", VB_NO_CPU_VOICE: "1", VB_ENC: "x264", VB_X264_CRF: "22", VB_PAR: "4" }
+        run: |
+          T0=$(date +%s)
+          VB_KG_ROOT="$RUNNER_TEMP/work" VB_KG_INPUT="$RUNNER_TEMP/input" VB_KG_KEEP=1 python -u vbrender/kaggle_shorts_runner.py > "$RUNNER_TEMP/render.log" 2>&1 || true
+          head -1 "$RUNNER_TEMP/work/kaggle_summary.txt" 2>/dev/null || echo "VB: no summary"
+          echo "VB TIME: $(( ($(date +%s) - T0) / 60 )) min"
+          cp "$RUNNER_TEMP/render.log" "$RUNNER_TEMP/work/drive/" 2>/dev/null || true
+      - name: results to Drive (or private Kaggle dataset)
+        if: always()
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_FILE_TOKEN }}" }
+        run: |
+          D="$RUNNER_TEMP/work/drive"; [ -d "$D" ] || { echo "VB: nothing to copy"; exit 0; }
+          cp "$RUNNER_TEMP/work/kaggle_summary.txt" "$D/" 2>/dev/null || true
+          if [ -n "$TOK" ]; then
+            curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+            T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+            printf '[vbdrive]\ntype = drive\nscope = drive.file\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+            rclone copy "$D" "vbdrive:VB_$(date +%F) backup render" --exclude '**/clips_cache/**' -q && echo "VB: results on Drive" && exit 0
+            echo "VB: Drive copy failed, using private Kaggle dataset"
+          fi
+          O="$RUNNER_TEMP/kout"; mkdir -p "$O"; (cd "$D" && zip -qr "$O/out.zip" . -x '*/clips_cache/*')
+          printf '{"title":"vb-backup-out-%s","id":"%s/vb-backup-out-%s","licenses":[{"name":"other"}]}' "$GITHUB_RUN_ID" "$KAGGLE_USERNAME" "$GITHUB_RUN_ID" > "$O/dataset-metadata.json"
+          kaggle datasets create -p "$O" -q >/dev/null 2>&1 && echo "VB: results in private Kaggle dataset vb-backup-out-$GITHUB_RUN_ID" || echo "VB: upload failed"
