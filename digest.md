@@ -1,13 +1,11 @@
-# VoxelBrief digest (2026-12-20 07:44 UTC)
+# VoxelBrief digest (2026-12-20 08:27 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [2] Lost Order [Videos] - IGN | Google News, IGN | -
-- [2] Naruto Creator Reveals Story Details for New Manga, Promises 2027 Release | Google News, IGN | -
 - [1] Riftbound Team Will Adjust Power Costs In Second Year, and There's a Current Card Example | IGN | -
 - [1] Yakuza Studio Head Responds After Stirring Controversy by Saying He 'Wouldn't Mind' if Female RGG Fans Left | IGN | CONTROVERSY
 - [1] Avengers: Doomsday Stomps Spider-Man: Brand New Day's Record for Biggest Opening Day of All Time With $180 Million | IGN | -
 - [1] Megabonk Developer's Secret Identity Revealed to Be YouTuber DaniDev | IGN | STREAMER
-- [1] Resident Evil Veronica Is Capcom’s Chance To Turn a Flawed Favorite Into One of 2027’s Best Games | IGN | -
 - [1] The Vampire Survivors Go 3D In Free Surprise Party Game On Steam | Kotaku | REWARD
 - [1] Avengers: Doomsday Stars Describe Film’s Production As Expensive, Confusing Mess In New Report | Kotaku | -
 - [1] Newly Discovered GTA 6 Glitch Lets You Keep And Customize The Tank | Kotaku | -
@@ -19,33 +17,35 @@
 - [1] The Witcher 4's game director is still grieving the death of BioWare: 'It's a big loss to me and to the industry' | PC Gamer | -
 - [1] Guild Wars 3 reveals final playable race: glowing elves with a 'sorrowful' history that ended 'well before the age of Guild Wars 1 and 2' | PC Gamer | -
 - [1] The Witcher 4 is still all about cool sidequests: 'This is something that people really like in our games' | PC Gamer | -
-- [1] How one of the world's first internet gaming services came to own one of Japan's most famous developers | PC Gamer | -
-- [1] Metal Gear Solid 1 gets 60fps rendering as heroic fans hit a new mod milestone | PC Gamer | -
-- [1] The best game I played all year was a puzzling horror fever dream full of clowns, musicals, and legally-distinct Animal Crossing characters | PC Gamer | -
-- [1] The Witcher 4 Teases Future Sequels in New Trilogy | Insider Gaming | -
 - [1] Bucks lose two first-round picks and face $64-million cap hit over Gary Trent Jr. deal | Dexerto | SALE
 - [1] Asmongold finally gets house deep-cleaned after years of cockroach horror stories | Dexerto | -
 - [1] "I've played a lot of sweethearts in my time": Saros lead Rahul Kohli on starring as its flawed protagonist | GamesRadar | -
-- [1] "The player has to feel some friction for it to be meaningful": How the devs of Saros learned from Returnal in creating the ruthless world of Carcosa | GamesRadar | -
-- [1] Sony Preparing 'Enhanced Shopping Experience' in 2027 as Many Pre-Orders Get Cancelled | Push Square | CONTROVERSY
-- [1] This Modded Version of PS2's The Getaway Shows How Groundbreaking It Was | Push Square | -
-- [1] Feature: Going Platinum: God of War Ragnarok, a Tremendous Sequel and a Pleasure to Plat | Push Square | -
-- [1] 'This Is an Inside Job': PS5's Social Engineering Scandal Gets Bleaker by the Day | Push Square | LEAK
-- [1] PS5's Most Pre-Ordered 2027 Games Puts God of War Laufey on Top | Push Square | -
-- [1] Avatar Legends: The Fighting Game Bolsters Roster With New DLC Fighter | Nintendo Life | -
-- [1] Iran bans Grand Theft Auto VI over violence, nudity, and sexual content - The Jerusalem Post | Google News | SALE
-- [1] Best Games of 2026: Yvonne’s Choice - LadiesGamers | Google News | -
+- [1] Iran bans Grand Theft Auto VI over depictions of violence, sex, and drug use - The Jerusalem Post | Google News | SALE
 - [1] Owensboro HVAC company launches free video game for the community - The Owensboro Times | Google News | LAUNCH,REWARD
-- [1] Los Angeles Lakers vs. Denver Nuggets: Game Highlights - ESPN | Google News | -
+- [1] Best Games of 2026: Yvonne’s Choice - LadiesGamers | Google News | -
+- [1] Kochikame Game Reveals 'Episode 2' Promotional Video - Anime News Network | Google News | -
+- [1] Xsolla and Stevenage FC Partner to Celebrate International Day of Persons With Disabilities, Helping More People Experience the Joy of Video Games - AFP.com | Google News | -
 - [1] Iran bans GTA VI over scenes of violence and nudity - Ynetnews | Google News | -
 - [1] Nintendo Switch 2 Reportedly Getting Legendary Video Game Trilogy - ComicBook.com | Google News | LEAK
+- [1] The Sad and Embarrassing Meltdown of MindsEye - GameGrin | Google News | PROBLEM->FIX
 - [1] Tony Khan: AEW Has A Great Future In Video Gaming - Fightful | Google News | -
-- [1] Kochikame Game Reveals 'Episode 2' Promotional Video - Anime News Network | Google News | -
+- [1] Chicago Bears vs. Buffalo Bills: Game Highlights - ESPN | Google News | -
 - [1] Reviving The N-Gage Online Experience - Hackaday | Google News | -
-- [1] 10 Best Arcade Games Never Ported to Consoles - Comic Book Resources | Google News | -
 - [1] Iran bans GTA VI over violence and nudity, but enforcement could prove tricky - The Times of Israel | Google News | -
-- [1] Bandwagon Miami Hurricanes Fans Called Out On Live TV For Leaving Game Early & Getting Stuck Outside Hard Rock Stadium During Epic Comeback [VIDEO] - NewsBreak: Local News & Alerts | Google News | -
 - [1] The Walking Dead Fans Shouldn't Miss This Free Steam Zombie Game - IMDb | Google News | REWARD
+- [1] LEGO Batman's Arkham Asylum Gets Major Retirement Update - Comic Book Resources | Google News | -
+- [1] Iran bans sale of GTA 6 over violence and nudity, gaming regulator says - Middle East Eye | Google News | SALE
+- [1] PlayStation Plus Extra & Premium Members Get Bonus Free Game On December 22 - ScreenRant | Google News | REWARD
+- [1] Iran bans GTA VI as regulator cites criminal content - Türkiye Today | Google News | -
+- [1] Rockstar Games has delayed the launch of GTA 6 multiplayer to summer 2027. - GameGPU | Google News | LAUNCH,CONTROVERSY
+- [1] Chainsaw Man Devil Crush Smartphone Game Reveals New Video, Summer 2027 Release - Anime News Network | Google News | -
+- [1] Project Hadar: Everything We Know About CD Projekt Red’s New RPG (So Far) - ScreenRant | Google News | -
+- [1] GTA 6 Gives GTA 4 A New Ending 18 Years Later - ScreenRant | Google News | -
+- [1] Final Fantasy Embarks on Journey With Kentucky Fried Chicken - Anime News Network | Google News | -
+- [1] Playdate Announces They Have Restocked With Some Upgrades - Bleeding Cool News | Google News | -
+- [1] Insomniac Games is preparing Marvel's Spider-Man 3 for the next generation of Sony consoles. - GameGPU | Google News | -
+- [1] Marvel's Iron Man Flies Into 2027 With First Trailer, Iron Man Direct Set for Jan. 20 - Epic Games | Google News | TRAILER
+- [1] Into the Dead: Our Darkest Days Officially Launches March 10, 2027 - Bleeding Cool News | Google News | LAUNCH
 
 ## Google Trends US (game related)
 
