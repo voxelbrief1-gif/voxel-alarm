@@ -1,19 +1,18 @@
-# VoxelBrief digest (2026-12-20 18:26 UTC)
+# VoxelBrief digest (2026-12-20 19:16 UTC)
 
 ## Stories by number of sites (last 14 h)
+- [2] 'We Don't All Want to F**king Die' — Timothée Chalamet Closes SNL Gig by Calling for AI Guardrails | IGN, Kotaku | -
 - [2] Judas Creator Ken Levine Addresses His Role In The BioShock Remake - GameRant | Google News, IGN | -
 - [2] Avengers: Secret Wars leak confirms role of A Quiet Place's Noah Jupe in upcoming sequel | GamesRadar, IGN | LEAK
 - [2] Witch Beam's Wren Brier discusses the design behind Unpacking's heartbreaking boyfriend level: 'He wasn't meant to be this much of a jerk, but game design necessitated it' | Google News, PC Gamer | -
 - [2] Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience | Eurogamer, PC Gamer | STREAMER
+- [2] Quordle Hint Today: Monday, December 21 Clues And Answers - Forbes | Google News, Insider Gaming | -
 - [2] M8 World Championship Opening Matches and Anthem Revealed | Google News, Insider Gaming | LEAK
-- [2] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto, Google News | -
-- [2] Star Wars: Knights of the Old Republic Remake also takes notes from KOTOR 2, not just the OG RPG | GamesRadar, Google News | -
-- [2] Loading the Dice: A decade-long explosion of video-to-boardgame adaptations | GamesRadar, Google News | -
+- [2] Indie dev quitting games after ChatGPT used to clone his game in 20 minutes | Dexerto, Google News | -
+- [2] Final Fantasy 10 devs aimed to "create the culminations of the single-player RPG experience" | GamesRadar, Google News | -
 - [2] Tomodachi Life: Living the Dream is my friendslop game of the year, even without multiplayer | GamesRadar, Google News | -
-- [2] Guide: Here Are 50+ Switch eShop Games Under $10 To Pick Up Over The Holidays (North America) | Google News, Nintendo Life | -
-- [1] Dune Star Timothée Chalamet Ends SNL With Plea To Regulate AI: ‘Because We Don’t All Want To Fucking Die’ | Kotaku | -
-- [1] What's your top videogame track of 2026? | PC Gamer | -
 - [1] Nighthawks is a vampire RPG that understands the value of one properly haunting quest that stays with you | PC Gamer | -
+- [1] What's your top videogame track of 2026? | PC Gamer | -
 - [1] The Witcher review (2007) | PC Gamer | -
 - [1] Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest | PC Gamer | -
 - [1] Dang, League of Legends players sure do love ARAM Mayehm | PC Gamer | -
@@ -26,10 +25,14 @@
 - [1] IESF World Esports Championship 2026 Winners Crowned | Insider Gaming | -
 - [1] Virtus.pro Says Goodbye to Esports World Cup-Winning PUBG Roster | Insider Gaming | -
 - [1] s1mple’s BC.Game Score LAN Win at eXTREMESLAND | Insider Gaming | -
+- [1] Card shop claims kid pulled $11,000 in RGB Mew Pokemon cards from one pack | Dexerto | -
+- [1] Man ordered to pay $7K for moving into 55+ condo building at age 53 | Dexerto | -
+- [1] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto | -
 - [1] VTuber ChaCha reveals her face after alleged blackmail attempt involving high school photos | Dexerto | -
 - [1] Epic Games boss responds to backlash over AI comments and calls GTA 6 a “masterpiece” | Dexerto | CONTROVERSY
 - [1] Naruto creator returns to draw new manga despite worsening eyesight and finger pain | Dexerto | -
-- [1] Indie dev quitting games after ChatGPT used to clone his game in 20 minutes | Dexerto | -
+- [1] Star Wars: Knights of the Old Republic Remake also takes notes from KOTOR 2, not just the OG RPG | GamesRadar | -
+- [1] Loading the Dice: A decade-long explosion of video-to-boardgame adaptations | GamesRadar | -
 - [1] Former Nintendo devs think Ocarina of Time remake "is a perfect example of what has been lost" | GamesRadar | -
 - [1] The Witcher 4 devs will "still really, really focus on" the RPG series' beloved side quests | GamesRadar | -
 - [1] Boyle expects "a bit of a gap" before 28 Years Later 3 after what may have been a Bone Temple misstep | GamesRadar | -
@@ -41,11 +44,8 @@
 - [1] Poll: How Many Xbox Games Have You Actually Bought In 2026? | Pure Xbox | -
 - [1] Feature: Three Xbox Games We've Given 'Outstanding' 10/10 Scores To In 2026 | Pure Xbox | -
 - [1] Opinion: 2026 Convinced Me, Real-Time Day & Night Cycles Can Do One | Nintendo Life | -
+- [1] Guide: Here Are 50+ Switch eShop Games Under $10 To Pick Up Over The Holidays (North America) | Nintendo Life | -
 - [1] Poll: Which Mega Man 5 Box Art Is The Best? | Nintendo Life | -
-- [1] ﻿Pokémon Champions﻿ Producer Outlines Plans For Future Game Updates | Nintendo Life | -
-- [1] Gallery: Here's Another Look At The Duskbloods Limited Edition Switch 2 | Nintendo Life | -
-- [1] Avatar Legends: The Fighting Game Bolsters Roster With New DLC Fighter | Nintendo Life | -
-- [1] Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable | Google News | PROBLEM->FIX
 
 ## Google Trends US (game related)
 
