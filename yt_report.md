@@ -1,24 +1,24 @@
-# VoxelBrief YouTube report (UTC 2026-12-20 09:58)
+# VoxelBrief YouTube report (UTC 2026-12-20 10:28)
 Subs 48 (24h change: 0), channel views 71105 (24h change: 3870)
 
 | age h | video | views | likes | comments | views/h now | avg views/h |
 |---|---|---|---|---|---|---|
-| 13 | Why Did Palworld Vanish From Epic? (fVgkTzJ5XRA) | 1234 | 15 | 1 | 18.0 | 95.1 |
-| 15 | GTA 6 Mendez Choice: The Hidden Button? (dXS84sp1gXw) | 1089 | 16 | 1 | 20.0 | 70.4 |
-| 40 | Why China Banned GTA 6 Streams Over ONE Flag 😳 # (xi5HDWXvlkI) | 1602 | 18 | 0 | 2.3 | 40.3 |
-| 42 | GTA 6 PC Download = Malware ⚠️ Don't Click It #G (DuLwSnvT8Zg) | 1250 | 5 | 1 | 1.0 | 29.4 |
-| 44 | GTA 6 Is Already on PC? How Is That Possible? (wjLfoLnf89U) | 64 | 2 | 1 | 0.3 | 1.4 |
-| 57 | GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fa (YiSPzsEdRdM) | 1061 | 17 | 1 | 0.3 | 18.5 |
-| 59 | GTA 6 MONTHS Early? Captain America Says Yes (2S7zOWAAOfw) | 1322 | 22 | 1 | 1.7 | 22.2 |
-| 62 | Steam Winter Sale 2026: Which Deals Are Actually (WpHQSjU1PFc) | 395 | 2 | 2 | 0.7 | 6.4 |
-| 69 | Don't Buy A Game This Week Until You See This (F (msDwNgELxNs) | 490 | 3 | 0 | 0.0 | 7.1 |
-| 71 | EA Is Becoming Savvy Entertainment? Here's What  (eedPHwGItek) | 399 | 4 | 2 | 0.3 | 5.6 |
-| 73 | Was the KOTOR Remake Almost Pulled From The Game (-NmXqhMXcXo) | 33 | 1 | 2 | 0.3 | 0.5 |
-| 88 | Why Are GTA 6 Xbox Players Getting Banned? (q8fv-8EONnY) | 1235 | 26 | 1 | 0.0 | 14.1 |
+| 13 | Why Did Palworld Vanish From Epic? (fVgkTzJ5XRA) | 1234 | 15 | 1 | 18.0 | 91.7 |
+| 16 | GTA 6 Mendez Choice: The Hidden Button? (dXS84sp1gXw) | 1137 | 16 | 1 | 36.0 | 71.2 |
+| 40 | Why China Banned GTA 6 Streams Over ONE Flag 😳 # (xi5HDWXvlkI) | 1602 | 18 | 0 | 2.3 | 39.8 |
+| 43 | GTA 6 PC Download = Malware ⚠️ Don't Click It #G (DuLwSnvT8Zg) | 1250 | 5 | 1 | 1.0 | 29.1 |
+| 45 | GTA 6 Is Already on PC? How Is That Possible? (wjLfoLnf89U) | 64 | 2 | 1 | 0.3 | 1.4 |
+| 58 | GTA 5 vs Elden Ring: Who Wins Steam's Hall of Fa (YiSPzsEdRdM) | 1061 | 17 | 1 | 0.3 | 18.3 |
+| 60 | GTA 6 MONTHS Early? Captain America Says Yes (2S7zOWAAOfw) | 1329 | 22 | 1 | 4.0 | 22.2 |
+| 62 | Steam Winter Sale 2026: Which Deals Are Actually (WpHQSjU1PFc) | 401 | 2 | 2 | 2.7 | 6.5 |
+| 70 | Don't Buy A Game This Week Until You See This (F (msDwNgELxNs) | 490 | 3 | 0 | 0.0 | 7.0 |
+| 72 | EA Is Becoming Savvy Entertainment? Here's What  (eedPHwGItek) | 399 | 4 | 2 | 0.3 | 5.5 |
+| 73 | Was the KOTOR Remake Almost Pulled From The Game (-NmXqhMXcXo) | 33 | 1 | 2 | 0.3 | 0.4 |
+| 88 | Why Are GTA 6 Xbox Players Getting Banned? (q8fv-8EONnY) | 1235 | 26 | 1 | 0.0 | 14.0 |
 
 ## Monetization progress (public numbers)
 - Subscribers: 48 / 500 early access (9%) / 1000 full (4%)
-- Shorts views, last 90 days (public, Shorts up to 60 s, last 50 uploads): 62,077 / 3,000,000 early access / 10,000,000 full
+- Shorts views, last 90 days (public, Shorts up to 60 s, last 50 uploads): 62,132 / 3,000,000 early access / 10,000,000 full
 - Watch hours: not in the public API, check Studio
 
 ## Alerts
