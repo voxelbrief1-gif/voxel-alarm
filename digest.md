@@ -1,14 +1,20 @@
-# VoxelBrief digest (2026-12-20 17:34 UTC)
+# VoxelBrief digest (2026-12-20 18:26 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [2] Judas Creator Ken Levine Addresses His Role In The BioShock Remake - GameRant | Google News, IGN | -
 - [2] Avengers: Secret Wars leak confirms role of A Quiet Place's Noah Jupe in upcoming sequel | GamesRadar, IGN | LEAK
+- [2] Witch Beam's Wren Brier discusses the design behind Unpacking's heartbreaking boyfriend level: 'He wasn't meant to be this much of a jerk, but game design necessitated it' | Google News, PC Gamer | -
 - [2] Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience | Eurogamer, PC Gamer | STREAMER
 - [2] M8 World Championship Opening Matches and Anthem Revealed | Google News, Insider Gaming | LEAK
 - [2] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto, Google News | -
-- [2] Indie dev quitting games after ChatGPT used to clone his game in 20 minutes | Dexerto, Google News | -
+- [2] Star Wars: Knights of the Old Republic Remake also takes notes from KOTOR 2, not just the OG RPG | GamesRadar, Google News | -
+- [2] Loading the Dice: A decade-long explosion of video-to-boardgame adaptations | GamesRadar, Google News | -
+- [2] Tomodachi Life: Living the Dream is my friendslop game of the year, even without multiplayer | GamesRadar, Google News | -
 - [2] Guide: Here Are 50+ Switch eShop Games Under $10 To Pick Up Over The Holidays (North America) | Google News, Nintendo Life | -
 - [1] Dune Star Timothée Chalamet Ends SNL With Plea To Regulate AI: ‘Because We Don’t All Want To Fucking Die’ | Kotaku | -
+- [1] What's your top videogame track of 2026? | PC Gamer | -
+- [1] Nighthawks is a vampire RPG that understands the value of one properly haunting quest that stays with you | PC Gamer | -
+- [1] The Witcher review (2007) | PC Gamer | -
 - [1] Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest | PC Gamer | -
 - [1] Dang, League of Legends players sure do love ARAM Mayehm | PC Gamer | -
 - [1] The creators of Command & Conquer: Renegade X just released a free follow up inspired by Tiberian Sun, and it looks spectacularly ambitious | PC Gamer | REWARD
@@ -17,11 +23,13 @@
 - [1] Tim Sweeney says Kotaku's AI advice will lead developers to "ruin", after former Epic exec calls critics "the low IQ crowd" | Eurogamer | -
 - [1] Two-person indie hit Queen's Domain sells 500,000 copies in less than two months | Eurogamer | -
 - [1] Like a Dragon boss says he's "truly sorry" for upsetting fans, but the series will keep making games for "grown men" | Eurogamer | -
+- [1] IESF World Esports Championship 2026 Winners Crowned | Insider Gaming | -
 - [1] Virtus.pro Says Goodbye to Esports World Cup-Winning PUBG Roster | Insider Gaming | -
 - [1] s1mple’s BC.Game Score LAN Win at eXTREMESLAND | Insider Gaming | -
 - [1] VTuber ChaCha reveals her face after alleged blackmail attempt involving high school photos | Dexerto | -
 - [1] Epic Games boss responds to backlash over AI comments and calls GTA 6 a “masterpiece” | Dexerto | CONTROVERSY
 - [1] Naruto creator returns to draw new manga despite worsening eyesight and finger pain | Dexerto | -
+- [1] Indie dev quitting games after ChatGPT used to clone his game in 20 minutes | Dexerto | -
 - [1] Former Nintendo devs think Ocarina of Time remake "is a perfect example of what has been lost" | GamesRadar | -
 - [1] The Witcher 4 devs will "still really, really focus on" the RPG series' beloved side quests | GamesRadar | -
 - [1] Boyle expects "a bit of a gap" before 28 Years Later 3 after what may have been a Bone Temple misstep | GamesRadar | -
@@ -38,14 +46,6 @@
 - [1] Gallery: Here's Another Look At The Duskbloods Limited Edition Switch 2 | Nintendo Life | -
 - [1] Avatar Legends: The Fighting Game Bolsters Roster With New DLC Fighter | Nintendo Life | -
 - [1] Tetris and Pong could slow down AI cyberattacks, researchers say - Mashable | Google News | PROBLEM->FIX
-- [1] 6 Elite Video Games That Defined the 2010s - Collider | Google News | -
-- [1] Stage Tour review – Guitar Hero revival hits a bum note - The Guardian | Google News | -
-- [1] These 10 games made me stop playing just to admire the art in 2026 - Creative Bloq | Google News | -
-- [1] 9 Classic '90s Video Games That Aged Like Milk - ScreenRant | Google News | -
-- [1] Iran bans 'Grand Theft Auto' over concerns about adult content - upi | Google News | -
-- [1] This Dad Built His Kids a Retro Console for Responsible Gaming - Hackster.io | Google News | -
-- [1] Iran bans GTA VI over drug use, sexual content and ‘unconventional relationships’ - KAKE | Google News | -
-- [1] Inde Navarrette Could Only Find Clips of Her First Video Game. Then She Told a Variety Producer About It - Creepy Catalog | Google News | -
 
 ## Google Trends US (game related)
 
