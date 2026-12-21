@@ -1,15 +1,16 @@
-# VoxelBrief digest (2026-12-21 20:12 UTC)
+# VoxelBrief digest (2026-12-21 20:56 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [7] Judge rules Sony doesn’t have to give tariff refunds to PS5 buyers | Dexerto, Eurogamer, GamesRadar, Google News, IGN, Push Square, VGC | CONTROVERSY
+- [8] Judge rules Sony doesn’t have to give tariff refunds to PS5 buyers | Dexerto, Eurogamer, GamesRadar, Google News, IGN, PC Gamer, Push Square, VGC | CONTROVERSY,SALE
 - [6] Destiny: Rising Shuts Down on February 21 - FullCleared | Eurogamer, GameSpot, GamesRadar, Google News, Kotaku, PC Gamer | LAUNCH,AWARDS,PROBLEM->FIX
 - [5] This is why Grand Theft Auto 6 is VGC’s Game of the Year 2026 | GameSpot, GamesRadar, Google News, PC Gamer, VGC | -
 - [5] 007 First Light Sequel To Have Its Own Story | Eurogamer, GamesRadar, Google News, Insider Gaming, PC Gamer | LEAK
 - [4] Lance Henriksen, Aliens’ Bishop, Has Died Aged 86 | Eurogamer, GameSpot, Kotaku, PC Gamer | -
+- [4] New Mass Effect Universe Development Footage Surfaces Online | Eurogamer, Insider Gaming, Kotaku, PC Gamer | -
 - [3] GTA 6 players plead with Rockstar: please make the cops do their job | Dexerto, GamesRadar, IGN | LAUNCH
 - [3] Epic’s AI-Friendly CEO Defends Fortnite ‘AI Training Ban’ | Google News, IGN, Insider Gaming | -
 - [3] The 10 Worst Games Of 2026 According To Metacritic | Google News, Kotaku, Pure Xbox | -
-- [3] Early Mass Effect: Universe Gameplay Animations Show The Next Evolution Of Biotic Abilities | Eurogamer, Kotaku, PC Gamer | -
+- [2] I Hope The Witcher 3: Songs of the Past Lets Us Say Goodbye to Geralt, and Saves Ciri For The Witcher 4 | Google News, IGN | -
 - [2] The Angry Birds Movie 3 Review | Google News, IGN | -
 - [2] Save 50% Off Hyrule Warriors: Age of Imprisonment for Nintendo Switch 2 - IGN | Google News, IGN | SALE
 - [2] Doom Devs Did Indeed Briefly Explore a Perfect Dark Game Idea | Eurogamer, IGN | PROBLEM->FIX
@@ -20,8 +21,8 @@
 - [2] A Lot Went Into Making Onimusha: Way Of The Sword Sound So Good | Eurogamer, GameSpot | -
 - [2] SoulCalibur Turns 30, And All Fans Got Was A Reminder That “The Legend Will Never Die” | Eurogamer, GameSpot | -
 - [2] Fortnite Characters Are Dominating The Box Office Thanks To Avengers: Doomsday And Dune | GameSpot, GamesRadar | -
+- [2] Hype Video About The Power Of AI To Make Video Games Accused Of Ripping Off Concept Art: ‘It’s Purely Human Plagiarism’ | Google News, Kotaku | -
 - [2] I Wanted To Complain About GTA 6 But Then I Stole A 747, Did A Loop-De-Loop, And Crash-Landed It Into The Sea | Google News, Kotaku | PROBLEM->FIX
-- [2] Cygames Has ‘Absolutely No Intention Of Using AI’ For Its Creative Works | Google News, Kotaku | -
 - [2] Man who married Hatsune Miku honored by Emperor of Japan after 30k donation | Dexerto, PC Gamer | -
 - [2] Indie dev selling his house to pay staff after Steam launch delay leaves them in huge debt | Dexerto, PC Gamer | LAUNCH,CONTROVERSY
 - [2] Two of PlayStation's most pre-ordered 2027 games come from Xbox | Eurogamer, Google News | CONTROVERSY
@@ -30,7 +31,6 @@
 - [2] A year full of AI, layoffs, and closures hasn't snuffed out the fire at the heart of PC gaming | GamesRadar, Google News | CONTROVERSY
 - [2] Wolverine PS5 Adds a Shirtless Logan for Thirsty Players | Google News, Push Square | -
 - [1] Dungeon Crawler Carl is Getting a Feature Film Directed by Taika Waititi | IGN | -
-- [1] I Hope The Witcher 3: Songs of the Past Lets Us Say Goodbye to Geralt, and Saves Ciri For The Witcher 4 | IGN | -
 - [1] GTA 6: Where to Find Those Gray Sweatpants for Jason | IGN | -
 - [1] The Avengers: Doomsday Dilemma - Why Has Marvel Gotten So Bad at Adapting Its Own Stories? | IGN | -
 - [1] Wuthering Waves 4.0 Let Me Fly a Mechsuit, Explore the Bottom of the Sea, and Roll Lots and Lots of Dice | IGN Preview | IGN | -
