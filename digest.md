@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-21 03:18 UTC)
+# VoxelBrief digest (2026-12-21 04:27 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [2] Here's A Look At Hyrule Warriors: Age Of Calamity Box Art For Switch 2 | IGN, Nintendo Life | SALE
@@ -11,7 +11,6 @@
 - [1] You Might See the PS6 and Xbox Helix in 2027, but You’ll Absolutely Hate the Price | IGN | SALE
 - [1] Avengers: Doomsday Defies Negative Reviews With Biggest Opening Weekend in Domestic Box Office History at $365 Million | IGN | -
 - [1] GTA 6 Has "Given a Spark to the Whole Industry," Says BioShock and Judas Creator Ken Levine | IGN | -
-- [1] Avengers: Secret Wars - Why Battleworld Will Be Marvel's Greatest Weapon and Its Biggest Missed Opportunity | IGN | -
 - [1] Nirvanna The Band The Show’s Next Plan: Bringing Back Interactive DVD Menus | Kotaku | -
 - [1] Physical Disc Sales Are Surging All Over… Except For Gaming | Kotaku | SALE
 - [1] The 10 Most Exciting Anime Trailers And Announcements From Jump Festa 2027 | Kotaku | TRAILER
@@ -21,16 +20,14 @@
 - [1] Hooded Horse execs say any success for a niche genre helps everyone: 'We don't really see other companies as rivals' | PC Gamer | -
 - [1] The Pearl Abyss game that looks like a creature collecting GTA re-emerges after 5 years to confirm a 2028 release window | PC Gamer | -
 - [1] The Witcher 4's director says there are clues about the new Lynx School in its latest trailer you'd have to watch '20 times' to even notice | PC Gamer | TRAILER
-- [1] What's your top videogame track of 2026? | PC Gamer | -
-- [1] Witch Beam's Wren Brier discusses the design behind Unpacking's heartbreaking boyfriend level: 'He wasn't meant to be this much of a jerk, but game design necessitated it' | PC Gamer | -
 - [1] Nighthawks is a vampire RPG that understands the value of one properly haunting quest that stays with you | PC Gamer | -
+- [1] What's your top videogame track of 2026? | PC Gamer | -
 - [1] The Witcher review (2007) | PC Gamer | -
+- [1] Witch Beam's Wren Brier discusses the design behind Unpacking's heartbreaking boyfriend level: 'He wasn't meant to be this much of a jerk, but game design necessitated it' | PC Gamer | -
 - [1] Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest | PC Gamer | -
 - [1] Dang, League of Legends players sure do love ARAM Mayhem | PC Gamer | -
-- [1] The creators of Command & Conquer: Renegade X just released a free follow up inspired by Tiberian Sun, and it looks spectacularly ambitious | PC Gamer | REWARD
 - [1] Just 10 percent of Steam playtime in 2026 went to new releases, as players stick with older games | Eurogamer | -
 - [1] Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience | Eurogamer | STREAMER
-- [1] Tim Sweeney says Kotaku's AI advice will lead developers to "ruin", after former Epic exec calls critics "the low IQ crowd" | Eurogamer | -
 - [1] Lady Gaga Won’t Sing in The Witcher 4, Director Confirms | Insider Gaming | -
 - [1] Lady Gaga Says Witcher 4 Motion Capture Felt ‘So Freeing’ | Insider Gaming | REWARD
 - [1] Gentle Mates Win Project Blender 2026 Phase 3 | Insider Gaming | -
@@ -45,7 +42,10 @@
 - [1] Man ordered to pay $7K for moving into 55+ condo building at age 53 | Dexerto | -
 - [1] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto | -
 - [1] VTuber ChaCha reveals her face after alleged blackmail attempt involving high school photos | Dexerto | -
-- [1] Epic Games boss responds to backlash over AI comments and calls GTA 6 a “masterpiece” | Dexerto | CONTROVERSY
+- [1] For Nioh 3, Team Ninja set out to "heighten the tension" of its bloody action by ensuring "game over has meaning" | GamesRadar | -
+- [1] Final Fantasy 10 devs aimed to "create the culminations of the single-player RPG experience" | GamesRadar | -
+- [1] Star Wars: Knights of the Old Republic Remake also takes notes from KOTOR 2, not just the OG RPG | GamesRadar | -
+- [1] Loading the Dice: A decade-long explosion of video-to-boardgame adaptations | GamesRadar | -
 
 ## Google Trends US (game related)
 
