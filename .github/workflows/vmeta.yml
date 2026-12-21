@@ -1,0 +1,24 @@
+name: vmeta
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: "video ids separated by ,", required: true }
+permissions: { contents: read }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.YOUTUBE_API_KEY }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          p={'part':'snippet,contentDetails,statistics,status','id':os.environ['IDS'],'key':os.environ['K']}
+          d=json.load(urllib.request.urlopen('https://www.googleapis.com/youtube/v3/videos?'+urllib.parse.urlencode(p)))
+          for v in d.get('items',[]):
+              s=v['snippet'];st=v.get('statistics',{})
+              print('=====',v['id'],'|',s['channelTitle'],'|',s['title'],'|',s['publishedAt'][:10],'|',v['contentDetails']['duration'],'|',v['status'].get('license'),'| views',st.get('viewCount'))
+              print('TAGS:',', '.join(s.get('tags',[])[:30]))
+              print(s.get('description','')[:3500])
+          PY
