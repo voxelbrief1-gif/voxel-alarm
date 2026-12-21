@@ -1,0 +1,72 @@
+name: yt_api
+# Free official YouTube APIs (replaces vidIQ). Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+# This repo is PUBLIC: logs show only status lines. Analytics go to Drive (RCLONE_DRIVE_TOKEN) and a 5-day private-ish artifact.
+on:
+  schedule:
+    - cron: "40 4 * * *"   # 10:10 AM IST, before the 11:22 AM daily review
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check | analytics | upload | comment"
+        default: analytics
+      drive_folder:
+        description: "upload: Drive folder holding job.json + files"
+        default: ""
+      video_id:
+        description: "comment: video id"
+        default: ""
+      text:
+        description: "comment: text"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: yt_api
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      MODE: ${{ github.event.inputs.mode || 'analytics' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Secrets present?
+        run: |
+          for s in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do [ -n "${!s}" ] || { echo "VB STOP: secret $s missing"; exit 1; }; done
+      - name: rclone (if Drive token)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}" }
+        run: |
+          [ -n "$TOK" ] || { echo "VB: no Drive token, artifact only"; exit 0; }
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+      - name: Check
+        if: env.MODE == 'check'
+        working-directory: ytapi
+        run: python yt_check.py
+      - name: Analytics
+        if: env.MODE == 'analytics'
+        working-directory: ytapi
+        run: |
+          python yt_analytics.py
+          if [ -f ~/.config/rclone/rclone.conf ]; then rclone copyto yt_analytics.json "vbdrive:VB_analytics/yt_analytics_$(date +%F).json" -q && rclone copyto yt_analytics.json "vbdrive:VB_analytics/yt_analytics_latest.json" -q && echo "VB: on Drive VB_analytics" || echo "VB: Drive copy failed"; fi
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'analytics'
+        with: { name: yt_analytics, path: ytapi/yt_analytics.json, retention-days: 5 }
+      - name: Upload + schedule
+        if: env.MODE == 'upload'
+        working-directory: ytapi
+        env: { FOLDER: "${{ github.event.inputs.drive_folder }}" }
+        run: |
+          [ -f ~/.config/rclone/rclone.conf ] || { echo "VB STOP: Drive token needed for upload"; exit 1; }
+          mkdir -p job && rclone copy "vbdrive:$FOLDER" job -q
+          cd job && python ../yt_upload.py job.json | sed -E 's/https?:[^ ]*//g'
+      - name: Comment
+        if: env.MODE == 'comment'
+        working-directory: ytapi
+        env: { VID: "${{ github.event.inputs.video_id }}", TXT: "${{ github.event.inputs.text }}" }
+        run: python yt_comment_wrap.py
