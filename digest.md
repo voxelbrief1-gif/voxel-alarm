@@ -1,12 +1,9 @@
-# VoxelBrief digest (2026-12-21 01:05 UTC)
+# VoxelBrief digest (2026-12-21 02:18 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [2] 'We Don't All Want to F**king Die' — Timothée Chalamet Closes SNL Gig by Calling for AI Guardrails | IGN, Kotaku | -
-- [2] Physical Disc Sales Are Surging All Over… Except For Gaming | Google News, Kotaku | SALE
 - [2] Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience | Eurogamer, PC Gamer | STREAMER
-- [2] Lady Gaga Won’t Sing in The Witcher 4, Director Confirms | Google News, Insider Gaming | LEAK,REWARD
-- [2] Soulcalibur's 30th Anniversary Begins With Official Logo Reveal | Google News, Nintendo Life | -
-- [2] Opinion: 2026 Convinced Me, Real-Time Day & Night Cycles Can Do One | Google News, Nintendo Life | -
+- [2] Former Nintendo devs think Ocarina of Time remake "is a perfect example of what has been lost" | GamesRadar, Google News | LAUNCH
 - [1] Avengers: Doomsday's Russo Brothers Would Contradict Each Other While Directing, Stars Say | IGN | -
 - [1] The Best Deals Today: Metroid Prime 4, Hyrule Warriors: Age of Imprisonment, Control Resonant, and More | IGN | SALE
 - [1] Denis Villeneuve Says 'I Don't Judge Filmmakers Who Are Using AI,' Confirms None Was Used in Dune: Part 3 | IGN | -
@@ -16,8 +13,10 @@
 - [1] GTA 6 Has "Given a Spark to the Whole Industry," Says BioShock and Judas Creator Ken Levine | IGN | -
 - [1] Avengers: Secret Wars - Why Battleworld Will Be Marvel's Greatest Weapon and Its Biggest Missed Opportunity | IGN | -
 - [1] Nirvanna The Band The Show’s Next Plan: Bringing Back Interactive DVD Menus | Kotaku | -
+- [1] Physical Disc Sales Are Surging All Over… Except For Gaming | Kotaku | SALE
 - [1] The 10 Most Exciting Anime Trailers And Announcements From Jump Festa 2027 | Kotaku | TRAILER
 - [1] Former Destiny Designer Advises Other Developers To Ignore Reddit: ‘We Were All Looking At That At Least A Few Times A Week’ | Kotaku | -
+- [1] PS1 classics show up on Steam without mention of their original creators, players accuse them of being 'low effort vibe coded' ports | PC Gamer | -
 - [1] Witcher 4 director says there is 'a promise' to the shot of Ciri fighting alongside newcomer Zayin: 'There is some light and hope in the people that we are coping with' | PC Gamer | -
 - [1] Hooded Horse execs say any success for a niche genre helps everyone: 'We don't really see other companies as rivals' | PC Gamer | -
 - [1] The Pearl Abyss game that looks like a creature collecting GTA re-emerges after 5 years to confirm a 2028 release window | PC Gamer | -
@@ -29,11 +28,11 @@
 - [1] Silksong’s Sea of Sorrow isn’t just the best DLC Team Cherry's made—it’s the easiest | PC Gamer | -
 - [1] Dang, League of Legends players sure do love ARAM Mayhem | PC Gamer | -
 - [1] The creators of Command & Conquer: Renegade X just released a free follow up inspired by Tiberian Sun, and it looks spectacularly ambitious | PC Gamer | REWARD
-- [1] Arrowhead Games is finally addressing Helldivers 2's most annoying pair of problems: 'these systems were starting to crumble under their own weight' | PC Gamer | -
 - [1] Just 10 percent of Steam playtime in 2026 went to new releases, as players stick with older games | Eurogamer | -
 - [1] Tim Sweeney says Kotaku's AI advice will lead developers to "ruin", after former Epic exec calls critics "the low IQ crowd" | Eurogamer | -
 - [1] Two-person indie hit Queen's Domain sells 500,000 copies in less than two months | Eurogamer | -
-- [1] Like a Dragon boss says he's "truly sorry" for upsetting fans, but the series will keep making games for "grown men" | Eurogamer | -
+- [1] Lady Gaga Won’t Sing in The Witcher 4, Director Confirms | Insider Gaming | -
+- [1] Lady Gaga Says Witcher 4 Motion Capture Felt ‘So Freeing’ | Insider Gaming | REWARD
 - [1] Gentle Mates Win Project Blender 2026 Phase 3 | Insider Gaming | -
 - [1] Ubisoft Cuts Huge Sum From Rainbow Six Esports Budget | Insider Gaming | -
 - [1] Rainbow Six Esports Receives Major Overhaul for 2027 | Insider Gaming | -
@@ -46,6 +45,7 @@
 - [1] Man ordered to pay $7K for moving into 55+ condo building at age 53 | Dexerto | -
 - [1] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto | -
 - [1] VTuber ChaCha reveals her face after alleged blackmail attempt involving high school photos | Dexerto | -
+- [1] Epic Games boss responds to backlash over AI comments and calls GTA 6 a “masterpiece” | Dexerto | CONTROVERSY
 
 ## Google Trends US (game related)
 
