@@ -1,12 +1,15 @@
-# VoxelBrief digest (2026-12-20 23:50 UTC)
+# VoxelBrief digest (2026-12-21 01:05 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [2] Dune 3's Denis Villeneuve doesn't judge directors for using AI: "There's no good or bad or anything." | GamesRadar, IGN | -
 - [2] 'We Don't All Want to F**king Die' — Timothée Chalamet Closes SNL Gig by Calling for AI Guardrails | IGN, Kotaku | -
 - [2] Physical Disc Sales Are Surging All Over… Except For Gaming | Google News, Kotaku | SALE
 - [2] Megabonk developer Vedinad was YouTuber Dani all along, and he made the viral hit to prove he could do it without his audience | Eurogamer, PC Gamer | STREAMER
 - [2] Lady Gaga Won’t Sing in The Witcher 4, Director Confirms | Google News, Insider Gaming | LEAK,REWARD
+- [2] Soulcalibur's 30th Anniversary Begins With Official Logo Reveal | Google News, Nintendo Life | -
 - [2] Opinion: 2026 Convinced Me, Real-Time Day & Night Cycles Can Do One | Google News, Nintendo Life | -
+- [1] Avengers: Doomsday's Russo Brothers Would Contradict Each Other While Directing, Stars Say | IGN | -
+- [1] The Best Deals Today: Metroid Prime 4, Hyrule Warriors: Age of Imprisonment, Control Resonant, and More | IGN | SALE
+- [1] Denis Villeneuve Says 'I Don't Judge Filmmakers Who Are Using AI,' Confirms None Was Used in Dune: Part 3 | IGN | -
 - [1] Kevin Feige Admits the MCU's Interconnectivity Is 'Our Gift and Our Curse' Amid 'Homework' Criticisms | IGN | -
 - [1] You Might See the PS6 and Xbox Helix in 2027, but You’ll Absolutely Hate the Price | IGN | SALE
 - [1] Avengers: Doomsday Defies Negative Reviews With Biggest Opening Weekend in Domestic Box Office History at $365 Million | IGN | -
@@ -43,9 +46,6 @@
 - [1] Man ordered to pay $7K for moving into 55+ condo building at age 53 | Dexerto | -
 - [1] MF DOOM’s widow thanks Marvel for honoring their late son in Avengers: Doomsday | Dexerto | -
 - [1] VTuber ChaCha reveals her face after alleged blackmail attempt involving high school photos | Dexerto | -
-- [1] Epic Games boss responds to backlash over AI comments and calls GTA 6 a “masterpiece” | Dexerto | CONTROVERSY
-- [1] Naruto creator returns to draw new manga despite worsening eyesight and finger pain | Dexerto | -
-- [1] Indie dev quitting games after ChatGPT used to clone his game in 20 minutes | Dexerto | -
 
 ## Google Trends US (game related)
 
