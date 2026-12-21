@@ -1,0 +1,28 @@
+name: vb-modal-check
+# Tiny check that the Modal secrets work (Dec 21). Trigger: push jobs/modal_check.txt. Writes jobs/modal_check.status.txt.
+on:
+  push: { paths: ["jobs/modal_check.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: modal
+        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ]; then S="FAIL: MODAL_TOKEN_ID secret missing"
+          else
+            pip -q install modal >/dev/null
+            if modal volume list >/dev/null 2>err.txt; then
+              modal secret list 2>/dev/null | grep -q vb-kaggle && K="vb-kaggle secret found" || K="vb-kaggle secret NOT found"
+              S="OK: Modal login works, $K"
+            else S="FAIL: Modal login refused ($(tail -1 err.txt | cut -c1-120))"; fi
+          fi
+          echo "$S"; printf '%s %s\n' "$(date -u +%FT%TZ)" "$S" > jobs/modal_check.status.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/modal_check.status.txt; git commit -qm "modal check" && git push -q || true
