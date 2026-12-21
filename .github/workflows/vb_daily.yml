@@ -35,12 +35,15 @@ jobs:
               print("%s=%s" % (k, v))
           PY
       - name: Drive (rclone)
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
         run: |
           [ -z "$TOK" ] && { echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; echo "FAILED: Drive token missing" > status.txt; exit 0; }
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
-          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          # own Google OAuth client (Dec 21: rclone's shared client hit Google's rate limit); the token refreshes only with the same client
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          chmod 600 ~/.config/rclone/rclone.conf
           rclone copyto "gd:${{ steps.job.outputs.kit_drive }}" kit.tar -q && mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in"
       - name: kaggle login
         env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
