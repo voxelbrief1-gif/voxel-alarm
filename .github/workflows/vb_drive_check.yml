@@ -1,0 +1,28 @@
+name: vb-drive-check
+# Tiny check that the Drive secrets work (Dec 21). Trigger: push jobs/drive_check.txt. Writes jobs/drive_check.status.txt (no names).
+on:
+  push: { paths: ["jobs/drive_check.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: drive
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          if [ -z "$T" ]; then S="FAIL: RCLONE_DRIVE_TOKEN has no {...} token"
+          elif N=$(rclone lsf gd: --max-depth 1 2>err.txt | wc -l) && [ -s err.txt ] && ! [ "$N" -gt 0 ]; then S="FAIL: $(tail -1 err.txt | cut -c1-140)"
+          else
+            echo ok > t.txt; rclone copyto t.txt gd:VB_daily/_check.txt -q 2>err2.txt && rclone deletefile gd:VB_daily/_check.txt -q
+            [ -s err2.txt ] && S="PARTIAL: read OK ($N top items), write failed: $(tail -1 err2.txt | cut -c1-100)" || S="OK: Drive read ($N top items) + write works, client_id set=$([ -n "$CID" ] && echo yes || echo no)"
+          fi
+          echo "$S"; printf '%s %s\n' "$(date -u +%FT%TZ)" "$S" > jobs/drive_check.status.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/drive_check.status.txt; git commit -qm "drive check" && git push -q || true
