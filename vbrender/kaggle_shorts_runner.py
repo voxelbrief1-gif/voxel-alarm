@@ -37,7 +37,14 @@ def _merge(src, dst):   # keep what this disk already has (newer state from an e
             if not os.path.exists(q_): os.makedirs(os.path.dirname(q_), exist_ok=True); shutil.move(os.path.join(root_, f_), q_)
 for sub in ('clips_cache', 'state'):
     if os.path.isdir(R + '/unp/out/' + sub): _merge(R + '/unp/out/' + sub, OUTD + '/' + sub)
-for d in glob.glob(R + '/unp/drive/*'): _merge(d, MY + '/' + os.path.basename(d))
+for d in glob.glob(R + '/unp/drive/*'):
+    if os.path.isfile(d):   # single files, e.g. VB_mask_pool.zip (Dec 21)
+        if not os.path.exists(MY + '/' + os.path.basename(d)): shutil.copyfile(d, MY + '/' + os.path.basename(d))
+    else: _merge(d, MY + '/' + os.path.basename(d))
+if os.path.exists(R + '/unp/out/kaggle_out_cache.zip'):   # Dec 21: masks/scan files of earlier runs come as ONE zip
+    with zipfile.ZipFile(R + '/unp/out/kaggle_out_cache.zip') as _zc:
+        for _n in _zc.namelist():
+            if not os.path.exists(OUTD + '/' + _n): _zc.extract(_n, OUTD)
 JOBS = SP['jobs']; NOTES = []
 # ---- 0. clips the laptop uploaded as private datasets (vb-clips-<date>, folder.txt = Drive folder name) -> MY/<folder>
 for _ft in glob.glob(KI + '/**/folder.txt', recursive=True):
@@ -148,6 +155,7 @@ with zipfile.ZipFile(R + '/shorts_out.zip', 'w', zipfile.ZIP_STORED) as z:
     if SP.get('voice'):
         for p in glob.glob(MY + '/' + SP['src_folder'] + '/voice/out/vo_colab_*.zip'): z.write(p, 'voice_out/' + os.path.basename(p))
     if os.path.exists(WK + '/preflight.txt'): z.write(WK + '/preflight.txt', 'out/preflight.txt')
+    if os.path.exists(MY + '/VB_mask_pool.zip'): z.write(MY + '/VB_mask_pool.zip', 'VB_mask_pool.zip')   # Dec 21: pool back to Drive as one file
 _res = globals().get('RESULT') or {}
 open(R + '/kaggle_summary.txt', 'w').write('Kaggle build %s in %.1f min\n' % ('ran' if done_ok else 'FAILED', (time.time() - T0) / 60)
     + ''.join('  %s\n' % n for n in NOTES)

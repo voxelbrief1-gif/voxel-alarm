@@ -1,0 +1,101 @@
+name: vb-daily
+# VoxelBrief DAILY RUNNER (Dec 21): Claude writes the script once and pushes jobs/daily_<day>.json; this does the rest:
+# kit from Drive -> GPU build (Modal T4, else ONE Kaggle job, else CPU here if the voice is ready) -> packs on the FREE router
+# -> Drive (final files single, the rest ONE zip) -> one status line in jobs/<day>.status.txt + Discord.
+# Public repo: logs and status show no script text; the full log goes to Drive VB_daily/<day>/LOGS on a failure.
+# Secrets: RCLONE_DRIVE_TOKEN (rclone drive token {...}), MODAL_TOKEN_ID + MODAL_TOKEN_SECRET (optional), KAGGLE_*, router keys.
+on:
+  push:
+    paths: ["jobs/daily_*.json"]
+  workflow_dispatch:
+    inputs:
+      job: { description: "job file, e.g. jobs/daily_2026-12-22.json", required: true }
+permissions: { contents: write }
+concurrency: { group: vb-daily, cancel-in-progress: false }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: job
+        id: job
+        env: { JOBIN: "${{ inputs.job }}" }
+        run: |
+          J="$JOBIN"; [ -z "$J" ] && J="$(git diff --name-only HEAD~1 HEAD -- 'jobs/daily_*.json' | tail -1)"
+          [ -f "$J" ] || { echo "VB STOP: no job file"; exit 1; }
+          python - "$J" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, sys, re
+          j = json.load(open(sys.argv[1]))
+          for k in ("day", "kit_drive", "clips", "only", "out_folder"):
+              v = str(j.get(k, "")); assert re.fullmatch(r"[\w\-./, ]*", v), k
+              print("%s=%s" % (k, v))
+          PY
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}" }
+        run: |
+          [ -z "$TOK" ] && { echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; echo "FAILED: Drive token missing" > status.txt; exit 0; }
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          rclone copyto "gd:${{ steps.job.outputs.kit_drive }}" kit.tar -q && mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in"
+      - name: kaggle login
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
+        run: |
+          pip -q install -U kaggle >/dev/null
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"
+          echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"; echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"
+          mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+      - name: lane A - Modal GPU
+        id: modal
+        if: hashFiles('kit/split.json') != ''
+        continue-on-error: true
+        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        run: |
+          [ -z "$MODAL_TOKEN_ID" ] && { echo "VB: Modal not set up, next lane"; exit 1; }
+          pip -q install modal >/dev/null; RUN="$(date +%m%d-%H%M%S)"; D="${{ steps.job.outputs.day }}"
+          modal volume put --force vb-store kit.tar "kits/$RUN.tar" >/dev/null
+          cd vbdaily && modal run modal_build.py --run "$RUN" --day "$D" --clips "${{ steps.job.outputs.clips }}" --only "${{ steps.job.outputs.only }}" > ../modal.log 2>&1; cd ..
+          mkdir -p out; modal volume get --force vb-store "runs/$D/shorts_out.zip" out/shorts_out.zip >/dev/null
+          cp vbdaily/kaggle_summary.txt out/ 2>/dev/null || true; head -1 out/kaggle_summary.txt; grep -q ': OK' out/kaggle_summary.txt
+      - name: lane B - one Kaggle job
+        id: kaggle
+        if: steps.modal.outcome != 'success' && hashFiles('kit/split.json') != ''
+        continue-on-error: true
+        run: |
+          python vbdaily/kg_lane.py kit "${{ steps.job.outputs.day }}" "${{ steps.job.outputs.clips }}" "${{ steps.job.outputs.only }}" out > kaggle.log 2>&1 || true
+          tail -1 kaggle.log; grep -q ': OK' out/kaggle_summary.txt
+      - name: lane C - CPU here (only if the voice is ready)
+        if: steps.modal.outcome != 'success' && steps.kaggle.outcome != 'success' && hashFiles('kit/split.json') != ''
+        env: { VB_NO_CPU_VOICE: "1", VB_ENC: "x264", VB_X264_CRF: "22", VB_PAR: "4", VB_KG_ONLY: "${{ steps.job.outputs.only }}" }
+        run: |
+          sudo apt-get -qq install -y ffmpeg tesseract-ocr >/dev/null 2>&1
+          mkdir -p inp && ln -sfn "$PWD/kit" inp/kit
+          for d in $(echo "${{ steps.job.outputs.clips }}" | tr ',' ' '); do kaggle datasets download -d "$d" -p "inp/$(basename $d)" --unzip -q || true; done
+          VB_KG_ROOT="$PWD/cpu" VB_KG_INPUT="$PWD/inp" VB_KG_KEEP=1 python -u vbdaily/kaggle_shorts_runner.py > cpu.log 2>&1 || true
+          mkdir -p out; cp cpu/shorts_out.zip cpu/kaggle_summary.txt out/ 2>/dev/null || true; head -1 out/kaggle_summary.txt || true
+      - name: deliver + packs + Drive + status
+        if: always()
+        env:
+          VB_OUT_FOLDER: "${{ steps.job.outputs.out_folder }}"
+          GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}"
+          GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"
+          OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}"
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          HOOK: "${{ secrets.DISCORD_WEBHOOK }}"
+        run: |
+          D="${{ steps.job.outputs.day }}"; mkdir -p deliv
+          if [ ! -f status.txt ]; then python vbdaily/deliver.py out/shorts_out.zip out/kaggle_summary.txt deliv > /dev/null; cp deliv/status.txt status.txt; fi
+          [ -d kit/work ] && python vbdaily/pack_text.py kit deliv > /dev/null 2>&1 || true
+          if [ -f ~/.config/rclone/rclone.conf ]; then
+            [ -d deliv/drive ] && rclone copy deliv/drive gd: --transfers 4 -q
+            if ! grep -q '^SET READY' status.txt; then mkdir -p logs; cp *.log out/kaggle_summary.txt logs/ 2>/dev/null; rclone copy logs "gd:VB_daily/$D/LOGS" -q; fi
+          fi
+          S="$(head -1 status.txt | cut -d"|" -f1 | cut -c1-200)"; echo "VB STATUS: $S"
+          [ -n "$HOOK" ] && curl -s -H 'Content-Type: application/json' -d "{\"content\":\"VoxelBrief $D: ${S//\"/}\"}" "$HOOK" >/dev/null || true
+          printf '%s %s\n' "$(date -u +%FT%TZ)" "$S" > "jobs/$D.status.txt"
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add "jobs/$D.status.txt"; git commit -qm "vb-daily $D status" && git push -q || true
