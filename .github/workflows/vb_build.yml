@@ -37,6 +37,8 @@ jobs:
       - name: rclone + Drive token
         env:
           TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          CID: ${{ secrets.RCLONE_CLIENT_ID }}
+          CSEC: ${{ secrets.RCLONE_CLIENT_SECRET }}
         run: |
           if [ -z "$TOK" ]; then echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; exit 1; fi
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
@@ -45,6 +47,7 @@ jobs:
           T="$(printf '%s' "$TOK" | tr -d '\r\n' | grep -oE '\{.*\}' | head -1)"
           if [ -z "$T" ]; then echo "VB STOP: the secret does not hold the {...} token from rclone authorize"; exit 1; fi
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi   # Dec 21: own Google client
           chmod 600 ~/.config/rclone/rclone.conf
           rclone lsf gd: --max-depth 1 --dirs-only >/dev/null && echo "Drive OK"
       - name: copy the day's Drive folders in

@@ -42,7 +42,7 @@ jobs:
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           # own Google OAuth client (Dec 21: rclone's shared client hit Google's rate limit); the token refreshes only with the same client
-          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
           rclone copyto "gd:${{ steps.job.outputs.kit_drive }}" kit.tar -q && mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in"
       - name: kaggle login

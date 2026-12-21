@@ -24,6 +24,8 @@ jobs:
       - name: tools + Drive token
         env:
           TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          CID: ${{ secrets.RCLONE_CLIENT_ID }}
+          CSEC: ${{ secrets.RCLONE_CLIENT_SECRET }}
         run: |
           if [ -z "$TOK" ]; then echo "VB STOP: secret RCLONE_DRIVE_TOKEN missing"; exit 1; fi
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
@@ -31,6 +33,7 @@ jobs:
           pip -q install numpy pillow imageio-ffmpeg opencv-python-headless faster-whisper
           mkdir -p ~/.config/rclone; T="$(printf '%s' "$TOK" | tr -d '\r\n' | grep -oE '\{.*\}' | head -1)"
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi   # Dec 21: own Google client
           sudo mkdir -p /content && sudo chown "$USER" /content
       - name: copy in, fix, copy back
         env:

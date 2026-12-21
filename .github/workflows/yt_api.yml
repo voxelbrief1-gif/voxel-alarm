@@ -38,12 +38,13 @@ jobs:
         run: |
           for s in YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do [ -n "${!s}" ] || { echo "VB STOP: secret $s missing"; exit 1; }; done
       - name: rclone (if Drive token)
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
         run: |
           [ -n "$TOK" ] || { echo "VB: no Drive token, artifact only"; exit 0; }
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi   # Dec 21: own Google client
       - name: Check
         if: env.MODE == 'check'
         working-directory: ytapi
