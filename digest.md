@@ -1,28 +1,29 @@
-# VoxelBrief digest (2026-12-22 03:43 UTC)
+# VoxelBrief digest (2026-12-22 04:34 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [5] Bungie commits to Destiny’s future with a ‘forever home for Guardians’ - GameLuster | Eurogamer, GamesRadar, Google News, Kotaku, PC Gamer | LAUNCH,AWARDS,PROBLEM->FIX
-- [4] Avengers: Doomsday Is Being Picked Apart for Plot Holes by Marvel Fans | GamesRadar, Google News, IGN, Kotaku | -
-- [4] New Mass Effect Universe Development Footage Surfaces Online | Eurogamer, Insider Gaming, Kotaku, PC Gamer | -
-- [4] Judge rules Sony doesn’t have to give tariff refunds to PS5 buyers | Dexerto, GamesRadar, PC Gamer, Push Square | CONTROVERSY,SALE
+- [4] Bungie commits to Destiny’s future with a ‘forever home for Guardians’ - GameLuster | Eurogamer, GamesRadar, Google News, PC Gamer | AWARDS,PROBLEM->FIX
 - [4] 007 First Light Sequel To Have Its Own Story | GamesRadar, Google News, Insider Gaming, PC Gamer | -
-- [3] PlayStation Deletes Tweet About Physical Games After Getting Mega-Ratioed | GameSpot, IGN, Kotaku | CONTROVERSY
-- [3] GTA 6 Has Given A “Spark To The Whole Industry” Of What’s Possible, BioShock Creator Says | GameSpot, GamesRadar, PC Gamer | -
-- [3] Star Wars: KOTOR Remake Was “Rewritten From Scratch” | GamesRadar, Google News, Insider Gaming | -
+- [3] Avengers: Doomsday Is Being Picked Apart for Plot Holes by Marvel Fans | Google News, IGN, Kotaku | -
+- [3] Judge rules Sony doesn’t have to give tariff refunds to PS5 buyers | Dexerto, GamesRadar, PC Gamer | CONTROVERSY,SALE
+- [3] New Mass Effect Universe Development Footage Surfaces Online | Eurogamer, Insider Gaming, PC Gamer | -
+- [2] Oath - A Brilliant Game . . . I Never Want To Play Again Kayleigh Mcenany - Fathom Journal | Google News, IGN | -
+- [2] PlayStation Deletes Nostalgic Christmas Tweet After Backlash Over Physical Games | IGN, Kotaku | CONTROVERSY
 - [2] The Internet Is Full Of Fake ‘Cut’ Footage From Avengers: Doomsday | IGN, Kotaku | -
-- [2] Save 38% Off the Shokz OpenRun Pro 2 Sport Headphones and Get it Before Christmas | Google News, IGN | -
-- [2] A Lot Went Into Making Onimusha: Way Of The Sword Sound So Good | Eurogamer, GameSpot | -
+- [2] GTA 6 Has Given A “Spark To The Whole Industry” Of What’s Possible, BioShock Creator Says | GameSpot, GamesRadar | -
 - [2] Doom Maker Id Software Confirms It Explored Making A Perfect Dark Reboot | Eurogamer, Kotaku | PROBLEM->FIX
 - [2] The 10 Worst Games Of 2026 According To Metacritic | Kotaku, Pure Xbox | -
 - [2] Dune: Awakening Reveals Companions Are Coming in 2027 - Bleeding Cool News | Google News, PC Gamer | -
-- [2] OpenAI shuts down rogue AI agents that built a video game for their wedding | Dexerto, Google News | PROBLEM->FIX
+- [2] Star Wars: KOTOR Remake Was “Rewritten From Scratch” | GamesRadar, Insider Gaming | -
+- [2] Grimwilds Codes (December 2026) - IGN | GamesRadar, Google News | REWARD
 - [2] Silver Palace review - GamingTrend | Google News, Push Square | -
+- [2] GTA 6 Delivers "Biggest Video Game Launch In US History", Zelda Debuts In Second And DK Bananza Returns (US) | Google News, Nintendo Life | LAUNCH
 - [2] 8BitDo Teases Premium Controller With Interchangeable ABXY Layout | Google News, Nintendo Life | -
 - [1] Avengers: Doomsday Is Getting All Kinds of Fan-Made Deleted Scenes Thanks to AI Slop Videos | IGN | -
-- [1] 'I Don't Want to Be Harry Again' — Daniel Radcliffe Has No 'Desire' to Return in The Cursed Child Broadway Play | IGN | -
 - [1] Disney Doesn’t Want the Public to Know Exactly How Much Avengers: Doomsday Cost to Make | IGN | -
 - [1] Avengers: Doomsday Post-Credits Scene Now Reportedly Included in All Showings, Not Just Infinity Vision | IGN | LEAK
 - [1] Avengers: Doomsday Has Awakened Gambit x Shang-Chi Shippers, and Channing Tatum and Simu Liu Are Leaning Into It | IGN | -
+- [1] Save 38% Off the Shokz OpenRun Pro 2 Sport Headphones and Get it Before Christmas | IGN | -
+- [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
 - [1] Score This HSA-Eligible OSIM Massage Chair for Half Off | IGN | -
 - [1] Toshiba’s G700 Series ArtVision TVs Are Ready to Remodel Your Living Room | IGN | -
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
@@ -32,6 +33,7 @@
 - [1] No, the WoW Token Isn't Coming to World of Warcraft Forever – Not Yet, at Least | IGN | -
 - [1] Grab an Open-Box Nintendo Switch 2 for $54 Off at Woot | IGN | -
 - [1] BioShock Creator Was Asked About Things He’d Fix In Remake, But He’s Not Very Involved | GameSpot | PROBLEM->FIX
+- [1] A Lot Went Into Making Onimusha: Way Of The Sword Sound So Good | GameSpot | -
 - [1] Microsoft Getting Rid Of Dishonored Studio Didn’t Surprise BioShock Creator | GameSpot | -
 - [1] Lady Gaga Won’t Sing In The Witcher 4, But You’ll Be Impressed By Her Presence, Director Says | GameSpot | -
 - [1] GTA 6 Players Are In No Rush To Finish The Game, And The Numbers Prove It | GameSpot | -
@@ -44,8 +46,6 @@
 - [1] Dune: Part Three Feels Neutered And Is Worse For It | Kotaku | -
 - [1] Mysterious Creator Behind 2025 Steam Hit Megabonk Finally Reveals Himself And Tells People To Pirate The Game | Kotaku | -
 - [1] I Wanted To Complain About GTA 6 But Then I Stole A 747, Did A Loop-De-Loop, And Crash-Landed It Into The Sea | Kotaku | PROBLEM->FIX
-- [1] Tim Sweeney Digs Himself A Deeper Hole, Attempting To Explain A Hypocritical Stance On AI | Kotaku | -
-- [1] The Half-Life 3 subreddit has gone feral | PC Gamer | -
 
 ## Google Trends US (game related)
 
