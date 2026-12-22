@@ -1,12 +1,11 @@
-# VoxelBrief digest (2026-12-22 16:48 UTC)
+# VoxelBrief digest (2026-12-22 17:38 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [10] The Legend Of Zelda Movie First Trailer Is Here | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, Push Square, VGC | TRAILER,LAUNCH,PROBLEM->FIX
 - [4] Jumanji: Open World Review | Eurogamer, Google News, IGN, PC Gamer | -
-- [4] XBOX Outage Prevents Users From Signing In On All Platforms | GamesRadar, Google News, Insider Gaming, Kotaku | PROBLEM->FIX
-- [3] Ken Levine: The Big Interview to Close Out 2026 and Look Ahead to Judas in 2027 | Eurogamer, Google News, IGN | -
+- [4] xQc responds to backlash over AI recreation of unreleased indie game | Dexerto, GamesRadar, Google News, Kotaku | CONTROVERSY,STREAMER
 - [3] Disney reverses its controversial Avengers: Doomsday post-credits decision | GamesRadar, Google News, IGN | LAUNCH
-- [3] xQc responds to backlash over AI recreation of unreleased indie game | Dexerto, Google News, Kotaku | CONTROVERSY,STREAMER
+- [3] Xbox Says Most Players Can Now Sign In After ‘Major Outage’ - Forbes | GamesRadar, Google News, Kotaku | PROBLEM->FIX
 - [2] Chris Hemsworth Thanks Fans for Thor Support After Avengers: Doomsday | GamesRadar, IGN | -
 - [2] Indie dev’s game that took 5 years gets cloned by ChatGPT in 30 minutes for $4.62 | Dexerto, IGN | -
 - [2] Marathon Boss Says In-Game Metrics Show Players Are Happier Than Ever Following Addition Of PVE Update | Eurogamer, Kotaku | -
@@ -15,13 +14,21 @@
 - [2] Way of the Sword devs want more regular Onimusha releases | Push Square, VGC | -
 - [2] Mass Effect 5 footage appears online, showing planned features | GamesRadar, VGC | CONTROVERSY
 - [2] Capcom turns Pragmata characters into Cup Noodles with free DLC | Dexerto, Push Square | REWARD
-- [2] GameSpot’s Top 10 Games of 2026 - GameSpot | Google News, Push Square | -
-- [1] Saving What’s Left of the DCU Looks Like a Job For Superman | IGN | -
+- [2] Metacritic Reveals "The Worst Video Games Of 2026" | Google News, Nintendo Life | -
+- [1] Today’s Top Deals: Pokémon TCG Charizard ex Collection, XTEINK X3 Pocket eReader, and Split Fiction | IGN | SALE
+- [1] Dragon Quest RPG: The Cursed Tree and the Chosen Isle Is Dragon Quest for Your Phone – Even with the Gacha | IGN | -
+- [1] ‘It Was Never a Plan to Update The Binding of Isaac,’ but 15 Years Later It Continues to Be One of Gaming’s Biggest, Most Important Roguelikes | IGN | -
+- [1] Ken Levine: The Big Interview to Close Out 2026 and Look Ahead to Judas in 2027 | IGN | -
+- [1] Saving What’s Left of the DCU Looks Like a Job for Superman | IGN | -
 - [1] Avengers: Doomsday and Why We Still Don’t Have a Great Doctor Doom Adaptation on Film | IGN | -
-- [1] Like Mass Effect, Everyone is Playing Exodus Like a Good Guy | IGN | -
+- [1] Like Mass Effect, Everyone Is Playing Exodus Like a Good Guy | IGN | -
 - [1] Modders Behind Popular Crusader Kings 3 Overhauls Protest Paradox AI Push | IGN | -
 - [1] The GTA 6 Mapping Project Is Over, but for the People Behind It, the Work Has Only Just Begun | IGN | -
+- [1] The Best Games To Play After Finishing GTA 6 | Kotaku | -
+- [1] Judge Lets Sony Off The Hook In PS5 Tariff Refund Lawsuit | Kotaku | CONTROVERSY
 - [1] Japanese Industry Figures Choose Ocarina Of Time Over GTA 6 As Game Of The Year | Kotaku | -
+- [1] After cancelling its planned demo over AI cloning fears, Drunken Goddess Reflux sells more than 3 million copies in just 2 weeks | PC Gamer | CONTROVERSY
+- [1] Nonlinearity is a big priority for the The Witcher 4's Kovir and Cintra arcs: 'Most of the things you won't have to do in [a] super special order' | PC Gamer | -
 - [1] Microsoft has dropped two new Bliss-inspired wallpapers to thank Windows 11 Insiders, but you can download them as themes, too | PC Gamer | LEAK,PROBLEM->FIX
 - [1] Long-running MMORPG Aion is shutting down in North America next year | PC Gamer | PROBLEM->FIX
 - [1] PlayStation socials delete nostalgic Christmas post after it's pointed out the incoming no-disk mandate has killed that experience for good | PC Gamer | -
@@ -29,25 +36,19 @@
 - [1] Steam fan turns actual valve into gift card for their brother's Christmas present: 'it quickly escalated' | PC Gamer | -
 - [1] Arknights: Endfield devs on how they’re expanding and rethinking gameplay with Version 2.0 | VGC | -
 - [1] The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more | VGC | -
+- [1] BioShock creator Ken Levine briefly consulted on the new remake, but says, "There's always the risk of 'is it going to work?'" | Eurogamer | -
 - [1] PlayStation dunked on after asking players which games they remember unwrapping at Christmas, apparently forgetting it's ending production of discs | Eurogamer | -
 - [1] "You're reading more into this than is there" - Epic prohibits gen-AI being trained on Fortnite, despite being all-in on the tech itself | Eurogamer | -
 - [1] A stranger showing unexpected mercy in Marathon felt like a moment of brilliant rebellion in Bungie's otherwise brutal world | Eurogamer | -
 - [1] Where are you in GTA 6? Only a fraction of players have managed to finish the game, and most are apparently in Chapter 3 | Eurogamer | -
+- [1] Nintendo Could Have GameShare Viewers Feel the Host’s Controller Vibration | Insider Gaming | -
+- [1] Dying Light: The Beast Was ‘300% Different’ From The Original DLC Plan | Insider Gaming | -
 - [1] Staehr to Depart Astralis After PGL Bucharest 2027 | Insider Gaming | -
 - [1] FaZe Unveil Revamped FaZe Up Next CS2 Academy Roster | Insider Gaming | -
-- [1] Methodical Games Has Started Hiring For Multiple Lead Positions For Next Halo Game | Insider Gaming | -
-- [1] Escape from Tarkov’s UNTAR Control Content Locked to PvP Season Until 2027 | Insider Gaming | -
-- [1] Sony Patent Suggests How PS6 Controller Could Achieve Negative Latency | Insider Gaming | -
-- [1] When Does Escape from Tarkov Season 2 Come Out? UNTAR Control Update, Explained | Insider Gaming | -
-- [1] Riot Games To Lead Sale of Dplus KIA LCK Slot Amid Unpaid Wages | Insider Gaming | SALE
-- [1] Suspected Chinese spies tricked into collecting hard drive full of MrBeast videos | Dexerto | -
-- [1] Vimm’s Lair downloads taken offline after hacker turns ROMs into malware | Dexerto | PROBLEM->FIX
-- [1] Teacher fired after slapping student she caught playing mobile game during quiz | Dexerto | -
-- [1] Police seize Kratos’ Blades of Chaos from God of War in massive weapons bust | Dexerto | -
-- [1] Roblox responds after being sued by US government over “unlawful conduct” | Dexerto | -
-- [1] Sneaky Thief codes (December 2026) | Dexerto | -
+- [1] XBOX Outage Prevents Users From Signing In On All Platforms | Insider Gaming | PROBLEM->FIX
 
 ## Google Trends US (game related)
+- mario craver
 
 ## Epic free now
 - Dungeon Clawler
