@@ -7,10 +7,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | analytics | upload | comment"
+        description: "check | analytics | upload | comment | edit"
         default: analytics
       drive_folder:
         description: "upload: Drive folder holding job.json + files"
+        default: ""
+      job:
+        description: "edit: repo path of edit job JSON (from ytapi/)"
         default: ""
       video_id:
         description: "comment: video id"
@@ -71,3 +74,8 @@ jobs:
         working-directory: ytapi
         env: { VID: "${{ github.event.inputs.video_id }}", TXT: "${{ github.event.inputs.text }}" }
         run: python yt_comment_wrap.py
+      - name: Edit existing videos
+        if: env.MODE == 'edit'
+        working-directory: ytapi
+        env: { JOB: "${{ github.event.inputs.job }}" }
+        run: python yt_edit.py "$JOB"
