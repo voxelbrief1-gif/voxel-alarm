@@ -23,7 +23,7 @@ jobs:
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
           mkdir -p work/clips
-          rclone copy "gd:PX_clips/$JOB" work/clips --include "*.mp4" -q
+          rclone copy "gd:PX_clips/$JOB" work/clips --include "*.mp4" -q || true
           rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" --include "avatar_*.png" -q || true
           for cj in $(python3 -c "import json;print(' '.join(json.load(open('work/spec.json')).get('clip_jobs',[])))" 2>/dev/null); do rclone copy "gd:PX_clips/$cj" work/clips --include "*.mp4" -q; done
           ls work work/clips
