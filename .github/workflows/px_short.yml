@@ -24,7 +24,8 @@ jobs:
           chmod 600 ~/.config/rclone/rclone.conf
           mkdir -p work/clips
           rclone copy "gd:PX_clips/$JOB" work/clips --include "*.mp4" -q
-          rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" -q || true
+          rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" --include "avatar_*.png" -q || true
+          for cj in $(python3 -c "import json;print(' '.join(json.load(open('work/spec.json')).get('clip_jobs',[])))" 2>/dev/null); do rclone copy "gd:PX_clips/$cj" work/clips --include "*.mp4" -q; done
           ls work work/clips
       - name: Build
         env: { MODE: "${{ inputs.mode }}", SHEET_STEP: "1.5" }
@@ -32,6 +33,7 @@ jobs:
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
           if [ "$MODE" = sheet ]; then python3 px/build_short.py sheet work; exit 0; fi
           python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa "kokoro>=0.9.4" soundfile faster-whisper pillow --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
+          if ls work/avatar_*.png >/dev/null 2>&1; then cb/bin/pip -q install rembg onnxruntime >/dev/null; fi
           cb/bin/python -W ignore px/build_short.py build work
       - name: Upload
         if: always()

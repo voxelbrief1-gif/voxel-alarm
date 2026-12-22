@@ -128,7 +128,20 @@ sh('ffmpeg', '-v', 'error', '-y', *sum([['-ss', '0.1', '-i', final], ['-ss', '1.
 try:
     from faster_whisper import WhisperModel
     segs, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(vo, word_timestamps=False)
+    segs = list(segs)
     open(os.path.join(OUT, 'qc_transcript.txt'), 'w').write('\n'.join(f'{s.start:.1f}-{s.end:.1f} {s.text.strip()}' for s in segs))
+    if spec.get('srt'):  # long videos keep an .srt made from the script lines (exact words) timed by the VO
+        def ts(x):
+            h, r = divmod(x, 3600); m_, s_ = divmod(r, 60)
+            return f'{int(h):02d}:{int(m_):02d}:{int(s_):02d},{int(round((s_ - int(s_)) * 1000)):03d}'
+        with open(os.path.join(OUT, spec.get('name', 'video') + '.srt'), 'w') as fh:
+            for k, ln in enumerate(lines_out):
+                fh.write(f"{k + 1}\n{ts(ln['t0'])} --> {ts(ln['t1'])}\n{ln['text']}\n\n")
 except Exception as e:
     print('whisper skipped', type(e).__name__)
+if spec.get('thumbs'):
+    try:
+        subprocess.run([sys.executable, os.path.join(HERE, 'thumbs.py'), WORK], check=True)
+    except Exception as e:
+        print('thumbs failed', type(e).__name__)
 print('BUILD OK', f'{dur(final):.1f}s')

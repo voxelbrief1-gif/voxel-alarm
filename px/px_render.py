@@ -343,7 +343,7 @@ def render_overlay(spec, t, chunks):
             draw_bigtext(canvas, spec, t, show, cur["t0"])
     draw_payoff(canvas, spec, t)
     po = spec.get("payoff")
-    if not (po and po.get("t0", 0) <= t < po["t1"]):
+    if spec.get("caption_style") != "none" and not (po and po.get("t0", 0) <= t < po["t1"]):
         for ch in chunks:
             if ch["t0"] <= t < ch["t1"]:
                 (draw_caption_round if spec.get("caption_style") == "round" else draw_caption)(canvas, spec, ch, t)
