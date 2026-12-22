@@ -1,23 +1,22 @@
-# VoxelBrief digest (2026-12-22 05:31 UTC)
+# VoxelBrief digest (2026-12-22 06:30 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [4] Bungie commits to Destiny’s future with a ‘forever home for Guardians’ - GameLuster | Eurogamer, GamesRadar, Google News, PC Gamer | AWARDS,PROBLEM->FIX
-- [3] Judge rules Sony doesn’t have to give tariff refunds to PS5 buyers | Dexerto, GamesRadar, PC Gamer | CONTROVERSY,SALE
+- [3] Following Destiny 2's final update, the MMO FPS' mobile spin-off is shutting down next year | Eurogamer, GamesRadar, PC Gamer | AWARDS,PROBLEM->FIX
 - [3] New Mass Effect Universe Development Footage Surfaces Online | Eurogamer, Insider Gaming, PC Gamer | -
 - [2] Oath - A Brilliant Game . . . I Never Want To Play Again Kayleigh Mcenany - Fathom Journal | Google News, IGN | -
-- [2] Avengers: Doomsday Is Being Picked Apart for Plot Holes by Marvel Fans | IGN, Kotaku | -
+- [2] Avengers: Doomsday Is Being Picked Apart for Plot Holes by Marvel Fans | Google News, IGN | -
 - [2] PlayStation Deletes Nostalgic Christmas Tweet After Backlash Over Physical Games | IGN, Kotaku | CONTROVERSY
 - [2] The Internet Is Full Of Fake ‘Cut’ Footage From Avengers: Doomsday | IGN, Kotaku | -
 - [2] Doom Maker Id Software Confirms It Explored Making A Perfect Dark Reboot | Eurogamer, Kotaku | PROBLEM->FIX
 - [2] The 10 Worst Games Of 2026 According To Metacritic | Kotaku, Pure Xbox | -
+- [2] Sony beats lawsuit seeking tariff refunds on PlayStation price increases | GamesRadar, PC Gamer | CONTROVERSY,SALE
 - [2] Star Wars: KOTOR Remake Was “Rewritten From Scratch” | GamesRadar, Insider Gaming | -
 - [2] 007 First Light Sequel To Have Its Own Story | GamesRadar, Insider Gaming | -
-- [2] Grimwilds Codes (December 2026) - IGN | GamesRadar, Google News | REWARD
-- [2] GTA VI Biggest Entertainment Launch: $3.79B Explained - shattered.io | Google News, Nintendo Life | LAUNCH
+- [2] GTA VI Is the Biggest US Launch Ever, Says Circana - GameTrader.SG | Google News, Nintendo Life | LAUNCH
 - [1] Avengers: Doomsday Is Getting All Kinds of Fan-Made Deleted Scenes Thanks to AI Slop Videos | IGN | -
 - [1] Disney Doesn’t Want the Public to Know Exactly How Much Avengers: Doomsday Cost to Make | IGN | -
 - [1] Avengers: Doomsday Post-Credits Scene Now Reportedly Included in All Showings, Not Just Infinity Vision | IGN | LEAK
-- [1] Avengers: Doomsday Marketing Confirms Spoilery Fates of Various Marvel Heroes and Gives Hope for the Return of a Dead Character | IGN | -
+- [1] Avengers: Doomsday Plot Is a Little Too Similar to Super Smash Bros. Brawl's Story Mode, Fans Say | IGN | -
 - [1] Avengers: Doomsday Has Awakened Gambit x Shang-Chi Shippers, and Channing Tatum and Simu Liu Are Leaning Into It | IGN | -
 - [1] Save 38% Off the Shokz OpenRun Pro 2 Sport Headphones and Get it Before Christmas | IGN | -
 - [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
@@ -33,8 +32,6 @@
 - [1] A Lot Went Into Making Onimusha: Way Of The Sword Sound So Good | GameSpot | -
 - [1] Microsoft Getting Rid Of Dishonored Studio Didn’t Surprise BioShock Creator | GameSpot | -
 - [1] Lady Gaga Won’t Sing In The Witcher 4, But You’ll Be Impressed By Her Presence, Director Says | GameSpot | -
-- [1] GTA 6 Players Are In No Rush To Finish The Game, And The Numbers Prove It | GameSpot | -
-- [1] BioShock Creator Says AI Has No Idea What Fun Is But Is Useful For Some Elements Of Game Development | GameSpot | -
 - [1] Final Fantasy X Is The Platonic Ideal Of A Final Fantasy Game | Kotaku | SALE
 - [1] Many Of 2026’s Best And Biggest Games Are On Sale On PS5 Right Now | Kotaku | SALE
 - [1] Prepare To Learn Who Princess Donut Is Because Dungeon Crawler Carl Is Getting A Movie | Kotaku | -
@@ -46,6 +43,9 @@
 - [1] After being laid off by Xbox in 2024, Portal designer Kim Swift has founded a new studio | PC Gamer | -
 - [1] Oh, so THIS is how Dune: Awakening will lure me back in 2027: It's adding companions | PC Gamer | -
 - [1] 'You goddamn cockroach computer': A YouTuber left their Mac Classic on a roof for two years to brave the Canadian weather | PC Gamer | STREAMER
+- [1] Hatsune Miku's 'husband' receives a medal of honor from the Emperor of Japan for a generous donation to Miku's hometown | PC Gamer | -
+- [1] Logitech G Pro X3 Superstrike review | PC Gamer | -
+- [1] LoL Ranked Rush Explained: Start Date, Iron IV Reset and Timeless Victorious Skins | Insider Gaming | -
 
 ## Google Trends US (game related)
 
