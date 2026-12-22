@@ -5,6 +5,7 @@ on:
     inputs:
       mode: { required: true, default: 'build' }        # sheet | build
       job: { required: true }                            # e.g. 01_fastest_car
+      step: { required: false, default: '1.5' }          # sheet tile spacing (s)
 permissions: { contents: read }
 jobs:
   run:
@@ -28,7 +29,7 @@ jobs:
           for cj in $(python3 -c "import json;print(' '.join(json.load(open('work/spec.json')).get('clip_jobs',[])))" 2>/dev/null); do rclone copy "gd:PX_clips/$cj" work/clips --include "*.mp4" -q; done
           ls work work/clips
       - name: Build
-        env: { MODE: "${{ inputs.mode }}", SHEET_STEP: "1.5" }
+        env: { MODE: "${{ inputs.mode }}", SHEET_STEP: "${{ inputs.step }}" }
         run: |
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
           if [ "$MODE" = sheet ]; then python3 px/build_short.py sheet work; exit 0; fi
