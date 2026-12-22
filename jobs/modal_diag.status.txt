@@ -1,0 +1,8 @@
+modal client version: 1.7.1
+Error: No such file or directory
+exit 1
+Stopping app - uncaught exception raised locally: InvalidError('Please add a payment method to use T4 GPU functions.').
+Error: Please add a payment method to use T4 GPU functions.
+✓ Initialized. View run at https://modal.com/apps/voxelbrief1/main/ap-kudYoamjY7cYTBHyW4kJXb
+Stopping app - uncaught exception raised locally: InvalidError('Please add a payment method to use T4 GPU functions.').
+Error: Please add a payment method to use T4 GPU functions.
