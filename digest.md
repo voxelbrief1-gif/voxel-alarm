@@ -1,12 +1,14 @@
-# VoxelBrief digest (2026-12-22 21:12 UTC)
+# VoxelBrief digest (2026-12-22 21:52 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [10] ‘Legend of Zelda’ Trailer - Variety Australia | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, Push Square, VGC | TRAILER,LAUNCH,PROBLEM->FIX
+- [10] ‘Legend of Zelda’ Trailer - Variety Australia | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, Push Square, VGC | TRAILER,LAUNCH,LEAK,PROBLEM->FIX
 - [4] Jumanji: Open World Review | Eurogamer, Google News, IGN, PC Gamer | -
-- [4] Xbox CTO Explains What Caused The December 22nd Server Outage | GamesRadar, Google News, Kotaku, Pure Xbox | PROBLEM->FIX
+- [4] KOTOR Won’t Be On Game Pass Day One | GamesRadar, Google News, Insider Gaming, Kotaku | LEAK
 - [4] xQc responds to backlash over AI recreation of unreleased indie game | Dexerto, GamesRadar, Google News, Kotaku | CONTROVERSY,STREAMER
 - [3] Disney reverses its controversial Avengers: Doomsday post-credits decision | GamesRadar, Google News, IGN | LAUNCH
 - [3] The Best Puzzle Games Of 2026 | Google News, Kotaku, Push Square | -
+- [3] GTA 6 players among those affected by Xbox network outage - KDBC | GamesRadar, Google News, Kotaku | LAUNCH,PROBLEM->FIX
+- [3] Capcom turns Pragmata characters into Cup Noodles with free DLC | Dexerto, Google News, Push Square | REWARD,PROBLEM->FIX
 - [2] On the Heels of GTA 6, Fable Picked the Perfect Moment To Return | Google News, IGN | -
 - [2] Chris Hemsworth Thanks Fans for Thor Support After Avengers: Doomsday | GamesRadar, IGN | -
 - [2] Indie dev’s game that took 5 years gets cloned by ChatGPT in 30 minutes for $4.62 | Dexerto, IGN | -
@@ -17,8 +19,6 @@
 - [2] 'There Was Some Exploration' - DOOM Studio Head Responds To Perfect Dark Rumours | PC Gamer, Pure Xbox | LEAK
 - [2] Way of the Sword devs want more regular Onimusha releases | Push Square, VGC | -
 - [2] Mass Effect 5 footage appears online, showing planned features | GamesRadar, VGC | CONTROVERSY
-- [2] Star Wars: KOTOR Remake Won’t Be a Day-One Xbox Game Pass Release | GamesRadar, Insider Gaming | LEAK
-- [2] Capcom turns Pragmata characters into Cup Noodles with free DLC | Dexerto, Push Square | REWARD
 - [2] Red Dead Redemption 3 has "probably" been in the works "for a while," says ex-GTA 5 dev | GamesRadar, Google News | -
 - [2] Missed Any Nintendo Life Video Reviews This Year? We Got You | Google News, Nintendo Life | -
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
@@ -33,6 +33,7 @@
 - [1] The GTA 6 Mapping Project Is Over, but for the People Behind It, the Work Has Only Just Begun | IGN | -
 - [1] The Best Games To Play After Finishing GTA 6 | Kotaku | -
 - [1] Judge Lets Sony Off The Hook In PS5 Tariff Refund Lawsuit | Kotaku | CONTROVERSY
+- [1] Lost Ark players, it's time to get ready for the big handover in January | PC Gamer | -
 - [1] FTC sues Roblox over 'empty promises' about child safety | PC Gamer | -
 - [1] xQc streams himself cloning someone else's game with AI, demonstrating why some indies no longer release demos | PC Gamer | -
 - [1] You're all being too nice in Exodus' demo | PC Gamer | -
@@ -45,7 +46,6 @@
 - [1] Arknights: Endfield devs on how they’re expanding and rethinking gameplay with Version 2.0 | VGC | -
 - [1] The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more | VGC | -
 - [1] BioShock creator Ken Levine briefly consulted on the new remake, but says, "There's always the risk of 'is it going to work?'" | Eurogamer | -
-- [1] PlayStation dunked on after asking players which games they remember unwrapping at Christmas, apparently forgetting it's ending production of discs | Eurogamer | -
 
 ## Google Trends US (game related)
 
