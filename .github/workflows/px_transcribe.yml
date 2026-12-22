@@ -26,7 +26,7 @@ jobs:
           ls -la aud | sed 's/^/file: /'
       - name: Transcribe
         run: |
-          pip -q install faster-whisper==1.1.0 > /dev/null
+          pip -q install -U faster-whisper > /dev/null
           python3 - <<'PY'
           import os, json, glob
           from faster_whisper import WhisperModel
