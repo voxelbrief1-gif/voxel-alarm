@@ -2,7 +2,8 @@ name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
 # list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
-  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt"] }
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt"] }
+  schedule: [{ cron: "30 5 * * *" }]   # 11:00 AM IST daily auto-clean (user yes Dec 22)
   workflow_dispatch: {}
 permissions: { contents: write }
 concurrency: { group: vb-drive-space }
@@ -23,8 +24,15 @@ jobs:
           chmod 600 ~/.config/rclone/rclone.conf
           MODE=list; git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trash.txt$' && MODE=trash
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_purge.txt$' && MODE=purge
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_autoclean_dry.txt$' && MODE=autodry
+          [ "${{ github.event_name }}" = schedule ] && MODE=auto
           R=report.txt; : > $R
-          if [ "$MODE" = purge ]; then
+          if [ "$MODE" = auto ] || [ "$MODE" = autodry ]; then
+            echo "AUTO-CLEAN $MODE $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            python3 vbdaily/drive_autoclean.py $([ "$MODE" = autodry ] && echo --dry) >> $R 2>&1
+            sleep 20; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
+            [ "$MODE" = auto ] && rclone copyto $R "gd:VB_daily/_space/autoclean_$(date -u +%F).txt" -q || true
+          elif [ "$MODE" = purge ]; then
             # Permanently delete ONLY items already in Drive trash at these paths, and only when no live item sits at the same path.
             echo "PURGE RUN $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1; echo "--- purging (trashed only):" >> $R
             while IFS= read -r n; do
