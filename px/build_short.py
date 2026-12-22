@@ -25,16 +25,16 @@ if MODE == 'sheet':
         d = dur(c); name = os.path.basename(c)[:-4]
         tiles = []
         for i in range(4):
-            t = d * (i + 0.5) / 4; f = os.path.join(OUT, f'{name}_{i}.jpg')
+            t = d * (i + 0.5) / 4; f = os.path.join(OUT, f'tile_{name}_{i}.jpg')
             sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', c, '-frames:v', '1', '-vf',
                f"scale=480:-2,drawtext=text='{name} {t:.1f}s':x=8:y=8:fontsize=26:fontcolor=yellow:box=1:boxcolor=black", f)
             tiles.append(f)
-        row = os.path.join(OUT, f'{name}_row.jpg')
+        row = os.path.join(OUT, f'tile_{name}_row.jpg')
         sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', t] for t in tiles], []), '-filter_complex', 'hstack=4', row)
         rows.append(row)
     sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', r] for r in rows], []), '-filter_complex', f'vstack={len(rows)}',
        '-q:v', '4', os.path.join(OUT, 'clips_sheet.jpg'))
-    for f in glob.glob(os.path.join(OUT, 'c*_*.jpg')):
+    for f in glob.glob(os.path.join(OUT, 'tile_*.jpg')):
         os.remove(f)
     print('SHEET OK', len(clips), 'clips')
     sys.exit(0)
