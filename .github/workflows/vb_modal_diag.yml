@@ -15,7 +15,7 @@ jobs:
       - name: modal
         env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
         run: |
-          pip -q install modal >/dev/null; modal --version > diag.txt 2>&1
+          set +e; pip -q install modal >/dev/null; modal --version > diag.txt 2>&1
           modal volume ls vb-store 2>&1 | head -12 >> diag.txt
           modal volume ls vb-store runs 2>&1 | head -12 >> diag.txt
           (cd vbdaily && timeout 900 modal run modal_build.py --run nokit --day diag > ../m.log 2>&1); echo "exit $?" >> diag.txt
