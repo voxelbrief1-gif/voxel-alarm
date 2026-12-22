@@ -2,7 +2,7 @@
 # usage: build_short.py sheet  WORK   -> clip contact sheet WORK/out/clips_sheet.jpg
 #        build_short.py build  WORK   -> voice per line (Chatterbox Turbo + Kokoro-made ref), render, QC files in WORK/out
 # WORK holds spec.json and clips/ ; spec.json: {"voice": "am_puck", "lines": [{"text", "clips": [{"f","ss"}], "show", "key"}], render keys...}
-import json, os, subprocess, sys, glob
+import json, os, subprocess, sys, glob, shutil
 
 MODE, WORK = sys.argv[1], os.path.abspath(sys.argv[2])
 OUT = os.path.join(WORK, 'out'); os.makedirs(OUT, exist_ok=True)
