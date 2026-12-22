@@ -24,10 +24,18 @@ jobs:
         run: |
           rclone about gd: || true
           if [ "$MODE" = list ]; then
-            rclone lsd gd:PX_clips; rclone lsd gd:PX_build
-            for d in $(rclone lsf gd: --dirs-only); do printf '%s ' "$d"; rclone size "gd:$d" --json | python3 -c "import json,sys;print(round(json.load(sys.stdin)['bytes']/1e6,1),'MB')"; done
-            for d in $(rclone lsf gd:PX_clips --dirs-only) ; do printf 'PX_clips/%s ' "$d"; rclone size "gd:PX_clips/$d" --json | python3 -c "import json,sys;print(round(json.load(sys.stdin)['bytes']/1e6,1),'MB')"; done
-            rclone lsf -R gd:PX_build --max-depth 3 | grep -i tmp || true
+            rclone size gd: --json
+            rclone lsjson -R gd: --files-only --no-mimetype --fast-list > /tmp/all.json
+            python3 - <<'PY'
+          import json,collections
+          d=json.load(open('/tmp/all.json')); agg=collections.Counter()
+          for f in d:
+              parts=f['Path'].split('/')
+              for i in range(1,min(4,len(parts))): agg['/'.join(parts[:i])]+=f['Size']
+          for k,v in agg.most_common(45): print(f"{v/1e6:9.1f} MB  {k}")
+          big=sorted(d,key=lambda f:-f['Size'])[:25]
+          print('--- biggest files'); [print(f"{f['Size']/1e6:9.1f} MB  {f['Path']}  {f['ModTime'][:10]}") for f in big]
+          PY
           else
             IFS='|'; for p in $PATHS; do echo "trash: $p"; rclone purge "gd:$p" -v 2>&1 | tail -2 || rclone delete "gd:$p" -v; done
             rclone about gd: || true
