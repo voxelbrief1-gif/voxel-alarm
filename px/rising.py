@@ -2,6 +2,7 @@
 import os, json, urllib.request, urllib.parse, datetime as dt
 KEY = os.environ['YOUTUBE_API_KEY']
 DAYS = int(os.environ.get('DAYS', '40'))
+MINV = int(os.environ.get('MINV', '') or '300000')
 QUERIES = [q.strip() for q in os.environ['QUERIES'].split('|') if q.strip()]
 def api(ep, **p):
     p['key'] = KEY
@@ -50,12 +51,12 @@ for cid, a in agg.items():
     a['vids'].sort(reverse=True)
     top = a['vids'][0][0]
     if a['subs'] > 300000 and a['age'] > 365: continue      # skip big old channels
-    if top < 300000: continue
+    if top < MINV: continue
     score = top / max(a['subs'], 1000)
     rows.append((a['age'] <= 365, score, a))
 rows.sort(key=lambda r: (-(r[2]['vids'][0][0]) * (2 if r[0] else 1)))
 print(f'SEARCHED {len(QUERIES)} queries, {len(vids)} videos, {len(chs)} channels, last {DAYS} days')
-for new, score, a in rows[:70]:
+for new, score, a in rows[:120]:
     print(f"\n## {a['name']} | subs {a['subs']:,} | created {a['created']} ({a['age']} d) | {a['nvid']} vids | ch views {a['chviews']:,} | q={a['q']}")
     for views, s, pub, title, vid in a['vids'][:3]:
         print(f"   {views:>11,} views | {s:>4}s | {pub} | {title} | {vid}")
