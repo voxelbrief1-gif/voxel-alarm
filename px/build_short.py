@@ -1,0 +1,116 @@
+# Playnox Short builder (runs in GitHub Actions). No script text is printed to the log (public repo).
+# usage: build_short.py sheet  WORK   -> clip contact sheet WORK/out/clips_sheet.jpg
+#        build_short.py build  WORK   -> voice per line (Chatterbox Turbo + Kokoro-made ref), render, QC files in WORK/out
+# WORK holds spec.json and clips/ ; spec.json: {"voice": "am_puck", "lines": [{"text", "clips": [{"f","ss"}], "show", "key"}], render keys...}
+import json, os, subprocess, sys, glob
+
+MODE, WORK = sys.argv[1], sys.argv[2]
+OUT = os.path.join(WORK, 'out'); os.makedirs(OUT, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def sh(*a):
+    subprocess.run(list(a), check=True)
+
+
+def dur(p):
+    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p],
+                                capture_output=True, text=True).stdout.strip())
+
+
+if MODE == 'sheet':
+    clips = sorted(glob.glob(os.path.join(WORK, 'clips', '*.mp4')))
+    rows = []
+    for c in clips:
+        d = dur(c); name = os.path.basename(c)[:-4]
+        tiles = []
+        for i in range(4):
+            t = d * (i + 0.5) / 4; f = os.path.join(OUT, f'{name}_{i}.jpg')
+            sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', c, '-frames:v', '1', '-vf',
+               f"scale=480:-2,drawtext=text='{name} {t:.1f}s':x=8:y=8:fontsize=26:fontcolor=yellow:box=1:boxcolor=black", f)
+            tiles.append(f)
+        row = os.path.join(OUT, f'{name}_row.jpg')
+        sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', t] for t in tiles], []), '-filter_complex', 'hstack=4', row)
+        rows.append(row)
+    sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', r] for r in rows], []), '-filter_complex', f'vstack={len(rows)}',
+       '-q:v', '4', os.path.join(OUT, 'clips_sheet.jpg'))
+    for f in glob.glob(os.path.join(OUT, 'c*_*.jpg')):
+        os.remove(f)
+    print('SHEET OK', len(clips), 'clips')
+    sys.exit(0)
+
+# ---------------- build ----------------
+import torch, torchaudio
+from huggingface_hub import snapshot_download
+from chatterbox.tts_turbo import ChatterboxTurboTTS
+
+spec = json.load(open(os.path.join(WORK, 'spec.json')))
+voice = spec.get('voice', 'am_puck')
+ref = os.path.join(WORK, f'ref_{voice}.wav')
+if not os.path.exists(ref):
+    import numpy as np, soundfile as sf
+    from kokoro import KPipeline
+    TXT = ("You know what's crazy? Most people never even notice this. I spent hours testing it, and honestly, "
+           "the result surprised me. So here's the thing: it works every single time, and it takes ten seconds.")
+    a = np.concatenate([au for _, _, au in KPipeline(lang_code='a')(TXT, voice=voice, speed=1.0)])
+    sf.write(ref, a, 24000)
+
+m = ChatterboxTurboTTS.from_local(snapshot_download('ResembleAI/chatterbox-turbo', token=False), device='cpu')
+GAP = spec.get('gap', 0.12)
+parts, t, lines_out = [], 0.0, []
+for i, ln in enumerate(spec['lines']):
+    torch.manual_seed(spec.get('seed', 1234) + i)
+    w = m.generate(ln['say'] if 'say' in ln else ln['text'], audio_prompt_path=ref, norm_loudness=False,
+                   temperature=spec.get('temperature', 0.8))
+    p = os.path.join(OUT, f'vo_{i:02d}.wav'); torchaudio.save(p, w.cpu(), m.sr)
+    # trim leading/trailing silence so lines butt up tightly (Shorts pace)
+    q = os.path.join(OUT, f'vo_{i:02d}_t.wav')
+    sh('ffmpeg', '-v', 'error', '-y', '-i', p, '-af',
+       'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', q)
+    d = dur(q)
+    lines_out.append(dict(ln, t0=round(t, 3), t1=round(t + d, 3)))
+    parts.append(q); t += d + GAP
+    print(f'VO line {i}: {d:.2f}s', flush=True)
+
+# join with gaps, one loudnorm on the joined VO
+lst = os.path.join(OUT, 'vo.txt'); sil = os.path.join(OUT, 'gap.wav')
+sh('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r={m.sr}:cl=mono', '-t', str(GAP), sil)
+with open(lst, 'w') as fh:
+    for q in parts:
+        fh.write(f"file '{q}'\nfile '{sil}'\n")
+vo = os.path.join(OUT, 'vo_joined.wav')
+sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-ar', '48000', vo)
+
+# background: each line's time split across its clips
+bg = []
+for ln in lines_out:
+    span = (ln['t1'] - ln['t0']) + GAP
+    cl = ln.get('clips') or []
+    for c in cl:
+        bg.append({'src': os.path.join(WORK, 'clips', c['f'] + '.mp4'), 'ss': c.get('ss', 0), 'dur': round(span / len(cl), 3)})
+rspec = {k: v for k, v in spec.items() if k not in ('lines',)}
+rspec.update(lines=lines_out, bg=bg, audio=vo)
+if 'payoff' in rspec and rspec['payoff'].get('t1') == 'line1':
+    rspec['payoff']['t1'] = lines_out[0]['t1']
+json.dump(rspec, open(os.path.join(OUT, 'render.json'), 'w'), indent=1)
+final = os.path.join(OUT, spec.get('name', 'short') + '.mp4')
+sh(sys.executable, os.path.join(HERE, 'px_render.py'), os.path.join(OUT, 'render.json'), final)
+
+# QC helpers: frame per line + Whisper transcript (saved to Drive, not printed)
+qc = os.path.join(OUT, 'qc'); os.makedirs(qc, exist_ok=True)
+for i, ln in enumerate(lines_out):
+    tm = (ln['t0'] + ln['t1']) / 2
+    sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{tm:.2f}', '-i', final, '-frames:v', '1', '-vf', 'scale=360:-2', os.path.join(qc, f'f{i:02d}.jpg'))
+fr = sorted(glob.glob(os.path.join(qc, 'f*.jpg')))
+sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', f] for f in fr], []), '-filter_complex', f'hstack={len(fr)}', '-q:v', '4',
+   os.path.join(OUT, 'qc_frames.jpg'))
+sh('ffmpeg', '-v', 'error', '-y', *sum([['-ss', '0.1', '-i', final], ['-ss', '1.0', '-i', final], ['-ss', '2.0', '-i', final]], []),
+   '-filter_complex', '[0:v]scale=360:-2[a];[1:v]scale=360:-2[b];[2:v]scale=360:-2[c];[a][b][c]hstack=3', '-frames:v', '1',
+   '-q:v', '4', os.path.join(OUT, 'qc_first2s.jpg'))
+try:
+    from faster_whisper import WhisperModel
+    segs, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(vo, word_timestamps=False)
+    open(os.path.join(OUT, 'qc_transcript.txt'), 'w').write('\n'.join(f'{s.start:.1f}-{s.end:.1f} {s.text.strip()}' for s in segs))
+except Exception as e:
+    print('whisper skipped', type(e).__name__)
+print('BUILD OK', f'{dur(final):.1f}s')

@@ -1,0 +1,41 @@
+name: px-short
+# Playnox Short build. Spec + clips live on Drive (never in this public repo); outputs go back to Drive.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { required: true, default: 'build' }        # sheet | build
+      job: { required: true }                            # e.g. 01_fastest_car
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          mkdir -p work/clips
+          rclone copy "gd:PX_clips/$JOB" work/clips --include "*.mp4" -q
+          rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" -q || true
+          ls work work/clips
+      - name: Build
+        env: { MODE: "${{ inputs.mode }}" }
+        run: |
+          sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
+          if [ "$MODE" = sheet ]; then python3 px/build_short.py sheet work; exit 0; fi
+          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa "kokoro>=0.9.4" soundfile faster-whisper pillow --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
+          cb/bin/python -W ignore px/build_short.py build work
+      - name: Upload
+        if: always()
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          rm -f work/out/vo_*_t.wav work/out/vo.txt work/out/gap.wav
+          rclone copy work/out "gd:PX_build/$JOB/out" -q; ls -la work/out | cut -c1-120
