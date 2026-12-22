@@ -20,7 +20,11 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
-          mkdir -p refs out && rclone copy gd:VB_voice_tools refs --include voxelbrief_host_ref.wav -q && ls refs
+          mkdir -p refs out kitdl
+          # host voice sample lives inside the VoxelBrief day kit on Drive (same path vb-daily reads)
+          rclone copy gd:VB_daily/2026-12-23e kitdl --include "kit.tar*" -q
+          if [ -f kitdl/kit.tar ]; then mv kitdl/kit.tar kit.tar; else cat $(ls kitdl/kit.tar.part* | sort) > kit.tar; fi
+          tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav' && find . -name voxelbrief_host_ref.wav -not -path './refs/*' -exec cp {} refs/ \; ; rm -f kit.tar; ls refs
       - name: Kokoro refs
         run: |
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
