@@ -11,8 +11,8 @@ now = dt.datetime.now(dt.timezone.utc)
 after = (now - dt.timedelta(days=DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
 vid_q = {}
 for q in QUERIES:
-    dur = 'short' if q.startswith('S:') else 'any'
-    qq = q[2:] if q.startswith('S:') else q
+    dur = 'short' if q.startswith('S:') else ('medium' if q.startswith('L:') else 'any')
+    qq = q[2:] if q[:2] in ('S:', 'L:') else q
     try:
         d = api('search', part='id', q=qq, type='video', order='viewCount', publishedAfter=after, maxResults=50,
                 videoDuration=dur, relevanceLanguage='en')
