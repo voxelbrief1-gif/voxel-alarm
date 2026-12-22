@@ -22,6 +22,9 @@ for root, _, fs in os.walk(X + '/out'):
 if rest:
     with zipfile.ZipFile(D + '/kaggle_out_cache.zip', 'w', zipfile.ZIP_STORED) as zc:
         for rel in rest: zc.write(X + '/out/' + rel, rel)
+import glob as _g   # Dec 22: keep the voice (26 min on CPU) so a rerun of the same day never makes it again
+for vz in _g.glob(X + '/voice_out/vo_colab_*.zip'):
+    os.makedirs(D + '/voice_cache', exist_ok=True); shutil.copyfile(vz, D + '/voice_cache/' + os.path.basename(vz))
 if os.path.exists(X + '/VB_mask_pool.zip'): shutil.copyfile(X + '/VB_mask_pool.zip', OUT + '/drive/VB_mask_pool.zip')
 txt = open(summ).read() if summ != '-' and os.path.exists(summ) else ''
 ok = [l for l in txt.splitlines() if ': OK' in l]; bad = [l.strip() for l in txt.splitlines() if ('STOP' in l or 'FAIL' in l)]

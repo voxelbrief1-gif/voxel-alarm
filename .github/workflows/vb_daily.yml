@@ -31,7 +31,7 @@ jobs:
           python - "$J" >> "$GITHUB_OUTPUT" <<'PY'
           import json, sys, re
           j = json.load(open(sys.argv[1]))
-          for k in ("day", "kit_drive", "clips", "only", "out_folder"):
+          for k in ("day", "kit_drive", "clips", "only", "out_folder", "kg_queue_min"):
               v = str(j.get(k, "")); assert re.fullmatch(r"[\w\-./, ]*", v), k
               print("%s=%s" % (k, v))
           PY
@@ -50,6 +50,8 @@ jobs:
           for t in 1 2 3; do rclone copy "gd:$D" kitdl --include "$(basename "$K")*" -q && break; echo "VB: Drive retry $t"; sleep 20; done
           if [ -f "kitdl/$(basename "$K")" ]; then mv "kitdl/$(basename "$K")" kit.tar; else cat $(ls kitdl/$(basename "$K").part* | sort) > kit.tar; fi
           mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in ($(du -m kit.tar | cut -f1) MB)"
+          OF="${{ steps.job.outputs.out_folder }}"   # Dec 22: voice already made for this day -> reuse it
+          if [ -n "$OF" ] && [ -d kit/voice ]; then rclone copy "gd:$OF/voice_cache" kit/voice/out --include "vo_colab_*.zip" -q 2>/dev/null && ls kit/voice/out/vo_colab_*.zip >/dev/null 2>&1 && echo "VB: voice from an earlier run of this day reused"; fi
       - name: kaggle login
         env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
@@ -74,6 +76,7 @@ jobs:
         if: steps.modal.outcome != 'success' && hashFiles('kit/split.json') != ''
         continue-on-error: true
         run: |
+          export VB_KG_QUEUE_MIN="${{ steps.job.outputs.kg_queue_min }}"; [ -z "$VB_KG_QUEUE_MIN" ] && export VB_KG_QUEUE_MIN=25   # job file can shorten the wait when Kaggle is known to queue
           python vbdaily/kg_lane.py kit "${{ steps.job.outputs.day }}" "${{ steps.job.outputs.clips }}" "${{ steps.job.outputs.only }}" out > kaggle.log 2>&1 || true
           tail -1 kaggle.log; grep -q ': OK' out/kaggle_summary.txt
       - name: lane C - CPU here (voice too, when no GPU came)
