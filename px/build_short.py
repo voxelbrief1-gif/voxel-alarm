@@ -4,7 +4,7 @@
 # WORK holds spec.json and clips/ ; spec.json: {"voice": "am_puck", "lines": [{"text", "clips": [{"f","ss"}], "show", "key"}], render keys...}
 import json, os, subprocess, sys, glob
 
-MODE, WORK = sys.argv[1], sys.argv[2]
+MODE, WORK = sys.argv[1], os.path.abspath(sys.argv[2])
 OUT = os.path.join(WORK, 'out'); os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 

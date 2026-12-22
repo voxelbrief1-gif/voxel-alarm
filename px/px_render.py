@@ -245,9 +245,12 @@ def draw_caption_round(canvas, spec, chunk, t):
     f = font(FONT_ROUND, max(10, int(spec.get("caption_size", 112) * sc)))
     txt = " ".join(w.strip() for w in chunk["words"])
     x, y = (W - 120) / 2, int(H * spec.get("caption_y", 0.20))
-    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((x + 6, y + 8), txt, font=f, fill=(0, 0, 0, 200), anchor="mm")
-    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
+    bb = ImageDraw.Draw(canvas).textbbox((x, y), txt, font=f, anchor="mm")
+    pad = 30
+    bw, bh = int(bb[2] - bb[0]) + 2 * pad, int(bb[3] - bb[1]) + 2 * pad
+    sh = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((bw / 2 + 6, bh / 2 + 8), txt, font=f, fill=(0, 0, 0, 200), anchor="mm")
+    canvas.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)), (max(0, int(x - bw / 2)), max(0, int(y - bh / 2))))
     ImageDraw.Draw(canvas).text((x, y), txt, font=f, fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=(0, 0, 0, 255))
 
 
