@@ -1,6 +1,6 @@
 name: vb-daily
 # VoxelBrief DAILY RUNNER (Dec 21): Claude writes the script once and pushes jobs/daily_<day>.json; this does the rest:
-# kit from Drive -> GPU build (Modal T4, else ONE Kaggle job, else CPU here if the voice is ready) -> packs on the FREE router
+# kit from Drive -> GPU build (Modal T4, else ONE Kaggle job, else CPU here, voice too; Kaggle left QUEUED >25 min = no GPU) -> packs on the FREE router
 # -> Drive (final files single, the rest ONE zip) -> one status line in jobs/<day>.status.txt + Discord.
 # Public repo: logs and status show no script text; the full log goes to Drive VB_daily/<day>/LOGS on a failure.
 # Secrets: RCLONE_DRIVE_TOKEN (rclone drive token {...}), MODAL_TOKEN_ID + MODAL_TOKEN_SECRET (optional), KAGGLE_*, router keys.
@@ -15,7 +15,7 @@ concurrency: { group: vb-daily, cancel-in-progress: false }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
@@ -75,9 +75,9 @@ jobs:
         run: |
           python vbdaily/kg_lane.py kit "${{ steps.job.outputs.day }}" "${{ steps.job.outputs.clips }}" "${{ steps.job.outputs.only }}" out > kaggle.log 2>&1 || true
           tail -1 kaggle.log; grep -q ': OK' out/kaggle_summary.txt
-      - name: lane C - CPU here (only if the voice is ready)
+      - name: lane C - CPU here (voice too, when no GPU came)
         if: steps.modal.outcome != 'success' && steps.kaggle.outcome != 'success' && hashFiles('kit/split.json') != ''
-        env: { VB_NO_CPU_VOICE: "1", VB_ENC: "x264", VB_X264_CRF: "22", VB_PAR: "4", VB_KG_ONLY: "${{ steps.job.outputs.only }}" }
+        env: { VB_KG_NGPU: "0", VB_ENC: "x264", VB_X264_CRF: "22", VB_PAR: "4", VB_KG_ONLY: "${{ steps.job.outputs.only }}" }
         run: |
           sudo apt-get -qq install -y ffmpeg tesseract-ocr >/dev/null 2>&1
           mkdir -p inp && ln -sfn "$PWD/kit" inp/kit

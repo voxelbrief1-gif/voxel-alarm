@@ -38,6 +38,8 @@ t0 = time.time(); st = ''
 while time.time() - t0 < int(os.environ.get('VB_KG_WAIT_MIN', '290')) * 60:                    # one job, status read once a minute, never pushed again
     st = kg('kernels', 'status', slug, check=False).strip()
     if any(k in st.upper() for k in ('COMPLETE', 'ERROR', 'CANCEL')): break
+    if 'QUEUED' in st.upper() and time.time() - t0 > int(os.environ.get('VB_KG_QUEUE_MIN', '25')) * 60:
+        print('Kaggle never gave a GPU (still QUEUED), moving on to the CPU lane', flush=True); break   # Dec 22: sat QUEUED 170 min
     time.sleep(60)
 kg('kernels', 'output', slug, '-p', OUT, check=False)
 print('Kaggle job ended: %s (%.0f min)' % (st.split()[-1] if st else '?', (time.time() - t0) / 60))
