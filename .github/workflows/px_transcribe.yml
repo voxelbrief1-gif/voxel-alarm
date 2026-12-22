@@ -22,7 +22,7 @@ jobs:
         env: { JOB: "${{ inputs.job }}" }
         run: |
           mkdir -p aud out
-          rclone copy "gd:PX_research/$JOB" aud --include "*_audio.*" -q
+          rclone copy "gd:PX_research/$JOB" aud --include "*_audio.*" --include "*.m4a" -q
           ls -la aud | sed 's/^/file: /'
       - name: Transcribe
         run: |
@@ -33,8 +33,8 @@ jobs:
           import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small.en", device="cpu", compute_type="int8")
-          for f in sorted(glob.glob("aud/*_audio.*")):
-              vid = os.path.basename(f).split("_audio")[0]
+          for f in sorted(set(glob.glob("aud/*_audio.*")) | set(glob.glob("aud/*.m4a"))):
+              vid = os.path.splitext(os.path.basename(f))[0].split("_audio")[0]
               raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar","16000","-f","f32le","-"], capture_output=True, check=True).stdout
               segs, _ = m.transcribe(np.frombuffer(raw, np.float32), beam_size=1, vad_filter=True, word_timestamps=False)
               rows = [{"s": round(s.start, 2), "e": round(s.end, 2), "t": s.text.strip()} for s in segs]
