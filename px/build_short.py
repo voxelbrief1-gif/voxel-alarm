@@ -86,8 +86,12 @@ bg = []
 for ln in lines_out:
     span = (ln['t1'] - ln['t0']) + GAP
     cl = ln.get('clips') or []
+    # a clip may fix its own 'dur'; clips without one share what is left (at least 0.3 s each)
+    fixed = sum(c['dur'] for c in cl if 'dur' in c)
+    free = [c for c in cl if 'dur' not in c]
+    each = max(0.3, (span - fixed) / len(free)) if free else 0
     for c in cl:
-        bg.append({'src': os.path.join(WORK, 'clips', c['f'] + '.mp4'), 'ss': c.get('ss', 0), 'dur': round(span / len(cl), 3)})
+        bg.append({'src': os.path.join(WORK, 'clips', c['f'] + '.mp4'), 'ss': c.get('ss', 0), 'dur': round(c.get('dur', each), 3)})
 rspec = {k: v for k, v in spec.items() if k not in ('lines',)}
 rspec.update(lines=lines_out, bg=bg, audio=vo)
 if 'payoff' in rspec and rspec['payoff'].get('t1') == 'line1':
