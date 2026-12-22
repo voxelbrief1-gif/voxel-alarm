@@ -16,6 +16,7 @@ jobs:
         env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
           set +e; pip -q install -U kaggle >/dev/null
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"
           export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
           kaggle --version > diag.txt 2>&1
           kaggle kernels list --mine --sort-by dateRun --page-size 20 -v 2>&1 | cut -d, -f1,4 | sed "s#^$KU/##" > k.csv
