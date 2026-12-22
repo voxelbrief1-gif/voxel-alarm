@@ -1,0 +1,26 @@
+name: vb-modal-diag
+# Dec 22: why did the Modal lane end in 2 min? Runs modal_build with a missing kit and keeps only error lines (no script text).
+on:
+  push: { paths: ["jobs/modal_diag.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: modal
+        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        run: |
+          pip -q install modal >/dev/null; modal --version > diag.txt 2>&1
+          modal volume ls vb-store 2>&1 | head -12 >> diag.txt
+          modal volume ls vb-store runs 2>&1 | head -12 >> diag.txt
+          (cd vbdaily && timeout 900 modal run modal_build.py --run nokit --day diag > ../m.log 2>&1); echo "exit $?" >> diag.txt
+          grep -iE "error|exception|denied|invalid|not found|quota|gpu|traceback|FileNotFound|No such" m.log | grep -v "^\s*$" | cut -c1-220 | head -25 >> diag.txt
+          tail -5 m.log | cut -c1-220 >> diag.txt
+          cp diag.txt jobs/modal_diag.status.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/modal_diag.status.txt; git commit -qm "modal diag" && git pull -q --rebase && git push -q || true
