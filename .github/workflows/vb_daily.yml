@@ -1,8 +1,9 @@
 name: vb-daily
 # VoxelBrief DAILY RUNNER (Dec 21): Claude writes the script once and pushes jobs/daily_<day>.json; this does the rest:
 # kit from Drive -> GPU build (Modal T4, else ONE Kaggle job, else CPU here, voice too; Kaggle left QUEUED >25 min = no GPU) -> packs on the FREE router
-# -> Drive (final files single, the rest ONE zip) -> one status line in jobs/<day>.status.txt + Discord.
+# -> QC text check on free Groq Whisper (qc_text.py) -> Drive (final files single, the rest ONE zip) -> one status line in jobs/<day>.status.txt + Discord.
 # Public repo: logs and status show no script text; the full log goes to Drive VB_daily/<day>/LOGS on a failure.
+# Light jobs on the FREE router, not Claude (Dec 22): upload packs (pack_text.py), QC text check (qc_text.py, Groq Whisper).
 # Secrets: RCLONE_DRIVE_TOKEN (rclone drive token {...}), MODAL_TOKEN_ID + MODAL_TOKEN_SECRET (optional), KAGGLE_*, router keys.
 on:
   push:
@@ -97,6 +98,7 @@ jobs:
           D="${{ steps.job.outputs.day }}"; mkdir -p deliv
           if [ ! -f status.txt ]; then python vbdaily/deliver.py out/shorts_out.zip out/kaggle_summary.txt deliv > /dev/null; cp deliv/status.txt status.txt; fi
           [ -d kit/work ] && python vbdaily/pack_text.py kit deliv > /dev/null 2>&1 || true
+          command -v ffmpeg >/dev/null || sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1; [ -d deliv/drive ] && python vbdaily/qc_text.py kit deliv > /dev/null 2>&1 || true   # free Groq Whisper vs script
           if [ -f ~/.config/rclone/rclone.conf ]; then
             [ -d deliv/drive ] && rclone copy deliv/drive gd: --transfers 4 -q
             if ! grep -q '^SET READY' status.txt; then mkdir -p logs; cp *.log out/kaggle_summary.txt logs/ 2>/dev/null; rclone copy logs "gd:VB_daily/$D/LOGS" -q; fi
