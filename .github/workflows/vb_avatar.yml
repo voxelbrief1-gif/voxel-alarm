@@ -1,6 +1,6 @@
 name: vb-avatar
-# Dec 22: made-up A.I. host avatar images on Modal (FLUX.1-schnell, Apache-2.0). Trigger: push jobs/avatar_run.txt.
-# Output: short-lived artifact avatar_out (1 day), fetched and then deleted by Claude.
+# Dec 22: made-up A.I. host avatar images on a free Kaggle T4 (RealVisXL V5.0, OpenRAIL++-M). Modal GPUs need a payment
+# method now. Trigger: push jobs/avatar_run.txt. Output: short-lived artifact avatar_out (1 day), fetched then deleted by Claude.
 on:
   push: { paths: ["jobs/avatar_run.txt"] }
   workflow_dispatch: {}
@@ -8,16 +8,32 @@ permissions: { contents: read }
 jobs:
   gen:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - name: modal
-        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        with: { python-version: "3.12" }
+      - name: kaggle push
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
-          pip -q install modal >/dev/null
-          modal run avatar/avatar_flux.py 2>&1 | tail -25
-          ls -la avatar_out
+          pip -q install -U kaggle six
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"
+          echo "::add-mask::$KT"; echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
+          if echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$KT" >> "$GITHUB_ENV"
+          else echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token; fi
+          U="$(echo "$KU" | tr 'A-Z' 'a-z')"
+          python -c "import json,sys;json.dump({'id':'$U/vb-avatar','title':'vb-avatar','code_file':'vb-avatar.py','language':'python','kernel_type':'script','is_private':True,'enable_gpu':True,'enable_internet':True},open('avatar/kaggle/kernel-metadata.json','w'))"
+          kaggle kernels push -p avatar/kaggle --accelerator NvidiaTeslaT4 || kaggle kernels push -p avatar/kaggle
+      - name: wait (max ~70 min)
+        run: |
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-avatar"; sleep 30
+          for i in $(seq 1 70); do s="$(kaggle kernels status "$K" 2>&1 | tail -1)"; echo "$(date -u +%H:%M) $s"
+            case "$s" in *COMPLETE*|*complete*|*ERROR*|*error*|*CANCEL*|*cancel*) break ;; esac; sleep 60; done
+      - name: results
+        if: always()
+        run: |
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-avatar"; mkdir -p avatar_out
+          kaggle kernels output "$K" -p avatar_out || true; ls -la avatar_out; cat avatar_out/summary.txt 2>/dev/null || tail -c 3000 avatar_out/*.log 2>/dev/null
       - uses: actions/upload-artifact@v4
-        with: { name: avatar_out, path: avatar_out, retention-days: 1 }
+        if: always()
+        with: { name: avatar_out, path: "avatar_out/*.png", retention-days: 1 }
