@@ -20,3 +20,4 @@ VB_2026-12-19_next_OUT/clips_cache
 VB_2026-12-19_next_OUT/state
 VB_2026-12-18_night_OUT/clips_cache
 VB_2026-12-18_night_OUT/state
+# retry 02:27:58
