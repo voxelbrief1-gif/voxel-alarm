@@ -28,12 +28,11 @@ jobs:
       - name: Kokoro refs
         run: |
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
-          python -m venv kk && kk/bin/pip -q install "kokoro>=0.9.4" soundfile "numpy<2" >/dev/null
-          kk/bin/python px/kokoro_refs.py refs
+          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa "kokoro>=0.9.4" soundfile --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
+          cb/bin/python px/kokoro_refs.py refs
       - name: Chatterbox
         env: { LINE: "${{ inputs.line }}" }
         run: |
-          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
           cb/bin/python -W ignore px/voicetest.py out refs
       - name: Upload
         if: always()
