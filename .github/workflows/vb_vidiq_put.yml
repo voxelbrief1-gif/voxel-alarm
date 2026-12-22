@@ -1,0 +1,46 @@
+name: vb-vidiq-put
+# Moves finished videos Drive -> vidIQ upload storage (signed upload links come from a PRIVATE Drive file, never this repo/log),
+# and makes QC contact sheets (one frame every N s) back to Drive. Logs show only names + sizes.
+on:
+  workflow_dispatch:
+    inputs:
+      list: { description: "Drive path of the private list file (name|drive dir|file|size|encoded url)", required: true }
+      qc_out: { description: "Drive folder for QC sheets", required: false, default: "" }
+      every: { description: "seconds between QC frames", required: false, default: "4" }
+permissions: { contents: read }
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+      - name: fetch + put + sheets
+        env: { LIST: "${{ inputs.list }}", QC: "${{ inputs.qc_out }}", EV: "${{ inputs.every }}" }
+        run: |
+          set -u; umask 077; mkdir -p /home/runner/work/up qc; cd /home/runner/work/up
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+          rclone copyto "gd:$LIST" list.txt -q || { echo "VB STOP: list missing"; exit 1; }
+          while IFS='|' read -r NM DIR FN SZ UE; do
+            [ -z "$NM" ] && continue
+            rclone copy "gd:$DIR" "src_$NM" --include "**/$FN" --include "$FN" -q
+            P="$(find "src_$NM" -type f -name "$FN" | head -1)"; [ -n "$P" ] || { echo "VB: $NM not found on Drive"; continue; }
+            mv "$P" "$NM"; A=$(wc -c < "$NM"); echo "VB: $NM $A bytes (want $SZ)"
+            if [ -n "$UE" ] && [ "$A" = "$SZ" ]; then
+              U=$(printf '%b' "$UE")
+              X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//')
+              if [ -n "$X" ]; then W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T "$NM" "$X"); echo "VB: $NM upload http $W"; else echo "VB: $NM upload link refused"; fi
+            fi
+            if [ -n "$QC" ]; then
+              D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$NM"); echo "VB: $NM ${D}s"
+              ffmpeg -v error -i "$NM" -vf "fps=1/$EV,scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x6" -frames:v 9 "/home/runner/work/up/qc/${NM%.mp4}_%02d.jpg" || true
+              ffmpeg -v error -ss 0 -i "$NM" -vf "fps=4,scale=270:-2,tile=8x1" -t 2 -frames:v 1 "/home/runner/work/up/qc/${NM%.mp4}_first2s.jpg" || true
+            fi
+          done < list.txt
+          [ -n "$QC" ] && rclone copy /home/runner/work/up/qc "gd:$QC" -q && echo "VB: sheets -> $QC"; ls qc | sed 's/^/sheet: /'
