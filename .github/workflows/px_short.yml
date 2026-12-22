@@ -27,7 +27,7 @@ jobs:
           rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" -q || true
           ls work work/clips
       - name: Build
-        env: { MODE: "${{ inputs.mode }}" }
+        env: { MODE: "${{ inputs.mode }}", SHEET_STEP: "1.5" }
         run: |
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
           if [ "$MODE" = sheet ]; then python3 px/build_short.py sheet work; exit 0; fi

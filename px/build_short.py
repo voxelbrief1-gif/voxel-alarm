@@ -34,6 +34,13 @@ if MODE == 'sheet':
         rows.append(row)
     sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', r] for r in rows], []), '-filter_complex', f'vstack={len(rows)}',
        '-q:v', '4', os.path.join(OUT, 'clips_sheet.jpg'))
+    step = float(os.environ.get('SHEET_STEP', '0') or 0)
+    if step > 0:  # dense per-clip sheets, one tile every `step` seconds, 6 per row
+        for c in clips:
+            d = dur(c); name = os.path.basename(c)[:-4]
+            sh('ffmpeg', '-v', 'error', '-y', '-i', c, '-vf',
+               f"fps=1/{step},scale=320:-2,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,tile=6x{int(d / step / 6) + 1}",
+               '-frames:v', '1', '-q:v', '4', os.path.join(OUT, f'dense_{name}.jpg'))
     for f in glob.glob(os.path.join(OUT, 'tile_*.jpg')):
         os.remove(f)
     print('SHEET OK', len(clips), 'clips')
