@@ -26,6 +26,7 @@ jobs:
           ls -la aud | sed 's/^/file: /'
       - name: Transcribe
         run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
           pip -q install -U faster-whisper > /dev/null
           python3 - <<'PY'
           import os, json, glob, subprocess
