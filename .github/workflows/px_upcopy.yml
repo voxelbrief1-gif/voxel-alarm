@@ -1,0 +1,33 @@
+name: px-upcopy
+# Make a small upload copy (<= 9.4 MB, two-pass H.264) of a finished Playnox video on Drive, for the cloud browser's 10 MB limit.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      name: { required: true }      # file name without .mp4 in PX_build/<job>/out
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+      - name: Encode
+        env: { JOB: "${{ inputs.job }}", N: "${{ inputs.name }}" }
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+          mkdir -p w && rclone copy "gd:PX_build/$JOB/out" w --include "$N.mp4" -q
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "w/$N.mp4")
+          VB=$(python3 -c "print(int(9.4*8*1024*1024/float('$D')/1000) - 140)")
+          echo "duration $D video kbps $VB"
+          ffmpeg -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -an -f mp4 /dev/null
+          ffmpeg -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 2 -c:a aac -b:a 128k -movflags +faststart "w/${N}_upload.mp4"
+          ls -la w
+          rclone copy "w/${N}_upload.mp4" "gd:PX_build/$JOB/out" -q
