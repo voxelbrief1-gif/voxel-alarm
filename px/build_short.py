@@ -38,9 +38,16 @@ if MODE == 'sheet':
     if step > 0:  # dense per-clip sheets, one tile every `step` seconds, 6 per row
         for c in clips:
             d = dur(c); name = os.path.basename(c)[:-4]
-            sh('ffmpeg', '-v', 'error', '-y', '-i', c, '-vf',
-               f"fps=1/{step},scale=320:-2,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=18:fontcolor=yellow:box=1:boxcolor=black,tile=6x{int(d / step / 6) + 1}",
+            n = int(d / step)
+            for k in range(n):
+                t = k * step + 0.1
+                sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', c, '-frames:v', '1', '-vf',
+                   f"scale=320:-2,drawtext=text='{name} {t:.1f}s':x=4:y=4:fontsize=20:fontcolor=yellow:box=1:boxcolor=black",
+                   os.path.join(OUT, f'tile_d_{k:03d}.jpg'))
+            sh('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(OUT, 'tile_d_%03d.jpg'), '-vf', f'tile=6x{(n + 5) // 6}',
                '-frames:v', '1', '-q:v', '4', os.path.join(OUT, f'dense_{name}.jpg'))
+            for f in glob.glob(os.path.join(OUT, 'tile_d_*.jpg')):
+                os.remove(f)
     for f in glob.glob(os.path.join(OUT, 'tile_*.jpg')):
         os.remove(f)
     print('SHEET OK', len(clips), 'clips')
