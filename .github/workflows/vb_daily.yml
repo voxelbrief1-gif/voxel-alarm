@@ -104,7 +104,7 @@ jobs:
           command -v ffmpeg >/dev/null || sudo apt-get -qq install -y ffmpeg >/dev/null 2>&1; [ -d deliv/drive ] && python vbdaily/qc_text.py kit deliv > /dev/null 2>&1 || true   # free Groq Whisper vs script
           if [ -f ~/.config/rclone/rclone.conf ]; then
             [ -d deliv/drive ] && rclone copy deliv/drive gd: --transfers 4 -q
-            if ! grep -q '^SET READY' status.txt; then mkdir -p logs; cp *.log out/kaggle_summary.txt logs/ 2>/dev/null; rclone copy logs "gd:VB_daily/$D/LOGS" -q; fi
+            mkdir -p logs; cp *.log out/kaggle_summary.txt logs/ 2>/dev/null; rclone copy logs "gd:VB_daily/$D/LOGS" -q || true   # Dec 22: always, QC reads them
           fi
           S="$(head -1 status.txt | cut -d"|" -f1 | cut -c1-200)"; echo "VB STATUS: $S"
           [ -n "$HOOK" ] && curl -s -H 'Content-Type: application/json' -d "{\"content\":\"VoxelBrief $D: ${S//\"/}\"}" "$HOOK" >/dev/null || true
