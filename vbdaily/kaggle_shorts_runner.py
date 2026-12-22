@@ -130,6 +130,34 @@ if SP.get('voice'):
     except Exception as e:
         VOICE_OK = False; NOTES.append('VOICE FAILED on Kaggle: %s' % str(e)[:300])
     print(NOTES[-1], flush=True)
+# ---- 2b. music (Dec 22): the CC BY Kevin MacLeod tracks (incompetech.com) are fetched HERE when the kit has none. Before, only
+#      Colab's cell 5 fetched them, so a Modal/Kaggle/CPU run had no music or only the unverified fallback tracks.
+def _music():
+    import urllib.request, urllib.parse
+    md = WK + '/music'; os.makedirs(md, exist_ok=True)
+    have = glob.glob(md + '/kml_*.mp3')
+    if have: return 'music: kit has %d CC BY tracks' % len(have)
+    CC = [('kml_darkest_child.mp3', 'Darkest Child'), ('kml_cipher.mp3', 'Cipher'), ('kml_investigations.mp3', 'Investigations'),
+          ('kml_sneaky_snitch.mp3', 'Sneaky Snitch'), ('kml_hitman.mp3', 'Hitman'), ('kml_volatile_reaction.mp3', 'Volatile Reaction'),
+          ('kml_heartbreaking.mp3', 'Heartbreaking'), ('kml_lightless_dawn.mp3', 'Lightless Dawn')]
+    got = 0
+    for fn, t in CC:
+        for _try in range(2):
+            try:
+                data = urllib.request.urlopen(urllib.request.Request('https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + urllib.parse.quote(t) + '.mp3',
+                                              headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+                if len(data) > 500000: open(md + '/' + fn, 'wb').write(data); got += 1; break
+            except Exception:
+                time.sleep(3)
+    if not got:
+        for f in glob.glob(WK + '/music_fallback/*.mp3'): shutil.copyfile(f, md + '/' + os.path.basename(f))
+        return 'WARNING MUSIC LICENCE UNVERIFIED: no CC BY track could be fetched, fallback tracks used'
+    return 'music CC BY (Kevin MacLeod, incompetech.com): %d/%d tracks' % (got, len(CC))
+try:
+    NOTES.append(_music())
+except Exception as _e:
+    NOTES.append('music step error: %s' % str(_e)[:120])
+print(NOTES[-1], flush=True)
 # ---- 3. build (same onerun as Colab)
 done_ok = VOICE_OK; RESULT = {}
 if VOICE_OK and not os.environ.get('VB_KG_NOBUILD'):

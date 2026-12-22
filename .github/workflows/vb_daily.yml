@@ -44,7 +44,11 @@ jobs:
           # own Google OAuth client (Dec 21: rclone's shared client hit Google's rate limit); the token refreshes only with the same client
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
-          rclone copyto "gd:${{ steps.job.outputs.kit_drive }}" kit.tar -q && mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in"
+          # Dec 22: the Drive connector takes <7 MB per file, so a kit may come as kit.tar.part00, part01, ... (joined here)
+          K="${{ steps.job.outputs.kit_drive }}"; D="$(dirname "$K")"; mkdir -p kitdl
+          for t in 1 2 3; do rclone copy "gd:$D" kitdl --include "$(basename "$K")*" -q && break; echo "VB: Drive retry $t"; sleep 20; done
+          if [ -f "kitdl/$(basename "$K")" ]; then mv "kitdl/$(basename "$K")" kit.tar; else cat $(ls kitdl/$(basename "$K").part* | sort) > kit.tar; fi
+          mkdir -p kit && tar -xf kit.tar -C kit && echo "VB: kit in ($(du -m kit.tar | cut -f1) MB)"
       - name: kaggle login
         env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
