@@ -1,6 +1,6 @@
 name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
-# list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one top-level name per line) -> moved to Drive trash (30 days, recoverable).
+# list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
   push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt"] }
   workflow_dispatch: {}
@@ -28,10 +28,14 @@ jobs:
             rclone about gd: >> $R 2>&1; echo "--- before ^ / trashing:" >> $R
             while IFS= read -r n; do
               n="$(printf '%s' "$n" | tr -d '\r')"; [ -z "$n" ] && continue
-              case "$n" in */*|.*|"") echo "SKIP bad name: $n" >> $R; continue;; esac
-              if rclone lsf "gd:" --max-depth 1 | grep -qxF "$n/"; then
-                rclone purge "gd:$n" --drive-use-trash=true -q 2>>$R && echo "TRASHED dir: $n" >> $R || echo "FAIL dir: $n" >> $R
-              elif rclone lsf "gd:" --max-depth 1 --files-only | grep -qxF "$n"; then
+              case "$n" in /*|*..*|.*|"") echo "SKIP bad name: $n" >> $R; continue;; esac
+              st=$(rclone lsjson "gd:$n" --stat 2>/dev/null | python3 -c 'import json,sys;print("dir" if json.load(sys.stdin)["IsDir"] else "file")' 2>/dev/null)
+              if [ "$st" = dir ] && rclone lsf "gd:$n" -R --dirs-only 2>/dev/null | grep -qiE '(^|/)(FINAL|.*ALL FINAL)/$'; then
+                echo "KEPT (has FINAL inside): $n" >> $R
+              elif [ "$st" = dir ]; then
+                b=$(rclone size "gd:$n" --json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["bytes"])')
+                rclone purge "gd:$n" --drive-use-trash=true -q 2>>$R && echo "TRASHED dir: $n ($b bytes)" >> $R || echo "FAIL dir: $n" >> $R
+              elif [ "$st" = file ]; then
                 rclone deletefile "gd:$n" --drive-use-trash=true -q 2>>$R && echo "TRASHED file: $n" >> $R || echo "FAIL file: $n" >> $R
               else echo "NOT FOUND: $n" >> $R; fi
             done < jobs/drive_trash.txt
