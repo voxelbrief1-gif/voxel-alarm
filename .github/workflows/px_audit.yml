@@ -1,0 +1,17 @@
+name: px-audit
+on:
+  workflow_dispatch:
+    inputs:
+      vids: { required: true }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIDS: ${{ inputs.vids }}
+        run: python3 px/audit_vids.py
+      - uses: actions/upload-artifact@v4
+        with: { name: thumbs, path: thumbs, retention-days: 3 }
