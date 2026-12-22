@@ -1,0 +1,46 @@
+name: px-transcribe
+# Transcribe audio files from Drive with faster-whisper (word timestamps). Text goes back to Drive, never to the log.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }   # Drive folder under PX_research
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+      - name: Pull audio
+        env: { JOB: "${{ inputs.job }}" }
+        run: |
+          mkdir -p aud out
+          rclone copy "gd:PX_research/$JOB" aud --include "*_audio.*" -q
+          ls -la aud | sed 's/^/file: /'
+      - name: Transcribe
+        run: |
+          pip -q install faster-whisper==1.1.0 > /dev/null
+          python3 - <<'PY'
+          import os, json, glob
+          from faster_whisper import WhisperModel
+          m = WhisperModel("small.en", device="cpu", compute_type="int8")
+          for f in sorted(glob.glob("aud/*_audio.*")):
+              vid = os.path.basename(f).split("_audio")[0]
+              segs, _ = m.transcribe(f, beam_size=1, vad_filter=True, word_timestamps=False)
+              rows = [{"s": round(s.start, 2), "e": round(s.end, 2), "t": s.text.strip()} for s in segs]
+              json.dump(rows, open(f"out/{vid}_tx.json", "w"))
+              with open(f"out/{vid}_tx.txt", "w") as o:
+                  for r in rows:
+                      o.write(f"[{int(r['s']//60)}:{r['s']%60:05.2f}] {r['t']}\n")
+              print("done", vid, len(rows), "segments")
+          PY
+      - name: Upload
+        env: { JOB: "${{ inputs.job }}" }
+        run: rclone copy out "gd:PX_research/$JOB" -q
