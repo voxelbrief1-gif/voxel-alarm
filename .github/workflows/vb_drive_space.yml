@@ -2,7 +2,7 @@ name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
 # list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
-  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt"] }
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt"] }
   workflow_dispatch: {}
 permissions: { contents: write }
 concurrency: { group: vb-drive-space }
@@ -22,8 +22,20 @@ jobs:
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
           MODE=list; git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trash.txt$' && MODE=trash
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_purge.txt$' && MODE=purge
           R=report.txt; : > $R
-          if [ "$MODE" = trash ]; then
+          if [ "$MODE" = purge ]; then
+            # Permanently delete ONLY items already in Drive trash at these paths, and only when no live item sits at the same path.
+            echo "PURGE RUN $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1; echo "--- purging (trashed only):" >> $R
+            while IFS= read -r n; do
+              n="$(printf '%s' "$n" | tr -d '\r')"; [ -z "$n" ] && continue
+              case "$n" in /*|*..*|.*) echo "SKIP bad name: $n" >> $R; continue;; esac
+              if rclone lsjson "gd:$n" --stat >/dev/null 2>&1; then echo "SKIP live item at path: $n" >> $R; continue; fi
+              if ! rclone lsjson "gd:$n" --stat --drive-trashed-only >/dev/null 2>&1; then echo "NOT IN TRASH: $n" >> $R; continue; fi
+              rclone purge "gd:$n" --drive-trashed-only --drive-use-trash=false -q 2>>$R && echo "PURGED: $n" >> $R || echo "FAIL: $n" >> $R
+            done < jobs/drive_purge.txt
+            sleep 20; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
+          elif [ "$MODE" = trash ]; then
             echo "TRASH RUN $(date -u +%FT%TZ)" >> $R
             rclone about gd: >> $R 2>&1; echo "--- before ^ / trashing:" >> $R
             while IFS= read -r n; do
