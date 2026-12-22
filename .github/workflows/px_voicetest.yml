@@ -1,0 +1,39 @@
+name: px-voicetest
+on:
+  workflow_dispatch:
+    inputs:
+      line: { required: true }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          mkdir -p refs out && rclone copy gd:VB_voice_tools refs --include voxelbrief_host_ref.wav -q && ls refs
+      - name: Kokoro refs
+        run: |
+          sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
+          python -m venv kk && kk/bin/pip -q install "kokoro>=0.9.4" soundfile "numpy<2" >/dev/null
+          kk/bin/python px/kokoro_refs.py refs
+      - name: Chatterbox
+        env: { LINE: "${{ inputs.line }}" }
+        run: |
+          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
+          cb/bin/python -W ignore px/voicetest.py out refs
+      - name: Upload
+        if: always()
+        run: rclone copy out gd:PX_voicetest -q; ls -la out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: voicetest, path: out, retention-days: 3 }
