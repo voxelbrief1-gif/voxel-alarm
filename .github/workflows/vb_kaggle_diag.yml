@@ -1,0 +1,26 @@
+name: vb-kaggle-diag
+# Dec 22: why did the Kaggle job stay QUEUED for 170 min? Lists our Kaggle jobs and their state (names + status only).
+on:
+  push: { paths: ["jobs/kaggle_diag.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: kaggle
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
+        run: |
+          set +e; pip -q install -U kaggle >/dev/null
+          export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          kaggle --version > diag.txt 2>&1
+          kaggle kernels list --mine --sort-by dateRun --page-size 20 -v 2>&1 | cut -d, -f1,4 | sed "s#^$KU/##" > k.csv
+          head -1 k.csv >> diag.txt
+          for r in $(tail -n +2 k.csv | cut -d, -f1 | head -15); do echo "$r: $(kaggle kernels status "$KU/$r" 2>&1 | tail -1 | sed "s#$KU/##")" >> diag.txt; done
+          cp diag.txt jobs/kaggle_diag.status.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/kaggle_diag.status.txt; git commit -qm "kaggle diag" && git pull -q --rebase && git push -q || true
