@@ -32,8 +32,11 @@ if MODE == 'sheet':
         row = os.path.join(OUT, f'tile_{name}_row.jpg')
         sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', t] for t in tiles], []), '-filter_complex', 'hstack=4', row)
         rows.append(row)
-    sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', r] for r in rows], []), '-filter_complex', f'vstack={len(rows)}',
-       '-q:v', '4', os.path.join(OUT, 'clips_sheet.jpg'))
+    if len(rows) > 1:
+        sh('ffmpeg', '-v', 'error', '-y', *sum([['-i', r] for r in rows], []), '-filter_complex', f'vstack={len(rows)}',
+           '-q:v', '4', os.path.join(OUT, 'clips_sheet.jpg'))
+    else:
+        shutil.copy(rows[0], os.path.join(OUT, 'clips_sheet.jpg'))
     step = float(os.environ.get('SHEET_STEP', '0') or 0)
     if step > 0:  # dense per-clip sheets, one tile every `step` seconds, 6 per row
         for c in clips:
