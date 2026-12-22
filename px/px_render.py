@@ -392,13 +392,23 @@ def build_bg(spec, dur, tmp):
         p = os.path.join(tmp, f"bg{i}.mp4")
         if spec.get("layout") == "band":
             bh, by = spec.get("band_h", 1215), spec.get("band_y", 250)
-            vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,"
-                  f"eq=brightness=-0.12[bg];[b]scale=-2:{bh},crop={W}:{bh}[fg];[bg][fg]overlay=0:{by},fps={fps},setsar=1,tpad=stop_mode=clone:stop_duration=10")
+            if spec.get("band_fit") or c.get("fit"):
+                # whole 16:9 frame (split-screen races, HUD on the edges), a little zoom, centred in the band
+                z = spec.get("band_zoom", 1.12)
+                fw = int(W * z) // 2 * 2
+                fh = int(fw * 9 / 16) // 2 * 2
+                fy = by + (bh - fh) // 2
+                vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,"
+                      f"eq=brightness=-0.12[bg];[b]scale={fw}:{fh},crop={W}:{fh}[fg];[bg][fg]overlay=0:{fy},fps={fps},setsar=1,"
+                      f"tpad=stop_mode=clone:stop_duration=10")
+            else:
+                vf = (f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:3,"
+                      f"eq=brightness=-0.12[bg];[b]scale=-2:{bh},crop={W}:{bh}[fg];[bg][fg]overlay=0:{by},fps={fps},setsar=1,tpad=stop_mode=clone:stop_duration=10")
         else:
             vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                   f"zoompan=z='min(1+0.0015*on,1.12)':d=1:s={W}x{H}:fps={fps},"
                   f"eq=brightness=-0.06:saturation=1.1,setsar=1,tpad=stop_mode=clone:stop_duration=10")
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(c.get("ss", 0)), "-t", str(c["dur"]), "-i", c["src"],
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(c.get("ss", 0)), "-i", c["src"], "-t", str(c["dur"]),
                         "-an", "-vf", vf, "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                         "-pix_fmt", "yuv420p", p], check=True)
         parts.append(p)
