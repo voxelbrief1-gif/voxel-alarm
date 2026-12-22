@@ -18,11 +18,8 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
-          mkdir -p png jpg; rclone copy gd:VB_avatar png -q; ls png
-          python3 -c "
-          from PIL import Image;import glob,os
-          for f in glob.glob('png/*.png'): Image.open(f).convert('RGB').save('jpg/'+os.path.basename(f)[:-4]+'.jpg',quality=92)"
-          tar cf a.tar jpg; openssl rand -hex 32 > k.txt
+          mkdir -p png; rclone copy gd:VB_avatar png -q; ls png
+          tar cf a.tar png; openssl rand -hex 32 > k.txt
           openssl enc -aes-256-cbc -pbkdf2 -salt -in a.tar -out a.tar.enc -pass file:k.txt
           openssl pkeyutl -encrypt -pubin -inkey avatar/claude_pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
           rm -f k.txt a.tar; mkdir -p ../enc; mv a.tar.enc k.enc ../enc/
