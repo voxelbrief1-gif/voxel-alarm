@@ -1,0 +1,23 @@
+name: vb-avatar
+# Dec 22: made-up A.I. host avatar images on Modal (FLUX.1-schnell, Apache-2.0). Trigger: push jobs/avatar_run.txt.
+# Output: short-lived artifact avatar_out (1 day), fetched and then deleted by Claude.
+on:
+  push: { paths: ["jobs/avatar_run.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: modal
+        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        run: |
+          pip -q install modal >/dev/null
+          modal run avatar/avatar_flux.py 2>&1 | tail -25
+          ls -la avatar_out
+      - uses: actions/upload-artifact@v4
+        with: { name: avatar_out, path: avatar_out, retention-days: 1 }

@@ -1,0 +1,9 @@
+{"avatars": [
+ {"id": "A_jake", "seed": 41027, "face": "a 28 year old white American man with short messy light-brown hair, light stubble, green eyes, slightly round friendly face, wearing a plain black hoodie with a black gaming headset around his neck"},
+ {"id": "B_marcus", "seed": 52814, "face": "a 30 year old Black American man with a short fade haircut, neatly trimmed short beard, warm brown eyes, wearing a dark olive bomber jacket over a white t-shirt"},
+ {"id": "C_maya", "seed": 63391, "face": "a 27 year old Latina American woman with dark brown wavy shoulder-length hair, brown eyes, small silver hoop earrings, wearing a plain black t-shirt with white over-ear headphones around her neck"},
+ {"id": "D_ryan", "seed": 74462, "face": "a 26 year old East Asian American man with black undercut hair, thin black rectangular glasses, clean shaven, wearing a heather grey hoodie"}],
+ "poses": [
+ {"id": "1_neutral", "w": 1024, "h": 1024, "prompt": "Realistic photo, head and shoulders portrait of {face}, friendly confident half smile, looking straight at the camera, soft studio light, plain dark charcoal background, sharp focus, natural skin texture, 85mm lens"},
+ {"id": "2_shocked", "w": 1344, "h": 768, "prompt": "Realistic YouTube thumbnail photo of {face}, extremely shocked expression, eyes wide open, mouth open, both hands on his or her head, face on the right side of the frame, dark gaming room behind with blurred purple and cyan neon lights, bright key light on the face, sharp focus, natural skin texture, empty space on the left"},
+ {"id": "3_curious", "w": 1344, "h": 768, "prompt": "Realistic YouTube thumbnail photo of {face}, curious suspicious expression with one eyebrow raised, pointing to the left side of the frame, face on the right side of the frame, dark gaming room behind with blurred red and orange lights, bright key light on the face, sharp focus, natural skin texture, empty space on the left"}]}
