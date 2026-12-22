@@ -1,0 +1,31 @@
+name: vb-avatar-pull
+# Dec 22: hand the Drive VB_avatar images to Claude's session without making them public: JPG, tar, AES-256 with a
+# random key that is itself encrypted to avatar/claude_pub.pem (only Claude's session holds the private key).
+# Pushed to branch avatar-enc; Claude deletes the branch after fetching. Trigger: push jobs/avatar_pull.txt.
+on:
+  push: { paths: ["jobs/avatar_pull.txt"] }
+permissions: { contents: write }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          mkdir -p png jpg; rclone copy gd:VB_avatar png -q; ls png
+          python3 -c "
+          from PIL import Image;import glob,os
+          for f in glob.glob('png/*.png'): Image.open(f).convert('RGB').save('jpg/'+os.path.basename(f)[:-4]+'.jpg',quality=92)"
+          tar cf a.tar jpg; openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in a.tar -out a.tar.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey avatar/claude_pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          rm -f k.txt a.tar; mkdir -p ../enc; mv a.tar.enc k.enc ../enc/
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git checkout -q --orphan avatar-enc; git rm -rq --cached . ; rm -rf ./*; mv ../enc/* .
+          git add a.tar.enc k.enc; git commit -qm "avatar enc"; git push -qf origin avatar-enc
