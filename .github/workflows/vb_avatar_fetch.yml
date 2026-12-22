@@ -1,0 +1,25 @@
+name: vb-avatar-fetch
+# Dec 22: check the Kaggle vb-avatar run and bring back its PNGs (artifact, 1 day). Trigger: push jobs/avatar_fetch.txt.
+on:
+  push: { paths: ["jobs/avatar_fetch.txt"] }
+permissions: { contents: read }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
+        run: |
+          pip -q install -U kaggle six
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"
+          export KAGGLE_USERNAME="$KU"
+          if echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then export KAGGLE_KEY="$KT"; else export KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token; fi
+          K="$(echo "$KU" | tr 'A-Z' 'a-z')/vb-avatar"
+          echo "STATUS: $(kaggle kernels status "$K" 2>&1 | tail -1)"
+          mkdir -p avatar_out; kaggle kernels output "$K" -p avatar_out >/dev/null 2>&1 || true
+          ls avatar_out; cat avatar_out/summary.txt 2>/dev/null || tail -c 2500 avatar_out/*.log 2>/dev/null | tr -d '\r' | tail -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: avatar_out, path: "avatar_out/*.png", retention-days: 1, if-no-files-found: ignore }
