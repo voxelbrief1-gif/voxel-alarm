@@ -18,6 +18,19 @@ def dur(p):
                                 capture_output=True, text=True).stdout.strip())
 
 
+if MODE == 'frames':  # full-size stills at given times: FRAMES="clipname:t,clipname:t" or "t,t" (first clip)
+    clips = sorted(glob.glob(os.path.join(WORK, 'clips', '*.mp4')))
+    for item in os.environ.get('FRAMES', '').split(','):
+        item = item.strip()
+        if not item:
+            continue
+        name, t = (item.split(':') if ':' in item else (os.path.basename(clips[0])[:-4], item))
+        c = os.path.join(WORK, 'clips', name + '.mp4')
+        sh('ffmpeg', '-v', 'error', '-y', '-ss', t, '-i', c, '-frames:v', '1', '-vf', 'scale=1280:-2', '-q:v', '3',
+           os.path.join(OUT, f'frame_{name}_{float(t):06.1f}.jpg'))
+    print('FRAMES OK')
+    sys.exit(0)
+
 if MODE == 'sheet':
     clips = sorted(glob.glob(os.path.join(WORK, 'clips', '*.mp4')))
     rows = []
