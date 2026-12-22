@@ -7,6 +7,7 @@ on:
       list: { description: "Drive path of the private list file (name|drive dir|file|size|encoded url)", required: true }
       qc_out: { description: "Drive folder for QC sheets", required: false, default: "" }
       every: { description: "seconds between QC frames", required: false, default: "4" }
+      print: { description: "1 = print sheets as base64 in the log (frames become public)", required: false, default: "0" }
 permissions: { contents: read }
 jobs:
   put:
@@ -22,7 +23,7 @@ jobs:
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
       - name: fetch + put + sheets
-        env: { LIST: "${{ inputs.list }}", QC: "${{ inputs.qc_out }}", EV: "${{ inputs.every }}" }
+        env: { LIST: "${{ inputs.list }}", QC: "${{ inputs.qc_out }}", EV: "${{ inputs.every }}", PRINT: "${{ inputs.print }}" }
         run: |
           set -u; umask 077; mkdir -p /home/runner/work/up/qc; cd /home/runner/work/up
           command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
@@ -44,3 +45,4 @@ jobs:
             fi
           done < list.txt
           [ -n "$QC" ] && rclone copy /home/runner/work/up/qc "gd:$QC" -q && echo "VB: sheets -> $QC"; ls /home/runner/work/up/qc | sed 's/^/sheet: /'
+          if [ "${PRINT:-0}" = 1 ]; then for f in /home/runner/work/up/qc/*.jpg; do printf 'QCB64 %s ' "$(basename $f)"; base64 -w0 "$f"; echo; done; fi
