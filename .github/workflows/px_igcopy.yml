@@ -1,0 +1,35 @@
+name: px-igcopy
+# Makes small (<3.7 MB) copies of finished Playnox Shorts for browser upload to Buffer/IG. Outputs Drive PX_build/ig_copies.
+on:
+  workflow_dispatch:
+    inputs:
+      files: { required: true }   # '|' separated Drive paths of final mp4s
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: go
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FILES: "${{ inputs.files }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          mkdir -p in out; IFS='|'
+          for p in $FILES; do rclone copy "gd:$p" in -q; done
+          unset IFS
+          for f in in/*.mp4; do
+            b=$(basename "$f" .mp4); d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
+            for target in 3550 3300 3000; do
+              vk=$(python3 -c "print(int($target*8/$d - 96))")
+              if python3 -c "import sys; sys.exit(0 if $d<=20 else 1)"; then sc=1080:1920; else sc=720:1280; fi
+              ffmpeg -v error -y -i "$f" -vf "scale=$sc:flags=lanczos" -c:v libx264 -preset slow -b:v ${vk}k -pass 1 -an -f mp4 /dev/null
+              ffmpeg -v error -y -i "$f" -vf "scale=$sc:flags=lanczos" -c:v libx264 -preset slow -b:v ${vk}k -maxrate $((vk*2))k -bufsize $((vk*2))k -pass 2 -c:a aac -b:a 96k -movflags +faststart "out/${b}_ig.mp4"
+              s=$(stat -c %s "out/${b}_ig.mp4"); echo "$b dur=$d scale=$sc vk=$vk size=$s"
+              [ "$s" -lt 3800000 ] && break
+            done
+          done
+          rclone copy out gd:PX_build/ig_copies -q; ls -la out
