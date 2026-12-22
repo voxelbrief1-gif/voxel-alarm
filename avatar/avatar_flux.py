@@ -7,17 +7,20 @@ app = modal.App("vb-avatar")
 vol = modal.Volume.from_name("vb-store", create_if_missing=True)
 img = (modal.Image.debian_slim(python_version="3.11")
        .pip_install("torch==2.5.1", "diffusers==0.31.0", "transformers==4.46.3", "accelerate", "sentencepiece",
-                    "protobuf", "huggingface_hub[hf_transfer]")
+                    "protobuf", "bitsandbytes==0.45.0", "huggingface_hub[hf_transfer]")
        .env({"HF_HUB_ENABLE_HF_TRANSFER": "1", "HF_HOME": "/vb/hf"}))
 
-@app.function(gpu="L40S", image=img, volumes={"/vb": vol}, timeout=3600)
+@app.function(gpu=["A10G", "L4"], image=img, volumes={"/vb": vol}, timeout=3600, memory=32768)
 def gen(jobs: list) -> dict:
     import torch
-    from diffusers import FluxPipeline
+    from diffusers import FluxPipeline, FluxTransformer2DModel, BitsAndBytesConfig
     from huggingface_hub import snapshot_download
     p = snapshot_download("black-forest-labs/FLUX.1-schnell", ignore_patterns=["flux1-schnell.safetensors", "*.md"])
     vol.commit()
-    pipe = FluxPipeline.from_pretrained(p, torch_dtype=torch.bfloat16).to("cuda")
+    q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+    tr = FluxTransformer2DModel.from_pretrained(p, subfolder="transformer", quantization_config=q, torch_dtype=torch.bfloat16)
+    pipe = FluxPipeline.from_pretrained(p, transformer=tr, torch_dtype=torch.bfloat16)
+    pipe.enable_model_cpu_offload()   # free-tier GPU (24 GB): 4-bit transformer, T5 moved in only to read the prompt
     out = {}
     for j in jobs:
         im = pipe(j["prompt"], width=j["w"], height=j["h"], num_inference_steps=4, guidance_scale=0.0,
