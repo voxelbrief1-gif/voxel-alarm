@@ -1,0 +1,60 @@
+name: vb-drive-space
+# Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
+# list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one top-level name per line) -> moved to Drive trash (30 days, recoverable).
+on:
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+concurrency: { group: vb-drive-space }
+jobs:
+  space:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: drive
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          MODE=list; git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trash.txt$' && MODE=trash
+          R=report.txt; : > $R
+          if [ "$MODE" = trash ]; then
+            echo "TRASH RUN $(date -u +%FT%TZ)" >> $R
+            rclone about gd: >> $R 2>&1; echo "--- before ^ / trashing:" >> $R
+            while IFS= read -r n; do
+              n="$(printf '%s' "$n" | tr -d '\r')"; [ -z "$n" ] && continue
+              case "$n" in */*|.*|"") echo "SKIP bad name: $n" >> $R; continue;; esac
+              if rclone lsf "gd:" --max-depth 1 | grep -qxF "$n/"; then
+                rclone purge "gd:$n" --drive-use-trash=true -q 2>>$R && echo "TRASHED dir: $n" >> $R || echo "FAIL dir: $n" >> $R
+              elif rclone lsf "gd:" --max-depth 1 --files-only | grep -qxF "$n"; then
+                rclone deletefile "gd:$n" --drive-use-trash=true -q 2>>$R && echo "TRASHED file: $n" >> $R || echo "FAIL file: $n" >> $R
+              else echo "NOT FOUND: $n" >> $R; fi
+            done < jobs/drive_trash.txt
+            echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
+          else
+            echo "LIST RUN $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            echo "--- top-level folders (size, count, modified, name):" >> $R
+            rclone lsjson gd: --max-depth 1 --dirs-only | python3 -c 'import json,sys;[print(d["ModTime"][:10]+"\t"+d["Name"]) for d in json.load(sys.stdin)]' > dirs.txt
+            while IFS=$'\t' read -r m n; do
+              s=$(rclone size "gd:$n" --json 2>/dev/null || echo '{"bytes":-1,"count":-1}')
+              b=$(printf '%s' "$s" | python3 -c 'import json,sys;j=json.load(sys.stdin);print(j["bytes"],j["count"])')
+              echo "$b $m $n" >> sizes.txt
+            done < dirs.txt
+            sort -nr sizes.txt | awk '{printf "%8.2f GB  %5s files  %s  ", $1/1e9, $2, $3; $1=$2=$3=""; sub(/^ +/,""); print}' >> $R
+            echo "--- top-level files >5MB:" >> $R
+            rclone lsjson gd: --max-depth 1 --files-only | python3 -c 'import json,sys;[print("%8.2f GB  %s  %s"%(d["Size"]/1e9,d["ModTime"][:10],d["Name"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"]) if d["Size"]>5e6]' >> $R
+            echo "--- second level of big folders (>0.3 GB):" >> $R
+            sort -nr sizes.txt | awk '$1>3e8{ $1=$2=$3=""; sub(/^ +/,""); print}' | while IFS= read -r n; do
+              echo "## $n" >> $R
+              rclone lsjson "gd:$n" --max-depth 1 | python3 -c 'import json,sys;[print("   %s  %s%s"%(d["ModTime"][:10],d["Name"],"/" if d["IsDir"] else " %.2f GB"%(d["Size"]/1e9))) for d in json.load(sys.stdin)]' | head -40 >> $R
+            done
+          fi
+          rclone copyto $R gd:VB_daily/_space/report.txt -q && S="OK $MODE: report on Drive" || S="FAIL $MODE: report upload"
+          echo "$S"; printf '%s %s\n' "$(date -u +%FT%TZ)" "$S" > jobs/drive_space.status.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/drive_space.status.txt; git commit -qm "drive space" && (git pull -q --rebase && git push -q) || true
