@@ -14,6 +14,7 @@ p = snapshot_download("SG161222/RealVisXL_V5.0_Lightning", allow_patterns=["*.js
 pipe = StableDiffusionXLPipeline.from_pretrained(p, torch_dtype=torch.float32, variant="fp16")
 pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, algorithm_type="sde-dpmsolver++",
                                                          use_karras_sigmas=True)
+pipe.enable_attention_slicing(); pipe.enable_vae_tiling()   # runner RAM is 16 GB
 os.makedirs("avatar_out", exist_ok=True)
 for pose in cfg["poses"]:
     t = time.time()

@@ -1,16 +1,19 @@
 name: vb-avatar
 # Dec 22: made-up A.I. host avatar images on GitHub CPU runners, one avatar per job (Modal GPUs need a payment method,
-# Kaggle GPU stayed queued). Model RealVisXL V5.0 Lightning (OpenRAIL++-M). Trigger: push jobs/avatar_run.txt.
-# Output: short-lived artifacts avatar_<id> (1 day), fetched then deleted by Claude.
+# Kaggle GPU stayed queued). Model RealVisXL V5.0 Lightning (OpenRAIL++-M). Results go to Drive VB_avatar (rclone),
+# artifacts last 1 day. Dispatch with ids (JSON list) and prev_run (also copy that run's images to Drive).
 on:
   push: { paths: ["jobs/avatar_run.txt"] }
-  workflow_dispatch: {}
-permissions: { contents: read }
+  workflow_dispatch:
+    inputs:
+      ids: { required: false, default: '["A_jake","B_marcus","C_maya","D_ryan"]' }
+      prev_run: { required: false, default: "" }
+permissions: { contents: read, actions: read }
 jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { id: [A_jake, B_marcus, C_maya, D_ryan] } }
+    strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(inputs.ids || '[\"A_jake\",\"B_marcus\",\"C_maya\",\"D_ryan\"]') }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,3 +25,24 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "avatar_${{ matrix.id }}", path: "avatar_out/*.png", retention-days: 1, if-no-files-found: ignore }
+  drive:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "avatar_*", path: out, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        if: inputs.prev_run != ''
+        with: { pattern: "avatar_*", path: out, merge-multiple: true, run-id: "${{ inputs.prev_run }}", github-token: "${{ github.token }}" }
+      - name: Drive (rclone) -> VB_avatar
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          ls out
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          rclone copy out gd:VB_avatar -q && rclone lsf gd:VB_avatar
