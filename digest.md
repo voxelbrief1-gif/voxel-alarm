@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-22 19:27 UTC)
+# VoxelBrief digest (2026-12-22 20:16 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [10] The Legend Of Zelda Movie First Trailer Is Here | Eurogamer, GameSpot, GamesRadar, Google News, IGN, Insider Gaming, Kotaku, Nintendo Life, Push Square, VGC | TRAILER,LAUNCH,PROBLEM->FIX
@@ -6,8 +6,10 @@
 - [4] Xbox CTO Explains What Caused The December 22nd Server Outage | GamesRadar, Google News, Kotaku, Pure Xbox | PROBLEM->FIX
 - [4] xQc responds to backlash over AI recreation of unreleased indie game | Dexerto, GamesRadar, Google News, Kotaku | CONTROVERSY,STREAMER
 - [3] Disney reverses its controversial Avengers: Doomsday post-credits decision | GamesRadar, Google News, IGN | LAUNCH
+- [2] On the Heels of GTA 6, Fable Picked the Perfect Moment To Return | Google News, IGN | -
 - [2] Chris Hemsworth Thanks Fans for Thor Support After Avengers: Doomsday | GamesRadar, IGN | -
 - [2] Indie dev’s game that took 5 years gets cloned by ChatGPT in 30 minutes for $4.62 | Dexerto, IGN | -
+- [2] Let’s All Jam Out To The 10 Best Needle-Drop Moments In GTA 6 | Google News, Kotaku | -
 - [2] The Best Video Game Characters Of 2026 | Google News, Kotaku | -
 - [2] Marathon Boss Says In-Game Metrics Show Players Are Happier Than Ever Following Addition Of PVE Update | Eurogamer, Kotaku | -
 - [2] The Origin Story Of Halo Is Being Made Into A ‘Satirical Comedy’ Movie | Kotaku, PC Gamer | -
@@ -16,8 +18,10 @@
 - [2] Way of the Sword devs want more regular Onimusha releases | Push Square, VGC | -
 - [2] Mass Effect 5 footage appears online, showing planned features | GamesRadar, VGC | CONTROVERSY
 - [2] Capcom turns Pragmata characters into Cup Noodles with free DLC | Dexerto, Push Square | REWARD
-- [2] Noisy Pixel Staff Picks: Jahan’s Top 5 Games Of 2026 - Noisy Pixel | Google News, Nintendo Life | -
+- [2] Game of the Year: Best PS5 Remake or Remaster of 2026 | Google News, Push Square | -
+- [2] Missed Any Nintendo Life Video Reviews This Year? We Got You | Google News, Nintendo Life | -
 - [2] Metacritic Reveals "The Worst Video Games Of 2026" | Google News, Nintendo Life | -
+- [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Today’s Top Deals: Pokémon TCG Charizard ex Collection, XTEINK X3 Pocket eReader, and Split Fiction | IGN | SALE
 - [1] Dragon Quest RPG: The Cursed Tree and the Chosen Isle Is Dragon Quest for Your Phone – Even with the Gacha | IGN | -
 - [1] ‘It Was Never a Plan to Update The Binding of Isaac,’ but 15 Years Later It Continues to Be One of Gaming’s Biggest, Most Important Roguelikes | IGN | -
@@ -29,6 +33,7 @@
 - [1] The GTA 6 Mapping Project Is Over, but for the People Behind It, the Work Has Only Just Begun | IGN | -
 - [1] The Best Games To Play After Finishing GTA 6 | Kotaku | -
 - [1] Judge Lets Sony Off The Hook In PS5 Tariff Refund Lawsuit | Kotaku | CONTROVERSY
+- [1] FTC sues Roblox over 'empty promises' about child safety | PC Gamer | -
 - [1] xQc streams himself cloning someone else's game with AI, demonstrating why some indies no longer release demos | PC Gamer | -
 - [1] You're all being too nice in Exodus' demo | PC Gamer | -
 - [1] After cancelling its planned demo over AI cloning fears, Drunken Goddess Reflux sells more than 3 million copies in just 2 weeks | PC Gamer | CONTROVERSY
@@ -41,11 +46,6 @@
 - [1] The GTA 6 Spoiler Interview Pt. 2: Rockstar explains GTA 6’s ending, GTA 4 influences, and more | VGC | -
 - [1] BioShock creator Ken Levine briefly consulted on the new remake, but says, "There's always the risk of 'is it going to work?'" | Eurogamer | -
 - [1] PlayStation dunked on after asking players which games they remember unwrapping at Christmas, apparently forgetting it's ending production of discs | Eurogamer | -
-- [1] "You're reading more into this than is there" - Epic prohibits gen-AI being trained on Fortnite, despite being all-in on the tech itself | Eurogamer | -
-- [1] A stranger showing unexpected mercy in Marathon felt like a moment of brilliant rebellion in Bungie's otherwise brutal world | Eurogamer | -
-- [1] Where are you in GTA 6? Only a fraction of players have managed to finish the game, and most are apparently in Chapter 3 | Eurogamer | -
-- [1] Injustice 3 Hal Jordan Skin Revealed in New Listing | Insider Gaming | -
-- [1] BLG Keep LPL Head Coach Daeny For Two More Years | Insider Gaming | -
 
 ## Google Trends US (game related)
 
