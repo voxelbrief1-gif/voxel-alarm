@@ -2,14 +2,13 @@
 """Daily Drive auto-clean (Dec 22, user: "jo nahi chahiye delete kar do, clips wapas download ho sakti hain").
 Permanently deletes ONLY rebuildable build leftovers, by the date in the folder name (else folder time):
   >2 days: VB_clips_* folders; clips_cache/ state/ before_patch/ qc/ and kaggle_out_cache.zip inside VB_*_OUT;
-           old-style work folders VB_<date>... without _OUT and without any FINAL inside
   >3 days: VB_daily/<date>/kit.tar* parts
   >7 days: video files (mp4/mov/mkv/zip) inside VB_*_OUT (packs, .srt, thumbnails, reports stay)
-Never touches: VB_daily (except kit parts), VB_KIT, VB_analytics, VB_voice*, VB_mask_pool.zip, music, SFX, non-VB folders,
+Never touches: work folders not ending in _OUT (finals can live there, e.g. VB_short_OUT_*, VB_long_*), VB_daily (except kit parts), VB_KIT, VB_analytics, VB_voice*, VB_mask_pool.zip, music, SFX, non-VB folders,
 "ALL FINAL" folders, anything dated today or later. Writes what it did to stdout (goes to the private Drive report)."""
 import json, re, subprocess, sys, datetime as dt
 DRY = '--dry' in sys.argv
-today = dt.datetime.utcnow().date()
+today = dt.datetime.now(dt.timezone.utc).date()
 def rc(*a, check=False):
     r = subprocess.run(['rclone', *a], capture_output=True, text=True); return r.stdout if r.returncode == 0 or not check else None
 def age(name, mod):
@@ -38,9 +37,6 @@ for d in top:
         if a > 7:
             print('videos >7 days in', n); kill(n, 'final video files, %d days' % a, extra=('--include', '*.{mp4,mov,mkv,zip}'))
         continue
-    if re.match(r'^VB_.*20\d\d-\d\d-\d\d', n) and a > 2:
-        hasfinal = any(re.search(r'(^|/)FINAL/$', l) for l in (rc('lsf', 'gd:' + n, '-R', '--dirs-only') or '').splitlines())
-        if not hasfinal: kill(n, 'work folder, %d days' % a)
 for d in json.loads(rc('lsjson', 'gd:VB_daily', '--max-depth', '1', '--dirs-only') or '[]'):
     if re.match(r'^20\d\d-\d\d-\d\d$', d['Name']) and age(d['Name'], d['ModTime']) > 3:
         kill('VB_daily/' + d['Name'], 'kit parts', extra=('--include', 'kit.tar*'))
