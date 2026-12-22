@@ -27,7 +27,7 @@ jobs:
           D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "w/$N.mp4")
           VB=$(python3 -c "print(int(9.4*8*1024*1024/float('$D')/1000) - 140)")
           echo "duration $D video kbps $VB"
-          ffmpeg -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -an -f mp4 /dev/null
-          ffmpeg -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 2 -c:a aac -b:a 128k -movflags +faststart "w/${N}_upload.mp4"
+          ffmpeg -nostdin -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 1 -an -f mp4 /dev/null
+          ffmpeg -nostdin -v error -y -i "w/$N.mp4" -c:v libx264 -preset slow -b:v ${VB}k -pass 2 -c:a aac -b:a 128k -movflags +faststart "w/${N}_upload.mp4"
           ls -la w
           rclone copy "w/${N}_upload.mp4" "gd:PX_build/$JOB/out" -q
