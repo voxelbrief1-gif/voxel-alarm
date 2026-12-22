@@ -24,23 +24,23 @@ jobs:
       - name: fetch + put + sheets
         env: { LIST: "${{ inputs.list }}", QC: "${{ inputs.qc_out }}", EV: "${{ inputs.every }}" }
         run: |
-          set -u; umask 077; mkdir -p /home/runner/work/up qc; cd /home/runner/work/up
+          set -u; umask 077; mkdir -p /home/runner/work/up/qc; cd /home/runner/work/up
           command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
           rclone copyto "gd:$LIST" list.txt -q || { echo "VB STOP: list missing"; exit 1; }
           while IFS='|' read -r NM DIR FN SZ UE; do
             [ -z "$NM" ] && continue
-            rclone copy "gd:$DIR" "src_$NM" --include "**/$FN" --include "$FN" -q
+            rclone copy "gd:$DIR" "src_$NM" < /dev/null --include "**/$FN" --include "$FN" -q
             P="$(find "src_$NM" -type f -name "$FN" | head -1)"; [ -n "$P" ] || { echo "VB: $NM not found on Drive"; continue; }
             mv "$P" "$NM"; A=$(wc -c < "$NM"); echo "VB: $NM $A bytes (want $SZ)"
             if [ -n "$UE" ] && [ "$A" = "$SZ" ]; then
               U=$(printf '%b' "$UE")
-              X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//')
-              if [ -n "$X" ]; then W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T "$NM" "$X"); echo "VB: $NM upload http $W"; else echo "VB: $NM upload link refused"; fi
+              X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" < /dev/null | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//')
+              if [ -n "$X" ]; then W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T "$NM" "$X" < /dev/null); echo "VB: $NM upload http $W"; else echo "VB: $NM upload link refused"; fi
             fi
             if [ -n "$QC" ]; then
-              D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$NM"); echo "VB: $NM ${D}s"
-              ffmpeg -v error -i "$NM" -vf "fps=1/$EV,scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x6" -frames:v 9 "/home/runner/work/up/qc/${NM%.mp4}_%02d.jpg" || true
-              ffmpeg -v error -ss 0 -i "$NM" -vf "fps=4,scale=270:-2,tile=8x1" -t 2 -frames:v 1 "/home/runner/work/up/qc/${NM%.mp4}_first2s.jpg" || true
+              D=$(ffprobe < /dev/null -v error -show_entries format=duration -of csv=p=0 "$NM"); echo "VB: $NM ${D}s"
+              ffmpeg -nostdin -v error -i "$NM" -vf "fps=1/$EV,scale=320:-2,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.6,tile=6x6" -frames:v 9 "/home/runner/work/up/qc/${NM%.mp4}_%02d.jpg" || true
+              ffmpeg -nostdin -v error -ss 0 -i "$NM" -vf "fps=4,scale=270:-2,tile=8x1" -t 2 -frames:v 1 "/home/runner/work/up/qc/${NM%.mp4}_first2s.jpg" || true
             fi
           done < list.txt
-          [ -n "$QC" ] && rclone copy /home/runner/work/up/qc "gd:$QC" -q && echo "VB: sheets -> $QC"; ls qc | sed 's/^/sheet: /'
+          [ -n "$QC" ] && rclone copy /home/runner/work/up/qc "gd:$QC" -q && echo "VB: sheets -> $QC"; ls /home/runner/work/up/qc | sed 's/^/sheet: /'
