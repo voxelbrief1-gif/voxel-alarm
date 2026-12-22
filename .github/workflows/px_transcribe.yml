@@ -28,12 +28,14 @@ jobs:
         run: |
           pip -q install -U faster-whisper > /dev/null
           python3 - <<'PY'
-          import os, json, glob
+          import os, json, glob, subprocess
+          import numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small.en", device="cpu", compute_type="int8")
           for f in sorted(glob.glob("aud/*_audio.*")):
               vid = os.path.basename(f).split("_audio")[0]
-              segs, _ = m.transcribe(f, beam_size=1, vad_filter=True, word_timestamps=False)
+              raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar","16000","-f","f32le","-"], capture_output=True, check=True).stdout
+              segs, _ = m.transcribe(np.frombuffer(raw, np.float32), beam_size=1, vad_filter=True, word_timestamps=False)
               rows = [{"s": round(s.start, 2), "e": round(s.end, 2), "t": s.text.strip()} for s in segs]
               json.dump(rows, open(f"out/{vid}_tx.json", "w"))
               with open(f"out/{vid}_tx.txt", "w") as o:
