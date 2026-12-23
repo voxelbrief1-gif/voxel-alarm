@@ -22,7 +22,8 @@ jobs:
         env: { JOB: "${{ inputs.job }}" }
         run: |
           mkdir -p aud out
-          rclone copy "gd:PX_research/$JOB" aud --include "*_audio.*" --include "*.m4a" -q
+          rclone copy "gd:PX_research/$JOB" aud --include "*_audio.*" --include "*.m4a" --include "*.info.json" -q
+          for j in aud/*.info.json; do [ -f "$j" ] && python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print('LIC',d.get('id'),d.get('channel'),d.get('duration'),'|',d.get('license'))" "$j"; done
           ls -la aud | sed 's/^/file: /'
       - name: Transcribe
         run: |
