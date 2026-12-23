@@ -15,11 +15,11 @@ jobs:
       - name: frames
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FID: "${{ inputs.file_id }}", TIMES: "${{ inputs.times }}", DEST: "${{ inputs.dest }}" }
         run: |
-          sudo apt-get -qq update >/dev/null && sudo apt-get -qq install -y ffmpeg >/dev/null
+          sudo apt-get -qq install -y ffmpeg >/dev/null
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           mkdir -p /tmp/in /tmp/fr && rclone backend copyid gd: "$FID" /tmp/in/v.mp4 -q
-          for t in ${TIMES//,/ }; do ffmpeg -v error -ss "$t" -i /tmp/in/v.mp4 -frames:v 1 -q:v 2 "/tmp/fr/f_${t}.jpg"; done
+          for t in ${TIMES//,/ }; do ffmpeg -nostdin -v error -ss "$t" -i /tmp/in/v.mp4 -frames:v 1 -q:v 2 "/tmp/fr/f_${t}.jpg"; done
           ls -l /tmp/fr && rclone copy /tmp/fr "gd:$DEST" -q && echo uploaded
