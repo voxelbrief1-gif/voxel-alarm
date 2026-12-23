@@ -7,6 +7,8 @@ on:
       job: { required: true }                            # e.g. 01_fastest_car
       step: { required: false, default: '1.5' }          # sheet tile spacing (s)
       frames: { required: false, default: '' }           # frames mode: times
+      spec_file: { required: false, default: 'spec.json' } # which spec file in PX_build/<job>
+      patch: { required: false, default: '' }            # JSON merged into spec (dicts merged one level)
 permissions: { contents: read }
 jobs:
   run:
@@ -17,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Drive (rclone)
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPECF: "${{ inputs.spec_file }}", PATCH: "${{ inputs.patch }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
@@ -26,7 +28,18 @@ jobs:
           chmod 600 ~/.config/rclone/rclone.conf
           mkdir -p work/clips
           rclone copy "gd:PX_clips/$JOB" work/clips --include "*.mp4" -q || true
-          rclone copy "gd:PX_build/$JOB" work --include "spec.json" --include "ref_*.wav" --include "avatar_*.png" -q || true
+          rclone copy "gd:PX_build/$JOB" work --include "$SPECF" --include "ref_*.wav" --include "avatar_*.png" -q || true
+          if [ "$SPECF" != "spec.json" ]; then mv "work/$SPECF" work/spec.json; fi
+          python3 - <<'PY'
+          import json, os
+          p = os.environ.get('PATCH', '').strip()
+          if p:
+              s = json.load(open('work/spec.json')); d = json.loads(p)
+              for k, v in d.items():
+                  if isinstance(v, dict) and isinstance(s.get(k), dict): s[k].update(v)
+                  else: s[k] = v
+              json.dump(s, open('work/spec.json', 'w')); print('PATCHED', list(d))
+          PY
           for cj in $(python3 -c "import json;print(' '.join(json.load(open('work/spec.json')).get('clip_jobs',[])))" 2>/dev/null); do rclone copy "gd:PX_clips/$cj" work/clips --include "*.mp4" -q; done
           ls work work/clips
       - name: Build
