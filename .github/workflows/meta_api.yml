@@ -1,0 +1,67 @@
+name: meta_api
+# Free Meta route (Dec 23): Instagram API with Instagram Login (vb_ig = @voxelbrief, px_ig = @playnox999) + Pages API (vb_fb = VoxelBrief page).
+# Secrets: IG_APP_SECRET, META_APP_SECRET (+ IG_APP_ID / META_APP_ID, or put the IDs in meta/accounts.json). Drive: RCLONE_DRIVE_TOKEN.
+# Tokens live only in private Drive VB_keys/meta_<account>.json. This repo is PUBLIC: logs show status lines only.
+# Instagram has no native schedule: mode=schedule queues IG jobs on Drive VB_meta/queue.json and this cron publishes them on time.
+# Facebook page jobs are scheduled natively by Meta at mode=schedule.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # IG queue (due)
+    - cron: "17 3 * * 0"           # weekly IG token refresh (Sun 8:47 AM IST)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "exchange | list | schedule | dryrun | due | refresh"
+        default: list
+      account:
+        description: "vb_ig | px_ig | vb_fb (list also: all)"
+        default: all
+      code:
+        description: "exchange only: sign-in code from the oauth page (read from event file, never printed)"
+        default: ""
+      job:
+        description: "schedule/dryrun: Drive path of job JSON, e.g. VB_meta/jobs/2026-12-24.json"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: meta_api
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      IG_APP_ID: ${{ secrets.IG_APP_ID }}
+      IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+      META_APP_ID: ${{ secrets.META_APP_ID }}
+      META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+      MODE: ${{ github.event.inputs.mode || (github.event.schedule == '17 3 * * 0' && 'refresh' || 'due') }}
+      ACCOUNT: ${{ github.event.inputs.account || '' }}
+      JOB: ${{ github.event.inputs.job || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          [ -n "$TOK" ] || { echo "VB STOP: Drive token missing"; exit 1; }
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[vbdrive]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          command -v ffprobe >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - name: Quiet run when the IG queue is empty
+        if: env.MODE == 'due'
+        id: q
+        run: |
+          N=$(rclone cat vbdrive:VB_meta/queue.json 2>/dev/null | python3 -c 'import json,sys
+          try: print(sum(1 for x in json.load(sys.stdin) if x.get("state")=="queued"))
+          except Exception: print(0)')
+          echo "VB: queued IG items: $N"; echo "n=$N" >> "$GITHUB_OUTPUT"
+      - name: Run
+        if: env.MODE != 'due' || steps.q.outputs.n != '0'
+        working-directory: meta
+        run: python meta_api.py

@@ -1,0 +1,332 @@
+"""Free Meta route (Dec 23): Instagram API with Instagram Login (vb_ig, px_ig) + Pages API (vb_fb).
+Tokens live only in the PRIVATE Drive folder VB_keys (meta_<account>.json), never in this public repo or the log.
+Modes: exchange | list | dryrun | schedule | due | refresh.  Public log: status lines only, no captions, no tokens."""
+import os, sys, json, time, uuid, subprocess, datetime, urllib.request, urllib.parse, urllib.error
+
+V = "v25.0"
+REDIRECT = "https://voxelbrief1-gif.github.io/voxel-alarm/oauth.html"
+HERE = os.path.dirname(os.path.abspath(__file__))
+CFG = json.load(open(os.path.join(HERE, "accounts.json")))
+ACC = CFG["accounts"]
+DRV = os.environ.get("DRV", "vbdrive")            # rclone remote name
+KEYS = DRV + ":VB_keys/"
+QUEUE = DRV + ":VB_meta/queue.json"
+LOG = DRV + ":VB_meta/log.jsonl"
+PREP_MIN = 25                                      # IG: start upload this many minutes before publish time
+
+def say(*a): print("VB:", *a, flush=True)
+def stop(msg): print("VB STOP:", msg, flush=True); sys.exit(1)
+def mask(v):
+    if v: print("::add-mask::" + str(v), flush=True)
+def env(k):
+    v = (os.environ.get(k) or CFG.get("app", {}).get(k) or "").strip().strip('"').strip("'").strip()
+    return v
+def now(): return datetime.datetime.now(datetime.timezone.utc)
+def ts(s):
+    d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    if d.tzinfo is None: stop("publish_at needs a timezone, e.g. 2026-12-24T13:30:00Z or +05:30")
+    return d.astimezone(datetime.timezone.utc)
+
+# ---------- Drive (rclone) ----------
+def rc(*a, inp=None, check=True):
+    r = subprocess.run(["rclone", *a, "-q"], input=inp, capture_output=True, text=isinstance(inp, str) or inp is None)
+    if check and r.returncode: stop("Drive step failed: " + " ".join(a[:1]))
+    return r
+def drive_json(path, default=None):
+    r = subprocess.run(["rclone", "cat", path], capture_output=True, text=True)
+    if r.returncode or not r.stdout.strip(): return default
+    return json.loads(r.stdout)
+def drive_put_json(path, obj):
+    fn = "/tmp/_vb_%s.json" % uuid.uuid4().hex
+    fd = os.open(fn, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w") as f: json.dump(obj, f, indent=1)
+    rc("copyto", fn, path); os.remove(fn)
+def tok_load(acct):
+    t = drive_json(KEYS + "meta_%s.json" % acct)
+    if not t: stop("no token for %s yet (run mode=exchange with its sign-in code)" % acct)
+    for k in ("token", "page_token", "user_token"): mask(t.get(k))
+    return t
+def tok_save(acct, t): drive_put_json(KEYS + "meta_%s.json" % acct, t)
+def log(entry):
+    entry["at"] = now().isoformat(timespec="seconds")
+    old = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True).stdout
+    fn = "/tmp/_vb_log.jsonl"
+    with open(fn, "w") as f: f.write(old + json.dumps(entry) + "\n")
+    rc("copyto", fn, LOG, check=False); os.remove(fn)
+
+# ---------- HTTP ----------
+def http(method, url, params=None, data=None, headers=None, body=None, timeout=120):
+    if params: url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    if data is not None: body = urllib.parse.urlencode(data).encode()
+    req = urllib.request.Request(url, data=body, method=method, headers=headers or {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r: return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        raw = e.read()
+        try: err = json.loads(raw).get("error", {})
+        except Exception: err = {"message": raw[:200].decode("utf8", "replace")}
+        if isinstance(err, dict):
+            msg = "%s %s (code %s/%s)" % (err.get("type", ""), err.get("message", ""), err.get("code", ""), err.get("error_subcode", ""))
+        else: msg = str(err)
+        raise RuntimeError("HTTP %s: %s" % (e.code, msg[:300]))
+IG = "https://graph.instagram.com/" + V + "/"
+FB = "https://graph.facebook.com/" + V + "/"
+
+def get_video(drive_id, name):
+    os.makedirs("/tmp/vbm", exist_ok=True); p = "/tmp/vbm/" + name
+    rc("backend", "copyid", DRV + ":", drive_id, p)
+    return p
+
+# ---------- exchange (sign-in code -> stored token) ----------
+def read_code():
+    ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+    c = ((ev.get("inputs") or {}).get("code") or "").strip()
+    if "code=" in c: c = urllib.parse.unquote(c.split("code=")[-1].split("&")[0])
+    c = c.split("#")[0].strip()
+    if not c: stop("no code given")
+    mask(c); return c
+
+def exchange(acct):
+    a = ACC[acct]; code = read_code()
+    if a["kind"] == "ig":
+        cid, sec = env("IG_APP_ID"), env("IG_APP_SECRET")
+        if not (cid and sec): stop("IG_APP_ID / IG_APP_SECRET missing")
+        try:
+            s = http("POST", "https://api.instagram.com/oauth/access_token", data={"client_id": cid, "client_secret": sec,
+                     "grant_type": "authorization_code", "redirect_uri": REDIRECT, "code": code})
+        except RuntimeError as e: stop("code exchange failed: " + str(e))
+        st = s.get("access_token") or (s.get("data") or [{}])[0].get("access_token"); mask(st)
+        say("short token ok, permissions:", s.get("permissions") or (s.get("data") or [{}])[0].get("permissions"))
+        l = http("GET", "https://graph.instagram.com/access_token", {"grant_type": "ig_exchange_token", "client_secret": sec, "access_token": st})
+        lt = l["access_token"]; mask(lt)
+        me = http("GET", IG + "me", {"fields": "user_id,username,account_type", "access_token": lt})
+        say("signed in as", me.get("username"), "|", me.get("account_type"))
+        if me.get("username", "").lower() != a["username"].lower():
+            stop("this sign-in is @%s, not @%s: token NOT saved" % (me.get("username"), a["username"]))
+        tok_save(acct, {"token": lt, "user_id": me["user_id"], "username": me["username"], "issued": int(time.time()),
+                        "expires_in": l.get("expires_in")})
+        say("token stored on Drive VB_keys for", acct, "| valid days:", int((l.get("expires_in") or 0) / 86400))
+    else:
+        cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
+        if not (cid and sec): stop("META_APP_ID / META_APP_SECRET missing")
+        try:
+            s = http("GET", FB + "oauth/access_token", {"client_id": cid, "client_secret": sec, "redirect_uri": REDIRECT, "code": code})
+        except RuntimeError as e: stop("code exchange failed: " + str(e))
+        mask(s["access_token"])
+        l = http("GET", FB + "oauth/access_token", {"grant_type": "fb_exchange_token", "client_id": cid, "client_secret": sec,
+                                                     "fb_exchange_token": s["access_token"]})
+        ut = l["access_token"]; mask(ut)
+        pages = http("GET", FB + "me/accounts", {"fields": "id,name,access_token,tasks", "limit": 100, "access_token": ut}).get("data", [])
+        for p in pages: mask(p.get("access_token"))
+        say("pages on this login:", [(p["id"], p["name"]) for p in pages])
+        pg = [p for p in pages if p["id"] == a["page_id"]]
+        if not pg: stop("VoxelBrief page %s not in this sign-in (tick it on the Allow screen): token NOT saved" % a["page_id"])
+        pg = pg[0]
+        if "CREATE_CONTENT" not in (pg.get("tasks") or []): say("warning: this login lacks CREATE_CONTENT on the page")
+        tok_save(acct, {"page_token": pg["access_token"], "user_token": ut, "page_id": pg["id"], "page_name": pg["name"],
+                        "issued": int(time.time())})
+        say("page token stored on Drive VB_keys for", acct, "|", pg["name"])
+
+# ---------- list (read-only) ----------
+def list_acct(acct):
+    a = ACC[acct]; t = tok_load(acct)
+    if a["kind"] == "ig":
+        tk = t["token"]
+        me = http("GET", IG + "me", {"fields": "user_id,username,account_type,media_count,followers_count", "access_token": tk})
+        say("%s: @%s %s | posts %s | followers %s" % (acct, me.get("username"), me.get("account_type"), me.get("media_count"), me.get("followers_count")))
+        lim = http("GET", IG + "%s/content_publishing_limit" % me["user_id"], {"fields": "config,quota_usage", "access_token": tk}).get("data", [{}])
+        say("publish quota used (24 h):", lim[0].get("quota_usage") if lim else "?", "of", (lim[0].get("config") or {}).get("quota_total") if lim else "?")
+        m = http("GET", IG + "%s/media" % me["user_id"], {"fields": "id,media_product_type,timestamp,like_count,comments_count", "limit": 5, "access_token": tk}).get("data", [])
+        for x in m: say("  %s | %s | %s | likes %s | comments %s" % (x["id"], x.get("media_product_type"), x.get("timestamp"), x.get("like_count"), x.get("comments_count")))
+        age = (time.time() - t.get("issued", 0)) / 86400
+        say("token age %.1f days (refresh runs weekly)" % age)
+    else:
+        pt = t["page_token"]
+        p = http("GET", FB + a["page_id"], {"fields": "name,followers_count,fan_count", "access_token": pt})
+        say("%s: %s | followers %s" % (acct, p.get("name"), p.get("followers_count")))
+        r = http("GET", FB + a["page_id"] + "/video_reels", {"fields": "id,created_time", "limit": 5, "access_token": pt}).get("data", [])
+        say("latest reels:", [(x["id"], x.get("created_time")) for x in r])
+        try:
+            s = http("GET", FB + a["page_id"] + "/scheduled_posts", {"fields": "id,scheduled_publish_time", "limit": 25, "access_token": pt}).get("data", [])
+            say("scheduled posts on page:", len(s))
+        except RuntimeError as e: say("scheduled list not readable:", str(e)[:120])
+
+# ---------- Instagram publish pieces ----------
+def ig_container(acct, t, job, path):
+    """Create a REELS container and upload the file. Returns container id (not published)."""
+    tk, uid = t["token"], t["user_id"]
+    p = {"media_type": "REELS", "caption": job.get("caption", ""), "share_to_feed": "true", "access_token": tk}
+    if job.get("thumb_offset_ms") is not None: p["thumb_offset"] = str(int(job["thumb_offset_ms"]))
+    size = os.path.getsize(path)
+    try:
+        c = http("POST", IG + uid + "/media", data=dict(p, upload_type="resumable"))
+        cid = c["id"]
+        up = c.get("uri") or ("https://rupload.facebook.com/ig-api-upload/%s/%s" % (V, cid))
+        with open(path, "rb") as f:
+            r = http("POST", up, body=f, headers={"Authorization": "OAuth " + tk, "offset": "0", "file_size": str(size),
+                                                  "Content-Length": str(size)}, timeout=1800)
+        if not r.get("success"): raise RuntimeError("upload said: %s" % str(r)[:120])
+        say("%s: uploaded %d MB (resumable)" % (acct, size // 1048576))
+        return cid, None
+    except RuntimeError as e:
+        say("%s: resumable upload not accepted (%s) -> trying temporary Drive link" % (acct, str(e)[:160]))
+    # fallback: Meta fetches a temporary anyone-with-link Drive URL; the link is removed right after publish
+    http("POST", "https://www.googleapis.com/drive/v3/files/%s/permissions" % job["drive_id"], body=json.dumps({"role": "reader", "type": "anyone"}).encode(),
+         headers={"Authorization": "Bearer " + drive_token(), "Content-Type": "application/json"})
+    url = "https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % job["drive_id"]
+    c = http("POST", IG + uid + "/media", data=dict(p, video_url=url))
+    return c["id"], job["drive_id"]
+
+def drive_token():
+    """rclone keeps the Drive token fresh in its config after any Drive call (we just downloaded the video)."""
+    conf = open(os.path.expanduser("~/.config/rclone/rclone.conf")).read()
+    tok = json.loads(conf.split("token = ", 1)[1].split("\n", 1)[0])["access_token"]; mask(tok); return tok
+
+def drive_unshare(fid):
+    if not fid: return
+    try:
+        http("DELETE", "https://www.googleapis.com/drive/v3/files/%s/permissions/anyoneWithLink" % fid, headers={"Authorization": "Bearer " + drive_token()})
+        say("temporary Drive link removed")
+    except Exception as e: say("could not remove temporary Drive link:", str(e)[:120])
+
+def ig_wait(acct, t, cid, limit_min=20):
+    for i in range(limit_min * 2):
+        s = http("GET", IG + cid, {"fields": "status_code,status", "access_token": t["token"]})
+        sc = s.get("status_code")
+        if sc == "FINISHED": say("%s: container ready" % acct); return True
+        if sc in ("ERROR", "EXPIRED"): say("%s: container %s: %s" % (acct, sc, str(s.get("status"))[:200])); return False
+        time.sleep(30)
+    say("%s: container still processing after %d min" % (acct, limit_min)); return False
+
+def ig_publish(acct, t, cid):
+    r = http("POST", IG + t["user_id"] + "/media_publish", data={"creation_id": cid, "access_token": t["token"]})
+    return r.get("id")
+
+# ---------- Facebook Page publish ----------
+def fb_job(acct, job):
+    a = ACC[acct]; t = tok_load(acct); pt, pid = t["page_token"], a["page_id"]
+    path = get_video(job["drive_id"], "fb_" + uuid.uuid4().hex[:6] + ".mp4"); size = os.path.getsize(path)
+    when = ts(job["publish_at"]) if job.get("publish_at") else None
+    if when and (when - now()).total_seconds() < 11 * 60: say("time is under 11 min away -> publishing now"); when = None
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    if dur <= 90 and not job.get("as_video"):
+        s = http("POST", FB + pid + "/video_reels", data={"upload_phase": "start", "access_token": pt})
+        vid = s["video_id"]
+        with open(path, "rb") as f:
+            http("POST", s.get("upload_url") or "https://rupload.facebook.com/video-upload/%s/%s" % (V, vid), body=f,
+                 headers={"Authorization": "OAuth " + pt, "offset": "0", "file_size": str(size), "Content-Length": str(size),
+                          "Content-Type": "application/octet-stream"}, timeout=1800)
+        d = {"upload_phase": "finish", "video_id": vid, "description": job.get("caption", ""), "access_token": pt}
+        if job.get("title"): d["title"] = job["title"]
+        if when: d.update(video_state="SCHEDULED", scheduled_publish_time=str(int(when.timestamp())))
+        else: d["video_state"] = "PUBLISHED"
+        r = http("POST", FB + pid + "/video_reels", data=d)
+        say("%s: reel %s %s" % (acct, vid, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
+        return {"fb_video_id": vid, "type": "reel"}
+    # long video: chunked upload to /videos
+    s = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos",
+             data={"upload_phase": "start", "file_size": str(size), "access_token": pt})
+    sid, so, eo = s["upload_session_id"], int(s["start_offset"]), int(s["end_offset"])
+    with open(path, "rb") as f:
+        while so < eo:
+            f.seek(so); chunk = f.read(eo - so)
+            b = "----vb" + uuid.uuid4().hex
+            parts = []
+            for k, v in (("upload_phase", "transfer"), ("upload_session_id", sid), ("start_offset", str(so)), ("access_token", pt)):
+                parts.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)).encode())
+            parts.append(("--%s\r\nContent-Disposition: form-data; name=\"video_file_chunk\"; filename=\"c.mp4\"\r\n"
+                          "Content-Type: application/octet-stream\r\n\r\n" % b).encode() + chunk + b"\r\n")
+            parts.append(("--%s--\r\n" % b).encode()); body = b"".join(parts)
+            r = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos", body=body,
+                     headers={"Content-Type": "multipart/form-data; boundary=" + b}, timeout=600)
+            so, eo = int(r["start_offset"]), int(r["end_offset"])
+    d = {"upload_phase": "finish", "upload_session_id": sid, "description": job.get("caption", ""), "access_token": pt}
+    if job.get("title"): d["title"] = job["title"]
+    if when: d.update(published="false", scheduled_publish_time=str(int(when.timestamp())))
+    r = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos", data=d)
+    say("%s: long video %s" % (acct, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
+    return {"type": "video", "ok": r.get("success")}
+
+# ---------- jobs ----------
+def load_jobs(path):
+    j = drive_json(DRV + ":" + path.lstrip("/"))
+    if not j: stop("job file not found on Drive: " + path)
+    jobs = j.get("jobs", j if isinstance(j, list) else [j])
+    for x in jobs:
+        if x.get("account") not in ACC: stop("unknown account in job: %s" % x.get("account"))
+        if not x.get("drive_id"): stop("job without drive_id")
+    return jobs
+
+def schedule(path):
+    jobs = load_jobs(path); q = drive_json(QUEUE, []) or []
+    for x in jobs:
+        nm = x.get("name", x["drive_id"][:8])
+        if ACC[x["account"]]["kind"] == "fb":
+            try: res = fb_job(x["account"], x); log({"name": nm, "account": x["account"], "result": "fb ok", **res})
+            except RuntimeError as e: say("%s %s: FAILED %s" % (x["account"], nm, e)); log({"name": nm, "account": x["account"], "result": "fb failed: " + str(e)[:200]})
+        else:
+            key = (x["account"], x["drive_id"], x.get("publish_at"))
+            if any((y["account"], y["drive_id"], y.get("publish_at")) == key for y in q): say("%s %s already queued" % key[:2]); continue
+            x["state"] = "queued"; q.append(x)
+            say("%s %s queued for %s" % (x["account"], nm, x.get("publish_at") or "next run (now)"))
+    drive_put_json(QUEUE, q)
+
+def due():
+    q = drive_json(QUEUE, []) or []
+    todo = [x for x in q if x.get("state") == "queued" and (not x.get("publish_at") or (ts(x["publish_at"]) - now()).total_seconds() <= PREP_MIN * 60)]
+    say("queue: %d items, %d due now" % (len(q), len(todo)))
+    for x in sorted(todo, key=lambda y: y.get("publish_at") or ""):
+        acct, nm = x["account"], x.get("name", x["drive_id"][:8])
+        try:
+            t = tok_load(acct)
+            path = get_video(x["drive_id"], acct + "_" + uuid.uuid4().hex[:6] + ".mp4")
+            cid, shared = ig_container(acct, t, x, path)
+            ok = ig_wait(acct, t, cid)
+            if not ok: raise RuntimeError("container not ready")
+            if x.get("publish_at"):
+                wait = (ts(x["publish_at"]) - now()).total_seconds()
+                if wait > 0: say("%s %s: waiting %d s for publish time" % (acct, nm, wait)); time.sleep(wait)
+            mid = ig_publish(acct, t, cid); drive_unshare(shared)
+            x["state"], x["media_id"] = "published", mid
+            say("%s %s: PUBLISHED media %s" % (acct, nm, mid)); log({"name": nm, "account": acct, "result": "ig published", "media_id": mid})
+        except Exception as e:
+            x["tries"] = x.get("tries", 0) + 1
+            if x["tries"] >= 3: x["state"] = "failed"
+            say("%s %s: FAILED try %d: %s" % (acct, nm, x["tries"], str(e)[:250])); log({"name": nm, "account": acct, "result": "ig failed: " + str(e)[:200]})
+        drive_put_json(QUEUE, q)
+
+def dryrun(path):
+    """Container + upload + processing check only. Nothing is published; the container expires in 24 h."""
+    for x in load_jobs(path):
+        if ACC[x["account"]]["kind"] != "ig": say("dryrun skips", x["account"]); continue
+        t = tok_load(x["account"]); p = get_video(x["drive_id"], "dry.mp4")
+        cid, shared = ig_container(x["account"], t, x, p)
+        say("dryrun result:", "READY (not published)" if ig_wait(x["account"], t, cid) else "NOT READY")
+        drive_unshare(shared)
+
+def refresh():
+    for acct, a in ACC.items():
+        if a["kind"] != "ig": continue
+        t = drive_json(KEYS + "meta_%s.json" % acct)
+        if not t: say(acct, "no token yet"); continue
+        mask(t.get("token"))
+        if time.time() - t.get("issued", 0) < 86400: say(acct, "token younger than 24 h, skip"); continue
+        try:
+            r = http("GET", "https://graph.instagram.com/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": t["token"]})
+            mask(r["access_token"]); t.update(token=r["access_token"], issued=int(time.time()), expires_in=r.get("expires_in"))
+            tok_save(acct, t); say(acct, "token refreshed, valid days:", int((r.get("expires_in") or 0) / 86400))
+        except RuntimeError as e: say(acct, "REFRESH FAILED (sign in again):", str(e)[:200])
+
+if __name__ == "__main__":
+    mode = os.environ.get("MODE", "due"); acct = os.environ.get("ACCOUNT", "")
+    job = os.environ.get("JOB", "")
+    if (mode == "exchange" and acct not in ACC) or (mode == "list" and acct not in ACC and acct != "all"): stop("account must be one of " + ", ".join(ACC))
+    if mode == "exchange": exchange(acct)
+    elif mode == "list":
+        for a in (ACC if acct == "all" else [acct]): list_acct(a)
+    elif mode == "schedule": schedule(job)
+    elif mode == "dryrun": dryrun(job)
+    elif mode == "due": due()
+    elif mode == "refresh": refresh()
+    else: stop("unknown mode " + mode)

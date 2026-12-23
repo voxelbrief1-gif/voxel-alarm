@@ -1,0 +1,9 @@
+{
+ "app": {"IG_APP_ID": "", "META_APP_ID": ""},
+ "accounts": {
+  "vb_ig": {"kind": "ig", "username": "voxelbrief"},
+  "px_ig": {"kind": "ig", "username": "playnox999"},
+  "vb_fb": {"kind": "fb", "page_id": "1518568994665703"}
+ },
+ "note": "Playnox Facebook is a personal profile: it gets Reels by Instagram crosspost (user setting), no API route."
+}
