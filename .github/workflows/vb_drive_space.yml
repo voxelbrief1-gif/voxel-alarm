@@ -70,6 +70,12 @@ jobs:
               echo "$b $m $n" >> sizes.txt
             done < dirs.txt
             sort -nr sizes.txt | awk '{printf "%8.2f GB  %5s files  %s  ", $1/1e9, $2, $3; $1=$2=$3=""; sub(/^ +/,""); print}' >> $R
+            if [ -f jobs/drive_space_ids.txt ]; then echo "--- extra folders by id (e.g. Computers backup):" >> $R
+              while IFS= read -r fid; do fid="$(printf '%s' "$fid" | tr -d '\r ')"; [ -z "$fid" ] && continue
+                echo "## id $fid: $(rclone size gd: --drive-root-folder-id "$fid" 2>&1 | tr '\n' ' ')" >> $R
+                rclone lsjson gd: --drive-root-folder-id "$fid" --max-depth 2 --dirs-only 2>/dev/null | python3 -c 'import json,sys;[print("   "+d["Path"]) for d in json.load(sys.stdin)]' | head -30 >> $R
+                rclone lsjson gd: --drive-root-folder-id "$fid" -R --files-only 2>/dev/null | python3 -c 'import json,sys;[print("   %.2f GB  %s"%(d["Size"]/1e9,d["Path"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"])[:25]]' >> $R
+              done < jobs/drive_space_ids.txt; fi
             echo "--- top-level files >5MB:" >> $R
             rclone lsjson gd: --max-depth 1 --files-only | python3 -c 'import json,sys;[print("%8.2f GB  %s  %s"%(d["Size"]/1e9,d["ModTime"][:10],d["Name"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"]) if d["Size"]>5e6]' >> $R
             echo "--- second level of big folders (>0.3 GB):" >> $R
