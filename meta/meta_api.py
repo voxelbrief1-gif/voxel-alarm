@@ -424,12 +424,12 @@ def inv(acct):
         say(acct, "IG media total:", n)
     else:
         pt = t["page_token"]; pid = t["page_id"]
-        for edge, f in (("videos", "id,title,description,created_time,published"), ("video_reels", "id,description,created_time")):
+        for edge, f in (("published_posts", "id,message,created_time"), ("videos", "id,title,description,created_time,published"), ("video_reels", "id,description,created_time")):
             url = FB + pid + "/" + edge; q = {"fields": f, "limit": 100, "access_token": pt}; n = 0
             while url:
                 r = http("GET", url, q); q = None
                 for x in r.get("data", []):
-                    n += 1; say("FB %s %s | %s | %s | %s" % (edge, x["id"], x.get("created_time", "")[:16], x.get("published", ""), ((x.get("title") or "") + " / " + (x.get("description") or "")).replace("\n", " ")[:90]))
+                    n += 1; say("FB %s %s | %s | %s | %s" % (edge, x["id"], x.get("created_time", "")[:16], x.get("published", ""), ((x.get("title") or "") + " / " + (x.get("description") or x.get("message") or "")).replace("\n", " ")[:90]))
                 url = (r.get("paging") or {}).get("next")
             say(acct, edge, "total:", n)
 
