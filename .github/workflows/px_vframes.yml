@@ -21,5 +21,5 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           mkdir -p /tmp/in /tmp/fr && rclone backend copyid gd: "$FID" /tmp/in/v.mp4 -q
-          for t in ${TIMES//,/ }; do ffmpeg -nostdin -v error -ss "$t" -i /tmp/in/v.mp4 -frames:v 1 -q:v 2 "/tmp/fr/f_${t}.jpg"; done
+          for t in ${TIMES//,/ }; do ffmpeg -nostdin -v error -ss "$t" -i /tmp/in/v.mp4 -frames:v 1 -q:v 2 -strict unofficial "/tmp/fr/f_${t}.jpg" || echo "skip $t"; done
           ls -l /tmp/fr && rclone copy /tmp/fr "gd:$DEST" -q && echo uploaded
