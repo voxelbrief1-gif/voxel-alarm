@@ -1,0 +1,95 @@
+name: voice-cpu
+# Dec 24 voice bake-off on free GitHub CPUs (no free GPU free right now). Orpheus GGUF per voice -> Chatterbox emotion clones
+# + old baselines -> scores + mp3s in voicetests/<tag>/ and Drive VB_voice_tests/<tag>. Trigger: push jobs/voice_cpu.txt
+on:
+  push: { paths: ["jobs/voice_cpu.txt"] }
+permissions: { contents: write }
+env: { TAG: "2026-12-24b" }
+jobs:
+  orph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { v: [leo, dan, zac] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip -q install snac soundfile huggingface_hub numpy llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python voice/cpu/orpheus_cpu.py ${{ matrix.v }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "orph-${{ matrix.v }}", path: out, if-no-files-found: ignore, retention-days: 2 }
+  cb:
+    needs: orph
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: { fail-fast: false, matrix: { r: [leo, dan, zac, oldvb, oldpx] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: arts, pattern: "orph-*", merge-multiple: true }
+      - name: install
+        run: |
+          sudo apt-get -qq install -y ffmpeg espeak-ng >/dev/null
+          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile "kokoro>=0.9.4" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: old VoxelBrief ref
+        if: matrix.r == 'oldvb'
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          mkdir -p kitdl; rclone copy gd:VB_daily/2026-12-23e kitdl --include "kit.tar*" -q
+          if [ -f kitdl/kit.tar ]; then mv kitdl/kit.tar kit.tar; else cat $(ls kitdl/kit.tar.part* | sort) > kit.tar; fi
+          tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav'; find . -name voxelbrief_host_ref.wav -not -path './arts/*' -exec cp {} arts/old_vb_ref.wav \; ; rm -f kit.tar
+      - name: render
+        run: |
+          mkdir -p out; R=${{ matrix.r }}
+          case $R in
+            oldvb) python voice/cpu/cb_cpu.py arts/old_vb_ref.wav OLD_voxelbrief out ;;
+            oldpx) python - <<'EOF'
+          import numpy as np, soundfile as sf
+          from kokoro import KPipeline
+          a = np.concatenate([au for _, _, au in KPipeline(lang_code="a")("You know what's crazy? Most people never even notice this. I spent hours testing it, and honestly, the result surprised me. So here's the thing: it works every single time, and it takes ten seconds.", voice="am_puck")])
+          sf.write("arts/old_px_ref.wav", a, 24000)
+          EOF
+              python voice/cpu/cb_cpu.py arts/old_px_ref.wav OLD_playnox out turbo ;;
+            *) [ -f arts/ref_orpheus_$R.wav ] && python voice/cpu/cb_cpu.py arts/ref_orpheus_$R.wav cbexpr_$R out || echo "no ref for $R" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "cb-${{ matrix.r }}", path: out, if-no-files-found: ignore, retention-days: 2 }
+  score:
+    needs: [orph, cb]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - name: score + save
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install "torch==2.6.0" "torchaudio==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip -q install faster-whisper librosa soundfile "numpy<2"
+          ls all; python voice/cpu/score.py all | tee score.txt || true
+          D=voicetests/$TAG; mkdir -p $D
+          for f in all/*.wav; do ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -b:a 128k "$D/$(basename "${f%.wav}").mp3"; done
+          cp all/ref_orpheus_*.wav $D/ 2>/dev/null || true; cp all/scores.json score.txt $D/ 2>/dev/null || true
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          rclone copy $D gd:VB_voice_tests/$TAG -q || true
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add voicetests; git commit -qm "voice cpu bake-off results" && git pull -q --rebase && git push -q || true
