@@ -19,7 +19,7 @@ def _wav(a, sr):
     import soundfile as sf
     b = io.BytesIO(); sf.write(b, a, sr, format="WAV"); return b.getvalue()
 
-@app.function(gpu="A10G", image=o_img, timeout=1800)
+@app.function(gpu="T4", image=o_img, timeout=1800)
 def orpheus(jobs):
     import torch, numpy as np
     from transformers import AutoTokenizer, AutoModelForCausalLM
@@ -27,7 +27,7 @@ def orpheus(jobs):
     repo = None
     for r in ["canopylabs/orpheus-3b-0.1-ft", "unsloth/orpheus-3b-0.1-ft"]:
         try:
-            tok = AutoTokenizer.from_pretrained(r); m = AutoModelForCausalLM.from_pretrained(r, torch_dtype=torch.bfloat16).cuda(); repo = r; break
+            tok = AutoTokenizer.from_pretrained(r); m = AutoModelForCausalLM.from_pretrained(r, torch_dtype=torch.float16).cuda(); repo = r; break
         except Exception as e: print("ORPHEUS repo failed", r, str(e)[:150])
     snac = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").eval().cuda()
     out = {"_repo": repo.encode()}
@@ -50,7 +50,7 @@ def orpheus(jobs):
         out[name] = _wav(a, 24000); print("ORPHEUS", name, round(len(a) / 24000, 1), "s", flush=True)
     return out
 
-@app.function(gpu="A10G", image=c_img, timeout=2400)
+@app.function(gpu="T4", image=c_img, timeout=2400)
 def chatter(refs, jobs):
     import torch, torchaudio, numpy as np, soundfile as sf, tempfile
     from huggingface_hub import snapshot_download
@@ -74,7 +74,7 @@ def chatter(refs, jobs):
         out[name] = _wav(w.squeeze().cpu().numpy(), sr); print("CB", name, flush=True)
     return out
 
-@app.function(gpu="A10G", image=c_img, timeout=1200)
+@app.function(gpu="T4", image=c_img, timeout=1200)
 def score(clips, texts):
     import torch, librosa, re, numpy as np
     from faster_whisper import WhisperModel
