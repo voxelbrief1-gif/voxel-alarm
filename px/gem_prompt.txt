@@ -1,0 +1,14 @@
+You are a YouTube video editor studying this video so we can copy its STRUCTURE (not its words or footage). Watch AND listen to the whole video. Be exact and only report what you actually see/hear; if unsure, write "unsure".
+Output plain text in this order:
+1) LENGTH (mm:ss) and FORMAT (voice-over / music only / talking head / gameplay etc.).
+2) FIRST 3 SECONDS, frame by frame at 0.0, 0.5, 1.0, 2.0, 3.0 s: what is on screen (subject, framing, motion), on-screen text word for word, audio (first spoken words verbatim, music, SFX).
+3) HOOK TYPE (question / shock claim / payoff first / challenge / visual action etc.) and why it stops the scroll.
+4) BEAT TIMELINE: one row per beat or line: [start-end s] | spoken line (verbatim) or "music only" | job (hook / curiosity gap opened / gap closed / answer / reveal / joke / question to viewer / CTA / loop) | voice mood (excited, calm, whisper, shocked, sarcastic, laughing...) and pauses (before/after, length) | what is on screen + shot type (close-up, wide, split screen, freeze, zoom) | on-screen text | SFX/music change.
+5) CUT PACE: number of shot changes, average seconds per shot, fastest stretch.
+6) CURIOSITY GAPS: list each gap (what question is in the viewer's head) with the second it opens and the second it closes.
+7) CTA: where, what form (voice/text/none), exact words.
+8) ENDING: how it ends; does it loop into the start (how)?
+9) CAPTIONS/TEXT STYLE: position, size, colours, words per caption, highlight style.
+10) AUDIO: music style and energy curve, SFX list with timestamps, voice type (human/AI, gender, accent, speed words per second).
+11) WHY IT WORKS: 5 bullets a creator can copy as rules.
+For videos longer than 3 minutes: do step 2 for 0-10 s, then step 4 per section/chapter (not per line) but quote the exact opening line of each section and every question asked to the viewer, and list every pattern interrupt (music change, zoom, joke, new graphic) with time.
