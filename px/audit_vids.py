@@ -33,7 +33,7 @@ for v in vs:
     print(f"\n### {v['id']} | {s['title']}")
     print(f"  views {views:,} | likes {likes:,} ({likes/max(views,1)*100:.1f}%) | comments {com:,} | {secs(v['contentDetails']['duration'])} s | pub {s['publishedAt']} UTC | cat {s.get('categoryId')} | audio {s.get('defaultAudioLanguage')} | mfk {v['status'].get('madeForKids')}")
     print(f"  tags ({len(s.get('tags', []))}): {', '.join(s.get('tags', [])[:15])}")
-    print(f"  hashtags in desc: {re.findall(r'#\\w+', d)[:10]} | desc len {len(d)} | desc: {d[:260].replace(chr(10), ' / ')}")
+    print(f"  hashtags in desc: {re.findall(r'#\\w+', d)[:10]} | desc len {len(d)} | desc: {d[:1600].replace(chr(10), ' / ')}")
     print(f"  CHANNEL {c['snippet']['title']} | subs {c['statistics'].get('subscriberCount')} | vids {c['statistics'].get('videoCount')} | created {c['snippet']['publishedAt'][:10]} | country {c['snippet'].get('country')} | playlists {npl}")
     print(f"  ch keywords: {(bs.get('keywords') or '')[:150]} | about: {(c['snippet'].get('description') or '')[:160].replace(chr(10), ' / ')}")
     print(f"  last {len(rec)} uploads over {span} d = {len(rec)/span:.1f}/day | top UTC hours {hours} | shorts {sum(1 for l in lens if l <= 180)} longs {sum(1 for l in lens if l > 180)} | median len {sorted(lens)[len(lens)//2]} s | median views {rviews[len(rviews)//2]:,} | max {rviews[-1]:,}")
