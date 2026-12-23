@@ -1,13 +1,12 @@
 # VoxelBrief media helper (runs on a GitHub runner). Reads a small JSON job from the private Drive, writes files back there.
 # media.py sheet  WORK  : contact sheets (one tile every STEP s, time stamped) of every video in WORK/in
 # media.py cut    WORK  : job.json {"cuts":[{"src","ss","dur","name","h"?}]} -> H.264 pieces without audio
-# media.py fetch  WORK  : job.json {"files":[{"name","url"}]} -> downloads free-licence stock video / photos, plus sheets
-# media.py scrape WORK  : job.json {"pages":[url,...]} -> lists direct .mp4 links found on free stock pages (links.json)
+# media.py fetch  WORK  : job.json {"files":[{"name","url"}]} -> downloads public-domain / CC files by direct link, plus sheets
 import json, os, re, subprocess, sys, glob, urllib.request
 MODE, W = sys.argv[1], os.path.abspath(sys.argv[2]); IN, OUT = f'{W}/in', f'{W}/out'
 os.makedirs(IN, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 J = json.load(open(f'{W}/job.json')) if os.path.exists(f'{W}/job.json') else {}
-UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36'}
+UA = {'User-Agent': 'voxel-alarm-media-fetch/1.0 (python urllib)'}
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 
 def sh(*a): return subprocess.run(list(a), capture_output=True, text=True)
@@ -48,12 +47,3 @@ elif MODE == 'fetch':
             get(f['url'], dst); print('OK', f['name'], os.path.getsize(dst), flush=True)
             if dst.endswith('.mp4'): sheet(dst, float(J.get('step', 2)))
         except Exception as e: print('FAIL', f['name'], repr(e)[:200], flush=True)
-elif MODE == 'scrape':
-    res = {}
-    for u in J['pages']:
-        try:
-            h = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read().decode('utf8', 'ignore')
-            items = re.findall(r'href="(/free-stock-video/[a-z0-9-]+-\d+/)"', h); vids = re.findall(r'https://assets\.mixkit\.co/[^"\'\s\\]+\.mp4', h)
-            res[u] = {'items': list(dict.fromkeys(items))[:40], 'mp4': list(dict.fromkeys(vids))[:40]}; print(u, len(items), len(vids), flush=True)
-        except Exception as e: print('FAIL', u, repr(e)[:200], flush=True)
-    json.dump(res, open(f'{OUT}/links.json', 'w'), indent=1)

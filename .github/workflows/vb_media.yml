@@ -1,9 +1,9 @@
 name: vb-media
-# VoxelBrief set: contact sheets, clip cutting, free stock download. Job JSON + clips are on the private Drive (VB_jobs/<job>).
+# VoxelBrief set: contact sheets, clip cutting, public-domain/CC file download. Job JSON + clips are on the private Drive (VB_jobs/<job>).
 on:
   workflow_dispatch:
     inputs:
-      mode: { required: true }                    # sheet | cut | fetch | scrape
+      mode: { required: true }                    # sheet | cut | fetch
       job: { required: true }                     # folder under VB_jobs
       clips: { required: false, default: '' }     # Drive folder with the source videos
 permissions: { contents: read }
