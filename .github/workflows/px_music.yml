@@ -1,0 +1,16 @@
+name: px-music
+# Checks which Kevin MacLeod (CC BY 4.0) tracks exist and saves a loudness line for each.
+on:
+  workflow_dispatch:
+    inputs: { names: { required: true } }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - env: { N: "${{ inputs.names }}" }
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          IFS='|'; for n in $N; do u="https://incompetech.com/music/royalty-free/mp3-royaltyfree/$(printf '%s' "$n" | sed 's/ /%20/g').mp3"
+            if curl -sfL -A 'Mozilla/5.0' -o a.mp3 "$u"; then echo "OK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 a.mp3)s $(ffmpeg -i a.mp3 -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; else echo "NO $n"; fi; done
