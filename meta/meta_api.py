@@ -179,7 +179,10 @@ def discover(tk):
         else:
             m = [i for i, u in igs.items() if (u or "").lower() == a["username"].lower()]
             if m:
-                tok_save(acct, {"token": tk, "user_id": m[0], "username": a["username"], "host": "fb", "issued": int(time.time()), "business_id": biz})
+                # IG calls accept the linked Page's token, which never expires (the user token lasts ~60 days)
+                lp = [p for p in pages.values() if (p.get("instagram_business_account") or {}).get("id") == m[0] and p.get("access_token")]
+                itk = lp[0]["access_token"] if lp else tk
+                tok_save(acct, {"token": itk, "token_kind": "page" if lp else "user", "user_id": m[0], "username": a["username"], "host": "fb", "issued": int(time.time()), "business_id": biz})
                 found[acct] = "@" + a["username"]
     if not found: stop("none of our accounts found yet (raw token kept on Drive; fix discovery and run mode=probe)")
     say("saved on Drive VB_keys:", found)
