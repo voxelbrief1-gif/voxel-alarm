@@ -4,7 +4,8 @@ name: px-putlist
 on:
   workflow_dispatch:
     inputs:
-      list: { required: true }   # Drive path of the private list file
+      list: { required: false, default: '' }   # Drive path of the private list file
+      list_id: { required: false, default: '' }   # or Drive id (Google Doc ok, exported as txt)
 permissions: { contents: read }
 jobs:
   run:
@@ -12,7 +13,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: put
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", LIST: "${{ inputs.list }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", LIST: "${{ inputs.list }}", LID: "${{ inputs.list_id }}" }
         run: |
           set -u; umask 077
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
@@ -20,7 +21,8 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           mkdir -p up && cd up
-          rclone copyto "gd:$LIST" list.txt -q || { echo "STOP: list missing"; exit 1; }
+          if [ -n "$LID" ]; then rclone backend copyid gd: "$LID" list.txt --drive-export-formats txt -q || { echo "STOP: list missing"; exit 1; }; else rclone copyto "gd:$LIST" list.txt -q || { echo "STOP: list missing"; exit 1; }; fi
+          python3 -c "import io;t=open('list.txt','rb').read().decode('utf-8-sig').replace('\r','');open('list.txt','w').write(t)"
           rc=0
           while IFS='|' read -r NM FID SZ CT U; do
             [ -z "$NM" ] && continue
@@ -32,5 +34,5 @@ jobs:
             else echo "$NM size mismatch, skipped"; rc=1; fi
             rm -f "$NM"
           done < list.txt
-          rclone deletefile "gd:$LIST" -q && echo "list deleted"
+          [ -n "$LIST" ] && rclone deletefile "gd:$LIST" -q && echo "list deleted" || true
           exit $rc
