@@ -5,6 +5,7 @@ on:
       vids: { required: true }
       lowres: { required: false, default: '' }
       model: { required: false, default: '' }
+      prompt_file: { required: false, default: '' }
 permissions: { contents: read }
 jobs:
   run:
@@ -17,4 +18,5 @@ jobs:
           VIDS: ${{ inputs.vids }}
           LOWRES: ${{ inputs.lowres }}
           GEM_MODEL: ${{ inputs.model }}
+          PROMPT_FILE: ${{ inputs.prompt_file }}
         run: python3 px/gem_watch.py

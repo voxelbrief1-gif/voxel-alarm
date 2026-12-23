@@ -1,0 +1,7 @@
+Watch this short official game teaser frame by frame. Report only what you actually see and hear; write "unsure" when unsure. Do not use outside knowledge to name characters unless on-screen text names them.
+1) Exact length. Any on-screen text word for word, with time.
+2) SHOT LIST: one row per shot: [start-end s, one decimal] | framing | every object and figure (shape, colour, material, count, position left/centre/right) | camera and character motion | light and colour | sound.
+3) Every symbol, glyph, orb, mask, weapon, silk thread, bell or background structure: time, where in the frame (x%, y%), description.
+4) How many separate characters are there? For each: first visible time, distinguishing features (horns, nose, cloak, weapon, size), best frame time to freeze.
+5) The 6 smallest details a normal viewer would miss, with time and frame position.
+6) Longest black or still stretch, with times.

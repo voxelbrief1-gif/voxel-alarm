@@ -10,7 +10,7 @@ names = [m['name'] for m in req('https://generativelanguage.googleapis.com/v1bet
 pref = [os.environ.get('GEM_MODEL', '')] + sorted([n for n in names if 'flash' in n and 'lite' not in n and 'image' not in n and 'tts' not in n and 'live' not in n], reverse=True)
 models = [p for p in pref if p and p in names] or names[:1]
 print('MODELS TRY:', models[:4])
-PROMPT = open('px/gem_prompt.txt').read()
+PROMPT = open(os.environ.get('PROMPT_FILE') or 'px/gem_prompt.txt').read()
 for vid in VIDS:
     vid, _, note = vid.partition(':')
     body = {'contents': [{'parts': [{'file_data': {'file_uri': f'https://www.youtube.com/watch?v={vid}'}}, {'text': PROMPT + ('\nThis video is: ' + note if note else '')}]}],
