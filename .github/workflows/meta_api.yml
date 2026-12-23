@@ -14,7 +14,7 @@ on:
         description: "exchange | list | schedule | dryrun | due | refresh"
         default: list
       account:
-        description: "vb_ig | px_ig | vb_fb (list also: all)"
+        description: "vb_ig | px_ig | vb_fb | px_fb (list also: all)"
         default: all
       code:
         description: "exchange only: sign-in code from the oauth page (read from event file, never printed)"

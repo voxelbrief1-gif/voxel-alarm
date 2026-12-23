@@ -119,8 +119,9 @@ def exchange(acct):
         pages = http("GET", FB + "me/accounts", {"fields": "id,name,access_token,tasks", "limit": 100, "access_token": ut}).get("data", [])
         for p in pages: mask(p.get("access_token"))
         say("pages on this login:", [(p["id"], p["name"]) for p in pages])
-        pg = [p for p in pages if p["id"] == a["page_id"]]
-        if not pg: stop("VoxelBrief page %s not in this sign-in (tick it on the Allow screen): token NOT saved" % a["page_id"])
+        if a.get("page_id"): pg = [p for p in pages if p["id"] == a["page_id"]]
+        else: pg = [p for p in pages if a.get("name_match", "~").lower() in p["name"].lower()]
+        if len(pg) != 1: stop("%s page not found once in this sign-in (tick it on the Allow screen): token NOT saved" % acct)
         pg = pg[0]
         if "CREATE_CONTENT" not in (pg.get("tasks") or []): say("warning: this login lacks CREATE_CONTENT on the page")
         tok_save(acct, {"page_token": pg["access_token"], "user_token": ut, "page_id": pg["id"], "page_name": pg["name"],
@@ -141,7 +142,7 @@ def list_acct(acct):
         age = (time.time() - t.get("issued", 0)) / 86400
         say("token age %.1f days (refresh runs weekly)" % age)
     else:
-        pt = t["page_token"]
+        pt = t["page_token"]; a = dict(a, page_id=t["page_id"])
         p = http("GET", FB + a["page_id"], {"fields": "name,followers_count,fan_count", "access_token": pt})
         say("%s: %s | followers %s" % (acct, p.get("name"), p.get("followers_count")))
         r = http("GET", FB + a["page_id"] + "/video_reels", {"fields": "id,created_time", "limit": 5, "access_token": pt}).get("data", [])
@@ -204,7 +205,7 @@ def ig_publish(acct, t, cid):
 
 # ---------- Facebook Page publish ----------
 def fb_job(acct, job):
-    a = ACC[acct]; t = tok_load(acct); pt, pid = t["page_token"], a["page_id"]
+    a = ACC[acct]; t = tok_load(acct); pt, pid = t["page_token"], t["page_id"]
     path = get_video(job["drive_id"], "fb_" + uuid.uuid4().hex[:6] + ".mp4"); size = os.path.getsize(path)
     when = ts(job["publish_at"]) if job.get("publish_at") else None
     if when and (when - now()).total_seconds() < 11 * 60: say("time is under 11 min away -> publishing now"); when = None
