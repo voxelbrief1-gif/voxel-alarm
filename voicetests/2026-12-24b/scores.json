@@ -1,0 +1,170 @@
+{
+ "OLD_playnox_HOOK": {
+  "mos": 4.08,
+  "words": 0.93,
+  "pitch_st": 5.0,
+  "sec": 6.8,
+  "heard": "Ah, wait, GTA VI just did what?  Nobody saw this coming, and honestly, it changes everything."
+ },
+ "OLD_playnox_SAD": {
+  "mos": 4.51,
+  "words": 0.88,
+  "pitch_st": 7.4,
+  "sec": 7.3,
+  "heard": "And just like that, the studio behind our childhood games was gone.  Hah, 300 people, one email."
+ },
+ "OLD_playnox_STORY": {
+  "mos": 4.51,
+  "words": 0.97,
+  "pitch_st": 5.0,
+  "sec": 30.5,
+  "heard": "In 2019, a tiny studio of 12 people had one dream make the game they always wanted to play.  They sold their cars. They worked nights for three years. And on launch day, nobody came.  40 players. That's it. But then something weird happened.  One streamer found it at 3 in the morning and laughed so hard he literally cried.  By breakfast, 2 million people were trying to buy it. The servers melted,  and the studio that almost quit became the biggest surprise of the year."
+ },
+ "OLD_voxelbrief_HOOK": {
+  "mos": 4.43,
+  "words": 1.0,
+  "pitch_st": 5.9,
+  "sec": 7.2,
+  "heard": "Wait, GTA 6 just did?  What?  Nobody saw this coming and honestly, it changes everything."
+ },
+ "OLD_voxelbrief_SAD": {
+  "mos": 4.53,
+  "words": 0.82,
+  "pitch_st": 4.7,
+  "sec": 6.3,
+  "heard": "And just like that, the studio behind our childhood games was gone.  300 people, 1 email."
+ },
+ "OLD_voxelbrief_STORY": {
+  "mos": 4.42,
+  "words": 0.97,
+  "pitch_st": 4.7,
+  "sec": 27.8,
+  "heard": "In 2019, a tiny studio of 12 people had one dream make the game they always wanted to play.  They sold their cars. They worked nights for three years.  And on launch day, nobody came. 40 players. That's it.  But then, something weird happened.  One streamer found it at 3 in the morning and laughed so hard he literally cried.  By breakfast, 2 million people were trying to buy it.  The servers melted, and the studio that almost quit became the biggest surprise of the year."
+ },
+ "cbexpr_dan_HOOK": {
+  "mos": 4.21,
+  "words": 0.93,
+  "pitch_st": 5.6,
+  "sec": 8.6,
+  "heard": "Wait, GTA 6 just did WHH, nobody saw this coming, and honestly, it changes everything."
+ },
+ "cbexpr_dan_SAD": {
+  "mos": 4.43,
+  "words": 1.0,
+  "pitch_st": 4.3,
+  "sec": 9.3,
+  "heard": "And just like that, the studio behind our childhood games was gone.  Three hundred people, one email."
+ },
+ "cbexpr_dan_STORY": {
+  "mos": 4.43,
+  "words": 0.98,
+  "pitch_st": 5.9,
+  "sec": 44.3,
+  "heard": "In 2019, a tiny studio of 12 people had one dream \u2013 make the game they always wanted  to play.  They sold their cars, they worked nights for three years, and on launch day, nobody came  \u2013 40 players, that's it.  But then something weird happened.  One streamer found it at three in the morning and laughed so hard he literally cried.  By breakfast, two million people were trying to buy it.  The servers melted.  And the studio that almost quit became the biggest surprise of the year."
+ },
+ "cbexpr_leo_HOOK": {
+  "mos": 4.33,
+  "words": 1.0,
+  "pitch_st": 5.9,
+  "sec": 6.3,
+  "heard": "Wait, GTA 6 just did? What? Nobody saw this coming. And honestly, it changes everything."
+ },
+ "cbexpr_leo_SAD": {
+  "mos": 4.52,
+  "words": 0.82,
+  "pitch_st": 4.7,
+  "sec": 6.5,
+  "heard": "And just like that, the studio behind our childhood games was gone.  300 people, 1 email."
+ },
+ "cbexpr_leo_STORY": {
+  "mos": 4.43,
+  "words": 0.97,
+  "pitch_st": 5.2,
+  "sec": 37.6,
+  "heard": "In 2019, a tiny studio of 12 people had one dream, make the game they always wanted to  play.  They sold their cars.  They worked nights for three years.  And on launch day, nobody came.  40 players.  That's it.  But then, something weird happened.  One streamer found it at 3 in the morning and laughed so hard he literally cried.  By breakfast, 2 million people were trying to buy it.  The servers melted and the studio that almost quit became the biggest surprise of the year."
+ },
+ "cbexpr_zac_HOOK": {
+  "mos": 4.37,
+  "words": 1.0,
+  "pitch_st": 5.2,
+  "sec": 6.5,
+  "heard": "Wait, GTA 6 just did WHAT? Nobody saw this coming. And honestly, it changes everything."
+ },
+ "cbexpr_zac_SAD": {
+  "mos": 4.48,
+  "words": 0.82,
+  "pitch_st": 4.3,
+  "sec": 7.5,
+  "heard": "And just like that, the studio behind our childhood games was gone.  300 people, 1 email."
+ },
+ "cbexpr_zac_STORY": {
+  "mos": 4.44,
+  "words": 0.94,
+  "pitch_st": 3.7,
+  "sec": 33.7,
+  "heard": "In 2019, a tiny studio of 12 people had one dream.  Make the game they always wanted to play.  They sold their cars.  They worked nights for 3 years.  And on launch day, nobody came.  40 players.  That's it.  But then, something weird happened.  One streamer found it at 3 in the morning and laughed so hard he literally cried.  By breakfast, 2 million people were trying to buy it.  The servers melted.  And the studio that almost quit became the biggest surprise of the year."
+ },
+ "orpheus_dan_HOOK": {
+  "mos": 4.23,
+  "words": 0.93,
+  "pitch_st": 5.8,
+  "sec": 10.1,
+  "heard": "Ah, wait! GTA VI just did what? Nobody saw this coming. And honestly, it changes everything."
+ },
+ "orpheus_dan_SAD": {
+  "mos": 4.28,
+  "words": 0.88,
+  "pitch_st": 5.5,
+  "sec": 10.0,
+  "heard": "And just like that, the studio behind our childhood games was gone.  Ugh, 300 people. One email."
+ },
+ "orpheus_leo_HOOK": {
+  "mos": 4.02,
+  "words": 1.0,
+  "pitch_st": 6.0,
+  "sec": 8.2,
+  "heard": "systems did wait GTA 6 just did what nobody saw this coming and honestly it  changes everything"
+ },
+ "orpheus_leo_SAD": {
+  "mos": 4.11,
+  "words": 0.88,
+  "pitch_st": 4.2,
+  "sec": 7.3,
+  "heard": "And just like that, the studio behind our childhood games was gone.  300 people, one email."
+ },
+ "orpheus_zac_HOOK": {
+  "mos": 4.46,
+  "words": 1.0,
+  "pitch_st": 5.8,
+  "sec": 9.9,
+  "heard": "Wait, GTA 6 just did what? Nobody saw this coming. And honestly, it changes everything."
+ },
+ "orpheus_zac_SAD": {
+  "mos": 4.39,
+  "words": 0.88,
+  "pitch_st": 4.4,
+  "sec": 11.5,
+  "heard": "And just like that, the studio behind our childhood games was gone.  300 people, one email."
+ },
+ "ref_orpheus_dan": {
+  "mos": 4.3,
+  "words": 1.0,
+  "pitch_st": 5.2,
+  "sec": 16.6,
+  "heard": "Okay, so here's the thing nobody tells you, you grind for hours,  you finally get the car you wanted, and then, boom, gone.  Honestly, I laughed, but then I figured out why it happens, and it's actually kind of genius."
+ },
+ "ref_orpheus_leo": {
+  "mos": 4.12,
+  "words": 1.0,
+  "pitch_st": 5.6,
+  "sec": 12.5,
+  "heard": "Okay, so here's the thing nobody tells you.  You grind for hours, you finally get the car you wanted, and then, boom, gone.  Honestly, I laughed.  But then I figured out why it happens, and it's actually kind of genius."
+ },
+ "ref_orpheus_zac": {
+  "mos": 4.42,
+  "words": 1.0,
+  "pitch_st": 4.5,
+  "sec": 13.3,
+  "heard": "Okay, so here's the thing nobody tells you.  You grind for hours, you finally get the car you wanted, and then, boom, gone.  Honestly?  I laughed.  But then I figured out why it happens and it's actually kind of genius."
+ }
+}
