@@ -70,13 +70,20 @@ if MODE == 'sheet':
     sys.exit(0)
 
 # ---------------- build ----------------
-import torch, torchaudio
+import torch, torchaudio, re
 from huggingface_hub import snapshot_download
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 
 spec = json.load(open(os.path.join(WORK, 'spec.json')))
-voice = spec.get('voice', 'am_puck')
-ref = os.path.join(WORK, f'ref_{voice}.wav')
+# Dec 24 voice roster: voice/roster.json picks the day's voice ("auto", or the old Kokoro 'am_puck' unless keep_voice);
+# a roster voice = human-sounding made-up reference in voice/refs/<name>.wav on Chatterbox's emotion model (ex/cfg per line).
+_RD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'voice')
+try: _ROS = json.load(open(os.path.join(_RD, 'roster.json')))
+except Exception: _ROS = {}
+voice = spec.get('voice', 'auto')
+if (voice in ('auto', 'am_puck') and not spec.get('keep_voice')) and _ROS.get('playnox_today'): voice = _ROS['playnox_today']
+lib = os.path.join(_RD, 'refs', voice + '.wav')
+ref = lib if os.path.exists(lib) else os.path.join(WORK, f'ref_{voice}.wav')
 if not os.path.exists(ref):
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
@@ -84,14 +91,25 @@ if not os.path.exists(ref):
            "the result surprised me. So here's the thing: it works every single time, and it takes ten seconds.")
     a = np.concatenate([au for _, _, au in KPipeline(lang_code='a')(TXT, voice=voice, speed=1.0)])
     sf.write(ref, a, 24000)
-
-m = ChatterboxTurboTTS.from_local(snapshot_download('ResembleAI/chatterbox-turbo', token=False), device='cpu')
+EXPR = spec.get('engine', 'expr' if os.path.exists(lib) else 'turbo') == 'expr'
+print('VOICE', voice, '| engine', 'chatterbox-expressive' if EXPR else 'chatterbox-turbo', flush=True)
+open(os.path.join(OUT, 'voice_used.txt'), 'w').write(voice + ('|expr' if EXPR else '|turbo') + '\n')
+if EXPR:
+    from chatterbox.tts import ChatterboxTTS
+    m = ChatterboxTTS.from_local(snapshot_download('ResembleAI/chatterbox', token=False), device='cpu')
+else:
+    m = ChatterboxTurboTTS.from_local(snapshot_download('ResembleAI/chatterbox-turbo', token=False), device='cpu')
 GAP = spec.get('gap', 0.12)
 parts, t, lines_out = [], 0.0, []
 for i, ln in enumerate(spec['lines']):
     torch.manual_seed(spec.get('seed', 1234) + i)
-    w = m.generate(ln['say'] if 'say' in ln else ln['text'], audio_prompt_path=ref, norm_loudness=False,
-                   temperature=spec.get('temperature', 0.8))
+    _t = ln['say'] if 'say' in ln else ln['text']
+    if EXPR:   # emotion per line: ex (0.25 calm .. 0.9 shock/laugh) + cfg (lower = faster, more dramatic); [tags] are Turbo-only
+        _t = ' '.join(re.sub(r'\[[^\]]*\]', ' ', _t).split())
+        w = m.generate(_t, audio_prompt_path=ref, exaggeration=float(ln.get('ex', spec.get('ex', 0.6))),
+                       cfg_weight=float(ln.get('cfg', spec.get('cfg', 0.4))), temperature=spec.get('temperature', 0.8))
+    else:
+        w = m.generate(_t, audio_prompt_path=ref, norm_loudness=False, temperature=spec.get('temperature', 0.8))
     p = os.path.join(OUT, f'vo_{i:02d}.wav'); torchaudio.save(p, w.cpu(), m.sr)
     # trim leading/trailing silence so lines butt up tightly (Shorts pace)
     q = os.path.join(OUT, f'vo_{i:02d}_t.wav')

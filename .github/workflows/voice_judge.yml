@@ -1,0 +1,17 @@
+name: voice-judge
+# Blind Gemini listening judge over voicetests/<dir>. Trigger: push jobs/voice_judge.txt (first line = folder under voicetests/)
+on:
+  push: { paths: ["jobs/voice_judge.txt"] }
+permissions: { contents: write }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          D=voicetests/$(head -1 jobs/voice_judge.txt)
+          python3 voice/cpu/judge.py $D | tee $D/judge.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add $D; git commit -qm "voice judge" && git pull -q --rebase && git push -q || true
