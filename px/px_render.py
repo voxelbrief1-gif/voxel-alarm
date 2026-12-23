@@ -406,7 +406,7 @@ def build_bg(spec, dur, tmp):
                       f"eq=brightness=-0.12[bg];[b]scale=-2:{bh},crop={W}:{bh}[fg];[bg][fg]overlay=0:{by},fps={fps},setsar=1,tpad=stop_mode=clone:stop_duration=10")
         else:
             vf = (f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-                  f"zoompan=z='min(1+0.0015*on,1.12)':d=1:s={W}x{H}:fps={fps},"
+                  f"zoompan=z='min({spec.get('zoom0', 1.0)}+0.0012*on,{spec.get('zoom0', 1.0) + 0.10})':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={W}x{H}:fps={fps},"
                   f"eq=brightness=-0.06:saturation=1.1,setsar=1,tpad=stop_mode=clone:stop_duration=10")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(c.get("ss", 0)), "-i", c["src"], "-t", str(c["dur"]),
                         "-an", "-vf", vf, "-r", str(fps), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",

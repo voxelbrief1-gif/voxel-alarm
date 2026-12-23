@@ -27,9 +27,23 @@ def text(im, lines, x, y, size, colors):
 
 
 Y, W_, R = (255, 225, 40), (255, 255, 255), (255, 60, 60)
+import math
+
+
+def arrow(im, tip, angle=200, L=230):
+    if not tip:
+        return
+    d = ImageDraw.Draw(im); a = math.radians(angle); tx, ty = tip
+    bx, by = tx + L * math.cos(a), ty + L * math.sin(a)
+    for w, col in ((44, (0, 0, 0)), (30, R)):
+        d.line([bx, by, tx + 50 * math.cos(a), ty + 50 * math.sin(a)], fill=col, width=w)
+    p = math.radians(28)
+    d.polygon([(tx, ty), (tx + 90 * math.cos(a + p), ty + 90 * math.sin(a + p)), (tx + 90 * math.cos(a - p), ty + 90 * math.sin(a - p))],
+              fill=R, outline=(0, 0, 0), width=6)
 # B: game shot only
 b = frame(th['b_frame'], 'thumb_b_src.jpg')
 text(b, th['b_text'], 50, 380, 130, [W_, Y])
+arrow(b, th.get('b_arrow'), th.get('b_arrow_angle', 200))
 b.convert('RGB').save(os.path.join(OUT, 'thumb_B_game.jpg'), quality=92)
 # A: avatar cut-out on the right
 a = frame(th['a_frame'], 'thumb_a_src.jpg').filter(ImageFilter.GaussianBlur(1))
@@ -42,8 +56,15 @@ if os.path.exists(av):
     glow = Image.new('RGBA', person.size, (0, 0, 0, 0)); glow.putalpha(person.split()[3].filter(ImageFilter.GaussianBlur(18)))
     a.alpha_composite(glow, (1280 - person.width + 40, 720 - h + 30))
     a.alpha_composite(person, (1280 - person.width + 40, 720 - h + 30))
-text(a, th['a_text'], 50, 60, 120, [W_, R])
+text(a, th['a_text'], 50, 60, 120, th.get('a_colors') and [tuple(c) for c in th['a_colors']] or [W_, R])
+arrow(a, th.get('a_arrow'), th.get('a_arrow_angle', 200))
 a.convert('RGB').save(os.path.join(OUT, 'thumb_A_avatar.jpg'), quality=92)
+if th.get('c_frame'):
+    c = frame(th['c_frame'], 'thumb_c_src.jpg')
+    text(c, th['c_text'], 50, 60, 140, [W_, Y])
+    arrow(c, th.get('c_arrow'), th.get('c_arrow_angle', 200))
+    c.convert('RGB').save(os.path.join(OUT, 'thumb_C_game.jpg'), quality=92)
+    os.remove(os.path.join(OUT, 'thumb_c_src.jpg'))
 for f in ('thumb_a_src.jpg', 'thumb_b_src.jpg'):
     os.remove(os.path.join(OUT, f))
 print('THUMBS OK')
