@@ -1,0 +1,52 @@
+name: px-look
+# Dense contact sheet of one Drive video range, and/or images found on given official pages. Output -> Drive PX_clips/<dest>/look
+on:
+  workflow_dispatch:
+    inputs:
+      path: { required: false, default: '' }     # Drive path of an mp4
+      ranges: { required: false, default: '' }   # "20-30,86-97"
+      step: { required: false, default: '0.33' }
+      cols: { required: false, default: '6' }
+      width: { required: false, default: '480' }
+      pages: { required: false, default: '' }    # page urls, comma separated: list + save images
+      vids: { required: false, default: '' }     # YouTube ids: public title/channel via oembed
+      dest: { required: true }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: look
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", P: "${{ inputs.path }}", R: "${{ inputs.ranges }}", S: "${{ inputs.step }}", C: "${{ inputs.cols }}", W: "${{ inputs.width }}", PAGES: "${{ inputs.pages }}", VIDS: "${{ inputs.vids }}", DEST: "${{ inputs.dest }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone look
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          for v in ${VIDS//,/ }; do echo "VID $v"; curl -s "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$v" | head -c 600; echo; done
+          if [ -n "$PAGES" ]; then python3 - <<'PY'
+          import os, re, urllib.request, html
+          H={'User-Agent':'Mozilla/5.0'}
+          for n,u in enumerate(os.environ['PAGES'].split(',')):
+              t=html.unescape(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=60).read().decode('utf8','ignore'))
+              open(f'look/page{n}.html','w').write(t)
+              im=[]
+              for x in re.findall(r'(?:data-src|data-image|src)="(https?://[^"]+)"',t):
+                  if re.search(r'\.(png|jpe?g|gif|webp)',x,re.I) and x not in im: im.append(x)
+              print('PAGE',u,len(im))
+              for k,x in enumerate(im[:40]):
+                  try:
+                      b=urllib.request.urlopen(urllib.request.Request(x+('' if '?' in x else '?format=2500w'),headers=H),timeout=60).read()
+                      ext=re.search(r'\.(png|jpe?g|gif|webp)',x,re.I).group(1).lower(); f=f'look/p{n}_{k:02d}.{ext}'; open(f,'wb').write(b); print(' ',f,len(b),x[-90:])
+                  except Exception as e: print('  ERR',x[-90:],str(e)[:80])
+          PY
+          fi
+          if [ -n "$P" ]; then
+            sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null
+            rclone copyto "gd:$P" v.mp4 -q
+            for r in ${R//,/ }; do a=${r%-*}; b=${r#*-}
+              ffmpeg -v error -y -ss $a -to $b -i v.mp4 -vf "fps=1/$S,scale=$W:-2,drawtext=text='%{pts\:flt\:$a}':x=6:y=6:fontsize=24:fontcolor=yellow:box=1:boxcolor=black,tile=${C}x12" -frames:v 1 -q:v 4 "look/$(basename "$P" .mp4)_$a.jpg"
+            done
+          fi
+          ls -la look; rclone copy look "gd:PX_clips/$DEST/look" -q && echo uploaded
