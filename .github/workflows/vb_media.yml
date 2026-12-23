@@ -1,0 +1,33 @@
+name: vb-media
+# VoxelBrief set: contact sheets, clip cutting, free stock download. Job JSON + clips are on the private Drive (VB_jobs/<job>).
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { required: true }                    # sheet | cut | fetch | scrape
+      job: { required: true }                     # folder under VB_jobs
+      clips: { required: false, default: '' }     # Drive folder with the source videos
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", CLIPS: "${{ inputs.clips }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          sudo apt-get -qq update >/dev/null; sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null
+          mkdir -p work/in; rclone copy "gd:VB_jobs/$JOB" work --include "job.json" -q || true
+          if [ -n "$CLIPS" ]; then rclone copy "gd:$CLIPS" work/in -q; fi; ls -la work/in
+      - name: Run
+        env: { MODE: "${{ inputs.mode }}" }
+        run: python3 vbset/media.py "$MODE" work
+      - name: Upload
+        if: always()
+        env: { JOB: "${{ inputs.job }}" }
+        run: rclone copy work/out "gd:VB_jobs/$JOB/out" -q; ls -la work/out
