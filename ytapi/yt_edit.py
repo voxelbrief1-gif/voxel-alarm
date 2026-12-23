@@ -21,6 +21,10 @@ for e in json.load(open(sys.argv[1])):
             if "title" in e: sn["title"] = e["title"][:100]
             if "tags" in e: sn["tags"] = e["tags"]
             call(API + "videos", {"part": "snippet"}, "PUT", {"id": vid, "snippet": sn}); print("snippet updated")
+        if e.get("publishAt"):
+            keep = {k: x for k, x in v["status"].items() if k in ("privacyStatus","embeddable","license","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia")}
+            keep["privacyStatus"] = "private"; keep["publishAt"] = e["publishAt"]
+            call(API + "videos", {"part": "status"}, "PUT", {"id": vid, "status": keep}); print("schedule set", e["publishAt"])
         if e.get("thumbnail"):
             with open(e["thumbnail"], "rb") as fh:
                 call(UP + f"thumbnails/set?videoId={vid}", method="POST", raw=fh.read(),
@@ -31,7 +35,11 @@ for e in json.load(open(sys.argv[1])):
             print("comment posted", r["id"], "(pin in Studio)")
         a = show(vid, "after")
         if "title" in e and a["snippet"]["title"] != e["title"][:100]: ok = False; print("VB CHECK FAIL title")
-        if a["status"].get("publishAt") != v["status"].get("publishAt"): ok = False; print("VB CHECK FAIL schedule changed")
+        if e.get("publishAt"):
+            from datetime import datetime as D
+            f=lambda t: D.fromisoformat(t.replace("Z","+00:00"))
+            if not a["status"].get("publishAt") or f(a["status"]["publishAt"]) != f(e["publishAt"]): ok = False; print("VB CHECK FAIL new schedule not set")
+        elif a["status"].get("publishAt") != v["status"].get("publishAt"): ok = False; print("VB CHECK FAIL schedule changed")
     except Exception as ex:
         ok = False; print("VB ERROR", vid, str(ex)[:400])
 sys.exit(0 if ok else 1)
