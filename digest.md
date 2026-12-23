@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-23 19:54 UTC)
+# VoxelBrief digest (2026-12-23 20:32 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [8] Hollow Knight: Silksong ‘Steelslayer’ DLC Releases in 2027 | Eurogamer, GamesRadar, Google News, Insider Gaming, Kotaku, Nintendo Life, PC Gamer, Push Square | REWARD,PROBLEM->FIX
@@ -6,13 +6,11 @@
 - [6] The Best Horror Games Of 2026 | GamesRadar, Google News, Insider Gaming, Kotaku, Nintendo Life, Push Square | LEAK
 - [4] Tom Holland's Spider-Man Will Reportedly Return in Avengers: Secret Wars | Dexerto, GamesRadar, IGN, Kotaku | LEAK,PROBLEM->FIX
 - [3] Can Final Fantasy 7 Revelation Do the Great Original Story Justice? | GamesRadar, Google News, IGN | -
-- [3] 'The Legend of Zelda': Game characters vs. movie cast - Yahoo | GamesRadar, Google News, Kotaku | TRAILER
+- [3] The Zelda Movie Trailer Might Have Just Teased One Of The Series’ Coolest Mechanics | GamesRadar, Google News, Kotaku | TRAILER
 - [3] Shigeru Miyamoto thought it'd be "a waste" not to reuse Ocarina of Time's assets, says Zelda lead | GamesRadar, Google News, Nintendo Life | -
-- [2] Popular PS5 Action Game Gets 75% Off on PlayStation Store - Yahoo Tech | Google News, IGN | -
-- [2] AI is to videogames what Ozempic is to Hollywood celebs, says Cliff Bleszinski - PC Gamer | Google News, PC Gamer | -
-- [2] Top 10 Highest-Rated Video Games of 2026 | Google News, Insider Gaming | LEAK
+- [2] Path of Exile 2 Patch Notes Published Early And Immediately Pulled - IGN | Google News, IGN | PROBLEM->FIX
+- [2] 10 Games That Need a Movie Adaptation | Google News, Insider Gaming | LEAK
 - [2] NYT Connections Hints Today (#1291)—Answers for Wednesday, December 23 | Google News, Insider Gaming | -
-- [2] Ex-GTA dev says Rockstar will “outdo” GTA 6 by using AI to make Red Dead Redemption 3 | Dexerto, Google News | -
 - [2] Modern Warfare 4 is a reminder that Call of Duty can be fantastic when it's not trying to be everything for everyone | GamesRadar, Google News | -
 - [2] The most impressive part of GTA 6, according to other game developers | GamesRadar, Google News | -
 - [2] Unsurprisingly, PlatinumGames Halts Development On Project G.G. | GamesRadar, Nintendo Life | -
@@ -23,13 +21,14 @@
 - [1] Score This HSA-Eligible OSIM Massage Chair for Half Off | IGN | -
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Peanuts Creator Charles Schulz Wanted a Classical Score for A Charlie Brown Christmas. The Producer Talked Him Into Jazz | IGN | -
+- [1] Save 40% Off the Popular Sonos Era 100 Smart Speaker Through the Sonos' Official Recertified Store | IGN | -
 - [1] The 54th Annual Saturn Awards Date Revealed, IGN to Livestream the Show Worldwide | IGN | -
 - [1] The New 2026 Legion 5a 15" OLED RTX 5070 Gaming Laptop Drops to Just $1,299 at Walmart | IGN | -
 - [1] Not Sure What Game to Get For a Switch 2 Gamer? Gift a Memory Card Instead and Save 40% Off | IGN | -
 - [1] Today’s Top Deals: Breaker Series Xbox Controllers, Bose Speakers, LEGO Gremlins, and More | IGN | SALE
-- [1] Path of Exile 2 Patch Notes Published Early and Immediately Pulled, but It Seems Like They Fix One of the Game's Most Annoying Bugs | IGN | PROBLEM->FIX
 - [1] IGN's Top Reviewed Movies of 2026 | IGN | -
 - [1] Metro 2039: Meet Hunter Fuhrer, the Big Bad of the Upcoming FPS Sequel – IGN First | IGN | -
+- [1] World Of Warcraft Just Had An Amazing Year And A Terrible One | Kotaku | -
 - [1] Here’s The Status Of 50+ MCU Characters After Avengers Doomsday | Kotaku | -
 - [1] 29-Year-Old Video Game ROM Site Gets Taken Offline By AI Malware Attack | Kotaku | -
 - [1] AI Is Ruining Fanfiction And Pangram Is Ruining It Right Back | Kotaku | -
@@ -41,6 +40,7 @@
 - [1] Elon Musk said he'd produce a 'great AI-generated game' by the end of this year. Where's it at? | PC Gamer | -
 - [1] PlatinumGames finally gives an official update on Hideki Kamiya's Project GG, and it's not good | PC Gamer | -
 - [1] Now-deleted monster that became an accidental Final Fantasy 14 hero memorialized with new merch | PC Gamer | -
+- [1] AI is to videogames what Ozempic is to Hollywood celebs, says Cliff Bleszinski: 'Everyone's doing it, no one is admitting it' | PC Gamer | -
 - [1] Steam is a strip mall now | PC Gamer | -
 - [1] Best cheap PC controller deals | PC Gamer | SALE
 - [1] Gaming keyboard deals | PC Gamer | SALE
