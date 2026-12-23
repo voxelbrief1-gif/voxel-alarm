@@ -1,0 +1,26 @@
+name: px-putfile
+# Streams one Drive file (by id) to a signed upload URL kept in secret PUT_URL. No URL in logs.
+on:
+  workflow_dispatch:
+    inputs:
+      file_id: { required: true }
+      ctype: { required: true, default: 'video/mp4' }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: put
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", PUT_URL: "${{ secrets.PUT_URL }}", FID: "${{ inputs.file_id }}", CT: "${{ inputs.ctype }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          rclone backend copyid gd: "$FID" /tmp/f -q
+          f=$(ls /tmp/f* -d | head -1); [ -d "$f" ] && f=$(ls "$f"/* | head -1)
+          ls -l "$f"
+          code=$(curl -s -o /tmp/resp -w '%{http_code}' -X PUT -H "Content-Type: $CT" -T "$f" "$PUT_URL")
+          echo "HTTP $code"; head -c 300 /tmp/resp; echo
+          [ "$code" = 200 ]
