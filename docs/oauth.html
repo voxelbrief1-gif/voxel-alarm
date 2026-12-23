@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Sign-in code</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}
+#code{width:100%;font-size:15px;padding:10px;word-break:break-all}button{font-size:18px;padding:10px 18px;margin-top:10px}</style></head>
+<body>
+<h2>Sign-in code</h2>
+<p id="msg">Reading the code...</p>
+<textarea id="code" rows="4" readonly></textarea><br>
+<button id="copy">Copy code</button>
+<p>Paste this code in the Claude chat. Do not share it anywhere else. It works only once, for a few minutes.</p>
+<script>
+// This page only shows the code from the address bar. It sends nothing anywhere.
+var p = new URLSearchParams(location.search);
+var c = p.get('code'), e = p.get('error');
+var box = document.getElementById('code'), msg = document.getElementById('msg');
+if (c) { box.value = c; msg.textContent = 'Done. Copy the code below.'; }
+else { msg.textContent = 'No code found' + (e ? (': ' + e) : '') + '. Please open the sign-in link again.'; }
+document.getElementById('copy').onclick = function(){ box.select(); try{navigator.clipboard.writeText(box.value);}catch(x){document.execCommand('copy');} this.textContent='Copied'; };
+history.replaceState(null, '', location.pathname);
+</script>
+</body></html>

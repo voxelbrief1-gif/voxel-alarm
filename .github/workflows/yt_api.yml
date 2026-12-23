@@ -1,5 +1,7 @@
 name: yt_api
 # Free official YouTube APIs (replaces vidIQ). Secrets: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+# channel=playnox (Dec 23): uses secret PX_YT_REFRESH_TOKEN if set, else the private Drive file VB_keys/px_yt_token.json
+# (written once by mode=px_exchange from the sign-in code; code is read from the event file, never printed).
 # This repo is PUBLIC: logs show only status lines. Analytics go to Drive (RCLONE_DRIVE_TOKEN) and a 5-day private-ish artifact.
 on:
   schedule:
@@ -7,8 +9,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | analytics | upload | comment | edit"
+        description: "check | list | analytics | upload | comment | edit | px_exchange"
         default: analytics
+      channel:
+        description: "voxelbrief | playnox"
+        default: voxelbrief
+      code:
+        description: "px_exchange only: Playnox sign-in code (read from event file, not printed)"
+        default: ""
       drive_folder:
         description: "upload: Drive folder holding job.json + files"
         default: ""
@@ -33,6 +41,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       MODE: ${{ github.event.inputs.mode || 'analytics' }}
+      CHANNEL: ${{ github.event.inputs.channel || 'voxelbrief' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,10 +57,32 @@ jobs:
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi   # Dec 21: own Google client
+      - name: Playnox sign-in code -> token (once)
+        if: env.MODE == 'px_exchange'
+        working-directory: ytapi
+        run: |
+          [ -f ~/.config/rclone/rclone.conf ] || { echo "VB STOP: Drive token needed to store the Playnox token"; exit 1; }
+          python px_exchange.py
+          rclone copyto px_token.json "vbdrive:VB_keys/px_yt_token.json" -q && echo "VB: Playnox token stored on Drive VB_keys" || { echo "VB STOP: Drive store failed"; shred -u px_token.json; exit 1; }
+          shred -u px_token.json
+      - name: Playnox token
+        if: env.CHANNEL == 'playnox' && env.MODE != 'px_exchange'
+        env: { PXS: "${{ secrets.PX_YT_REFRESH_TOKEN }}" }
+        run: |
+          T="$PXS"
+          if [ -z "$T" ] && [ -f ~/.config/rclone/rclone.conf ]; then
+            T="$(rclone cat "vbdrive:VB_keys/px_yt_token.json" 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin)["refresh_token"])' 2>/dev/null)"
+          fi
+          [ -n "$T" ] || { echo "VB STOP: no Playnox token yet (run mode=px_exchange with the sign-in code)"; exit 1; }
+          echo "::add-mask::$T"; echo "YT_REFRESH_TOKEN_PX=$T" >> "$GITHUB_ENV"; echo "VB: Playnox token loaded"
       - name: Check
         if: env.MODE == 'check'
         working-directory: ytapi
         run: python yt_check.py
+      - name: List own uploads (read-only)
+        if: env.MODE == 'list'
+        working-directory: ytapi
+        run: python yt_list.py
       - name: Analytics
         if: env.MODE == 'analytics'
         working-directory: ytapi

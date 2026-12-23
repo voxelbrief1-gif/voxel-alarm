@@ -1,12 +1,14 @@
-"""Shared OAuth helper. Reads YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN from env (GitHub secrets only)."""
+"""Shared OAuth helper. Reads YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN from env (GitHub secrets only).
+CHANNEL=playnox uses YT_REFRESH_TOKEN_PX instead (loaded by the workflow from secret PX_YT_REFRESH_TOKEN or the private Drive file)."""
 import os, json, urllib.request, urllib.parse, urllib.error
 _tok = None
+RT = "YT_REFRESH_TOKEN_PX" if os.environ.get("CHANNEL", "voxelbrief").strip().lower() == "playnox" else "YT_REFRESH_TOKEN"
 def token():
     global _tok
     if _tok: return _tok
     g = lambda k: os.environ[k].strip().strip('"').strip("'").strip()
     data = urllib.parse.urlencode({"client_id": g("YT_CLIENT_ID"), "client_secret": g("YT_CLIENT_SECRET"),
-        "refresh_token": g("YT_REFRESH_TOKEN"), "grant_type": "refresh_token"}).encode()
+        "refresh_token": g(RT), "grant_type": "refresh_token"}).encode()
     try:
         with urllib.request.urlopen("https://oauth2.googleapis.com/token", data=data, timeout=30) as r:
             _tok = json.load(r)["access_token"]
@@ -15,7 +17,7 @@ def token():
         except Exception: msg = str(e.code)
         cid = g("YT_CLIENT_ID")
         print(f"VB STOP: token refresh failed ({msg}). client id ends with googleusercontent.com: {cid.endswith('.apps.googleusercontent.com')}, "
-              f"refresh token starts with '1//': {g('YT_REFRESH_TOKEN').startswith('1//')}")
+              f"refresh token starts with '1//': {g(RT).startswith('1//')}")
         raise SystemExit(1)
     return _tok
 def call(url, params=None, method="GET", body=None, headers=None, raw=None):
