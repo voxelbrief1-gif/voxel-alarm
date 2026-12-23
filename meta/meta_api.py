@@ -380,6 +380,36 @@ def fb_job(acct, job):
     say("%s: long video %s" % (acct, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
     return {"type": "video", "fb_video_id": lvid, "ok": r.get("success")}
 
+# ---------- custom cover on an uploaded FB video/reel ----------
+def thumbs(path):
+    """job: {"items":[{"account":"px_fb","name":"<name as in log>","image_drive_id":"..."}]}"""
+    j = drive_json(DRV + ":" + path.lstrip("/"))
+    if not j: stop("job file not found on Drive: " + path)
+    r = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True); ids = {}
+    for ln in (r.stdout or "").splitlines():
+        try: e = json.loads(ln)
+        except ValueError: continue
+        if e.get("fb_video_id"): ids[(e.get("account"), e.get("name"))] = e["fb_video_id"]
+    for it in j.get("items", []):
+        acct, nm = it["account"], it["name"]; vid = it.get("fb_video_id") or ids.get((acct, nm))
+        if not vid: say("%s %s: no video id in log, skipped" % (acct, nm)); continue
+        pt = tok_load(acct)["page_token"]
+        img = get_video(it["image_drive_id"], "cov_" + uuid.uuid4().hex[:6] + ".jpg")
+        b = "----vb" + uuid.uuid4().hex
+        parts = [("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)).encode()
+                 for k, v in (("is_preferred", "true"), ("access_token", pt))]
+        parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"cover.jpg\"\r\n"
+                      "Content-Type: image/jpeg\r\n\r\n" % b).encode() + open(img, "rb").read() + b"\r\n")
+        parts.append(("--%s--\r\n" % b).encode())
+        try:
+            res = http("POST", FB + vid + "/thumbnails", body=b"".join(parts), headers={"Content-Type": "multipart/form-data; boundary=" + b}, timeout=300)
+            ok = res.get("success", res)
+            chk = http("GET", FB + vid + "/thumbnails", {"fields": "id,is_preferred", "access_token": pt}).get("data", [])
+            pref = [x for x in chk if x.get("is_preferred")]
+            say("%s %s: cover set -> %s | preferred thumbs now: %d of %d" % (acct, nm, ok, len(pref), len(chk)))
+            log({"name": nm, "account": acct, "result": "cover set"})
+        except RuntimeError as ex: say("%s %s: cover FAILED %s" % (acct, nm, str(ex)[:250]))
+
 # ---------- jobs ----------
 def load_jobs(path):
     j = drive_json(DRV + ":" + path.lstrip("/"))
@@ -463,6 +493,7 @@ if __name__ == "__main__":
             except RuntimeError as e: say(a, "read failed:", str(e)[:200])
     elif mode == "schedule": schedule(job)
     elif mode == "dryrun": dryrun(job)
+    elif mode == "thumbs": thumbs(job)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()
