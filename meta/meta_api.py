@@ -113,6 +113,18 @@ def exchange_unified():
     tok_save("unified_raw", raw)
     discover(tk)
 
+def token_input():
+    """mode=token: a user token from Graph API Explorer, pasted by the user in the code box (event file, never printed)."""
+    tk = read_code(); cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
+    try:
+        l = http("GET", FB + "oauth/access_token", {"grant_type": "fb_exchange_token", "client_id": cid, "client_secret": sec, "fb_exchange_token": tk})
+        tk = l["access_token"]; mask(tk); say("long-lived user token ok, days:", int((l.get("expires_in") or 0) / 86400) or "never")
+    except RuntimeError as e: stop("token swap failed: " + str(e)[:200])
+    raw = drive_json(KEYS + "meta_unified_raw.json", {}) or {}
+    raw.setdefault("tokens", []).append({"token": tk, "issued": int(time.time()), "kind": "user"})
+    tok_save("unified_raw", raw)
+    discover(tk)
+
 def try_get(path, params, tk, label):
     try: return http("GET", FB + path, dict(params, access_token=tk))
     except RuntimeError as e: say("  %s: %s" % (label, str(e)[:160])); return {}
@@ -433,4 +445,5 @@ if __name__ == "__main__":
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()
+    elif mode == "token": token_input()
     else: stop("unknown mode " + mode)

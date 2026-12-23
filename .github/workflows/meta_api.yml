@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "exchange | probe | list | schedule | dryrun | due | refresh"
+        description: "exchange | token | probe | list | schedule | dryrun | due | refresh"
         default: list
       account:
         description: "auto (unified sign-in) | vb_ig | px_ig | vb_fb | px_fb (list also: all)"
@@ -52,7 +52,7 @@ jobs:
           printf '[vbdrive]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
-          command -v ffprobe >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+          if [ "$MODE" = schedule ]; then command -v ffprobe >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null); fi
       - name: Quiet run when the IG queue is empty
         if: env.MODE == 'due'
         id: q
