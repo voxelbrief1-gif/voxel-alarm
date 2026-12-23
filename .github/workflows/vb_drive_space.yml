@@ -2,7 +2,7 @@ name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
 # list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
-  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt"] }
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt", "jobs/drive_trashlist.txt", "jobs/drive_emptytrash.txt"] }
   schedule: [{ cron: "30 5 * * *" }]   # 11:00 AM IST daily auto-clean (user yes Dec 22)
   workflow_dispatch: {}
 permissions: { contents: write }
@@ -25,9 +25,29 @@ jobs:
           MODE=list; git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trash.txt$' && MODE=trash
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_purge.txt$' && MODE=purge
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_autoclean_dry.txt$' && MODE=autodry
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trashlist.txt$' && MODE=trashlist
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_emptytrash.txt$' && MODE=emptytrash
           [ "${{ github.event_name }}" = schedule ] && MODE=auto
           R=report.txt; : > $R
-          if [ "$MODE" = auto ] || [ "$MODE" = autodry ]; then
+          if [ "$MODE" = trashlist ]; then
+            echo "TRASH LIST $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            rclone lsjson gd: -R --files-only --drive-trashed-only 2>>$R > trash.json || true
+            python3 - >> $R <<'PY'
+          import json, collections, re
+          d = json.load(open('trash.json')) if open('trash.json').read().strip() else []
+          g = collections.defaultdict(lambda: [0, 0])
+          for f in d:
+              k = '/'.join(f['Path'].split('/')[:2]); g[k][0] += f['Size']; g[k][1] += 1
+          print('files in trash:', len(d), ' total %.2f GB' % (sum(f['Size'] for f in d) / 1e9))
+          for k, (b, n) in sorted(g.items(), key=lambda x: -x[1][0])[:60]: print('  %.3f GB %5d  %s' % (b / 1e9, n, k))
+          hot = [f['Path'] for f in d if re.search(r'L02|PXL0|PX_build|PX_clips|VB_2026-12-2[345]|VB_daily/2026-12-2[45]', f['Path'])]
+          print('IN-USE-LOOKING:', len(hot)); [print('   ', h) for h in hot[:40]]
+          PY
+          elif [ "$MODE" = emptytrash ]; then
+            echo "EMPTY TRASH $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            rclone cleanup gd: 2>>$R && echo "TRASH EMPTIED" >> $R || echo "FAIL cleanup" >> $R
+            sleep 30; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
+          elif [ "$MODE" = auto ] || [ "$MODE" = autodry ]; then
             echo "AUTO-CLEAN $MODE $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
             python3 vbdaily/drive_autoclean.py $([ "$MODE" = autodry ] && echo --dry) >> $R 2>&1
             sleep 20; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
