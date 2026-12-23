@@ -79,10 +79,32 @@ def ig_base(t):
     IG = FB if t.get("host") == "fb" else IG0
     return IG
 
-def get_video(drive_id, name):
+def get_video(drive_id, name, url=None):
     os.makedirs("/tmp/vbm", exist_ok=True); p = "/tmp/vbm/" + name
-    rc("backend", "copyid", DRV + ":", drive_id, p)
+    if url:
+        subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", p, url], check=True)
+    else:
+        rc("backend", "copyid", DRV + ":", drive_id, p)
     return p
+
+def cover_file(it):
+    """cover image from repo path, https url, or Drive id"""
+    if it.get("cover_path"): return it["cover_path"]
+    if it.get("cover_url"): return get_video(None, "cov_" + uuid.uuid4().hex[:6] + ".jpg", it["cover_url"])
+    return get_video(it["image_drive_id"], "cov_" + uuid.uuid4().hex[:6] + ".jpg")
+
+def set_cover(acct, nm, vid, img):
+    pt = tok_load(acct)["page_token"]
+    b = "----vb" + uuid.uuid4().hex
+    parts = [("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)).encode()
+             for k, v in (("is_preferred", "true"), ("access_token", pt))]
+    parts.append(("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"cover.jpg\"\r\n"
+                  "Content-Type: image/jpeg\r\n\r\n" % b).encode() + open(img, "rb").read() + b"\r\n")
+    parts.append(("--%s--\r\n" % b).encode())
+    try:
+        res = http("POST", FB + vid + "/thumbnails", body=b"".join(parts), headers={"Content-Type": "multipart/form-data; boundary=" + b}, timeout=300)
+        say("%s %s: cover set on %s -> %s" % (acct, nm, vid, res.get("success", res)))
+    except RuntimeError as ex: say("%s %s: cover FAILED %s" % (acct, nm, str(ex)[:250]))
 
 # ---------- exchange (sign-in code -> stored token) ----------
 def read_code():
@@ -337,7 +359,7 @@ def ig_publish(acct, t, cid):
 # ---------- Facebook Page publish ----------
 def fb_job(acct, job):
     a = ACC[acct]; t = tok_load(acct); pt, pid = t["page_token"], t["page_id"]
-    path = get_video(job["drive_id"], "fb_" + uuid.uuid4().hex[:6] + ".mp4"); size = os.path.getsize(path)
+    path = get_video(job.get("drive_id"), "fb_" + uuid.uuid4().hex[:6] + ".mp4", job.get("url")); size = os.path.getsize(path)
     when = ts(job["publish_at"]) if job.get("publish_at") else None
     if when and (when - now()).total_seconds() < 11 * 60: say("time is under 11 min away -> publishing now"); when = None
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
@@ -355,6 +377,7 @@ def fb_job(acct, job):
         else: d["video_state"] = "PUBLISHED"
         r = http("POST", FB + pid + "/video_reels", data=d)
         say("%s: reel %s %s" % (acct, vid, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
+        if job.get("cover_path") or job.get("cover_url"): set_cover(acct, job.get("name", ""), vid, cover_file(job))
         return {"fb_video_id": vid, "type": "reel"}
     # long video: chunked upload to /videos
     s = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos",
@@ -377,13 +400,14 @@ def fb_job(acct, job):
     if job.get("title"): d["title"] = job["title"]
     if when: d.update(published="false", scheduled_publish_time=str(int(when.timestamp())))
     r = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos", data=d)
-    say("%s: long video %s" % (acct, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
+    say("%s: long video %s %s" % (acct, lvid, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
+    if lvid and (job.get("cover_path") or job.get("cover_url")): set_cover(acct, job.get("name", ""), lvid, cover_file(job))
     return {"type": "video", "fb_video_id": lvid, "ok": r.get("success")}
 
 # ---------- custom cover on an uploaded FB video/reel ----------
 def thumbs(path):
     """job: {"items":[{"account":"px_fb","name":"<name as in log>","image_drive_id":"..."}]}"""
-    j = drive_json(DRV + ":" + path.lstrip("/"))
+    j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
     if not j: stop("job file not found on Drive: " + path)
     r = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True); ids = {}
     for ln in (r.stdout or "").splitlines():
@@ -394,7 +418,7 @@ def thumbs(path):
         acct, nm = it["account"], it["name"]; vid = it.get("fb_video_id") or ids.get((acct, nm))
         if not vid: say("%s %s: no video id in log, skipped" % (acct, nm)); continue
         pt = tok_load(acct)["page_token"]
-        img = get_video(it["image_drive_id"], "cov_" + uuid.uuid4().hex[:6] + ".jpg")
+        img = cover_file(it)
         b = "----vb" + uuid.uuid4().hex
         parts = [("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)).encode()
                  for k, v in (("is_preferred", "true"), ("access_token", pt))]
@@ -435,18 +459,18 @@ def inv(acct):
 
 # ---------- jobs ----------
 def load_jobs(path):
-    j = drive_json(DRV + ":" + path.lstrip("/"))
+    j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
     if not j: stop("job file not found on Drive: " + path)
     jobs = j.get("jobs", j if isinstance(j, list) else [j])
     for x in jobs:
         if x.get("account") not in ACC: stop("unknown account in job: %s" % x.get("account"))
-        if not x.get("drive_id"): stop("job without drive_id")
+        if not (x.get("drive_id") or x.get("url")): stop("job without drive_id or url")
     return jobs
 
 def schedule(path):
     jobs = load_jobs(path); q = drive_json(QUEUE, []) or []
     for x in jobs:
-        nm = x.get("name", x["drive_id"][:8])
+        nm = x.get("name", (x.get("drive_id") or "url")[:8])
         if ACC[x["account"]]["kind"] == "fb":
             try: res = fb_job(x["account"], x); log({"name": nm, "account": x["account"], "result": "fb ok", **res})
             except RuntimeError as e: say("%s %s: FAILED %s" % (x["account"], nm, e)); log({"name": nm, "account": x["account"], "result": "fb failed: " + str(e)[:200]})

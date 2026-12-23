@@ -1,0 +1,55 @@
+{
+ "jobs": [
+  {
+   "account": "vb_fb",
+   "name": "VB Destiny S1 FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b73307f63fbb2c8d0d515",
+   "publish_at": "2026-12-24T04:30:00+05:30",
+   "cover_path": "jobs/covers/ds1.jpg",
+   "caption": "Destiny just lost another game. A = Destiny is dead, B = Destiny 3 is coming? 👇\n#Destiny #DestinyRising #Bungie\nFootage: official Steam trailers; Destiny 2 gameplay by No Copyright Gameplay (CC BY). Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+   "account": "vb_fb",
+   "name": "VB Destiny long FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b7517ba7fb031d5703444",
+   "publish_at": "2026-12-24T05:30:00+05:30",
+   "as_video": true,
+   "title": "Is Destiny Dead? How Bungie Lost Everything",
+   "cover_url": "https://i.ytimg.com/vi/55b2s8fhvjA/maxresdefault.jpg",
+   "caption": "Destiny just lost its last game getting new story. How did Sony's $3.6 billion bet end up here? 🎮 Destiny Rising shuts down on February 21, 2027, and Destiny 2's final update is already out. From Halo and Microsoft, to Activision, to Sony, The Final Shape, the layoffs, Marathon, and the Destiny Vault twist almost nobody noticed. Plus my prediction for Destiny 3.\nIs Destiny gone for good? A = it's over, B = Destiny 3 is still coming 👇\n#Destiny #Destiny2 #Bungie\nFootage: official Steam trailers and screenshots of Destiny 2 and Marathon; Destiny 2 gameplay by No Copyright Gameplay (CC BY). Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+   "account": "vb_fb",
+   "name": "VB Drunken Goddess FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b7f20427036c9f9b1e0de",
+   "publish_at": "2026-12-24T06:30:00+05:30",
+   "cover_path": "jobs/covers/dg.jpg",
+   "caption": "This game hid its demo from A.I. and sold 3 million copies. The clones came anyway. A or B: is hiding demos smart? 👇\n#DrunkenGoddessReflux #Steam #IndieGame\nFootage: official Steam trailers of Drunken Goddess Reflux. Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+   "account": "vb_fb",
+   "name": "VB RDR3 long FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b8feb46c136d10037bf27",
+   "publish_at": "2026-12-24T07:30:00+05:30",
+   "as_video": true,
+   "title": "Is Red Dead Redemption 3 Rockstar's Next Game After GTA 6?",
+   "caption": "A former GTA 5 developer says Red Dead Redemption 3 is probably already being made, with A.I. So is it Rockstar's next game? I check who said what, do the Rockstar release-gap math, and give my dated prediction. A or B? 🤠\n#RedDeadRedemption3 #RDR3 #Rockstar\nFootage: Red Dead Redemption 2 gameplay by No Copyright Gameplay (CC BY), plus official Steam trailers and screenshots of Red Dead Redemption 2, Red Dead Redemption and Grand Theft Auto V. Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+   "account": "vb_fb",
+   "name": "VB RDR3 Short FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b7f225b128f7e3657a77e",
+   "publish_at": "2026-12-24T08:30:00+05:30",
+   "cover_path": "jobs/covers/rs2.jpg",
+   "caption": "Red Dead Redemption 3 is probably already being made, says an ex-GTA 5 dev 🤠 A = Red Dead 3 next, B = GTA 7 first? 👇\n#RDR3 #RedDeadRedemption3 #Rockstar\nFootage: official Steam trailers of Red Dead Redemption 2 and Red Dead Redemption. Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  },
+  {
+   "account": "vb_fb",
+   "name": "VB Food Devils FB",
+   "url": "https://buffer-media-uploads.s3.amazonaws.com/6b2aeea359f51d48a2c90b99/6b2b73313a16a45aadad7beb",
+   "publish_at": "2026-12-24T09:30:00+05:30",
+   "cover_path": "jobs/covers/fd.jpg",
+   "caption": "Steam's mistake cost this dev 98% of his launch. Now he's selling his house. Should Valve make it right? A or B? 👇\n#Steam #Valve #IndieGame\nFootage: official Steam trailer and screenshots of Food Devils. Music: Kevin MacLeod (incompetech.com), CC BY 4.0."
+  }
+ ]
+}
