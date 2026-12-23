@@ -1,0 +1,43 @@
+name: voice-bakeoff
+# Dec 24: free male voice bake-off on Modal GPU. Trigger: push jobs/voice_bakeoff.txt. mp3s + scores -> voicetests/ + Drive VB_voice_tests
+on:
+  push: { paths: ["jobs/voice_bakeoff.txt"] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: refs from Drive
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          mkdir -p refs kitdl
+          rclone copy gd:VB_daily/2026-12-23e kitdl --include "kit.tar*" -q || true
+          if [ -f kitdl/kit.tar ]; then mv kitdl/kit.tar kit.tar; elif ls kitdl/kit.tar.part* >/dev/null 2>&1; then cat $(ls kitdl/kit.tar.part* | sort) > kit.tar; fi
+          if [ -f kit.tar ]; then tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav' && find . -name voxelbrief_host_ref.wav -not -path './refs/*' -exec cp {} refs/ \; ; rm -f kit.tar; fi
+          ls refs
+      - name: modal bake-off
+        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+        run: |
+          pip -q install modal >/dev/null
+          modal run voice/bakeoff.py --refdir refs --outdir out 2>&1 | tee bake.log | grep -E "SCORE|ORPHEUS|CB |SKIP|Error|error" | tail -80
+      - name: save
+        if: always()
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          D=voicetests/2026-12-24; mkdir -p $D
+          for f in out/*.wav; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -b:a 128k "$D/$(basename "${f%.wav}").mp3"; done
+          cp out/scores.json $D/ 2>/dev/null || true; tail -c 6000 bake.log > $D/bake_log_tail.txt || true
+          rclone copy $D gd:VB_voice_tests/2026-12-24 -q || true
+          for f in out/ref_orpheus_*.wav; do [ -f "$f" ] && cp "$f" $D/; done
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add voicetests; git commit -qm "voice bake-off results" && git pull -q --rebase && git push -q || true
