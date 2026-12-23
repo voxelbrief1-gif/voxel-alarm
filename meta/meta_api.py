@@ -145,17 +145,13 @@ def discover(tk):
             if x.get("username"): ig_ids.add(x["id"])
             for path in ("%s?fields=instagram_business_account{id,username}" % a["asset_id"],):
                 pass
-    for path, prm in [("me", {"fields": "id,name,assigned_business_assets"}), ("me/assigned_business_asset_groups", {}),
-                      ("me/assigned_pages", {"fields": "id,name"}), ("me/businesses", {"fields": "id,name"}),
-                      ("me/accounts", {"fields": "id,name"}), ("me", {"fields": "instagram_business_accounts"})]:
-        r = try_get(path, prm, tk, path)
-        if r: say("  %s ->" % path, json.dumps(r)[:300])
-    for host in ("https://graph.instagram.com/" + V + "/",):
-        for path, prm in [("me", {"fields": "user_id,username"})] + [(a["asset_id"], {"fields": "id,username"}) for a in ACC.values() if a.get("asset_id")]:
-            try:
-                r = http("GET", host + path, dict(prm, access_token=tk)); say("  ig-host %s ->" % path, json.dumps(r)[:200])
-                if r.get("username"): ig_ids.add(r.get("id") or r.get("user_id"))
-            except RuntimeError as e: say("  ig-host %s: %s" % (path, str(e)[:150]))
+    for p in try_get("me/assigned_pages", {"fields": "id,name"}, tk, "assigned_pages").get("data", []):
+        say("  assigned page:", p["id"], p.get("name"))
+        for f in ("instagram_business_account{id,username}", "connected_instagram_account{id,username}", "access_token"):
+            r = try_get(p["id"], {"fields": f}, tk, "page %s %s" % (p["id"], f.split("{")[0]))
+            for k in ("instagram_business_account", "connected_instagram_account"):
+                if r.get(k): say("   ", k, r[k].get("id"), r[k].get("username")); ig_ids.add(r[k]["id"])
+            if r.get("access_token"): mask(r["access_token"]); say("    page token readable"); pages[p["id"]] = dict(p, access_token=r["access_token"])
     say("granular:", [(g.get("scope"), len(g.get("target_ids") or [])) for g in dbg.get("granular_scopes", [])])
     for iid in ig_ids:
         igs[iid] = try_get(iid, {"fields": "username"}, tk, "ig " + iid).get("username")
