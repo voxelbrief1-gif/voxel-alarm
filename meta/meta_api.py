@@ -264,6 +264,24 @@ def list_acct(acct):
             s = http("GET", FB + a["page_id"] + "/scheduled_posts", {"fields": "id,scheduled_publish_time", "limit": 25, "access_token": pt}).get("data", [])
             say("scheduled posts on page:", len(s))
         except RuntimeError as e: say("scheduled list not readable:", str(e)[:120])
+        # read back every video this route uploaded to this page (ids from the job log)
+        r = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True)
+        seen = set()
+        for ln in (r.stdout or "").splitlines():
+            try: e = json.loads(ln)
+            except ValueError: continue
+            vid = e.get("fb_video_id")
+            if e.get("account") != acct or not vid or vid in seen: continue
+            seen.add(vid)
+            try:
+                v = http("GET", FB + vid, {"fields": "status,published,scheduled_publish_time", "access_token": pt})
+                st = v.get("status") or {}
+                spt = v.get("scheduled_publish_time")
+                if isinstance(spt, (int, float)) or (isinstance(spt, str) and spt.isdigit()):
+                    spt = datetime.datetime.utcfromtimestamp(int(spt)).isoformat() + "Z"
+                say("  %s %s | video %s | published %s | scheduled %s | ready %s" % (e.get("name", ""), e.get("type", ""), vid,
+                    v.get("published"), spt, (st.get("video_status") or "?")))
+            except RuntimeError as ex: say("  %s video %s not readable: %s" % (e.get("name", ""), vid, str(ex)[:120]))
 
 # ---------- Instagram publish pieces ----------
 def ig_container(acct, t, job, path):
@@ -341,7 +359,7 @@ def fb_job(acct, job):
     # long video: chunked upload to /videos
     s = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos",
              data={"upload_phase": "start", "file_size": str(size), "access_token": pt})
-    sid, so, eo = s["upload_session_id"], int(s["start_offset"]), int(s["end_offset"])
+    sid, so, eo = s["upload_session_id"], int(s["start_offset"]), int(s["end_offset"]); lvid = s.get("video_id")
     with open(path, "rb") as f:
         while so < eo:
             f.seek(so); chunk = f.read(eo - so)
@@ -360,7 +378,7 @@ def fb_job(acct, job):
     if when: d.update(published="false", scheduled_publish_time=str(int(when.timestamp())))
     r = http("POST", "https://graph-video.facebook.com/" + V + "/" + pid + "/videos", data=d)
     say("%s: long video %s" % (acct, ("scheduled " + when.isoformat()) if when else "published"), "| ok:", r.get("success"))
-    return {"type": "video", "ok": r.get("success")}
+    return {"type": "video", "fb_video_id": lvid, "ok": r.get("success")}
 
 # ---------- jobs ----------
 def load_jobs(path):
