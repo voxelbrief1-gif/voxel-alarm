@@ -1,6 +1,6 @@
 name: meta_api
 # Free Meta route (Dec 23): Instagram API with Instagram Login (vb_ig = @voxelbrief, px_ig = @playnox999) + Pages API (vb_fb = VoxelBrief page).
-# Secrets: IG_APP_SECRET, META_APP_SECRET (+ IG_APP_ID / META_APP_ID, or put the IDs in meta/accounts.json). Drive: RCLONE_DRIVE_TOKEN.
+# Secrets: META_APP_SECRET (unified login; IG_APP_SECRET only for the old Instagram-login path); app ID in meta/accounts.json. Drive: RCLONE_DRIVE_TOKEN.
 # Tokens live only in private Drive VB_keys/meta_<account>.json. This repo is PUBLIC: logs show status lines only.
 # Instagram has no native schedule: mode=schedule queues IG jobs on Drive VB_meta/queue.json and this cron publishes them on time.
 # Facebook page jobs are scheduled natively by Meta at mode=schedule.
@@ -14,7 +14,7 @@ on:
         description: "exchange | list | schedule | dryrun | due | refresh"
         default: list
       account:
-        description: "vb_ig | px_ig | vb_fb | px_fb (list also: all)"
+        description: "auto (unified sign-in) | vb_ig | px_ig | vb_fb | px_fb (list also: all)"
         default: all
       code:
         description: "exchange only: sign-in code from the oauth page (read from event file, never printed)"

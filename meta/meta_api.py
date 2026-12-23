@@ -45,6 +45,7 @@ def tok_load(acct):
     t = drive_json(KEYS + "meta_%s.json" % acct)
     if not t: stop("no token for %s yet (run mode=exchange with its sign-in code)" % acct)
     for k in ("token", "page_token", "user_token"): mask(t.get(k))
+    if ACC[acct]["kind"] == "ig": ig_base(t)
     return t
 def tok_save(acct, t): drive_put_json(KEYS + "meta_%s.json" % acct, t)
 def log(entry):
@@ -69,8 +70,14 @@ def http(method, url, params=None, data=None, headers=None, body=None, timeout=1
             msg = "%s %s (code %s/%s)" % (err.get("type", ""), err.get("message", ""), err.get("code", ""), err.get("error_subcode", ""))
         else: msg = str(err)
         raise RuntimeError("HTTP %s: %s" % (e.code, msg[:300]))
-IG = "https://graph.instagram.com/" + V + "/"
+IG0 = "https://graph.instagram.com/" + V + "/"
 FB = "https://graph.facebook.com/" + V + "/"
+IG = IG0
+def ig_base(t):
+    """Unified-login tokens (host=fb) talk to graph.facebook.com; Instagram-login tokens to graph.instagram.com."""
+    global IG
+    IG = FB if t.get("host") == "fb" else IG0
+    return IG
 
 def get_video(drive_id, name):
     os.makedirs("/tmp/vbm", exist_ok=True); p = "/tmp/vbm/" + name
@@ -86,7 +93,63 @@ def read_code():
     if not c: stop("no code given")
     mask(c); return c
 
+def exchange_unified():
+    """Unified login (Facebook Login for Business config): one sign-in can cover a page and an Instagram account.
+    Saves every known account it finds (vb_ig, px_ig, vb_fb, px_fb)."""
+    code = read_code(); cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
+    if not (cid and sec): stop("META_APP_ID / META_APP_SECRET missing")
+    try:
+        s = http("GET", FB + "oauth/access_token", {"client_id": cid, "client_secret": sec, "redirect_uri": REDIRECT, "code": code})
+    except RuntimeError as e: stop("code exchange failed: " + str(e))
+    tk = s["access_token"]; mask(tk)
+    if s.get("expires_in"):    # a user token: make it long-lived (a system-user token has no expiry)
+        try:
+            l = http("GET", FB + "oauth/access_token", {"grant_type": "fb_exchange_token", "client_id": cid, "client_secret": sec, "fb_exchange_token": tk})
+            tk = l["access_token"]; mask(tk)
+        except RuntimeError as e: say("long-lived swap skipped:", str(e)[:120])
+    say("token ok | expires:", s.get("expires_in") or "never")
+    me = {}
+    try: me = http("GET", FB + "me", {"fields": "id,name,client_business_id", "access_token": tk})
+    except RuntimeError:
+        try: me = http("GET", FB + "me", {"fields": "id,name", "access_token": tk})
+        except RuntimeError as e: say("me not readable:", str(e)[:120])
+    found = {}
+    pages = []
+    try: pages = http("GET", FB + "me/accounts", {"fields": "id,name,access_token,tasks,instagram_business_account{id,username}", "limit": 100, "access_token": tk}).get("data", [])
+    except RuntimeError as e: say("pages not readable:", str(e)[:120])
+    for p in pages: mask(p.get("access_token"))
+    say("pages in this sign-in:", [(p["id"], p["name"]) for p in pages])
+    igs = {}
+    for p in pages:
+        iba = p.get("instagram_business_account")
+        if iba: igs[iba["id"]] = iba.get("username")
+    for path in (["%s/owned_instagram_accounts" % me.get("client_business_id"), "%s/instagram_business_accounts" % me.get("client_business_id")]
+                 if me.get("client_business_id") else []) + ["me/instagram_accounts"]:
+        try:
+            for x in http("GET", FB + path, {"fields": "id,username", "limit": 50, "access_token": tk}).get("data", []): igs.setdefault(x["id"], x.get("username"))
+        except RuntimeError: pass
+    for iid, un in list(igs.items()):
+        if not un:
+            try: igs[iid] = http("GET", FB + iid, {"fields": "username", "access_token": tk}).get("username")
+            except RuntimeError: pass
+    say("instagram accounts in this sign-in:", ["@%s" % u for u in igs.values()])
+    for acct, a in ACC.items():
+        if a["kind"] == "fb":
+            pg = [p for p in pages if p["id"] == a.get("page_id")]
+            if pg:
+                tok_save(acct, {"page_token": pg[0]["access_token"], "user_token": tk, "page_id": pg[0]["id"], "page_name": pg[0]["name"], "issued": int(time.time())})
+                found[acct] = pg[0]["name"]
+        else:
+            m = [i for i, u in igs.items() if (u or "").lower() == a["username"].lower()]
+            if m:
+                tok_save(acct, {"token": tk, "user_id": m[0], "username": a["username"], "host": "fb", "issued": int(time.time()),
+                                "business_id": me.get("client_business_id")})
+                found[acct] = "@" + a["username"]
+    if not found: stop("none of our 4 accounts was in this sign-in (tick the page / Instagram account on the screen): nothing saved")
+    say("saved on Drive VB_keys:", found)
+
 def exchange(acct):
+    if acct == "auto": return exchange_unified()
     a = ACC[acct]; code = read_code()
     if a["kind"] == "ig":
         cid, sec = env("IG_APP_ID"), env("IG_APP_SECRET")
@@ -133,7 +196,10 @@ def list_acct(acct):
     a = ACC[acct]; t = tok_load(acct)
     if a["kind"] == "ig":
         tk = t["token"]
-        me = http("GET", IG + "me", {"fields": "user_id,username,account_type,media_count,followers_count", "access_token": tk})
+        if t.get("host") == "fb":
+            me = http("GET", IG + t["user_id"], {"fields": "username,media_count,followers_count", "access_token": tk}); me["user_id"] = t["user_id"]
+        else:
+            me = http("GET", IG + "me", {"fields": "user_id,username,account_type,media_count,followers_count", "access_token": tk})
         say("%s: @%s %s | posts %s | followers %s" % (acct, me.get("username"), me.get("account_type"), me.get("media_count"), me.get("followers_count")))
         lim = http("GET", IG + "%s/content_publishing_limit" % me["user_id"], {"fields": "config,quota_usage", "access_token": tk}).get("data", [{}])
         say("publish quota used (24 h):", lim[0].get("quota_usage") if lim else "?", "of", (lim[0].get("config") or {}).get("quota_total") if lim else "?")
@@ -312,6 +378,7 @@ def refresh():
         t = drive_json(KEYS + "meta_%s.json" % acct)
         if not t: say(acct, "no token yet"); continue
         mask(t.get("token"))
+        if t.get("host") == "fb": say(acct, "unified-login token, no refresh needed"); continue
         if time.time() - t.get("issued", 0) < 86400: say(acct, "token younger than 24 h, skip"); continue
         try:
             r = http("GET", "https://graph.instagram.com/refresh_access_token", {"grant_type": "ig_refresh_token", "access_token": t["token"]})
@@ -322,10 +389,13 @@ def refresh():
 if __name__ == "__main__":
     mode = os.environ.get("MODE", "due"); acct = os.environ.get("ACCOUNT", "")
     job = os.environ.get("JOB", "")
-    if (mode == "exchange" and acct not in ACC) or (mode == "list" and acct not in ACC and acct != "all"): stop("account must be one of " + ", ".join(ACC))
+    if (mode == "exchange" and acct not in ACC and acct != "auto") or (mode == "list" and acct not in ACC and acct != "all"): stop("account must be one of " + ", ".join(ACC))
     if mode == "exchange": exchange(acct)
     elif mode == "list":
-        for a in (ACC if acct == "all" else [acct]): list_acct(a)
+        for a in (ACC if acct == "all" else [acct]):
+            try: list_acct(a)
+            except SystemExit: pass
+            except RuntimeError as e: say(a, "read failed:", str(e)[:200])
     elif mode == "schedule": schedule(job)
     elif mode == "dryrun": dryrun(job)
     elif mode == "due": due()
