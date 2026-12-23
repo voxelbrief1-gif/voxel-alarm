@@ -1,5 +1,6 @@
 name: voice-bakeoff
-# Dec 24: free male voice bake-off on Modal GPU. Trigger: push jobs/voice_bakeoff.txt. mp3s + scores -> voicetests/ + Drive VB_voice_tests
+# Dec 24: free male voice bake-off on a free Kaggle T4 (Modal GPU needs a card). Trigger: push jobs/voice_bakeoff.txt.
+# mp3s + scores -> voicetests/<day>/ (repo) + Drive VB_voice_tests/<day>
 on:
   push: { paths: ["jobs/voice_bakeoff.txt"] }
   workflow_dispatch: {}
@@ -7,37 +8,61 @@ permissions: { contents: write }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - name: refs from Drive
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        with: { python-version: "3.12" }
+      - name: kaggle + drive credentials
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}", KK: "${{ secrets.KAGGLE_KEY }}",
+               TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
         run: |
+          pip -q install -U kaggle six
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"
+          echo "::add-mask::$KT"; echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
+          if [ -n "$KT" ] && echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$KT" >> "$GITHUB_ENV"
+          elif [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          else echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV"; fi
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           chmod 600 ~/.config/rclone/rclone.conf
-          mkdir -p refs kitdl
-          rclone copy gd:VB_daily/2026-12-23e kitdl --include "kit.tar*" -q || true
+      - name: old host ref + push kernel
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          mkdir -p kitdl refs; rclone copy gd:VB_daily/2026-12-23e kitdl --include "kit.tar*" -q || true
           if [ -f kitdl/kit.tar ]; then mv kitdl/kit.tar kit.tar; elif ls kitdl/kit.tar.part* >/dev/null 2>&1; then cat $(ls kitdl/kit.tar.part* | sort) > kit.tar; fi
           if [ -f kit.tar ]; then tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav' && find . -name voxelbrief_host_ref.wav -not -path './refs/*' -exec cp {} refs/ \; ; rm -f kit.tar; fi
-          ls refs
-      - name: modal bake-off
-        env: { MODAL_TOKEN_ID: "${{ secrets.MODAL_TOKEN_ID }}", MODAL_TOKEN_SECRET: "${{ secrets.MODAL_TOKEN_SECRET }}" }
+          K=kgpush; mkdir -p $K; cp voice/kg/vb_voice_bakeoff.py $K/
+          if [ -f refs/voxelbrief_host_ref.wav ]; then ffmpeg -v error -y -i refs/voxelbrief_host_ref.wav -ac 1 -b:a 96k refs/h.mp3
+            printf '\nREF_B64 = "%s"\n' "$(base64 -w0 refs/h.mp3)" > tail.py
+            python - <<'EOF'
+          s = open("kgpush/vb_voice_bakeoff.py").read(); t = open("tail.py").read()
+          s = s.replace("# ---------- stage 2", t + "# ---------- stage 2", 1); open("kgpush/vb_voice_bakeoff.py", "w").write(s)
+          EOF
+          fi
+          python - <<'EOF'
+          import json, os
+          u = os.environ['KAGGLE_USERNAME'].strip().lower()
+          json.dump({"id": u + "/vb-voice-bakeoff", "title": "vb-voice-bakeoff", "code_file": "vb_voice_bakeoff.py", "language": "python",
+                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+                     "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}, open("kgpush/kernel-metadata.json", "w"))
+          EOF
+          kaggle kernels push -p kgpush --accelerator NvidiaTeslaT4 || kaggle kernels push -p kgpush
+      - name: wait
         run: |
-          pip -q install modal >/dev/null
-          modal run voice/bakeoff.py --refdir refs --outdir out 2>&1 | tee bake.log | grep -E "SCORE|ORPHEUS|CB |SKIP|Error|error" | tail -80
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-voice-bakeoff"; sleep 60
+          for i in $(seq 1 120); do s="$(kaggle kernels status "$K" 2>&1 | tail -1)"; echo "$(date -u +%H:%M) $s"
+            case "$s" in *COMPLETE*|*complete*|*ERROR*|*error*|*CANCEL*|*cancel*) break ;; esac; sleep 60; done
       - name: save
         if: always()
         run: |
-          sudo apt-get -qq install -y ffmpeg >/dev/null
-          D=voicetests/2026-12-24; mkdir -p $D
-          for f in out/*.wav; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -b:a 128k "$D/$(basename "${f%.wav}").mp3"; done
-          cp out/scores.json $D/ 2>/dev/null || true; tail -c 6000 bake.log > $D/bake_log_tail.txt || true
+          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/vb-voice-bakeoff"; D=voicetests/2026-12-24; mkdir -p out $D
+          kaggle kernels output "$K" -p out || true; ls out
+          cp out/*.mp3 out/scores.json out/summary.txt $D/ 2>/dev/null || true; tail -c 8000 out/*.log > $D/kaggle_log_tail.txt 2>/dev/null || true
+          rm -f $D/voxelbrief_host_ref.mp3 $D/host.mp3
+          cat $D/summary.txt 2>/dev/null || tail -c 3000 $D/kaggle_log_tail.txt
           rclone copy $D gd:VB_voice_tests/2026-12-24 -q || true
-          for f in out/ref_orpheus_*.wav; do [ -f "$f" ] && cp "$f" $D/; done
           git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
           git add voicetests; git commit -qm "voice bake-off results" && git pull -q --rebase && git push -q || true
