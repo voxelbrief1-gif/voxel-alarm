@@ -10,8 +10,9 @@ FONT = os.path.join(HERE, 'fonts', 'Anton-Regular.ttf')
 def frame(key, name):
     f, t = key.split(':')
     p = os.path.join(OUT, name)
+    z = float(th.get('zoom', 1.0)); W, H = int(1280 * z) // 2 * 2, int(720 * z) // 2 * 2
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', t, '-i', os.path.join(WORK, 'clips', f + '.mp4'), '-frames:v', '1',
-                    '-vf', 'scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720', p], check=True)
+                    '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop=1280:720', p], check=True)
     im = Image.open(p).convert('RGB')
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.35)).enhance(1.15)
     return im.convert('RGBA')

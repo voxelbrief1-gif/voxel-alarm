@@ -97,6 +97,10 @@ for i, ln in enumerate(spec['lines']):
     q = os.path.join(OUT, f'vo_{i:02d}_t.wav')
     sh('ffmpeg', '-v', 'error', '-y', '-i', p, '-af',
        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', q)
+    tp = float(ln.get('tempo', spec.get('tempo', 1.0)))
+    if abs(tp - 1.0) > 0.005:  # slow/speed the line without pitch change
+        q2 = os.path.join(OUT, f'vo_{i:02d}_s.wav')
+        sh('ffmpeg', '-v', 'error', '-y', '-i', q, '-af', f'atempo={tp}', q2); q = q2
     d = dur(q)
     lines_out.append(dict(ln, t0=round(t, 3), t1=round(t + d, 3)))
     parts.append(q); t += d + GAP
