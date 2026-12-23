@@ -34,6 +34,8 @@ for q in QUERIES:
     sample = [r for r in rows if r[8] == 'date']
     def rate(rs, t): return f"{sum(1 for r in rs if r[0] >= t)}/{len(rs)}"
     med = int(st.median([r[0] for r in sample])) if sample else 0
+    old = [r for r in sample if r[4] >= 24]
+    print(f"   aged 24h+ in recent sample: n={len(old)} >=10K {rate(old,10000)} >=100K {rate(old,100000)}")
     print(f"\n## {q} | small-ch videos {len(rows)} | recent-sample n={len(sample)} median {med:,} | >=10K {rate(sample,10000)} | >=100K {rate(sample,100000)} | all >=100K {rate(rows,100000)} | channels >=50K views {len({r[5] for r in rows if r[0]>=50000})}")
     for r in sorted(rows, key=lambda r: -r[1])[:6]:
         print(f"   {r[0]:>10,} v | {r[1]:>7,.0f} v/h | subs {r[2]:>7,} | {r[3]:>4}s | {r[4]:>5.0f} h | {r[5]} | {r[6]} | {r[7]}")
