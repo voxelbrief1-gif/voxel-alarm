@@ -80,9 +80,9 @@ jobs:
         working-directory: ytapi
         run: python yt_check.py
       - name: List own uploads (read-only)
-        if: env.MODE == 'list'
+        if: env.MODE == 'list' || env.MODE == 'listall'
         working-directory: ytapi
-        run: python yt_list.py
+        run: ALL=$( [ "$MODE" = listall ] && echo 1 ) python yt_list.py
       - name: Analytics
         if: env.MODE == 'analytics'
         working-directory: ytapi

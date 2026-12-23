@@ -410,6 +410,29 @@ def thumbs(path):
             log({"name": nm, "account": acct, "result": "cover set"})
         except RuntimeError as ex: say("%s %s: cover FAILED %s" % (acct, nm, str(ex)[:250]))
 
+# ---------- inventory (read only) ----------
+def inv(acct):
+    t = tok_load(acct)
+    if ACC[acct]["kind"] == "ig":
+        uid = t["user_id"]; url = IG + uid + "/media"; q = {"fields": "id,media_product_type,timestamp,caption", "limit": 50, "access_token": t["token"]}
+        n = 0
+        while url:
+            r = http("GET", url, q); q = None
+            for x in r.get("data", []):
+                n += 1; say("IG %s | %s | %s | %s" % (x["id"], x.get("timestamp", "")[:16], x.get("media_product_type"), (x.get("caption") or "").replace("\n", " ")[:90]))
+            url = (r.get("paging") or {}).get("next")
+        say(acct, "IG media total:", n)
+    else:
+        pt = t["page_token"]; pid = t["page_id"]
+        for edge, f in (("videos", "id,title,description,created_time,published"), ("video_reels", "id,description,created_time")):
+            url = FB + pid + "/" + edge; q = {"fields": f, "limit": 100, "access_token": pt}; n = 0
+            while url:
+                r = http("GET", url, q); q = None
+                for x in r.get("data", []):
+                    n += 1; say("FB %s %s | %s | %s | %s" % (edge, x["id"], x.get("created_time", "")[:16], x.get("published", ""), ((x.get("title") or "") + " / " + (x.get("description") or "")).replace("\n", " ")[:90]))
+                url = (r.get("paging") or {}).get("next")
+            say(acct, edge, "total:", n)
+
 # ---------- jobs ----------
 def load_jobs(path):
     j = drive_json(DRV + ":" + path.lstrip("/"))
@@ -494,6 +517,10 @@ if __name__ == "__main__":
     elif mode == "schedule": schedule(job)
     elif mode == "dryrun": dryrun(job)
     elif mode == "thumbs": thumbs(job)
+    elif mode == "inv":
+        for a in ([acct] if acct in ACC else [k for k in ACC if k.startswith("vb_")]):
+            try: inv(a)
+            except RuntimeError as e: say(a, "inv failed:", str(e)[:200])
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()
