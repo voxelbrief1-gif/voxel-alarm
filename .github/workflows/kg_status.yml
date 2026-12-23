@@ -1,0 +1,24 @@
+name: kg-status
+# Prints a Kaggle kernel's status (+ output log tail when done) into jobs/kg_status.out. Trigger: push jobs/kg_status.txt (first line = kernel slug)
+on:
+  push: { paths: ["jobs/kg_status.txt"] }
+permissions: { contents: write }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}", KK: "${{ secrets.KAGGLE_KEY }}" }
+        run: |
+          pip -q install -U kaggle six
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"
+          export KAGGLE_USERNAME="$KU"
+          if [ -n "$KT" ] && echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then export KAGGLE_KEY="$KT"
+          elif [ -n "$KT" ]; then export KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token
+          else export KAGGLE_KEY="$KK"; fi
+          K="$(echo "$KU" | tr 'A-Z' 'a-z')/$(head -1 jobs/kg_status.txt)"
+          { date -u; kaggle kernels status "$K" 2>&1 | tail -2; kaggle kernels list --mine --page-size 5 2>&1 | tail -6; } > jobs/kg_status.out
+          cat jobs/kg_status.out
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add jobs/kg_status.out; git commit -qm "kg status" && git pull -q --rebase && git push -q || true
