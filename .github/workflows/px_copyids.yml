@@ -1,0 +1,22 @@
+name: px-copyids
+# Copy Drive files by id (works for files in Drive trash too) into a Drive folder. Nothing is deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { required: true }    # space separated "fileid:name.mp4"
+      dest: { required: true }   # Drive path, e.g. PX_clips/L02_missables
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", IDS: "${{ inputs.ids }}", DEST: "${{ inputs.dest }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          mkdir -p /tmp/c
+          for it in $IDS; do id="${it%%:*}"; nm="${it#*:}"; rclone backend copyid gd: "$id" "/tmp/c/$nm" -q && echo "ok $nm" || echo "FAIL $nm"; done
+          ls -l /tmp/c; rclone copy /tmp/c "gd:$DEST" -q && echo uploaded
