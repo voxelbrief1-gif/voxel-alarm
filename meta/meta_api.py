@@ -139,6 +139,13 @@ def discover(tk):
         p = try_get(pid, {"fields": "id,name,access_token"}, tk, "page " + pid)
         if p.get("id"): mask(p.get("access_token")); pages[pid] = p
     igs = {}
+    for a in ACC.values():          # IDs shown on the login screen (asset ids)
+        if a.get("asset_id"):
+            x = try_get(a["asset_id"], {"fields": "id,username"}, tk, "asset " + a["asset_id"])
+            if x.get("username"): ig_ids.add(x["id"])
+            for path in ("%s?fields=instagram_business_account{id,username}" % a["asset_id"],):
+                pass
+    say("granular:", [(g.get("scope"), len(g.get("target_ids") or [])) for g in dbg.get("granular_scopes", [])])
     for iid in ig_ids:
         igs[iid] = try_get(iid, {"fields": "username"}, tk, "ig " + iid).get("username")
     say("pages found:", [(p["id"], p.get("name")) for p in pages.values()])

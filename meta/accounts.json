@@ -8,11 +8,13 @@
  "accounts": {
   "vb_ig": {
    "kind": "ig",
-   "username": "voxelbrief"
+   "username": "voxelbrief",
+   "asset_id": "1380670285137851"
   },
   "px_ig": {
    "kind": "ig",
-   "username": "playnox999"
+   "username": "playnox999",
+   "asset_id": "1411531082052822"
   },
   "vb_fb": {
    "kind": "fb",
