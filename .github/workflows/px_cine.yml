@@ -1,0 +1,69 @@
+name: px-cine
+# Playnox breakdown build: Drive PX_build/<job>/spec.json + src list -> voice (parallel CPU) -> storyboard -> render -> Drive PX_build/<job>/out
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      steps: { required: true, default: 'board' }   # any of: voice board render
+      parts: { required: false, default: '[0,1,2,3]' }
+      n: { required: false, default: '4' }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+jobs:
+  voice:
+    if: contains(inputs.steps, 'voice')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include spec.json --include ref.wav -q && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
+          PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
+          rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+  render:
+    needs: voice
+    if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
+          mkdir -p work/src && rclone copy "gd:PX_build/$JOB" work --include spec.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          python - <<'PY'
+          import json, subprocess, os
+          s = json.load(open('work/spec.json'))
+          for name, path in s['files'].items(): subprocess.run(['rclone', 'copyto', 'gd:' + path, 'work/src/' + name, '-q'], check=True)
+          m = s.get('music')
+          if m: subprocess.run(['curl', '-sfL', '-A', 'Mozilla/5.0', '-o', 'work/music.mp3', 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + m.replace(' ', '%20') + '.mp3'], check=True)
+          PY
+          ls -la work work/src work/vo | cut -c1-110
+      - if: contains(inputs.steps, 'board')
+        run: python px/cine.py board work && rclone copy work/out "gd:PX_build/$JOB/out" --include "board_*.jpg" --include timing.json -q
+      - if: contains(inputs.steps, 'render')
+        run: |
+          python px/cine.py render work
+          f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
+          ffmpeg -v error -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -3 || true
+          python - "$f" <<'PY'
+          import subprocess, sys
+          r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
+          print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
+          PY
+          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "qc/**" -q && echo uploaded
+      - if: contains(inputs.steps, 'render')
+        run: |
+          pip -q install faster-whisper
+          python - <<'PY'
+          from faster_whisper import WhisperModel
+          s, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe('work/out/mix.wav')
+          open('work/out/qc_transcript.txt', 'w').write('\n'.join(f'{x.start:.1f}-{x.end:.1f} {x.text.strip()}' for x in s))
+          PY
+          rclone copy work/out/qc_transcript.txt "gd:PX_build/$JOB/out" -q

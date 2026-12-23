@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Playnox breakdown engine (CPU): per-line voice, per-shot camera, freeze + ring + tag overlays, SFX, ducked music.
+usage: cine.py voice|board|render WORK      WORK has spec.json, src/ (clips, images), ref.wav, music.mp3 (optional)
+No script text is printed (public repo log). Lines without a wav get a timing placeholder, so the storyboard works before the voice.
+shot: {src, ss, w|dur, cam:[cx0,cy0,z0,cx1,cy1,z1] (0..1 focus, zoom vs cover), freeze, speed, dark, ov:[...], sfx}
+      {split:[shotA, shotB]}  {art:png, bg:{src,ss,..}, pos:[x0,y0,s0,x1,y1,s1]}  {card:png|jpg, crop:[x0,y0,x1,y1], bg:{...}, hl:[x0,y0,x1,y1]}
+ov:   ring{x,y,r,t}  arrow{x,y,a,t}  big{text,y,t,color,size}  tag{text}  chap{text}  time{years,at}"""
+import json, math, os, subprocess, sys, glob
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+MODE, WORK = sys.argv[1], os.path.abspath(sys.argv[2]); SRC = f'{WORK}/src'; OUT = f'{WORK}/out'; os.makedirs(OUT, exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__)); S = json.load(open(f'{WORK}/spec.json'))
+W, H, FPS = S.get('w', 1080), S.get('h', 1920), S.get('fps', 30); VERT = H > W; U = min(W, H) / 1080
+ANTON, OSW = f'{HERE}/fonts/Anton-Regular.ttf', f'{HERE}/fonts/BebasNeue-Regular.ttf'
+YEL, WHT, RED, CYN = (255, 214, 10), (255, 255, 255), (240, 45, 45), (90, 220, 255)
+COL = {'y': YEL, 'w': WHT, 'r': RED, 'c': CYN}; SR = 48000
+def sh(*a): subprocess.run([str(x) for x in a], check=True)
+def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout or 0)
+import hashlib
+def vkey(ln): return 'v_' + hashlib.md5(json.dumps([ln.get('say', ln['text']), ln.get('ex', .6), ln.get('cfg', .4), ln.get('temp', .8), ln.get('tempo', S.get('tempo', 1.0)), ln.get('gain', 0), ln.get('seed', S.get('seed', 7)), S.get('voice', '')]).encode()).hexdigest()[:12]
+VO = f'{WORK}/vo'; os.makedirs(VO, exist_ok=True)
+_f = {}
+def font(p, s):
+    k = (p, int(s)); _f[k] = _f.get(k) or ImageFont.truetype(p, int(s)); return _f[k]
+def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+
+# ---------- voice ----------
+def voice():
+    import torch, soundfile as sf
+    from huggingface_hub import snapshot_download
+    torch.set_num_threads(os.cpu_count())
+    from chatterbox.tts import ChatterboxTTS
+    m = ChatterboxTTS.from_local(snapshot_download('ResembleAI/chatterbox', token=False), device='cpu')
+    from faster_whisper import WhisperModel
+    asr = WhisperModel('small.en', device='cpu', compute_type='int8')
+    import difflib, re
+    norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' ')).split()
+    part = os.environ.get('PART', ''); a, b = (int(v) for v in part.split('/')) if part else (0, 1)
+    rep = []
+    for i, ln in enumerate(S['lines']):
+        if i % b != a or ln.get('silent') or os.path.exists(f'{VO}/{vkey(ln)}.wav'): continue
+        best = None
+        for k in range(ln.get('takes', S.get('takes', 2))):
+            torch.manual_seed(ln.get('seed', S.get('seed', 7)) + 100 * k)
+            x = m.generate(ln.get('say', ln['text']), audio_prompt_path=f'{WORK}/ref.wav', exaggeration=ln.get('ex', 0.6), cfg_weight=ln.get('cfg', 0.4),
+                           temperature=ln.get('temp', 0.8)).squeeze().numpy()
+            p = f'{OUT}/raw.wav'; sf.write(p, x, m.sr)
+            words = [w for s in asr.transcribe(p, word_timestamps=True)[0] for w in (s.words or [])]
+            got = norm(' '.join(w.word for w in words)); want = norm(ln.get('say', ln['text']))
+            score = difflib.SequenceMatcher(None, want, got).ratio(); wps = len(want) / max(0.3, len(x) / m.sr)
+            pen = 0.15 * max(0, wps - 3.9) + 0.15 * max(0, 2.0 - wps)
+            if best is None or score - pen > best[0]: best = (score - pen, x, words, score, wps)
+            if k >= 1 and best[3] > 0.97: break
+        _, x, words, score, wps = best
+        lo, hi = (max(0, words[0].start - 0.06), min(len(x) / m.sr, words[-1].end + 0.16)) if words else (0, len(x) / m.sr)
+        x = x[int(lo * m.sr):int(hi * m.sr)]; n = int(0.012 * m.sr); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+        sf.write(f'{OUT}/raw.wav', x, m.sr); tp = ln.get('tempo', S.get('tempo', 1.0))
+        sh('ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/raw.wav', '-af', f'atempo={tp},loudnorm=I={-16 + ln.get("gain", 0)}:TP=-2:LRA=11', '-ar', SR, '-ac', 1, f'{VO}/{vkey(ln)}.wav')
+        json.dump([[w.word.strip(), round((w.start - lo) / tp, 3), round((w.end - lo) / tp, 3)] for w in words], open(f'{VO}/{vkey(ln)}.json', 'w'))
+        rep.append(f'line {i:03d} match {score:.2f} wps {wps:.1f}'); print(rep[-1], flush=True)
+    os.path.exists(f'{OUT}/raw.wav') and os.remove(f'{OUT}/raw.wav')
+
+# ---------- timing ----------
+def timing():
+    t = S.get('lead', 0.0); L = []
+    for i, ln in enumerate(S['lines']):
+        p = f'{VO}/{vkey(ln)}.wav' if not ln.get('silent') else ''
+        d = ln['silent'] if ln.get('silent') else (dur(p) if os.path.exists(p) else len(ln['text'].split()) / 3.1)
+        L.append(dict(ln, i=i, t0=t, t1=t + d, wav=p if os.path.exists(p) else None)); t += d + ln.get('pause', S.get('gap', 0.22))
+        L[-1]['end'] = t
+    return L, t + S.get('tail', 0.0)
+
+# ---------- sources ----------
+_cap = {}
+class Clip:
+    def __init__(s, path): s.c = cv2.VideoCapture(path); s.fps = s.c.get(cv2.CAP_PROP_FPS) or 30; s.n = -1; s.last = None; assert s.c.isOpened(), path
+    def at(s, t):
+        k = max(0, int(round(t * s.fps)))
+        if k == s.n and s.last is not None: return s.last
+        if k < s.n or k > s.n + 90 or s.n < 0: s.c.set(cv2.CAP_PROP_POS_FRAMES, k); s.n = k - 1
+        while s.n < k:
+            ok, f = s.c.read()
+            if not ok: break
+            s.last = f; s.n += 1
+        s.n = k; return s.last
+def clip(name, slot=0):
+    k = (name, slot)
+    if k not in _cap: _cap[k] = Clip(f'{SRC}/{name}')
+    return _cap[k]
+_img = {}
+def img(name):
+    if name not in _img:
+        a = cv2.imread(f'{SRC}/{name}', cv2.IMREAD_UNCHANGED); assert a is not None, name
+        if a.dtype != np.uint8: a = (a / 257).astype(np.uint8)
+        _img[name] = a
+    return _img[name]
+def crop_cover(f, cx, cy, z, w, h):
+    fh, fw = f.shape[:2]; sc = max(w / fw, h / fh) * z; cw, ch = w / sc, h / sc
+    x = min(max(cx * fw - cw / 2, 0), fw - cw); y = min(max(cy * fh - ch / 2, 0), fh - ch)
+    M = np.float32([[sc, 0, -x * sc], [0, sc, -y * sc]])
+    return cv2.warpAffine(f, M, (w, h), flags=cv2.INTER_CUBIC if sc > 1.15 else cv2.INTER_LINEAR), (sc, x, y, fw, fh)
+_rs = {}
+def paste(dst, im, cx, cy, s, rot=0, shadow=True):
+    """blit (only the touched box, so a frame stays cheap)"""
+    h, w = im.shape[:2]
+    if im.shape[2] == 3: im = np.dstack([im, np.full((h, w), 255, np.uint8)])
+    pad = int(46 * U) if shadow else 2; c, q = abs(math.cos(math.radians(rot))), abs(math.sin(math.radians(rot)))
+    bw, bh = int((w * c + h * q) * s) + 2 * pad, int((w * q + h * c) * s) + 2 * pad
+    if bw < 3 or bh < 3: return dst
+    x0, y0 = int(round(cx - bw / 2)), int(round(cy - bh / 2)); fx, fy = cx - x0, cy - y0
+    R = cv2.getRotationMatrix2D((w / 2, h / 2), rot, s); R[0, 2] += fx - w / 2; R[1, 2] += fy - h / 2
+    X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(dst.shape[1], x0 + bw), min(dst.shape[0], y0 + bh)
+    if X1 <= X0 or Y1 <= Y0: return dst
+    R[0, 2] -= X0 - x0; R[1, 2] -= Y0 - y0
+    if s < .5:  # pre-shrink for clean minification
+        k = round(s * 2, 2); key = (id(im) if im.base is None else id(im.base), k, w, h)
+        if key not in _rs: _rs[key] = (cv2.resize(im, (max(1, int(w * k)), max(1, int(h * k))), interpolation=cv2.INTER_AREA), im)
+        sm = _rs[key][0]; f = w / sm.shape[1]; R[:, 0] *= f; R[:, 1] *= h / sm.shape[0]; im = sm
+    o = cv2.warpAffine(im, R, (X1 - X0, Y1 - Y0), flags=cv2.INTER_LINEAR); roi = dst[Y0:Y1, X0:X1]
+    if shadow:
+        a8 = o[:, :, 3]; z = 4; m = cv2.resize(a8, (max(1, a8.shape[1] // z), max(1, a8.shape[0] // z)), interpolation=cv2.INTER_AREA)
+        m = cv2.GaussianBlur(np.roll(m, int(16 * U / z), 0), (0, 0), max(1, 9 * U / z)); m = cv2.resize(m, (a8.shape[1], a8.shape[0]))
+        roi = cv2.multiply(roi, cv2.merge([255 - (m * .65).astype(np.uint8)] * 3), scale=1 / 255)
+    a = cv2.merge([o[:, :, 3]] * 3); r = cv2.add(cv2.multiply(roi, 255 - a, scale=1 / 255), cv2.multiply(o[:, :, :3], a, scale=1 / 255))
+    if not dst.flags.writeable or not dst.flags.owndata: dst = dst.copy()
+    dst[Y0:Y1, X0:X1] = r; return dst
+_glow = {}
+def base(sh_, t, d, w, h, slot=0):
+    """returns frame + source->screen mapping"""
+    x = ease(t / d) if sh_.get('ease', 1) else t / d; c = sh_.get('cam', [.5, .5, 1.0, .5, .5, 1.08])
+    if len(c) == 3: c = c + [c[0], c[1], c[2] * 1.08]
+    cx, cy, z = (c[k] + (c[k + 3] - c[k]) * x for k in range(3))
+    n = sh_['src']
+    f = img(n) if n.lower().endswith(('.png', '.jpg')) else clip(n, slot).at(sh_.get('ss', 0) + (0 if sh_.get('freeze') else t * sh_.get('speed', 1.0)))
+    if sh_.get('freeze_at') is not None and not sh_.get('freeze'):
+        f = clip(n, slot).at(sh_['ss'] + min(t, sh_['freeze_at']) * sh_.get('speed', 1.0))
+    o, m = crop_cover(f[:, :, :3], cx, cy, z, w, h)
+    if sh_.get('blur'): q = cv2.resize(o, (w // 6, h // 6), interpolation=cv2.INTER_AREA); o = cv2.resize(cv2.GaussianBlur(q, (0, 0), max(.8, sh_['blur'] * U / 18)), (w, h))
+    br, ga = sh_.get('bright', 1.0), sh_.get('gamma', 1.0)
+    if ga != 1.0: o = cv2.LUT(o, (np.power(np.arange(256) / 255.0, 1 / ga) * 255).astype(np.uint8))
+    if br != 1.0: o = cv2.convertScaleAbs(o, alpha=br)
+    return o, m
+_card = {}
+def frame(sh_, t, d, w=W, h=H, slot=0):
+    if 'split' in sh_:
+        a, b = sh_['split']; g = int(8 * U)
+        if VERT: A, _ = frame(a, t, d, w, h // 2 - g // 2, 1); B, _ = frame(b, t, d, w, h - h // 2 - g // 2, 2); o = np.vstack([A, np.full((g, w, 3), 255, np.uint8), B])
+        else: A, _ = frame(a, t, d, w // 2 - g // 2, h, 1); B, _ = frame(b, t, d, w - w // 2 - g // 2, h, 2); o = np.hstack([A, np.full((h, g, 3), 255, np.uint8), B])
+        return o, None
+    if 'art' in sh_:
+        o, _ = base(dict({'cam': [.5, .5, 1.1, .5, .5, 1.2], 'blur': 31, 'bright': .75}, **sh_['bg']), t, d, w, h, slot); im = img(sh_['art'])
+        p = sh_.get('pos', [.5, .5, .8, .5, .5, .9]); x = ease(t / d); px, py, s = (p[k] + (p[k + 3] - p[k]) * x for k in range(3))
+        s = s * min(w / im.shape[1], h / im.shape[0]); inn = ease(t / 0.22) if sh_.get('pop') else 1
+        kg = (w, h, tuple(sh_.get('glow', [205, 215, 225])), round(p[0], 2), round(p[1], 2))
+        if kg not in _glow:
+            gl = np.zeros((h // 8, w // 8), np.float32); cv2.ellipse(gl, (int(p[0] * w / 8), int(p[1] * h / 8)), (int(w * .42 / 8), int(h * .30 / 8)), 0, 0, 360, .55, -1)
+            gl = cv2.resize(cv2.GaussianBlur(gl, (0, 0), w / 60), (w, h)); _glow[kg] = (cv2.merge([((1 - gl) * 255).astype(np.uint8)] * 3), (gl[:, :, None] * np.float32(kg[2])).astype(np.uint8))
+        o = cv2.add(cv2.multiply(o, _glow[kg][0], scale=1 / 255), _glow[kg][1])
+        return paste(o, im, px * w, py * h + math.sin(t * 2.2) * 9 * U, s * (0.8 + .2 * inn), math.sin(t * 1.6) * 1.6), None
+    if 'card' in sh_:
+        o, _ = base(dict({'cam': [.5, .5, 1.05, .5, .5, 1.12], 'blur': 9, 'bright': .55}, **sh_['bg']), t, d, w, h, slot); k = (sh_['card'], str(sh_.get('crop')), str(sh_.get('hl')))
+        if k not in _card:
+            c = img(sh_['card'])[:, :, :3]; q = sh_.get('crop', [0, 0, 1, 1]); c = c[int(q[1] * c.shape[0]):int(q[3] * c.shape[0]), int(q[0] * c.shape[1]):int(q[2] * c.shape[1])].copy()
+            if sh_.get('hl'):
+                for z in (sh_['hl'] if isinstance(sh_['hl'][0], list) else [sh_['hl']]):
+                    x0, y0, x1, y1 = (int(v * n) for v, n in zip(z, (c.shape[1], c.shape[0]) * 2)); r = c[y0:y1, x0:x1].astype(np.float32); r *= np.float32([.25, .92, 1.0]); c[y0:y1, x0:x1] = r.astype(np.uint8)
+            _card[k] = cv2.copyMakeBorder(c, 10, 10, 10, 10, cv2.BORDER_CONSTANT, value=(255, 255, 255))
+        c = _card[k]; s = min(w * sh_.get('cw', .88) / c.shape[1], h * sh_.get('chh', .62) / c.shape[0]); inn = ease(t / .25)
+        return paste(o, c, w * sh_.get('x', .5), h * (sh_.get('y', .5) + .06 * (1 - inn)), s * (1 + .05 * t / d), sh_.get('rot', -1.2)), None
+    return base(sh_, t, d, w, h, slot)
+
+# ---------- overlays (PIL -> cached, premade at full size) ----------
+_tx = {}
+def text_im(txt, size, col, stroke=None, fp=ANTON, box=None):
+    k = (txt, int(size), col, stroke, fp, box)
+    if k not in _tx:
+        f = font(fp, size); st = int(stroke if stroke is not None else size * .085); d = ImageDraw.Draw(Image.new('L', (4, 4)))
+        parts = txt.split('|'); ws = [d.textlength(p, font=f) for p in parts]; pad = st * 2 + 14; hh = int(size * 1.18)
+        im = Image.new('RGBA', (int(max(ws)) + pad * 2, hh * len(parts) + pad * 2), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        if box: dr.rounded_rectangle([0, 0, im.width - 1, im.height - 1], radius=int(size * .22), fill=box)
+        for j, p in enumerate(parts): dr.text((im.width / 2, pad + hh * (j + .5)), p, font=f, fill=col if not (len(parts) > 1 and j == 0) else WHT, anchor='mm', stroke_width=st, stroke_fill=(0, 0, 0))
+        _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+    return _tx[k]
+def pop(t, d=.16): return 1 if t >= d else (.6 + .55 * ease(t / d)) if t < d * .8 else 1.05
+def overlays(o, sh_, m, t, d):
+    for v in sh_.get('ov', []):
+        tt = t - v.get('t', 0); ty = v['type']
+        if tt < 0 or tt > v.get('len', 99): continue
+        if ty in ('ring', 'arrow'):
+            if m is not None and not v.get('scr'): sc, x, y, fw, fh = m; px, py = (v['x'] * fw - x) * sc, (v['y'] * fh - y) * sc; r = v.get('r', .06) * fw * sc
+            else: px, py, r = v['x'] * W, v['y'] * H, v.get('r', .1) * W
+            if ty == 'ring':
+                e = ease(tt / .25); r2 = int(r * (1.6 - .6 * e) + 3 * math.sin(tt * 7)); a = int(360 * e)
+                for th, c in ((int(16 * U), (0, 0, 0)), (int(9 * U), (45, 45, 240))): cv2.ellipse(o, (int(px), int(py)), (r2, r2), -90, 0, a, c, th, cv2.LINE_AA)
+            else:
+                an = math.radians(v.get('a', 225)); off = (14 * math.sin(tt * 8) + 14) * U; L = v.get('l', 170) * U
+                tip = (px + math.cos(an) * off, py + math.sin(an) * off); tail = (tip[0] + math.cos(an) * L, tip[1] + math.sin(an) * L)
+                for th, c in ((int(34 * U), (0, 0, 0)), (int(20 * U), (45, 45, 240))): cv2.arrowedLine(o, tuple(int(q) for q in tail), tuple(int(q) for q in tip), c, th, cv2.LINE_AA, tipLength=.38)
+        elif ty == 'big':
+            im = text_im(v['text'], v.get('size', 150 if VERT else 130) * U, COL[v.get('color', 'y')]); mx = W * (.80 if VERT else .92); s = min(1, mx / im.shape[1])
+            o = paste(o, im, W * v.get('x', .46 if VERT else .5), H * v.get('y', .25), s * pop(tt), v.get('rot', 0), False)
+        elif ty == 'tag':
+            c = {'CONFIRMED': (20, 150, 70, 235), 'THEORY': (130, 50, 190, 235), 'REPORTED': (200, 110, 10, 235)}.get(v['text'], (20, 24, 32, 235))
+            im = text_im(v['text'], (52 if VERT else 44) * U, WHT, 0, OSW, c); o = paste(o, im, W * v.get('x', .46 if VERT else .5) if VERT else W - im.shape[1] / 2 - 40 * U, H * v.get('y', .13) if VERT else 60 * U, pop(tt), 0, False)
+        elif ty == 'chap':
+            im = text_im(v['text'], 74 * U, WHT, 0, ANTON, (12, 14, 20, 225)); e = ease(tt / .3) * (1 - ease((tt - 2.6) / .3))
+            if e > 0: o = paste(o, im, -im.shape[1] / 2 + (im.shape[1] + 60 * U) * e, H - 130 * U, 1, 0, False); cv2.rectangle(o, (int(48 * U * e), int(H - 130 * U - im.shape[0] / 2)), (int(58 * U * e), int(H - 130 * U + im.shape[0] / 2)), (10, 214, 255), -1)
+        elif ty == 'time':
+            ys = v['years']; n = len(ys); y = int(H * v.get('y', .86)); x0, x1 = (.10, .84) if VERT else (.12, .88); X = lambda j: int(W * (x0 + (x1 - x0) * j / (n - 1)))
+            cv2.line(o, (X(0), y), (X(n - 1), y), (0, 0, 0), int(14 * U)); cv2.line(o, (X(0), y), (X(n - 1), y), (170, 170, 170), int(6 * U))
+            at = v['at']; fr = at - 1 + ease(tt / .5) if at > 0 else 0; cv2.line(o, (X(0), y), (int(X(0) + (X(n - 1) - X(0)) * fr / (n - 1)), y), (10, 214, 255), int(10 * U))
+            for j, yy in enumerate(ys):
+                on = j <= at; cv2.circle(o, (X(j), y), int((20 if j == at else 13) * U), (0, 0, 0), -1, cv2.LINE_AA); cv2.circle(o, (X(j), y), int((15 if j == at else 9) * U), (10, 214, 255) if on else (170, 170, 170), -1, cv2.LINE_AA)
+                o = paste(o, text_im(str(yy), (54 if j == at else 40) * U, YEL if j == at else WHT, None, OSW), X(j), y - 52 * U, 1, 0, False)
+    return o
+def captions(L):
+    C = []
+    for ln in L:
+        if ln.get('silent') or ln.get('nocap'): continue
+        ws = ln['text'].split(); p = f"{VO}/{vkey(ln)}.json"; n = len(ws); tm = None
+        if os.path.exists(p):
+            j = json.load(open(p))
+            if len(j) == n: tm = [(ln['t0'] + a, ln['t0'] + b) for _, a, b in j]
+        if tm is None:
+            wt = np.array([len(w) + 2 + (3 if w[-1] in ',.!?' else 0) for w in ws], float); e = np.concatenate([[0], np.cumsum(wt) / wt.sum()]) * (ln['t1'] - ln['t0']); tm = [(ln['t0'] + e[k], ln['t0'] + e[k + 1]) for k in range(n)]
+        k = 0; keys = [x.upper() for x in ln.get('key', [])]
+        while k < n:
+            q = k + 1
+            while q < n and q - k < 3 and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
+            C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q])]); k = q
+        # last chunk of a line ends with the line
+        C[-1][1] = ln['t1'] + .12
+    for a, b in zip(C, C[1:]): a[1] = min(a[1] or 1e9, b[0])
+    return C
+def shots(L):
+    R = []
+    for ln in L:
+        ss = ln['shots']; a = ln['t0'] if R or True else 0; span = ln['end'] - (R[-1][1] if R else 0); st = R[-1][1] if R else 0
+        fx = sum(s.get('dur', 0) for s in ss); fw = sum(s.get('w', 1) for s in ss if 'dur' not in s) or 1
+        for s in ss: d = s['dur'] if 'dur' in s and fx < span else s.get('w', 1) / fw * (span - fx) if 'dur' not in s else span / len(ss); R.append((st, st + d, s, ln)); st += d
+        R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
+    return R
+_g = np.linspace(0, 1, H); SHADE = np.repeat(np.repeat(((1 - .42 * np.clip((_g - .55) / .2, 0, 1) * np.clip((.98 - _g) / .2, 0, 1)) * 255).astype(np.uint8)[:, None, None], W, 1), 3, 2)
+def draw(T, R, C, idx=None):
+    k = idx if idx is not None else next((j for j, r in enumerate(R) if r[0] <= T < r[1]), len(R) - 1); a, b, s, ln = R[k]; t, d = T - a, b - a
+    o, m = frame(s, t, d); o = np.ascontiguousarray(o)
+    if VERT: o = cv2.multiply(o, SHADE, scale=1 / 255)
+    o = overlays(o, s, m, t, d)
+    if S.get('captions'):
+        for c in C:
+            if c[0] <= T < c[1] and c[2]:
+                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * S.get('cap_y', .66), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
+    return o
+
+# ---------- sound ----------
+def sfx(kind, rng=np.random.default_rng(3)):
+    def bp(x, lo, hi): F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F[(f < lo) | (f > hi)] = 0; return np.fft.irfft(F, len(x))
+    if kind == 'whoosh': n = int(.42 * SR); e = np.sin(np.linspace(0, math.pi, n)) ** 3; return bp(rng.normal(size=n), 300, 3800) * e * .55
+    if kind == 'hit': n = int(1.3 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * (46 * t + 22 * (1 - np.exp(-t * 14)) / 14 * 6)) * np.exp(-t * 3.6) * .95 + bp(rng.normal(size=n), 60, 1800) * np.exp(-t * 22) * .5
+    if kind == 'rise': n = int(1.1 * SR); t = np.linspace(0, 1, n); return bp(rng.normal(size=n), 500, 6000) * t ** 3 * .35 + np.sin(2 * math.pi * np.cumsum(180 + 520 * t ** 2) / SR) * t ** 3 * .14
+    if kind == 'tick': n = int(.09 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * 1700 * t) * np.exp(-t * 70) * .4
+    if kind == 'steel': n = int(1.6 * SR); t = np.arange(n) / SR; return sum(a * np.sin(2 * math.pi * f * t) * np.exp(-t * q) for f, a, q in ((523, .16, 3), (1318, .13, 4), (2217, .10, 5), (3540, .07, 7), (5120, .05, 10)))
+    if kind == 'bell': n = int(1.8 * SR); t = np.arange(n) / SR; return sum(a * np.sin(2 * math.pi * f * t) * np.exp(-t * q) for f, a, q in ((659, .2, 2.2), (1318, .1, 3), (1976, .06, 4)))
+def audio(L, R, total):
+    n = int((total + .5) * SR); vo = np.zeros(n); fx = np.zeros(n)
+    import wave
+    for ln in L:
+        if ln['wav']:
+            w = wave.open(ln['wav']); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; i = int(ln['t0'] * SR); vo[i:i + len(x)] += x[:n - i]
+    for a, b, s, ln in R:
+        for q in ([s['sfx']] if isinstance(s.get('sfx'), str) else s.get('sfx', [])):
+            nm, _, off = q.partition('@'); x = sfx(nm); i = int((a + float(off or 0)) * SR)
+            if nm == 'whoosh': i -= int(.12 * SR)
+            if nm == 'rise': i = int((b - 1.1) * SR)
+            i = max(0, i); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x * S.get('sfx_gain', .55)
+    def wr(p, x): w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
+    wr(f'{OUT}/vo.wav', vo); wr(f'{OUT}/fx.wav', fx); mu = f'{WORK}/music.mp3'; args = ['-i', f'{OUT}/vo.wav', '-i', f'{OUT}/fx.wav']; g = S.get('music_db', -21)
+    if os.path.exists(mu):
+        args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
+        fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
+    else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
+    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
+
+def main():
+    if MODE == 'voice': return voice()
+    L, total = timing(); R = shots(L); C = captions(L)
+    json.dump({'total': total, 'shots': [[round(a, 2), round(b, 2), ln['i']] for a, b, _, ln in R]}, open(f'{OUT}/timing.json', 'w'))
+    print('TOTAL', round(total, 1), 's', len(L), 'lines', len(R), 'shots avg', round(total / len(R), 2))
+    if MODE == 'board':
+        tw = 270 if VERT else 480; th = int(tw * H / W); cols = 7 if VERT else 5; per = cols * (4 if VERT else 6); f = font(OSW, 20)
+        for pg in range(0, len(R), per):
+            r = R[pg:pg + per]; im = Image.new('RGB', (cols * tw, -(-len(r) // cols) * (th + 74)), (18, 18, 22)); dr = ImageDraw.Draw(im)
+            for j, (a, b, s, ln) in enumerate(r):
+                o = draw(a + (b - a) * .62, R, C, pg + j); x, y = j % cols * tw, j // cols * (th + 74)
+                im.paste(Image.fromarray(cv2.cvtColor(cv2.resize(o, (tw, th), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2RGB)), (x, y)); dr.text((x + 4, y + th + 2), f'{pg + j} L{ln["i"]} {a:.1f}-{b:.1f}', font=f, fill=YEL)
+                ws, row, yy = ln['text'].split(), '', y + th + 22
+                for w in ws + ['\0' * 1]:
+                    if w == '\0' or dr.textlength(row + w, font=f) > tw - 8: dr.text((x + 4, yy), row, font=f, fill=WHT); yy += 17; row = ''
+                    if yy > y + th + 60: break
+                    row += w.strip('\0') + ' '
+            im.save(f'{OUT}/board_{pg // per:02d}.jpg', quality=82)
+        return
+    # render in parallel segments, then join
+    N = int(round(total * FPS)); k = int(os.environ.get('SEG', '-1')); J = int(os.environ.get('JOBS', os.cpu_count()))
+    if k < 0:
+        audio(L, R, total); ps = [subprocess.Popen([sys.executable, __file__, 'render', WORK], env=dict(os.environ, SEG=str(j), JOBS=str(J))) for j in range(J)]
+        assert all(p.wait() == 0 for p in ps)
+        open(f'{OUT}/seg.txt', 'w').write(''.join(f"file 'seg{j}.mp4'\n" for j in range(J))); fin = f"{OUT}/{S['name']}.mp4"
+        sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/seg.txt', '-i', f'{OUT}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', fin)
+        for j in range(J): os.remove(f'{OUT}/seg{j}.mp4')
+        if S.get('srt'):
+            ts = lambda x: f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(x % 1 * 1000):03d}'; q = 1
+            with open(f"{OUT}/{S['name']}.srt", 'w') as fh:
+                for ln in L:
+                    if ln.get('silent'): continue
+                    ws = ln['text'].split(); g = [ws[z:z + 10] for z in range(0, len(ws), 10)]
+                    if len(g) > 1 and len(g[-1]) < 4: g[-2] += g.pop()
+                    e = ln['t0']
+                    for z in g: dd = (ln['t1'] - ln['t0']) * len(z) / len(ws); fh.write(f'{q}\n{ts(e)} --> {ts(e + dd)}\n{" ".join(z)}\n\n'); e += dd; q += 1
+        print('RENDER OK', round(dur(fin), 1), 's', os.path.getsize(fin) // 1000000, 'MB'); return
+    a, b = N * k // J, N * (k + 1) // J
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast' if N > 6000 else 'medium', '-crf', str(S.get('crf', 18)),
+                          '-pix_fmt', 'yuv420p', '-g', str(FPS * 2), '-threads', '2', f'{OUT}/seg{k}.mp4'], stdin=subprocess.PIPE)
+    cv2.setNumThreads(1)
+    for i in range(a, b): p.stdin.write(draw(i / FPS, R, C).tobytes())
+    p.stdin.close(); assert p.wait() == 0
+main()
