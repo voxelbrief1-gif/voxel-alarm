@@ -119,7 +119,7 @@ def try_get(path, params, tk, label):
 
 def discover(tk):
     cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
-    page_ids, ig_ids = set(), set()
+    mask(cid + "|" + sec); page_ids, ig_ids = set(), set()
     dbg = try_get("debug_token", {"input_token": tk}, cid + "|" + sec, "debug_token").get("data", {})
     say("token type:", dbg.get("type"), "| scopes:", ",".join(dbg.get("scopes", [])))
     for g in dbg.get("granular_scopes", []):
