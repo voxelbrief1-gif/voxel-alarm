@@ -47,7 +47,7 @@ def tok_load(acct):
     for k in ("token", "page_token", "user_token"): mask(t.get(k))
     if ACC[acct]["kind"] == "ig": ig_base(t)
     return t
-def tok_save(acct, t): drive_put_json(KEYS + "meta_%s.json" % acct, t)
+def tok_save(acct, t): drive_put_json(KEYS + "meta_%s.json" % acct, t)   # unified_raw -> meta_unified_raw.json
 def log(entry):
     entry["at"] = now().isoformat(timespec="seconds")
     old = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True).stdout
@@ -94,8 +94,8 @@ def read_code():
     mask(c); return c
 
 def exchange_unified():
-    """Unified login (Facebook Login for Business config): one sign-in can cover a page and an Instagram account.
-    Saves every known account it finds (vb_ig, px_ig, vb_fb, px_fb)."""
+    """Unified login (Facebook Login for Business config). Saves the raw token first (private Drive),
+    then finds our accounts (see discover)."""
     code = read_code(); cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
     if not (cid and sec): stop("META_APP_ID / META_APP_SECRET missing")
     try:
@@ -108,45 +108,63 @@ def exchange_unified():
             tk = l["access_token"]; mask(tk)
         except RuntimeError as e: say("long-lived swap skipped:", str(e)[:120])
     say("token ok | expires:", s.get("expires_in") or "never")
-    me = {}
-    try: me = http("GET", FB + "me", {"fields": "id,name,client_business_id", "access_token": tk})
-    except RuntimeError:
-        try: me = http("GET", FB + "me", {"fields": "id,name", "access_token": tk})
-        except RuntimeError as e: say("me not readable:", str(e)[:120])
-    found = {}
-    pages = []
-    try: pages = http("GET", FB + "me/accounts", {"fields": "id,name,access_token,tasks,instagram_business_account{id,username}", "limit": 100, "access_token": tk}).get("data", [])
-    except RuntimeError as e: say("pages not readable:", str(e)[:120])
-    for p in pages: mask(p.get("access_token"))
-    say("pages in this sign-in:", [(p["id"], p["name"]) for p in pages])
+    raw = drive_json(KEYS + "meta_unified_raw.json", {}) or {}
+    raw.setdefault("tokens", []).append({"token": tk, "issued": int(time.time())})
+    tok_save("unified_raw", raw)
+    discover(tk)
+
+def try_get(path, params, tk, label):
+    try: return http("GET", FB + path, dict(params, access_token=tk))
+    except RuntimeError as e: say("  %s: %s" % (label, str(e)[:160])); return {}
+
+def discover(tk):
+    cid, sec = env("META_APP_ID"), env("META_APP_SECRET")
+    page_ids, ig_ids = set(), set()
+    dbg = try_get("debug_token", {"input_token": tk}, cid + "|" + sec, "debug_token").get("data", {})
+    say("token type:", dbg.get("type"), "| scopes:", ",".join(dbg.get("scopes", [])))
+    for g in dbg.get("granular_scopes", []):
+        for t in g.get("target_ids", []) or []:
+            (ig_ids if g["scope"].startswith("instagram") else page_ids if g["scope"].startswith("pages") else set()).add(t)
+    me = try_get("me", {"fields": "id,name,client_business_id"}, tk, "me") or try_get("me", {"fields": "id,name"}, tk, "me basic")
+    biz = me.get("client_business_id") or dbg.get("profile_id")
+    say("me:", me.get("id"), "| business:", biz)
+    pages = {}
+    for path in ["me/accounts"] + (["%s/owned_pages" % biz, "%s/client_pages" % biz] if biz else []):
+        for p in try_get(path, {"fields": "id,name,access_token,instagram_business_account{id,username}", "limit": 100}, tk, path).get("data", []):
+            mask(p.get("access_token")); pages[p["id"]] = p
+            if p.get("instagram_business_account"): ig_ids.add(p["instagram_business_account"]["id"])
+    for path in (["%s/owned_instagram_accounts" % biz, "%s/instagram_accounts" % biz, "%s/client_instagram_assets" % biz] if biz else []) + ["me/instagram_accounts"]:
+        for x in try_get(path, {"fields": "id,username", "limit": 50}, tk, path).get("data", []): ig_ids.add(x["id"])
+    for pid in page_ids - set(pages):
+        p = try_get(pid, {"fields": "id,name,access_token"}, tk, "page " + pid)
+        if p.get("id"): mask(p.get("access_token")); pages[pid] = p
     igs = {}
-    for p in pages:
-        iba = p.get("instagram_business_account")
-        if iba: igs[iba["id"]] = iba.get("username")
-    for path in (["%s/owned_instagram_accounts" % me.get("client_business_id"), "%s/instagram_business_accounts" % me.get("client_business_id")]
-                 if me.get("client_business_id") else []) + ["me/instagram_accounts"]:
-        try:
-            for x in http("GET", FB + path, {"fields": "id,username", "limit": 50, "access_token": tk}).get("data", []): igs.setdefault(x["id"], x.get("username"))
-        except RuntimeError: pass
-    for iid, un in list(igs.items()):
-        if not un:
-            try: igs[iid] = http("GET", FB + iid, {"fields": "username", "access_token": tk}).get("username")
-            except RuntimeError: pass
-    say("instagram accounts in this sign-in:", ["@%s" % u for u in igs.values()])
+    for iid in ig_ids:
+        igs[iid] = try_get(iid, {"fields": "username"}, tk, "ig " + iid).get("username")
+    say("pages found:", [(p["id"], p.get("name")) for p in pages.values()])
+    say("instagram found:", ["@%s" % u for u in igs.values()])
+    found = {}
     for acct, a in ACC.items():
         if a["kind"] == "fb":
-            pg = [p for p in pages if p["id"] == a.get("page_id")]
-            if pg:
-                tok_save(acct, {"page_token": pg[0]["access_token"], "user_token": tk, "page_id": pg[0]["id"], "page_name": pg[0]["name"], "issued": int(time.time())})
-                found[acct] = pg[0]["name"]
+            p = pages.get(a.get("page_id"))
+            if p and p.get("access_token"):
+                tok_save(acct, {"page_token": p["access_token"], "user_token": tk, "page_id": p["id"], "page_name": p.get("name"), "issued": int(time.time())})
+                found[acct] = p.get("name")
         else:
             m = [i for i, u in igs.items() if (u or "").lower() == a["username"].lower()]
             if m:
-                tok_save(acct, {"token": tk, "user_id": m[0], "username": a["username"], "host": "fb", "issued": int(time.time()),
-                                "business_id": me.get("client_business_id")})
+                tok_save(acct, {"token": tk, "user_id": m[0], "username": a["username"], "host": "fb", "issued": int(time.time()), "business_id": biz})
                 found[acct] = "@" + a["username"]
-    if not found: stop("none of our 4 accounts was in this sign-in (tick the page / Instagram account on the screen): nothing saved")
+    if not found: stop("none of our accounts found yet (raw token kept on Drive; fix discovery and run mode=probe)")
     say("saved on Drive VB_keys:", found)
+
+def probe():
+    raw = drive_json(KEYS + "meta_unified_raw.json", {}) or {}
+    for t in raw.get("tokens", []): mask(t["token"])
+    for t in raw.get("tokens", [])[::-1]:
+        say("probing token from", time.strftime("%H:%M UTC", time.gmtime(t["issued"])))
+        try: discover(t["token"])
+        except SystemExit: pass
 
 def exchange(acct):
     if acct == "auto": return exchange_unified()
@@ -400,4 +418,5 @@ if __name__ == "__main__":
     elif mode == "dryrun": dryrun(job)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
+    elif mode == "probe": probe()
     else: stop("unknown mode " + mode)
