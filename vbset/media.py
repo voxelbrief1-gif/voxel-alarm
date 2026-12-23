@@ -2,6 +2,7 @@
 # media.py sheet  WORK  : contact sheets (one tile every STEP s, time stamped) of every video in WORK/in
 # media.py cut    WORK  : job.json {"cuts":[{"src","ss","dur","name","h"?}]} -> H.264 pieces without audio
 # media.py fetch  WORK  : job.json {"files":[{"name","url"}]} -> downloads public-domain / CC files by direct link, plus sheets
+# media.py commons WORK : QUERIES env (one per ';') -> Wikimedia Commons API search: file name, licence, author, size, direct link (log)
 import json, os, re, subprocess, sys, glob, urllib.request
 MODE, W = sys.argv[1], os.path.abspath(sys.argv[2]); IN, OUT = f'{W}/in', f'{W}/out'
 os.makedirs(IN, exist_ok=True); os.makedirs(OUT, exist_ok=True)
@@ -47,3 +48,12 @@ elif MODE == 'fetch':
             get(f['url'], dst); print('OK', f['name'], os.path.getsize(dst), flush=True)
             if dst.endswith('.mp4'): sheet(dst, float(J.get('step', 2)))
         except Exception as e: print('FAIL', f['name'], repr(e)[:200], flush=True)
+elif MODE == 'commons':
+    import urllib.parse, html
+    for q in [x.strip() for x in os.environ.get('QUERIES', '').split(';') if x.strip()]:
+        p = {'action': 'query', 'format': 'json', 'generator': 'search', 'gsrnamespace': 6, 'gsrsearch': q, 'gsrlimit': 8, 'prop': 'imageinfo', 'iiprop': 'url|size|mime|extmetadata'}
+        d = json.load(urllib.request.urlopen(urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(p), headers=UA), timeout=60))
+        print('==', q)
+        for g in sorted((d.get('query') or {}).get('pages', {}).values(), key=lambda g: g.get('index', 0)):
+            i = g['imageinfo'][0]; m = i.get('extmetadata', {}); t = lambda k: html.unescape(re.sub('<[^>]+>', '', m.get(k, {}).get('value', '')))[:60].strip()
+            print(f"  {g['title'][5:]} | {t('LicenseShortName')} | {t('Artist')} | {i['width']}x{i['height']} | {i['url']}", flush=True)

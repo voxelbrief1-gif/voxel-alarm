@@ -3,9 +3,10 @@ name: vb-media
 on:
   workflow_dispatch:
     inputs:
-      mode: { required: true }                    # sheet | cut | fetch
+      mode: { required: true }                    # sheet | cut | fetch | commons
       job: { required: true }                     # folder under VB_jobs
       clips: { required: false, default: '' }     # Drive folder with the source videos
+      queries: { required: false, default: '' }  # commons mode
 permissions: { contents: read }
 jobs:
   run:
@@ -25,7 +26,7 @@ jobs:
           mkdir -p work/in; rclone copy "gd:VB_jobs/$JOB" work --include "job.json" -q || true
           if [ -n "$CLIPS" ]; then rclone copy "gd:$CLIPS" work/in -q; fi; ls -la work/in
       - name: Run
-        env: { MODE: "${{ inputs.mode }}" }
+        env: { MODE: "${{ inputs.mode }}", QUERIES: "${{ inputs.queries }}" }
         run: python3 vbset/media.py "$MODE" work
       - name: Upload
         if: always()
