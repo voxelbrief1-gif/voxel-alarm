@@ -6,6 +6,7 @@ on:
       days: { required: false, default: '30' }
       minv: { required: false, default: '100000' }
       handles: { required: false, default: '' }
+      all: { required: false, default: '' }
 permissions: { contents: read }
 jobs:
   run:
@@ -21,4 +22,5 @@ jobs:
           QUERIES: ${{ inputs.queries }}
           DAYS: ${{ inputs.days }}
           MINV: ${{ inputs.minv }}
+          ALL: ${{ inputs.all }}
         run: python3 px/rising.py

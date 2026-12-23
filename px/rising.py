@@ -50,7 +50,7 @@ rows = []
 for cid, a in agg.items():
     a['vids'].sort(reverse=True)
     top = a['vids'][0][0]
-    if a['subs'] > 300000 and a['age'] > 365: continue      # skip big old channels
+    if a['subs'] > 300000 and a['age'] > 365 and not os.environ.get('ALL'): continue      # skip big old channels
     if top < MINV: continue
     score = top / max(a['subs'], 1000)
     rows.append((a['age'] <= 365, score, a))
