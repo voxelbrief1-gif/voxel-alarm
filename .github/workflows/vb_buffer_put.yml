@@ -1,0 +1,73 @@
+name: vb-buffer-put
+# Drive -> Buffer media. prep: makes upload copies (long <=95 MB, vertical teaser) on Drive VB_buffer_copies and prints sizes.
+# put: reads a PRIVATE Drive list file (name|drive file id|size|encoded upload url) and PUTs each file. Upload links never in repo/log.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "prep | put", required: true, default: put }
+      list: { description: "put: Drive path of private list file", required: false, default: "" }
+      long_id: { description: "prep: Drive id of long to shrink (optional)", required: false, default: "" }
+      long_name: { description: "prep: output name", required: false, default: "" }
+      teaser_id: { description: "prep: Drive id of long for vertical teaser (optional)", required: false, default: "" }
+      teaser_name: { description: "prep: teaser output name", required: false, default: "" }
+      teaser_top: { description: "prep: teaser top text", required: false, default: "" }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - name: prep
+        if: inputs.mode == 'prep'
+        env: { LID: "${{ inputs.long_id }}", LN: "${{ inputs.long_name }}", TID: "${{ inputs.teaser_id }}", TN: "${{ inputs.teaser_name }}", TOP: "${{ inputs.teaser_top }}" }
+        run: |
+          set -u; mkdir -p w out
+          if [ -n "$LID" ]; then
+            rclone backend copyid gd: "$LID" w/long_src.mp4 -q
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 w/long_src.mp4)
+            VK=$(python3 -c "print(int(92*8*1024*1024/float('$D')/1000) - 160)")
+            echo "VB: long dur $D video kbps $VK"
+            ffmpeg -nostdin -v error -y -i w/long_src.mp4 -c:v libx264 -preset slow -b:v ${VK}k -pass 1 -an -f mp4 /dev/null
+            ffmpeg -nostdin -v error -y -i w/long_src.mp4 -c:v libx264 -preset slow -b:v ${VK}k -maxrate $((VK*2))k -bufsize $((VK*2))k -pass 2 -c:a aac -b:a 128k -movflags +faststart "out/$LN"
+            rm -f ffmpeg2pass*
+          fi
+          if [ -n "$TID" ]; then
+            rclone backend copyid gd: "$TID" w/t_src.mp4 -q
+            S=$(ffmpeg -nostdin -i w/t_src.mp4 -t 62 -af silencedetect=noise=-32dB:d=0.25 -f null - 2>&1 | grep -oE 'silence_start: [0-9.]+' | awk '{print $2}' | awk '$1>=38 && $1<=58' | head -1)
+            [ -n "$S" ] || S=45
+            E=$(python3 -c "print(round(float('$S')+0.25,2))"); echo "VB: teaser end $E s"
+            printf '%s' "$TOP" > w/top.txt; printf 'FULL STORY ON OUR PROFILE' > w/bot.txt
+            F=px/fonts/Anton-Regular.ttf
+            ffmpeg -nostdin -v error -y -i w/t_src.mp4 -t "$E" -filter_complex "[0:v]split=2[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.15[bg];[b]scale=1080:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,drawtext=fontfile=$F:textfile=w/top.txt:fontsize=64:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=18:x=(w-text_w)/2:y=500,drawtext=fontfile=$F:textfile=w/bot.txt:fontsize=50:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=14:x=(w-text_w)/2:y=1330,fade=t=out:st=$(python3 -c "print(float('$E')-0.4)"):d=0.4[v];[0:a]afade=t=out:st=$(python3 -c "print(float('$E')-0.4)"):d=0.4[au]" -map "[v]" -map "[au]" -c:v libx264 -preset slow -crf 20 -maxrate 9M -bufsize 18M -c:a aac -b:a 160k -movflags +faststart "out/$TN"
+            ffmpeg -nostdin -v error -y -ss 3 -i "out/$TN" -frames:v 1 -vf scale=360:-2 "out/${TN%.mp4}_frame.jpg"
+          fi
+          rclone copy out gd:VB_buffer_copies -q
+          for f in out/*; do echo "VB: $(basename "$f") $(stat -c %s "$f") bytes"; done
+          rclone lsjson gd:VB_buffer_copies | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
+      - name: put
+        if: inputs.mode == 'put'
+        env: { LIST: "${{ inputs.list }}" }
+        run: |
+          set -u; umask 077; mkdir -p up; cd up
+          rclone copyto "gd:$LIST" list.txt -q || { echo "VB STOP: list missing"; exit 1; }
+          while IFS='|' read -r NM FID SZ UE; do
+            [ -z "$NM" ] && continue
+            rclone backend copyid gd: "$FID" "$NM" -q < /dev/null || { echo "VB: $NM download failed"; continue; }
+            A=$(wc -c < "$NM"); echo "VB: $NM $A bytes (want $SZ)"
+            if [ "$A" = "$SZ" ]; then
+              U=$(printf '%b' "$UE")
+              W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT --data-binary "@$NM" "$U" < /dev/null); echo "VB: $NM put http $W"
+            else echo "VB: $NM size mismatch, skipped"; fi
+            rm -f "$NM"
+          done < list.txt
+          rclone deletefile "gd:$LIST" -q && echo "VB: list deleted"
