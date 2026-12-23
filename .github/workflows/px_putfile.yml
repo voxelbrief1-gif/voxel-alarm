@@ -5,6 +5,7 @@ on:
     inputs:
       file_id: { required: true }
       ctype: { required: true, default: 'video/mp4' }
+      put_url: { required: false, default: '' }   # read from event file, masked, never echoed
 permissions: { contents: read }
 jobs:
   run:
@@ -12,8 +13,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: put
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", PUT_URL: "${{ secrets.PUT_URL }}", FID: "${{ inputs.file_id }}", CT: "${{ inputs.ctype }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FID: "${{ inputs.file_id }}", CT: "${{ inputs.ctype }}" }
         run: |
+          PUT_URL=$(jq -r '.inputs.put_url' "$GITHUB_EVENT_PATH"); echo "::add-mask::$PUT_URL"
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
