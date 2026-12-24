@@ -1,35 +1,20 @@
 name: vb-takes
-# Whole-script takes in one preset Qwen3-TTS voice (text + audio stay on the private Drive: PX_build/<job>)
+# Pick the best take per paragraph of our own voice track and cut it into script lines (private Drive)
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
 jobs:
-  qwen:
+  pick:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5], v: [Ryan] } }
+    timeout-minutes: 20
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job3.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
-          pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper librosa soundfile
-          K0=5 python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 6 ${{ matrix.v }} 4; rclone copy out "gd:PX_build/$JOB/qv" -q
-  check:
-    needs: qwen
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: main }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
-          mkdir t; rclone copy "gd:PX_build/$JOB/qv/Ryan" t --include "q*_[5678].wav" --include "q*_[5678].json" -q; for q in $(ls t | cut -c1-3 | sort -u); do mkdir -p u/$q; mv t/${q}_* u/$q/; done
-          ls u | xargs -P 4 -I{} sh -c 'python -W ignore voice/voice_check.py u/{} --out rep{}.json --top 3 > log_{} 2>&1'; cat log_*; python -c "import glob,json; [print('WPS',f[-9:-5],round(json.load(open(f))['wps'],2),round(json.load(open(f))['match'],2)) for f in sorted(glob.glob('u/*/*.json'))]"
+          (sudo apt-get -qq install -y zip >/dev/null) & (pip -q install numpy soundfile) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/qv/Ryan" t -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; wait
+          python voice/qwen_pick.py t b "$(cat voice/picks_long_1226.txt)" job.json; cd b; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../r$i.l; done; for l in ../r*.l; do zip -q -0 ../qw_$(basename ${l%.l}).zip -@ < $l; done; cd ..
+          rclone copy . "gd:PX_build/$JOB" --include "qw_*.zip" --max-depth 1 -q; rclone sync b "gd:PX_build/$JOB/qvbest/Ryan" -q; ls -la qw_*.zip; echo DONE_PICK
