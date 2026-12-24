@@ -457,6 +457,19 @@ def inv(acct):
                 url = (r.get("paging") or {}).get("next")
             say(acct, edge, "total:", n)
 
+# ---------- profile (read; the full record goes to Drive, the log keeps status lines) ----------
+IG_F = "username,name,biography,website,profile_picture_url,followers_count,follows_count,media_count"
+FB_F = ["name", "username", "about", "description", "bio", "category", "category_list", "website", "link", "emails", "is_published", "followers_count", "cover", "picture.width(400).height(400)"]
+def profile(acct):
+    t = tok_load(acct); r = {}
+    if ACC[acct]["kind"] == "ig":
+        ig_base(t); r = http("GET", IG + (t["user_id"] if t.get("host") == "fb" else "me"), {"fields": IG_F, "access_token": t["token"]})
+    else:
+        for f in FB_F:
+            try: r.update(http("GET", FB + t["page_id"], {"fields": f, "access_token": t["page_token"]}))
+            except RuntimeError as e: r["ERR " + f.split(".")[0]] = str(e)[:160]
+    return r
+
 # ---------- jobs ----------
 def load_jobs(path):
     j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
@@ -545,6 +558,12 @@ if __name__ == "__main__":
         for a in ([acct] if acct in ACC else [k for k in ACC if k.startswith("vb_")]):
             try: inv(a)
             except RuntimeError as e: say(a, "inv failed:", str(e)[:200])
+    elif mode == "profile":
+        res = {}
+        for a in ACC:
+            try: res[a] = profile(a); say(a, "profile read")
+            except (RuntimeError, SystemExit) as e: res[a] = {"error": str(e)[:200]}; say(a, "profile failed:", str(e)[:200])
+        drive_put_json(DRV + ":VB_analytics/meta_profiles.json", res)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()

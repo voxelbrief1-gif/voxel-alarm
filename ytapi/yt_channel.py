@@ -1,0 +1,76 @@
+"""Channel settings audit. Read-only except mode=channel_set.
+MODE=channel  : own channel (OAuth): branding, sections, playlists, trailer, last videos' settings, YPP progress -> channel_<name>.json (Drive only, never the log)
+MODE=channel_refs : public settings of the channels behind VIDS (API key) -> log + pictures artifact
+MODE=channel_set  : JOB = repo path of a JSON {"expect": {...old values...}, "set": {...}} ; updates brandingSettings.channel, reads back"""
+import os, json, sys, re, datetime as dt, urllib.request, urllib.parse
+D = "https://www.googleapis.com/youtube/v3/"; ANA = "https://youtubeanalytics.googleapis.com/v2/reports"
+mode = os.environ["MODE"]; name = os.environ.get("CHANNEL", "voxelbrief")
+def secs(d):
+    m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or ""); return sum(int(x or 0) * f for x, f in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
+def pic(url, path):
+    try:
+        os.makedirs("pics", exist_ok=True); open("pics/" + path, "wb").write(urllib.request.urlopen(url, timeout=60).read())
+    except Exception as e: print("pic failed", path, str(e)[:80])
+if mode == "channel_refs":
+    K = os.environ["YOUTUBE_API_KEY"]
+    def get(ep, **p):
+        p["key"] = K; return json.load(urllib.request.urlopen(D + ep + "?" + urllib.parse.urlencode(p), timeout=60))
+    ids = [v.strip() for v in os.environ["VIDS"].split(",") if v.strip()]
+    seen = []
+    for v in get("videos", part="snippet", id=",".join(ids))["items"]:
+        if v["snippet"]["channelId"] not in seen: seen.append(v["snippet"]["channelId"])
+    for c in get("channels", part="snippet,statistics,contentDetails,brandingSettings,status", id=",".join(seen))["items"]:
+        s = c["snippet"]; b = c.get("brandingSettings", {}); bc = b.get("channel", {}); st = c["statistics"]; cid = c["id"]
+        print(f"\n### {s['title']} | {s.get('customUrl')} | {cid} | made {s['publishedAt'][:10]} | country {s.get('country')} | subs {st.get('subscriberCount')} | videos {st.get('videoCount')} | views {st.get('viewCount')}")
+        print("about:", json.dumps(s.get("description", "")[:900], ensure_ascii=False)); print("keywords:", (bc.get("keywords") or "NONE")[:400])
+        print("trailer:", bc.get("unsubscribedTrailer") or "NONE", "| banner:", "yes" if b.get("image", {}).get("bannerExternalUrl") else "NO", "| defaultLanguage", bc.get("defaultLanguage"))
+        pic(s["thumbnails"]["high"]["url"], cid + "_pic.jpg")
+        if b.get("image", {}).get("bannerExternalUrl"): pic(b["image"]["bannerExternalUrl"] + "=w1707", cid + "_banner.jpg")
+        try:
+            pl = get("playlists", part="snippet,contentDetails", channelId=cid, maxResults=50)["items"]
+            print("playlists", len(pl), [(p["snippet"]["title"][:50], p["contentDetails"]["itemCount"]) for p in pl][:8])
+            se = get("channelSections", part="snippet,contentDetails", channelId=cid)["items"]
+            print("home sections:", [(x["snippet"]["type"], x["snippet"].get("title", "")) for x in se])
+            up = get("playlistItems", part="contentDetails", playlistId=c["contentDetails"]["relatedPlaylists"]["uploads"], maxResults=12)["items"]
+            for v in get("videos", part="snippet,statistics,contentDetails,status", id=",".join(i["contentDetails"]["videoId"] for i in up))["items"]:
+                z = v["snippet"]; print(f"  {v['id']} {z['publishedAt'][:16]} {secs(v['contentDetails']['duration'])}s views {v['statistics'].get('viewCount')} cat {z.get('categoryId')} lang {z.get('defaultLanguage')}/{z.get('defaultAudioLanguage')} tags {len(z.get('tags', []))} cap {v['contentDetails'].get('caption')} desc {len(z.get('description',''))} | {z['title'][:80]}")
+        except Exception as e: print("partly unread:", str(e)[:120])
+    sys.exit()
+from yt_auth import call
+ch = call(D + "channels", {"part": "snippet,statistics,contentDetails,brandingSettings,status,localizations", "mine": "true"})["items"][0]
+want = {"voxelbrief": "UC-L887lbfM2DsW5RoH--Jew", "playnox": "UCavG0YJXc25KSWhZY2IG7vw"}[name]
+if ch["id"] != want: print("VB STOP: token is for another channel"); sys.exit(1)
+if mode == "channel_set":
+    job = json.load(open("../" + os.environ["JOB"])); bs = ch["brandingSettings"]; cur = bs["channel"]
+    if job.get("channel") != name: print("VB STOP: job is for another channel"); sys.exit(1)
+    for k, v in job["expect"].items():
+        if (cur.get(k) or "") != v: print("VB STOP:", k, "changed since it was read, nothing written"); sys.exit(1)
+    cur.update(job["set"])
+    call(D + "channels", {"part": "brandingSettings"}, method="PUT", body={"id": ch["id"], "brandingSettings": {"channel": cur}})
+    new = call(D + "channels", {"part": "brandingSettings", "mine": "true"})["items"][0]["brandingSettings"]["channel"]
+    for k, v in job["set"].items(): print("VB:", k, "saved OK" if (new.get(k) or "") == v else "MISMATCH")
+    sys.exit()
+out = {"read_utc": dt.datetime.utcnow().isoformat(timespec="seconds"), "channel": ch}
+def tryget(label, f):
+    try: out[label] = f()
+    except Exception as e: out[label] = {"error": str(e)[:300]}
+tryget("sections", lambda: call(D + "channelSections", {"part": "snippet,contentDetails", "mine": "true"})["items"])
+tryget("playlists", lambda: call(D + "playlists", {"part": "snippet,contentDetails,status", "mine": "true", "maxResults": 50})["items"])
+ids, tok = [], None
+while True:
+    q = {"part": "contentDetails", "playlistId": ch["contentDetails"]["relatedPlaylists"]["uploads"], "maxResults": 50}
+    if tok: q["pageToken"] = tok
+    r = call(D + "playlistItems", q); ids += [i["contentDetails"]["videoId"] for i in r["items"]]; tok = r.get("nextPageToken")
+    if not tok: break
+vids = []
+for k in range(0, len(ids), 50): vids += call(D + "videos", {"part": "snippet,status,statistics,contentDetails", "id": ",".join(ids[k:k+50])})["items"]
+out["videos"] = vids
+t = dt.date.today()
+def rep(start, **p):
+    p.update(ids="channel==MINE", startDate=start, endDate=t.isoformat()); return call(ANA, p)
+tryget("last90_by_type", lambda: rep((t - dt.timedelta(days=90)).isoformat(), dimensions="creatorContentType", metrics="views,estimatedMinutesWatched"))
+tryget("last365_by_type", lambda: rep((t - dt.timedelta(days=365)).isoformat(), dimensions="creatorContentType", metrics="views,estimatedMinutesWatched"))
+tryget("country28", lambda: rep((t - dt.timedelta(days=28)).isoformat(), dimensions="country", metrics="views,averageViewPercentage", sort="-views", maxResults=15))
+tryget("traffic28", lambda: rep((t - dt.timedelta(days=28)).isoformat(), dimensions="insightTrafficSourceType", metrics="views", sort="-views"))
+tryget("lastday", lambda: rep((t - dt.timedelta(days=7)).isoformat(), dimensions="day", metrics="views,subscribersGained", sort="-day"))
+json.dump(out, open("channel_out.json", "w"), indent=1, ensure_ascii=False); print("VB: channel settings read,", len(vids), "videos")
