@@ -462,6 +462,38 @@ def inv(acct):
                 url = (r.get("paging") or {}).get("next")
             say(acct, edge, "total:", n)
 
+# ---------- visibility check (read only): what is wrong with each Facebook video + app settings ----------
+def vis(acct):
+    t = tok_load(acct); pt, pid = t["page_token"], t["page_id"]
+    names = {}
+    r = subprocess.run(["rclone", "cat", LOG], capture_output=True, text=True)
+    for ln in (r.stdout or "").splitlines():
+        try: e = json.loads(ln)
+        except ValueError: continue
+        if e.get("account") == acct and e.get("fb_video_id"): names[e["fb_video_id"]] = e.get("name")
+    for x in http("GET", FB + pid + "/videos", {"fields": "id", "limit": 15, "access_token": pt}).get("data", []): names.setdefault(x["id"], None)
+    for vid, nm in names.items():
+        row = {}
+        for f in ("status", "published,created_time,scheduled_publish_time,length,permalink_url,post_id", "privacy", "views", "title,description", "copyright_check_information", "copyright,content_tags", "embeddable", "from"):
+            try: row.update(http("GET", FB + vid, {"fields": f, "access_token": pt}))
+            except RuntimeError as ex: row.setdefault("unreadable", []).append(f + ": " + str(ex)[:90])
+        try: row["insights"] = {i["name"]: (i.get("values") or [{}])[0].get("value") for i in http("GET", FB + vid + "/video_insights", {"access_token": pt}).get("data", [])}
+        except RuntimeError as ex: row["insights"] = str(ex)[:90]
+        row["has_text"] = bool(row.pop("description", "")); row["has_title"] = bool(row.get("title")); row.pop("from", None)
+        say("VIS", acct, nm, json.dumps(row))
+    f = {"fields": "id,created_time,is_published,is_hidden,is_expired,status_type,application{id,name},privacy,permalink_url,promotable_id", "limit": 20, "access_token": pt}
+    try:
+        for x in http("GET", FB + pid + "/published_posts", f).get("data", []): say("POST", acct, json.dumps(x))
+    except RuntimeError as ex: say("posts:", str(ex)[:200])
+    try: say("PAGE", http("GET", FB + pid, {"fields": "is_published,has_transitioned_to_new_page_experience,country_page_likes,followers_count,verification_status,is_community_page", "access_token": pt}))
+    except RuntimeError as ex: say("page:", str(ex)[:200])
+
+def app_info():
+    cid, sec = env("META_APP_ID"), env("META_APP_SECRET"); mask(cid + "|" + sec)
+    for f in ("name,category", "privacy_policy_url", "terms_of_service_url", "icon_url", "app_type", "app_domains", "restrictions", "is_live", "app_mode", "status", "link", "user_support_url"):
+        try: say("APP", http("GET", FB + cid, {"fields": f, "access_token": cid + "|" + sec}))
+        except RuntimeError as ex: say("APP", f, "unreadable:", str(ex)[:120])
+
 # ---------- jobs ----------
 def load_jobs(path):
     j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
@@ -608,6 +640,11 @@ if __name__ == "__main__":
         for a in ([acct] if acct in ACC else [k for k in ACC if k.startswith("vb_")]):
             try: inv(a)
             except RuntimeError as e: say(a, "inv failed:", str(e)[:200])
+    elif mode == "vis":
+        app_info()
+        for a in ([acct] if acct in ACC else [k for k in ACC if ACC[k]["kind"] == "fb"]):
+            try: vis(a)
+            except RuntimeError as e: say(a, "vis failed:", str(e)[:200])
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "research":
