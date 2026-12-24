@@ -1,29 +1,26 @@
-# VoxelBrief daily brief (2026-12-23 07:57 IST)
+# VoxelBrief daily brief (2026-12-24 07:57 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 63 | The Best Video Game Characters Of 2026 | best video game characters 2026 | 25 | 4902 | SALE |
-| 2 | 62 | The Legend Of Zelda Movie First Trailer Is Here | Zelda movie trailer fix | 3 | 24 | TRAILER,PROBLEM->FIX |
-| 3 | 51 | KOTOR Won’t Be On Game Pass Day One | KOTOR game pass day one | ? | ? | LEAK |
-| 4 | 49 | Aion Shutting Down in North America After 17 Years | Aion shutdown North America | 3 | 12 | PROBLEM->FIX |
-| 5 | 47 | Rockstar Reveals It Tried to Have GTA 6's Endgame Extend Past the Final Mission, | GTA 6 endgame extension | ? | ? | REWARD |
-| 6 | 46 | The Outerhaven looking back at 2026 and looking forward to 2027 - The Outerhaven | Outerhaven 2026 recap | ? | ? | CONTROVERSY |
-| 7 | 46 | Capcom turns Pragmata characters into Cup Noodles with free DLC | Capcom Pragmata cup noodles DLC | ? | ? | REWARD |
-| 8 | 44 | Save Over $100 Off the SteelSeries Arctis Nova Pro Wireless Gaming Headset for P | SteelSeries Arctis Nova Pro discount | ? | ? | - |
-| 9 | 43 | Avengers: Doomsday Passes $1 Billion at Global Box Office in Six Days | Avengers Doomsday box office fix | ? | ? | PROBLEM->FIX |
-| 10 | 41 | Dev watches as streamer xQc plays their Steam demo live and immediately makes an | xQc Steam demo AI clone | ? | ? | STREAMER |
-| 11 | 38 | Marathon Boss Says In-Game Metrics Show Players Are Happier Than Ever Following  | Marathon boss PVE update happiness | ? | ? | - |
-| 12 | 37 | Police seize Kratos’ Blades of Chaos from God of War in massive weapons bust | Kratos Blades of Chaos seizure | ? | ? | - |
+| 1 | 71 | Happy Holidays, See You Next Year - Aftermath | holiday reward fix | 2 | 320 | REWARD,PROBLEM->FIX |
+| 2 | 62 | Resident Evil Requiem DLC and Anniversary Edition Pre-Orders Open - dLcompare | resident evil requiem preorder | 25 | 14305 | - |
+| 3 | 60 | The Best Horror Games Of 2026 | best horror games 2026 | 25 | 17123 | - |
+| 4 | 59 | Sonic Racing: CrossWorlds Kicks Off 2027 with the Evangelion DLC Pack | sonic racing evangelion dlc | 25 | 6697 | LAUNCH,STREAMER |
+| 5 | 52 | GTA 6's Lucia Actress Stars in New Travis Scott Music Video | lucia actress travis scott video | ? | ? | PROBLEM->FIX,STREAMER |
+| 6 | 51 | Star Wars KOTOR Remake devs discussed reviving Mass Effect, CEO says | kotor remake mass effect revival | ? | ? | LEAK,PROBLEM->FIX |
+| 7 | 48 | LEGO The Incredibles Suddenly Delisted on PS4 without Warning | lego incredibles ps4 delisted | ? | ? | SALE |
+| 8 | 43 | Jurassic Park: Survival "has to blow people away," says Saber boss, but "it's ta | jurassic park survival update | ? | ? | - |
+| 9 | 35 | Modern Warfare 4 is a reminder that Call of Duty can be fantastic when it's not  | modern warfare 4 review | 25 | 245 | - |
 
 ## Top 3 angles
-- **The Best Video Game Characters Of 2026** (63): Lists the top characters and why they matter for your own playstyle | top rival now: The Ten-ish Best Games of 2026
-- **The Legend Of Zelda Movie First Trailer Is Here** (62): Shows why the trailer disappointed and how to get the official game info you want | top rival now: THE LEGEND OF ZELDA (2027) – Bande-Annonce Officielle Corrigée | Coule
-- **KOTOR Won’t Be On Game Pass Day One** (51): Explains the leak and whether you should wait for a later release or buy now
+- **Happy Holidays, See You Next Year - Aftermath** (71): how to claim the after‑year holiday reward | top rival now: WORST DEV NOTE EVER! NEW EVENTS & REWARDS - SOLO LEVELING: ARISE
+- **Resident Evil Requiem DLC and Anniversary Edition Pre-Orders Open - dLcompare** (62): details on pre‑ordering the DLC and anniversary edition | top rival now: RESIDENT EVIL REQUIEM ECHOES OF SPENCER: DURACIÓN, PRECIO Y JUGABILIDA
+- **The Best Horror Games Of 2026** (60): list of top horror titles to play now | top rival now: 5TH DAY, FINDING THE BEST TERRIFYING ROBLOX CHRISTMAS HORROR GAMES TO 
 
 ## Free right now (from digest)
-- Epic Free Now: Dungeon Clawler
+- Epic Free Now: Fortune Seller
 
 Competitors: see competitors.md. Sources per story: digest.md.
