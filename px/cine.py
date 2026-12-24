@@ -201,10 +201,11 @@ def overlays(o, sh_, m, t, d):
             o = paste(o, im, W * v.get('x', .46 if VERT else .5), H * v.get('y', .25), s * pop(tt), v.get('rot', 0), False)
         elif ty == 'tag':
             c = {'CONFIRMED': (20, 150, 70, 235), 'THEORY': (130, 50, 190, 235), 'REPORTED': (200, 110, 10, 235)}.get(v['text'], (20, 24, 32, 235))
-            im = text_im(v['text'], (52 if VERT else 44) * U, WHT, 0, OSW, c); o = paste(o, im, W * v.get('x', .46 if VERT else .5) if VERT else W - im.shape[1] / 2 - 40 * U, H * v.get('y', .13) if VERT else 60 * U, pop(tt), 0, False)
+            im = text_im(v['text'], (52 if VERT else 56) * U, WHT, 0, OSW, c); o = paste(o, im, W * v.get('x', .46 if VERT else .5) if VERT else W - im.shape[1] / 2 - 40 * U, H * v.get('y', .13) if VERT else 60 * U, pop(tt), 0, False)
         elif ty == 'chap':
             im = text_im(v['text'], 74 * U, WHT, 0, ANTON, (12, 14, 20, 225)); e = ease(tt / .3) * (1 - ease((tt - 2.6) / .3))
-            if e > 0: o = paste(o, im, -im.shape[1] / 2 + (im.shape[1] + 60 * U) * e, H - 130 * U, 1, 0, False); cv2.rectangle(o, (int(48 * U * e), int(H - 130 * U - im.shape[0] / 2)), (int(58 * U * e), int(H - 130 * U + im.shape[0] / 2)), (10, 214, 255), -1)
+            cy = H * v['y'] if 'y' in v else H - 130 * U
+            if e > 0: o = paste(o, im, -im.shape[1] / 2 + (im.shape[1] + 60 * U) * e, cy, 1, 0, False); cv2.rectangle(o, (int(48 * U * e), int(cy - im.shape[0] / 2)), (int(58 * U * e), int(cy + im.shape[0] / 2)), (10, 214, 255), -1)
         elif ty == 'time':
             ys = v['years']; n = len(ys); y = int(H * v.get('y', .86)); x0, x1 = (.10, .84) if VERT else (.12, .88); X = lambda j: int(W * (x0 + (x1 - x0) * j / (n - 1)))
             cv2.line(o, (X(0), y), (X(n - 1), y), (0, 0, 0), int(14 * U)); cv2.line(o, (X(0), y), (X(n - 1), y), (170, 170, 170), int(6 * U))
