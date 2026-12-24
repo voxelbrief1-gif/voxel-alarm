@@ -1,0 +1,24 @@
+name: vo-sample
+# Joins the first lines of a voice_cache zip into one mp3 for listening. Trigger: push jobs/vo_sample.txt (line1 Drive folder, line2 day, line3 od, line4 out name)
+on:
+  push: { paths: ["jobs/vo_sample.txt"] }
+permissions: { contents: write }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          F=$(sed -n 1p jobs/vo_sample.txt); DAY=$(sed -n 2p jobs/vo_sample.txt); OD=$(sed -n 3p jobs/vo_sample.txt); NM=$(sed -n 4p jobs/vo_sample.txt)
+          sudo apt-get -qq install -y ffmpeg >/dev/null; curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          rclone copy "gd:$F/voice_cache" z --include "vo_colab_${DAY}_*.zip" -q; cd z && unzip -q vo_colab_${DAY}_*.zip && cd ..
+          ls z/$OD | head; : > l.txt; for f in $(ls z/$OD/l*.wav | sort | head -9); do echo "file '$PWD/$f'" >> l.txt; done
+          mkdir -p voicetests/2026-12-24b; ffmpeg -v error -y -f concat -safe 0 -i l.txt -af "apad=pad_dur=0,loudnorm=I=-16:TP=-1.5" -b:a 128k voicetests/2026-12-24b/$NM.mp3
+          python3 -c "import json;d=json.load(open('z/$OD/texts.json'));print('\n'.join(d[str(k)] for k in range(9) if str(k) in d))" > voicetests/2026-12-24b/$NM.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add voicetests; git commit -qm "vo sample" && git pull -q --rebase && git push -q || true
