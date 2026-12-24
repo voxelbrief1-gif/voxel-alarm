@@ -315,7 +315,7 @@ def digits(t):  # subtitles show years and sums as numbers
     return t
 def use_read():
     """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
-    import re, difflib
+    import re, difflib, wave
     src = f"{WORK}/src/{S['read']}"; q0 = f'{VO}/read_done'; tp = S.get('read_speed', 1.0)
     if os.path.exists(q0): return   # segment workers run main() too
     os.makedirs(VO, exist_ok=True); W_ = json.load(open(src[:-4] + '.json'))['words']; nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
@@ -399,4 +399,4 @@ def main():
     cv2.setNumThreads(1)
     for i in range(a, b): p.stdin.write(draw(i / FPS, R, C).tobytes())
     p.stdin.close(); assert p.wait() == 0
-main()
+if __name__ == "__main__": main()
