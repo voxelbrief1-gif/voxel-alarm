@@ -21,4 +21,7 @@ print("tokens:", len(pipe.tokenizer(prompt).input_ids))
 t = time.time()
 im = pipe(prompt, negative_prompt=neg, width=w, height=h, num_inference_steps=6, guidance_scale=1.5,
           generator=torch.Generator("cpu").manual_seed(seed)).images[0]
+if job != C["bg"]["id"]:
+    from PIL import ImageFilter
+    im = im.resize((C["final"]["w"], C["final"]["h"]), 1).filter(ImageFilter.UnsharpMask(radius=1.2, percent=40, threshold=2))
 os.makedirs("out", exist_ok=True); im.save("out/%s.png" % job); print(job, "%.0f s" % (time.time() - t))

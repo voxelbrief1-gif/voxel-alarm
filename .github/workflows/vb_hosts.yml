@@ -5,12 +5,12 @@ name: vb-hosts
 # (key encrypted to avatar/claude_pub.pem). Trigger: push jobs/hosts_run.txt.
 on:
   push: { paths: ["jobs/hosts_run.txt"] }
-permissions: { contents: write }
+permissions: { contents: write, actions: read }
 jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: ["vb_1101_shocked", "vb_1101_worried", "vb_1101_curious", "vb_1101_confident", "vb_2202_shocked", "vb_2202_worried", "vb_2202_curious", "vb_2202_confident", "px_3303_shocked", "px_3303_worried", "px_3303_curious", "px_3303_confident", "px_4404_shocked", "px_4404_worried", "px_4404_curious", "px_4404_confident", "bg_christmas"] } }
+    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: ["vb_1101_shocked", "vb_1101_worried", "vb_1101_curious", "vb_1101_confident", "vb_2202_shocked", "vb_2202_worried", "vb_2202_curious", "vb_2202_confident", "px_3303_shocked", "px_3303_worried", "px_3303_curious", "px_3303_confident", "px_4404_shocked", "px_4404_worried", "px_4404_curious", "px_4404_confident"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,6 +31,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { pattern: "h_*", path: png, merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: "h_bg_christmas", path: png, run-id: "51483298190", github-token: "${{ github.token }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: cut-outs
