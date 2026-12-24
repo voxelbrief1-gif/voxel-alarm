@@ -23,3 +23,25 @@ for seed in (1, 2):
             res.append(dict(j, model=m)); print('VIEWER', seed, m, json.dumps(j['marks']), 'swipe', j.get('swipe_second'), flush=True); break
         except Exception as e: print('ERR', m, str(e)[:100], (e.read().decode()[:160].replace(chr(10), ' ') if hasattr(e, 'read') else ''), flush=True); time.sleep(4)
 json.dump(res, open(OUT, 'w'), indent=1, ensure_ascii=False)
+# ---- blind side by side with big creators' Shorts (REFS = "id,id"): same judge, same call, mixed order, no names, no view counts
+refs = [r.strip() for r in os.environ.get('REFS', '').split(',') if r.strip()]
+if refs:
+    import random
+    names = ['OURS'] + refs; cmp_ = []
+    Q = ('You are a normal American gamer scrolling Shorts. You see %d Shorts one after another, from different channels. Judge each by the SAME harsh scale (7 good, 9 rare). Watch with sound. Answer ONLY JSON: '
+         '{"shorts":[{"n":1,"swipe_second":number or null,"story":"one sentence","marks":{"opening":1-10,"clarity":1-10,"pace":1-10,"visual_quality":1-10,"voice":1-10 or null if none,"ending":1-10,"overall":1-10},'
+         '"seconds_0_2":"what I see and hear","seconds_2_5":"...","seconds_5_10":"...","rest":"..."}], "ranking":[best to worst n],'
+         '"for_each_window_which_short_holds_me_best":{"0-2":n,"2-5":n,"5-10":n,"rest":n}, "what_the_best_does_that_the_others_do_not":"...", "concrete_fixes":{"1":["..."],"2":["..."]}}')
+    for seed in (1, 2):
+        o = names[:]; random.Random(seed).shuffle(o); pt = []
+        for i, n in enumerate(o): pt += [{'text': f'SHORT {i + 1}:'}, {'inline_data': {'mime_type': 'video/mp4', 'data': b('/tmp/v.mp4')}} if n == 'OURS' else {'file_data': {'file_uri': f'https://www.youtube.com/watch?v={n}'}}]
+        for m in ml:
+            if time.time() - T0 > 900: break
+            try:
+                r = urllib.request.Request(f'{API}/{m}:generateContent', data=json.dumps({'contents': [{'parts': pt + [{'text': Q % len(o)}]}], 'generationConfig': {'temperature': .3, 'seed': seed, 'response_mime_type': 'application/json'}}).encode(), headers=H)
+                j = json.loads(json.load(urllib.request.urlopen(r, timeout=150))['candidates'][0]['content']['parts'][0]['text']); j = j[0] if isinstance(j, list) else j
+                j['order'] = o; j['model'] = m; cmp_.append(j)
+                for x in j['shorts']: print('SIDE', seed, m, o[int(x['n']) - 1], json.dumps(x['marks']), 'swipe', x.get('swipe_second'), flush=True)
+                print('RANK', [o[int(k) - 1] for k in j['ranking']], flush=True); break
+            except Exception as e: print('ERR', m, str(e)[:90], (e.read().decode()[:160].replace(chr(10), ' ') if hasattr(e, 'read') else ''), flush=True); time.sleep(5)
+    json.dump({'cold': res, 'side_by_side': cmp_}, open(OUT, 'w'), indent=1, ensure_ascii=False)

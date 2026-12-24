@@ -78,7 +78,7 @@ jobs:
       - if: contains(inputs.steps, 'score')   # cold viewer: free Gemini sees only the video, its title and cover
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
-          mkdir -p work/out sc; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); T=$(python -c "import json;print(json.load(open('work/spec.json')).get('title',''))")
+          mkdir -p work/out sc; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); T=$(python -c "import json;print(json.load(open('work/spec.json')).get('title',''))"); export REFS=$(python -c "import json;print(json.load(open('work/spec.json')).get('refs',''))")
           [ -f "work/out/$N.mp4" ] || rclone copyto "gd:PX_build/$JOB/out/$N.mp4" "work/out/$N.mp4" -q
           rclone copyto "gd:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
           python px/viewer_score.py "work/out/$N.mp4" "$T" sc/cover.jpg work/out/viewer.json
