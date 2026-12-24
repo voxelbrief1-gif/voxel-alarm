@@ -1,22 +1,24 @@
-# VoxelBrief digest (2026-12-24 18:40 UTC)
+# VoxelBrief digest (2026-12-24 19:28 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [3] Is Call of Duty Declining? Activision Coy on Modern Warfare 4's Sales | Nintendo Life, Pure Xbox, Push Square | SALE
+- [4] Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com | Google News, Nintendo Life, Pure Xbox, Push Square | SALE
 - [2] Pokémon Winds and Waves Could Completely Revitalize the Franchise in 2027 | Google News, IGN | -
-- [2] OpenAI Shares Full Report on Its Rogue AI Agents, Including Images From Their Video Game 'Wedding' | Google News, IGN | -
+- [2] Everything We Loved In 2026 (That Wasn’t A Video Game) | Google News, Kotaku | -
 - [2] Meta smart glasses sales banned in another country with massive fines threatened | Dexerto, PC Gamer | CONTROVERSY,SALE
 - [2] The Best 2026 Games No One Is Talking About - GameSpot | Google News, PC Gamer | AWARDS
+- [2] Crimson Desert is coming to Switch 2, and studio Pearl Abyss is making a brand new "Desert MMO" | Eurogamer, Google News | -
 - [2] All Games Added To PlayStation Plus In 2026 | Google News, Insider Gaming | LEAK
 - [2] Year In Review: Capcom May Have Had The Best 2026 of Anyone | Google News, Insider Gaming | LEAK
-- [2] How To Register Advanced Tracker Cars in GTA 6—Keep Stolen Cars & Remove All Trackers | Google News, Insider Gaming | LEAK
+- [2] NYT Connections Hints Today (#1292)—Answers for Thursday, December 24 | Google News, Insider Gaming | -
+- [2] Of all the GTA 6 details, throwing dog poop at NPCs is one Rockstar boss Rob Nelson's favorites | GamesRadar, Google News | -
 - [2] GTA San Andreas technical director: "We were just trying to stay ahead of the pack" | GamesRadar, Google News | -
 - [2] "The genre shifted, but the ambition didn't": Crimson Desert's MMORPG to "everything game" evolution | GamesRadar, Google News | -
 - [2] Star Wars: Knights of the Old Republic Remake "was too big" for its original devs, says Saber CEO | GamesRadar, Google News | -
 - [2] Final Fantasy 7 Revelation lead is on his 51st playthrough of the JRPG before it's even out | GamesRadar, Google News | -
-- [2] How an indie sci-fi game about AI sentience became an ultramodern "ghost story of the times" | GamesRadar, Google News | -
 - [2] Ace Combat's Excellent Soundtracks Celebrated in Special Live Music Fest Video | Google News, Push Square | -
 - [2] 'I Recreated It': Gran Turismo Creator Under Fire for AI Slop Anniversary Post | Google News, Push Square | -
 - [1] Today’s Top Deals: 007 First Light, Sony WH-1000XM6 Headphones, Up to 20% Off Select eGift Cards, and More. | IGN | SALE
+- [1] OpenAI Shares Full Report on Its Rogue AI Agents, Including Images From Their Video Game 'Wedding' | IGN | -
 - [1] Will The Mummy: Book of the Dead Revive the Romantic Blockbuster? | IGN | -
 - [1] Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants | IGN | -
 - [1] OpenAI Investor Amazon Ditched Sam Altman Biopic Artificial After CEO Watched It, Report Claims | IGN | -
@@ -31,13 +33,12 @@
 - [1] Merry Christmas from VGC! | VGC | -
 - [1] What's the secret of Capcom's recent success? Good QA, company says - it's "a huge factor enabling Capcom to do what it's been able to do" | Eurogamer | -
 - [1] Gen-AI malware attacks claim two more victims as 2026 draws to a close, including popular ROM website and indie game's Steam Workshop page | Eurogamer | -
-- [1] Crimson Desert is coming to Switch 2, and studio Pearl Abyss is making a brand new "Desert MMO" | Eurogamer | -
 - [1] With a single line of dialogue, Fire Emblem Fortune's Weave has changed the way I play games for good | Eurogamer | -
 - [1] Some Fortnite players are waking up to V-Buck refunds as Epic faces consequences of old FTC legal battle | Eurogamer | -
+- [1] How To Register Advanced Tracker Cars in GTA 6—Keep Stolen Cars & Remove All Trackers | Insider Gaming | -
 - [1] All GTA 6 Permanent Stat Boosts For Health, Focus & Stamina—Every Location | Insider Gaming | -
 - [1] Dear Santa, Can We Please Never Talk About Scrims Again? | Insider Gaming | -
 - [1] Top 10 Lowest-Rated Games Of 2026 | Insider Gaming | -
-- [1] NYT Connections Hints Today (#1292)—Answers for Thursday, December 24 | Insider Gaming | -
 - [1] Fun Off-Meta Builds to Try Before League Classic is Gone | Insider Gaming | -
 - [1] YouTube is changing how creator collaborations appear on channels | Dexerto | -
 - [1] Steam players are rejecting “lazy” and “soulless” generative AI games, study finds | Dexerto | -
@@ -45,7 +46,6 @@
 - [1] PewDiePie’s custom AI assistant could be hijacked by a single news headline | Dexerto | -
 - [1] Girl uncovers 700,000-year-old mammoth tooth and wanted to throw it away | Dexerto | -
 - [1] Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt you | Dexerto | -
-- [1] 102-year-old man finally retires despite still ‘outworking’ some colleagues | Dexerto | -
 
 ## Google Trends US (game related)
 
