@@ -9,7 +9,7 @@ jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { v: [raw, rubber107, atempo107, eq, eq_comp, up48, room, mp3] } }
+    strategy: { fail-fast: false, matrix: { v: [raw, t100, t104, t108] } }
     env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
     steps:
       - uses: actions/checkout@v4
@@ -19,4 +19,4 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile scipy) & bash px/drive.sh; wait
-          rclone copy "gd:PX_build/$JOB/qvbest/Ryan" b --include "*.flac" -q; python voice/chain_test.py b o; echo "=== ${{ matrix.v }}"; python -W ignore m/voice/voice_check.py "o/${{ matrix.v }}" --out r.json --top 1
+          rclone copy "gd:PX_build/$JOB/qvbest/Ryan" b --include "*.flac" -q; python voice/chain_test.py b o "${{ matrix.v }}"; echo "=== ${{ matrix.v }}"; python -W ignore m/voice/voice_check.py o --out r.json --top 1; python -c "import json;r=json.load(open(\"r.json\"));print(\"JSON\",json.dumps(r)[:14000])"
