@@ -32,6 +32,15 @@ jobs:
           R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gd:$R" work/ref.wav -q
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
           rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+  judge:   # blind ranking of whole-script reads in Drive PX_build/<job>/<spec without .json>
+    if: contains(inputs.steps, 'judge')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q; ls r | wc -l
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%.json}_judge.json" -q
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
