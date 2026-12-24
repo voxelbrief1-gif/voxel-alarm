@@ -1,0 +1,21 @@
+name: vb-join
+# Joins the pieces of one finished file (Drive PX_build/<job>/<name>.partNNN) back into one file and checks its sha256. Nothing is deleted.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      name: { required: true }     # piece prefix, e.g. short1.mp4
+      sha: { required: true }
+      dest: { required: true }     # Drive path of the finished file
+permissions: { contents: read }
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", N: "${{ inputs.name }}", SHA: "${{ inputs.sha }}", DEST: "${{ inputs.dest }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; mkdir -p p; rclone copy "gd:PX_build/$JOB" p --include "$N.part*" -q; ls p | wc -l
+          cat p/"$N".part* > whole; ls -l whole; echo "$SHA  whole" | sha256sum -c -
+          rclone copyto whole "gd:$DEST" -q && echo uploaded
