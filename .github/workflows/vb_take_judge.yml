@@ -14,6 +14,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          (sudo apt-get -qq install -y zip ffmpeg >/dev/null) & (pip -q install numpy soundfile) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/qv/Ryan" t -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; wait
-          python voice/qwen_pick.py t b "$DIR" job.json; cd b; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../r$i.l; done; for l in ../r*.l; do zip -q -0 ../qw_$(basename ${l%.l}).zip -@ < $l; done; cd ..
-          ls -la qw_*.zip; rclone copy . "gd:PX_build/$JOB" --include "qw_*.zip" --max-depth 1 -q; rclone sync b "gd:PX_build/$JOB/qvbest/Ryan" -q
+          bash px/drive.sh; rclone about gd:; B="gd:PX_build/$JOB"; rclone lsf $B --max-depth 1 | grep -v "/$" ; for d in $(rclone lsf $B --dirs-only --max-depth 1); do echo "DIR $d $(rclone size $B/$d --json)"; done; for d in $(rclone lsf $B/qv --dirs-only); do echo "QV $d $(rclone size $B/qv/$d --json)"; done
