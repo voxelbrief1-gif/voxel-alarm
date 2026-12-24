@@ -273,6 +273,7 @@ def shots(L):
         sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
         if (b - a) * sp > av:
             q['speed'] = max(.05, av / (b - a))
+            if q['speed'] < .5 * min(1, sp): q['freeze'] = 1   # too short a take: hold the picture, the camera keeps moving
             if q['speed'] < .55 * min(1, sp) and 'art' not in s: bad.append(f"{k} L{ln['i']} {q['src']} {q['ss']} speed {q['speed']:.2f} of {b - a:.1f}s")
     if bad and MODE == 'board': print('SLOWED', len(bad)); print('\n'.join(bad))
     return R
