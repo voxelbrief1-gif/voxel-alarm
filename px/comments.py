@@ -8,6 +8,13 @@ for vid in VIDS:
     views, com = int(st.get('viewCount', 0)), int(st.get('commentCount', 0) or 0)
     print(f"\n######## {vid} | {v['snippet']['title'][:70]} | views {views:,} | comments {com:,} | per 1K views {com*1000/max(views,1):.2f}")
     try:
+        likes = int(st.get('likeCount', 0) or 0); ch = api('channels', part='statistics,contentDetails', id=v['snippet']['channelId'])['items'][0]
+        pl = api('playlistItems', part='contentDetails', playlistId=ch['contentDetails']['relatedPlaylists']['uploads'], maxResults=15)
+        vv = [x['contentDetails']['videoId'] for x in pl.get('items', [])]
+        sv = sorted(int(x['statistics'].get('viewCount', 0)) for x in api('videos', part='statistics', id=','.join(vv))['items'])
+        print(f"  published {v['snippet']['publishedAt'][:10]} | likes {likes:,} ({likes*1000/max(views,1):.1f} per 1K) | subs {int(ch['statistics'].get('subscriberCount',0)):,} | channel videos {ch['statistics'].get('videoCount')} | median of last 15 uploads {sv[len(sv)//2]:,}")
+    except Exception as e: print('  META FAIL', str(e)[:100])
+    try:
         d = api('commentThreads', part='snippet', videoId=vid, order='relevance', maxResults=N, textFormat='plainText')
     except Exception as e:
         print('  COMMENTS FAIL', str(e)[:120]); continue
