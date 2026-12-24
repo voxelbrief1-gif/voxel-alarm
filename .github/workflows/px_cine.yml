@@ -85,12 +85,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bash px/drive.sh; rclone about gd:
-          if [ "$SPEC" = trim ]; then   # my own second copy of the trailers (Dec 24 15:41): each file goes only if the same file, same checksum, stays in silksong_src
-            rclone lsf -R --files-only gd:PX_clips/silksong_src2 > f.txt
-            while read -r f; do a=$(rclone md5sum "gd:PX_clips/silksong_src2/$f" | cut -c1-32); b=$(rclone md5sum "gd:PX_clips/silksong_src/$f" 2>/dev/null | cut -c1-32)
-              if [ -n "$a" ] && [ "$a" = "$b" ]; then rclone deletefile --drive-use-trash=false "gd:PX_clips/silksong_src2/$f" && echo "DELETED $f"; else echo "LEFT $f"; fi; done < f.txt
-            rclone about gd:
-          fi
+          if [ "$SPEC" = look ]; then python3 px/drive_look.py; rclone copyto look.json gd:PX_build/drive_look_2026-12-24.json && echo uploaded; exit 0; fi
           python3 px/drive_sizes.py; rclone copyto sizes.json gd:PX_build/drive_sizes_2026-12-24.json && echo uploaded
   render:
     needs: voice
