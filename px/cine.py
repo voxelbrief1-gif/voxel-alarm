@@ -313,9 +313,38 @@ def digits(t):  # subtitles show years and sums as numbers
     import re
     for a, b in NUM.items(): t = re.sub(a, b, t, flags=re.I)
     return t
+def use_read():
+    """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
+    import re, difflib
+    src = f"{WORK}/src/{S['read']}"; q0 = f'{VO}/read_done'; tp = S.get('read_speed', 1.0)
+    if os.path.exists(q0): return   # segment workers run main() too
+    os.makedirs(VO, exist_ok=True); W_ = json.load(open(src[:-4] + '.json'))['words']; nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
+    sc = [(i, w) for i, ln in enumerate(S['lines']) for w in ln.get('say', ln['text']).split() if nz(w)]
+    tm = [None] * len(sc)
+    for a, b, n in difflib.SequenceMatcher(None, [nz(w) for _, w in sc], [nz(w[0]) for w in W_], autojunk=False).get_matching_blocks():
+        for k in range(n): tm[a + k] = W_[b + k][1:3]
+    for k in range(len(tm)):   # words the ear check wrote differently (2018, let's ...): share the gap
+        if tm[k] is None:
+            e = next((j for j in range(k, len(tm)) if tm[j]), None); a = tm[k - 1][1] if k else 0; b = tm[e][0] if e is not None else a + .3; n = (e or k + 1) - k; tm[k] = [a, a + (b - a) / n]
+    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,atempo={tp},{S.get('read_af', 'anull')},loudnorm=I=-16:TP=-2:LRA=11", '-ar', SR, '-ac', 1, f'{VO}/read.wav')
+    w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); T0 = len(x) / SR
+    rng = [[tm[k] for k in range(len(sc)) if sc[k][0] == i] for i in range(len(S['lines']))]; cut = [0.0]
+    for a, b in zip(rng, rng[1:]):   # cut at the quietest spot between two lines
+        lo, hi = a[-1][1] / tp - .05, max(b[0][0] / tp + .03, a[-1][1] / tp + .04); seg = e[int(lo * SR):int(hi * SR)]; cut.append(lo + int(np.argmin(seg)) / SR)
+    cut.append(T0)
+    for i, ln in enumerate(S['lines']):
+        a, b = cut[i], cut[i + 1]; y = x[int(a * SR):int(b * SR)].copy(); g = np.where(np.sqrt(np.convolve(y ** 2, np.ones(480) / 480, 'same')) > .010 * 32767)[0]
+        h0, h1 = (max(0, g[0] - int(.03 * SR)), min(len(y), g[-1] + int(.07 * SR))) if len(g) else (0, len(y)); y = y[h0:h1]; n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); o = a + h0 / SR
+        w = wave.open(f'{VO}/{vkey(ln)}.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.astype(np.int16).tobytes()); w.close()
+        jw = [[sc[k][1], round(max(0, tm[k][0] / tp - o), 3), round(tm[k][1] / tp - o, 3)] for k in range(len(sc)) if sc[k][0] == i]
+        for k in range(len(jw) - 1, 0, -1):   # spoken year -> one written word
+            if len(ln['text'].split()) < len(jw) and digits(jw[k - 1][0] + ' ' + jw[k][0].strip(',.')) .isdigit(): jw[k - 1:k + 1] = [[digits(jw[k - 1][0] + ' ' + jw[k][0].strip(',.')), jw[k - 1][1], jw[k][2]]]
+        json.dump(jw, open(f'{VO}/{vkey(ln)}.json', 'w')); print('read line', i, round(len(y) / SR, 2), 's, gap after', round((len(x[int(a * SR):int(b * SR)]) - h1) / SR, 2), flush=True)
+    open(q0, 'w').write('1')
 def main():
     if MODE == 'voice': return voice()
-    if S.get('vo_speed'):   # tighter read without a new recording (pitch stays)
+    if S.get('read'): use_read()
+    if S.get('vo_speed') and not S.get('read'):   # tighter read without a new recording (pitch stays)
         for ln in S['lines']:
             q = f'{VO}/{vkey(ln)}'
             if not os.path.exists(q + '.wav') or os.path.exists(q + '_raw.wav'): continue   # once only: segment workers run main() too
