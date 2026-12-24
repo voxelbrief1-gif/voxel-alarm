@@ -1,5 +1,5 @@
 name: vb-takes
-# Many voice takes per line for one Short (text + audio stay on the private Drive: PX_build/<job>/takes.json -> PX_build/<job>/takes/)
+# Whole-script takes in one preset Qwen3-TTS voice (text + audio stay on the private Drive: PX_build/<job>)
 on:
   workflow_dispatch:
     inputs:
@@ -7,40 +7,26 @@ on:
 permissions: { contents: read }
 env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
 jobs:
-  voice:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2] } }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; mkdir -p refs kitdl
-          cp voicetests/2026-12-24b/ref_orpheus_zac.wav refs/zac.wav; cp voicetests/2026-12-24b/ref_orpheus_leo.wav refs/leo.wav
-          sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
-          python -W ignore voice/takes.py job.json refs out ${{ matrix.p }} 3; rclone copy out "gd:PX_build/$JOB/takes" -q
   qwen:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3] } }
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5], v: [Ryan, Aiden] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
+          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper librosa soundfile
-          python -W ignore voice/qwen_takes.py job.json out ${{ matrix.p }} 4; rclone copy out "gd:PX_build/$JOB/takes" -q
+          python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 6 ${{ matrix.v }} 2; rclone copy out "gd:PX_build/$JOB/qv" -q
   pack:
-    needs: [voice, qwen]
+    needs: qwen
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; rclone copy "gd:PX_build/$JOB/takes" t -q
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; rclone copy "gd:PX_build/$JOB/qv" t -q
           for f in $(find t -name '*.wav'); do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done
-          cd t; for r in *; do zip -q -0 -r "../takes_$r.zip" "$r"; done; cd ..; ls -la takes_*.zip; rclone copy . "gd:PX_build/$JOB" --include "takes_*.zip" -q
+          cd t; for r in *; do for k in 0 1; do (cd $r; zip -q -0 ../../qv_${r}_$k.zip *_$k.*); done; done; cd ..; ls -la qv_*.zip; rclone copy . "gd:PX_build/$JOB" --include "qv_*.zip" -q
