@@ -15,5 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q
-          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gd:PX_build/$JOB/marks_${F%.*}.json" -q
+          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/$F" "v.${F##*.}" -q
+          case "$F" in *long*) rclone copy "gd:PX_build/$JOB/judge" . -q;; esac
+          python3 voice/view_judge.py "v.${F##*.}" "$R" marks.json; rclone copyto marks.json "gd:PX_build/$JOB/marks_$(basename "${F%.*}").json" -q
