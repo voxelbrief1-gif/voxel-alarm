@@ -1,0 +1,10 @@
+Watch this YouTube video and answer in exactly these 9 lines, short, plain English, no extra text:
+FRAME0: what is on screen at 0.0 s (main object, is it moving, any text)
+LINE1: the first spoken sentence, or "no voice" (music only)
+PAYOFF_AT: the second when the main claim or answer is first shown or said
+TOPIC: what it is about, and is it about something the viewer owns or is playing right now (yes/no)
+CUTS10: number of shot changes in the first 10 seconds
+FACE: is a person's face on screen (yes/no)
+LOOK: footage type (gameplay / 3D render / stock / screenshots / mix) and captions style in a few words
+END: how it ends (loop to start / question / call to action / abrupt)
+LENGTH: mm:ss
