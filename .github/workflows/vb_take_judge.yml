@@ -14,5 +14,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t --include "*.wav" -q; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; wait
-          python3 voice/take_judge.py job.json t 2
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t -q; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; wait
+          python3 voice/reel_judge.py job.json t 3; rclone copy . "gd:PX_build/$JOB/reels" --include "reel_*" --max-depth 1 -q
