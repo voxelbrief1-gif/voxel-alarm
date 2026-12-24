@@ -19,7 +19,8 @@ jobs:
           DJ="jobs/$(sed -n 1p jobs/vo_orpheus.txt | tr -d '\r ')"; V="$(sed -n 2p jobs/vo_orpheus.txt | tr -d '\r ')"; OV="$(sed -n 3p jobs/vo_orpheus.txt | tr -d '\r ')"
           K=$(python3 -c "import json;print(json.load(open('$DJ'))['kit_drive'])"); DAY=$(python3 -c "import json;print(json.load(open('$DJ'))['day'])")
           OF=$(python3 -c "import json;print(json.load(open('$DJ'))['out_folder'])"); [ -n "$OV" ] && OF="$OV"
-          echo "day=$DAY" >> $GITHUB_OUTPUT; echo "of=$OF" >> $GITHUB_OUTPUT; echo "voice=${V:-dan}" >> $GITHUB_OUTPUT
+          echo "day=$DAY" >> $GITHUB_OUTPUT; echo "of=$OF" >> $GITHUB_OUTPUT; [ -z "$V" ] && V=$(python3 -c "import json;print(json.load(open('voice/roster.json'))['voxelbrief_today'].split('_',1)[1])")
+          echo "voice=${V:-dan}" >> $GITHUB_OUTPUT
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
