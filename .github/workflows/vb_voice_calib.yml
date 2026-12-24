@@ -1,0 +1,30 @@
+name: vb-voice-calib
+# Test of the voice check on real American men vs our own voices. Audio comes from the private Drive, log has ids and numbers only.
+on:
+  push: { branches: [voice-check], paths: [jobs/voice_calib.txt] }
+permissions: { contents: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; B=gd:PX_build
+          mkdir -p o; rclone copy $B/vb_long_1225cb/vo o/cb_host --include "g0[0-3]*.wav" -q; rclone copy $B/vb_long_1226/cb/vo o/cb_zac --include "g0[0-4]*.wav" -q || true
+          rclone copy $B/2026-12-25_S/vo o/cb_leo --include "*.wav" -q || true; rclone copy $B/vb_short_1226b/takes/host o/cb_host_short --include "*_[0-2].wav" -q || true
+          for d in vb_short_1226 vb_short_1226b; do rclone copy $B/$d/reads o/qwen --include "*.wav" -q || true; done
+          V=voicetests/2026-12-24b; mkdir -p o/orpheus o/old_px o/old_vb; cp $V/orpheus_*.mp3 $V/ref_orpheus_*.mp3 o/orpheus; cp $V/OLD_playnox_*.mp3 o/old_px; cp $V/OLD_voxelbrief_*.mp3 o/old_vb
+          for d in o/*; do echo "$d $(ls $d | wc -l)"; done
+      - run: |
+          pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip -q install "transformers<5" praat-parselmouth soundfile remotezip librosa
+          git clone -q --depth 1 https://github.com/sarulab-speech/UTMOSv2 /tmp/utmosv2; echo "UTMOSv2 commit $(git -C /tmp/utmosv2 rev-parse HEAD)"; head -3 /tmp/utmosv2/LICENSE
+          grep -rnE "subprocess|os\.system|eval\(|exec\(|urlopen|requests\.|torch\.load|hf_hub|from_pretrained" /tmp/utmosv2/utmosv2 --include=*.py | head -30
+          pip -q install /tmp/utmosv2; pip list 2>/dev/null | grep -iE "^(torch|transformers|numpy|timm|utmosv2) "
+      - run: python -W ignore voice/vc_calib.py o
+      - if: always()
+        run: rclone copyto calib.json gd:PX_build/voice_check/calib.json -q || true
