@@ -1,0 +1,6 @@
+Watch this gameplay video and list what is on screen, every 2 seconds from 0:00 to the end, one line each, in this form:
+mm:ss-mm:ss | what happens (vehicle, people, animal, action) | any burned-in text, arrow, logo or face cam on screen (yes/no + what)
+Then 3 lines:
+VAN_STUCK: time range where a van is stuck in mud, or "not shown"
+PUSH_OR_OPEN: time ranges where the player pushes the van and where the back doors are opened, or "not shown"
+TIGER: time ranges where the tiger is clearly visible
