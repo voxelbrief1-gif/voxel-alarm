@@ -1,21 +1,39 @@
 name: vb-take-judge
-# Blind ranking of voice takes (audio stays on the private Drive, log has ids and scores only)
+# Join our own long: ten second parts on free CPUs in parallel, handed over as run artifacts, then one join that mixes sound and writes the files to the private Drive folder
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
-      dir: { required: false, default: 'takes' }
+      dir: { required: true }     # "<kit.tar.gz> <frame folders, comma separated> <tag> <voice>"
 permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.dir }}" }
 jobs:
-  j:
+  part:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    timeout-minutes: 60
+    strategy: { matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
       - run: |
-          # frees our own superseded first test render (parts and joined test file), exact folders only
-          bash px/drive.sh; for d in out_c02/parts_v1 out_c03/final_v1; do echo "== $d"; rclone lsf "gd:PX_build/vb_long_1226/$d" | sort | tr '\n' ' '; echo; done
-          rclone purge "gd:PX_build/vb_long_1226/out_c02/parts_v1" --drive-use-trash=false
-          rclone purge "gd:PX_build/vb_long_1226/out_c03/final_v1" --drive-use-trash=false
-          rclone about gd:
+          (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & bash px/drive.sh; wait; set -- $A; mkdir -p w/out; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          SHARD=${{ matrix.p }} NSHARDS=10 python compose.py part "$2" "$3" "$4"; mv out/parts_$3 ../parts_in; ls ../parts_in | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "p${{ matrix.p }}", path: parts_in, retention-days: 1, compression-level: 0 }
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v4
+        with: { path: w/parts_in, merge-multiple: true }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg libgl1 zip >/dev/null) & bash px/drive.sh; wait; set -- $A; mkdir -p w/out; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w; ls parts_in | wc -l
+          python compose.py join local "$3" "$4"; ls -la out/*; rclone copy out "gd:PX_build/$JOB/out_${1%%.*}" -q && echo UPLOADED
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: final, path: w/out, retention-days: 3, compression-level: 0 }
