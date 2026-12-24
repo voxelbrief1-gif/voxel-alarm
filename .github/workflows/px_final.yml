@@ -30,7 +30,7 @@ jobs:
           command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
           mkdir -p w out && rclone copy "gd:PX_build/$JOB/out" w --include "$N.mp4" --include "$N.srt" -q
           loud() { ffmpeg -nostdin -hide_banner -i "$1" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tail -2 | awk '{print $2}' | tr '\n' ' '; }
-          read I P < <(loud "w/$N.mp4"); G=$(python3 -c "print(round(max(0,min(6,-14-($I))),2))")
+          read I P < <(loud "w/$N.mp4") || true; [ -n "$I" ]; G=$(python3 -c "print(round(max(0,min(6,-14-($I))),2))")
           echo "before I $I peak $P gain $G"
           ffmpeg -nostdin -v error -y -i "w/$N.mp4" -c:v copy -af "volume=${G}dB,alimiter=limit=0.85:level=false" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "out/$AS.mp4"
           echo "after $(loud "out/$AS.mp4")"
