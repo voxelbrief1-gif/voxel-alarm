@@ -28,5 +28,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; rclone copy "gd:PX_build/$JOB/qv" t -q
-          for f in $(find t -name '*.wav'); do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done
-          cd t; for r in *; do for k in 0 1; do (cd $r; zip -q -0 ../../qv_${r}_$k.zip *_$k.*); done; done; cd ..; ls -la qv_*.zip; rclone copy . "gd:PX_build/$JOB" --include "qv_*.zip" -q
+          pip -q install numpy soundfile
+          for v in $(ls t); do python voice/qwen_pick.py t/$v b/$v; (cd b/$v; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../../$v.$i.l; done; for l in ../../$v.*.l; do zip -q -0 ../../qv_$(basename ${l%.l}).zip -@ < $l; done); done
+          ls -la qv_*.zip; rclone copy . "gd:PX_build/$JOB" --include "qv_*.zip" -q; rclone copy b "gd:PX_build/$JOB/qvbest" -q
