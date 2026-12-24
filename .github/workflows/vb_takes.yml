@@ -1,0 +1,37 @@
+name: vb-takes
+# Many voice takes per line for one Short (text + audio stay on the private Drive: PX_build/<job>/takes.json -> PX_build/<job>/takes/)
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; mkdir -p refs kitdl
+          cp voicetests/2026-12-24b/ref_orpheus_zac.wav refs/zac.wav; cp voicetests/2026-12-24b/ref_orpheus_leo.wav refs/leo.wav
+          rclone copy "gd:VB_daily/2026-12-24h" kitdl --include "kit.tar*" -q
+          if [ -f kitdl/kit.tar ]; then mv kitdl/kit.tar kit.tar; else cat $(ls kitdl/kit.tar.part* | sort) > kit.tar; fi
+          mkdir k; tar -xf kit.tar -C k --wildcards --no-anchored 'voxelbrief_host_ref.wav'; cp "$(find k -name voxelbrief_host_ref.wav | head -1)" refs/host.wav; rm -rf kit.tar kitdl
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          python -W ignore voice/takes.py job.json refs out ${{ matrix.p }} 10; rclone copy out "gd:PX_build/$JOB/takes" -q
+  pack:
+    needs: voice
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; rclone copy "gd:PX_build/$JOB/takes" t -q
+          for f in $(find t -name '*.wav'); do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done
+          cd t; for r in *; do zip -q -0 -r "../takes_$r.zip" "$r"; done; cd ..; ls -la takes_*.zip; rclone copy . "gd:PX_build/$JOB" --include "takes_*.zip" -q

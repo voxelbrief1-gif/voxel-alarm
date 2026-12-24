@@ -1,0 +1,19 @@
+name: vb-take-judge
+# Blind ranking of voice takes (audio stays on the private Drive, log has ids and scores only)
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      dir: { required: false, default: 'takes' }
+      only: { required: false, default: '' }
+permissions: { contents: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", ONLY: "${{ inputs.only }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t --include "*.wav" -q; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; wait
+          python3 voice/take_judge.py job.json t 2
