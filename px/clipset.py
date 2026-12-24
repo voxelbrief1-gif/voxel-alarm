@@ -3,13 +3,14 @@ import os, re, subprocess, time, collections, json, glob
 E = os.environ; FOLDER = E['FOLDER']; MODE = E['MODE']; WANT = int(E.get('WANT') or 0)
 NAMES = [n for n in E.get('NAMES', '').replace(',', ' ').split() if n]; UNTIL = E.get('UNTIL') or ''
 def ls():
-    r = subprocess.run(['rclone', 'lsf', 'gd:', '--drive-root-folder-id', FOLDER, '--files-only', '--format', 'ps', '--separator', '|'], capture_output=True, text=True)
-    if r.returncode: print('LIST ERROR', r.stderr[-200:]); return None
     g = collections.defaultdict(list)
-    for l in r.stdout.splitlines():
-        p, s = l.rsplit('|', 1); m = re.match(r'(.+)_(\d{3})\.\w+$', p)
-        if m: g[m[1]].append((int(m[2]), int(s), p))
-        else: g['~other ' + p].append((0, int(s), p))
+    for fo in FOLDER.replace(',', ' ').split():   # several folders are counted together; clip names only (public log)
+        r = subprocess.run(['rclone', 'lsf', 'gd:', '--drive-root-folder-id', fo, '--files-only', '--include', '*_[0-9][0-9][0-9].mp4', '--format', 'ps', '--separator', '|'], capture_output=True, text=True)
+        if r.returncode: print('LIST ERROR', r.stderr[-200:]); continue
+        for l in r.stdout.splitlines():
+            q, z = l.rsplit('|', 1); m = re.match(r'(.+)_(\d{3})\.mp4$', q)
+            if m and (not NAMES or m[1] in NAMES): g[m[1]].append((int(m[2]), int(z), q))
+        if NAMES: print(f"  in folder {fo[:6]}..: {sum(1 for l in r.stdout.splitlines() if any(l.startswith(x) for x in NAMES))}") if MODE != 'watch' else None
     return g
 def pick(g): return {k: v for k, v in g.items() if not NAMES or k in NAMES}
 def show(g):
@@ -34,7 +35,7 @@ if MODE == 'sheets':
     os.makedirs('look', exist_ok=True)
     for k, v in sorted(pick(ls() or {}).items()):
         d = 'c/' + k; os.makedirs(d, exist_ok=True)
-        subprocess.run(['rclone', 'copy', 'gd:', d, '--drive-root-folder-id', FOLDER, '--include', k + '_*.mp4', '--transfers', '8', '-q'])
+        [subprocess.run(['rclone', 'copy', 'gd:', d, '--drive-root-folder-id', fo, '--max-depth', '1', '--include', k + '_*.mp4', '--transfers', '8', '-q']) for fo in FOLDER.replace(',', ' ').split()]
         fr = f'{d}/fr'; os.makedirs(fr); rows = []; bad = []; t = 0; step = float(E.get('STEP') or 5); nxt = 0
         for f in sorted(glob.glob(d + '/*.mp4')):
             p = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,width,height,avg_frame_rate:format=duration', '-of', 'json', f], capture_output=True, text=True)
