@@ -82,19 +82,23 @@ try: _ROS = json.load(open(os.path.join(_RD, 'roster.json')))
 except Exception: _ROS = {}
 voice = spec.get('voice', 'auto')
 if (voice in ('auto', 'am_puck') and not spec.get('keep_voice')) and _ROS.get('playnox_today'): voice = _ROS['playnox_today']
+ORPH = voice.startswith('orpheus_')   # Orpheus 3B built-in made-up voice (leo/dan/zac), no reference needed
 lib = os.path.join(_RD, 'refs', voice + '.wav')
 ref = lib if os.path.exists(lib) else os.path.join(WORK, f'ref_{voice}.wav')
-if not os.path.exists(ref):
+if not ORPH and not os.path.exists(ref):
     import numpy as np, soundfile as sf
     from kokoro import KPipeline
     TXT = ("You know what's crazy? Most people never even notice this. I spent hours testing it, and honestly, "
            "the result surprised me. So here's the thing: it works every single time, and it takes ten seconds.")
     a = np.concatenate([au for _, _, au in KPipeline(lang_code='a')(TXT, voice=voice, speed=1.0)])
     sf.write(ref, a, 24000)
-EXPR = spec.get('engine', 'expr' if os.path.exists(lib) else 'turbo') == 'expr'
-print('VOICE', voice, '| engine', 'chatterbox-expressive' if EXPR else 'chatterbox-turbo', flush=True)
-open(os.path.join(OUT, 'voice_used.txt'), 'w').write(voice + ('|expr' if EXPR else '|turbo') + '\n')
-if EXPR:
+EXPR = (not ORPH) and spec.get('engine', 'expr' if os.path.exists(lib) else 'turbo') == 'expr'
+print('VOICE', voice, '| engine', 'orpheus' if ORPH else 'chatterbox-expressive' if EXPR else 'chatterbox-turbo', flush=True)
+open(os.path.join(OUT, 'voice_used.txt'), 'w').write(voice + ('|orpheus' if ORPH else '|expr' if EXPR else '|turbo') + '\n')
+if ORPH:
+    sys.path.insert(0, _RD); import orpheus_lines as _OL, soundfile as _sf
+    m = _OL.Orph(voice.split('_', 1)[1]); m.sr = 24000
+elif EXPR:
     from chatterbox.tts import ChatterboxTTS
     m = ChatterboxTTS.from_local(snapshot_download('ResembleAI/chatterbox', token=False), device='cpu')
 else:
@@ -104,7 +108,11 @@ parts, t, lines_out = [], 0.0, []
 for i, ln in enumerate(spec['lines']):
     torch.manual_seed(spec.get('seed', 1234) + i)
     _t = ln['say'] if 'say' in ln else ln['text']
-    if EXPR:   # emotion per line: ex (0.25 calm .. 0.9 shock/laugh) + cfg (lower = faster, more dramatic); [tags] are Turbo-only
+    if ORPH:   # best of up to 3 takes by whisper word match
+        sc, a, heard = _OL.best_take(m, _t, seeds=(spec.get('seed', 1234) + i, 23 + i, 37 + i))
+        if a is None: raise RuntimeError('orpheus failed on line %d' % i)
+        print('  orpheus words=%.2f' % sc, flush=True); w = torch.from_numpy(a).unsqueeze(0)
+    elif EXPR:   # emotion per line: ex (0.25 calm .. 0.9 shock/laugh) + cfg (lower = faster, more dramatic); [tags] are Turbo-only
         _t = ' '.join(re.sub(r'\[[^\]]*\]', ' ', _t).split())
         w = m.generate(_t, audio_prompt_path=ref, exaggeration=float(ln.get('ex', spec.get('ex', 0.6))),
                        cfg_weight=float(ln.get('cfg', spec.get('cfg', 0.4))), temperature=spec.get('temperature', 0.8))

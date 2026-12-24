@@ -47,7 +47,7 @@ jobs:
         run: |
           sudo apt-get -qq install -y espeak-ng ffmpeg >/dev/null
           if [ "$MODE" = sheet ] || [ "$MODE" = frames ]; then python3 px/build_short.py $MODE work; exit 0; fi
-          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa "kokoro>=0.9.4" soundfile faster-whisper pillow --extra-index-url https://download.pytorch.org/whl/cpu >/dev/null
+          python -m venv cb && cb/bin/pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa "kokoro>=0.9.4" soundfile faster-whisper pillow snac imageio-ffmpeg llama-cpp-python --extra-index-url https://download.pytorch.org/whl/cpu --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu >/dev/null
           if ls work/avatar_*.png >/dev/null 2>&1; then cb/bin/pip -q install rembg onnxruntime >/dev/null; fi
           cb/bin/python -W ignore px/build_short.py build work
       - name: Upload
