@@ -53,7 +53,7 @@ jobs:
         run: |
           python px/cine.py render work
           f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
-          ffmpeg -v error -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -3 || true
+          ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|LRA|Peak):" || true
           python - "$f" <<'PY'
           import subprocess, sys
           r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -63,9 +63,5 @@ jobs:
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
-          python - <<'PY'
-          from faster_whisper import WhisperModel
-          s, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe('work/out/mix.wav')
-          open('work/out/qc_transcript.txt', 'w').write('\n'.join(f'{x.start:.1f}-{x.end:.1f} {x.text.strip()}' for x in s))
-          PY
+          python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
           rclone copy work/out/qc_transcript.txt "gd:PX_build/$JOB/out" -q
