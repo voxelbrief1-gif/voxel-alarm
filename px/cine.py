@@ -254,7 +254,7 @@ def captions(L):
         while k < n:
             q = k + 1
             while q < n and q - k < S.get('cap_words', 3) and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
-            C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q])]); k = q
+            C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q]), ln.get('cap_y')]); k = q
         # last chunk of a line ends with the line
         C[-1][1] = ln['t1'] + .12
     for a, b in zip(C, C[1:]): a[1] = min(a[1] or 1e9, b[0])
@@ -276,7 +276,7 @@ def draw(T, R, C, idx=None):
     if S.get('captions'):
         for c in C:
             if c[0] <= T < c[1] and c[2]:
-                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * S.get('cap_y', .66), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
+                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
     return o
 
 # ---------- sound ----------
