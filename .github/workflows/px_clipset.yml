@@ -1,0 +1,26 @@
+name: px-clipset
+# Count / watch clip pieces in one Drive folder (read-only there); sheets mode writes contact sheets to PX_clips/<dest>.
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { required: true }
+      mode: { required: true, default: count }   # count | watch | sheets
+      names: { required: false, default: '' }
+      want: { required: false, default: '' }
+      until: { required: false, default: '' }    # UTC HH:MM:SS
+      step: { required: false, default: '5' }
+      grid: { required: false, default: '6x7' }
+      width: { required: false, default: '400' }
+      dest: { required: false, default: 'clipset_look' }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FOLDER: "${{ inputs.folder }}", MODE: "${{ inputs.mode }}", NAMES: "${{ inputs.names }}", WANT: "${{ inputs.want }}", UNTIL: "${{ inputs.until }}", STEP: "${{ inputs.step }}", GRID: "${{ inputs.grid }}", WIDTH: "${{ inputs.width }}", DEST: "${{ inputs.dest }}" }
+        run: |
+          bash px/drive.sh
+          [ "$MODE" = sheets ] && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null
+          python3 -u px/clipset.py
