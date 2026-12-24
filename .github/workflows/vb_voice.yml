@@ -6,10 +6,12 @@ on:
       job: { required: true }
       parts: { required: false, default: '[0,1,2,3,4,5,6,7]' }
       n: { required: false, default: '8' }
+      only_pack: { required: false, default: '' }
 permissions: { contents: read }
 env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
 jobs:
   voice:
+    if: inputs.only_pack == ''
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.parts) }}" } }
@@ -25,3 +27,15 @@ jobs:
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore voice/cpu/orpheus_lines.py work
       - if: always()
         run: rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+  pack:
+    needs: voice
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; mkdir -p vo fl; rclone copy "gd:PX_build/$JOB/vo" vo -q
+          for f in vo/*.wav; do ffmpeg -v error -y -i "$f" "fl/$(basename "${f%.wav}").flac"; done; cp vo/*.json fl/; ls vo/*.wav | wc -l
+          cd fl; i=0; n=0; for f in *; do s=$(stat -c %s "$f"); n=$((n+s)); if [ $n -gt 8500000 ]; then i=$((i+1)); n=$s; fi; echo "$f" >> ../l$i.txt; done
+          for l in ../l*.txt; do zip -q -0 "../vo_pack_$(basename ${l%.txt}).zip" -@ < $l; done; cd ..; ls -la vo_pack_*; rclone copy . "gd:PX_build/$JOB" --include "vo_pack_*.zip" -q
