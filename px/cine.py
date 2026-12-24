@@ -302,6 +302,13 @@ def audio(L, R, total):
             i = max(0, i); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x * S.get('sfx_gain', .55)
     def wr(p, x): w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     wr(f'{OUT}/vo.wav', vo); wr(f'{OUT}/fx.wav', fx); mu = f'{WORK}/music.mp3'; args = ['-i', f'{OUT}/vo.wav', '-i', f'{OUT}/fx.wav']; g = S.get('music_db', -21)
+    if S.get('music_parts'):   # one bed out of several tracks: each starts at its line, 2.5 s crossfades
+        bed = np.zeros(n); MP = S['music_parts']; st = [L[q['line']]['t0'] - (1.2 if k else 0) for k, q in enumerate(MP)] + [total + .5]
+        for k, q in enumerate(MP):
+            d = st[k + 1] - st[k] + 2.5; sh('ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', q.get('ss', 0), '-i', f'{WORK}/music_{k}.mp3', '-t', f'{d:.2f}', '-af', f"loudnorm=I={-16 + q.get('db', 0)}:TP=-1.5:LRA=9,afade=t=in:d={2.5 if k else .3},afade=t=out:st={d - 2.5:.2f}:d=2.5", '-ar', SR, '-ac', 1, f'{WORK}/mp.wav')
+            w = wave.open(f'{WORK}/mp.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); i = max(0, int(st[k] * SR)); x = x[:n - i]; bed[i:i + len(x)] += x
+        for a, b in [(L[i]['t0'], L[i]['t1']) for i in S.get('music_mute', [])]: i0, i1 = int((a - .9) * SR), int((b + .2) * SR); r = int(.5 * SR); bed[i0:i0 + r] *= np.linspace(1, .08, r); bed[i0 + r:i1] *= .08; bed[i1:i1 + 2 * r] *= np.linspace(.08, 1, len(bed[i1:i1 + 2 * r]))
+        wr(f'{WORK}/bed.wav', bed); mu = f'{WORK}/bed.wav'
     if os.path.exists(mu):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
         fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'

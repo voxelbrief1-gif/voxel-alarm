@@ -76,6 +76,10 @@ jobs:
           import json, subprocess, os
           s = json.load(open('work/spec.json'))
           for name, path in s['files'].items(): print('get', name, flush=True); subprocess.run(['rclone', 'copyto', 'gd:' + path, 'work/src/' + name, '-q', '--timeout', '60s', '--contimeout', '20s'], check=True, timeout=300)
+          import zipfile
+          for z in s.get('zips', []):   # own drawn scenes, packed
+              subprocess.run(['rclone', 'copyto', 'gd:' + z, 'work/z.zip', '-q'], check=True); zipfile.ZipFile('work/z.zip').extractall('work/src'); print('zip ok', flush=True)
+          for k, q in enumerate(s.get('music_parts', [])): subprocess.run(['rclone', 'copyto', 'gd:PX_build/music/' + q['name'] + '.mp3', f'work/music_{k}.mp3', '-q'], check=True)
           m = s.get('music')
           if m:   # own copy on Drive first, the site only when the copy is missing (it can hang)
               g = 'gd:PX_build/music/' + m + '.mp3'; print('music', flush=True)
