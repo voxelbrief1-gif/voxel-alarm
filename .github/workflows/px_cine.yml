@@ -77,19 +77,19 @@ jobs:
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install "numpy<2.3" opencv-python-headless pillow; mkdir -p s
           for g in $SPEC; do python3 px/draw/scenes.py "$g" s & done; wait; ls -la s
           rclone copy s "gd:PX_build/$JOB/scenes" -q --transfers 8 && echo uploaded
-  space:   # how full is Drive; spec = "list" (sizes only) or "trim" (deletes only the unused copies this build made itself under PX_clips/hk_presskit)
+  space:   # how full is Drive; spec "trim" first deletes, by exact path, the unused press-kit copies this build made itself tonight (px/unused_presskit.txt)
     if: contains(inputs.steps, 'space')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; rclone about gd:; rclone size gd:PX_clips/hk_presskit
-          rclone lsf -R --files-only --format sp "gd:PX_clips/hk_presskit" | sort -t';' -k1 -nr | head -40
+          bash px/drive.sh; rclone about gd:
           if [ "$SPEC" = trim ]; then
-            rclone delete "gd:PX_clips/hk_presskit" --drive-use-trash=false -v --include "ss/b-roll_Gameplay_9x16_*.mp4" --include "ss/Trailers_Release_Trailer_*.mp4" --include "ss/Trailers_Reveal_Trailer_*.mp4" --include "hk/Trailers_Hollow_Knight_-_Release_Trailer.mp4" --include "hk/Character_Sprites_*" --include "ss/b-roll_Gameplay_Bilehaven.mp4" 2>&1 | grep -c Deleted
+            while read -r f; do [ -n "$f" ] || continue; l=$(rclone lsf --files-only --format tsp "gd:PX_clips/hk_presskit/$f"); echo "FOUND $l"; case "$l" in 2026-12-24*) rclone deletefile --drive-use-trash=false "gd:PX_clips/hk_presskit/$f" && echo "DELETED $f";; *) echo "LEFT $f";; esac; done < px/unused_presskit.txt
             rclone about gd:
           fi
+          python3 px/drive_sizes.py; rclone copyto sizes.json gd:PX_build/drive_sizes_2026-12-24.json && echo uploaded
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
