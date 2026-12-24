@@ -1,0 +1,27 @@
+name: vb-voice
+# Voice-over lines for a build with Orpheus on free CPUs, in parallel. Text stays private: Drive PX_build/<job>/spec_orph.json -> Drive PX_build/<job>/vo
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      parts: { required: false, default: '[0,1,2,3,4,5,6,7]' }
+      n: { required: false, default: '8' }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          bash px/drive.sh; mkdir -p work/vo; rclone copyto "gd:PX_build/$JOB/spec_orph.json" work/spec_orph.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip -q install snac soundfile huggingface_hub "numpy<2.3" faster-whisper llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore voice/cpu/orpheus_lines.py work
+      - if: always()
+        run: rclone copy work/vo "gd:PX_build/$JOB/vo" -q
