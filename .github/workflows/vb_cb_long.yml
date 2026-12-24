@@ -16,9 +16,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           bash px/drive.sh; JF=$(sed -n 1p jobs/vb_cb_long.txt); K=$(sed -n 2p jobs/vb_cb_long.txt); OF=$(sed -n 3p jobs/vb_cb_long.txt)
-          rclone copyto "gd:$JF" job.json -q; D="$(dirname "$K")"; mkdir -p kitdl; rclone copy "gd:$D" kitdl --include "$(basename "$K")*" -q
-          if [ -f "kitdl/$(basename "$K")" ]; then mv "kitdl/$(basename "$K")" kit.tar; else cat $(ls kitdl/$(basename "$K").part* | sort) > kit.tar; fi
-          tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav'; cp "$(find . -name voxelbrief_host_ref.wav -not -path './ref/*' | head -1)" ref.wav; rm -f kit.tar
+          rclone copyto "gd:$JF" job.json -q; rclone backend copyid gd: "$K" ref.wav
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
           mkdir -p vo; rclone copy "gd:$OF/vo" vo -q || true
