@@ -1,0 +1,25 @@
+name: vb-qwen-reads
+# Narrator reads with Qwen3-TTS (Apache-2.0) on free CPUs. Text and audio stay on the private Drive (PX_build/<job>/<file>, out: reads/).
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      file: { required: false, default: 'voices.json' }
+      shards: { required: true }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}" }
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg sox libsox-dev >/dev/null) & bash px/drive.sh; wait
+          pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper soundfile
+          rclone copyto "gd:PX_build/$JOB/$F" job.json -q; mkdir -p refs; rclone copy "gd:PX_build/$JOB/refs" refs -q || true
+          python -W ignore voice/qwen_reads.py job.json out ${{ matrix.p }}
+          rclone copy out "gd:PX_build/$JOB/reads" -q
