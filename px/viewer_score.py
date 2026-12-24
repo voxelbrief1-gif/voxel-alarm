@@ -13,12 +13,13 @@ pt = ([{'text': 'COVER:'}, {'inline_data': {'mime_type': 'image/jpeg', 'data': b
 ml = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(urllib.request.Request(API + '?pageSize=200', headers=H), timeout=60)).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
 ver = lambda n: float((re.findall(r'gemini-(\d+(?:\.\d+)?)', n) or [0])[0])
 ml = sorted([n for n in ml if n.startswith('gemini') and 'flash' in n and not re.search('tts|image|embed|live|audio|exp|omni|nano', n)], key=lambda n: ('lite' not in n, ver(n), 'preview' not in n), reverse=True)[:6]
-res = []
+print('MODELS', ml, os.path.getsize('/tmp/v.mp4') // 1000, 'KB', flush=True); res = []; T0 = time.time()
 for seed in (1, 2):
     for m in ml:
+        if time.time() - T0 > 420: break
         try:
             r = urllib.request.Request(f'{API}/{m}:generateContent', data=json.dumps({'contents': [{'parts': pt}], 'generationConfig': {'temperature': .4, 'seed': seed, 'response_mime_type': 'application/json'}}).encode(), headers=H)
-            j = json.loads(json.load(urllib.request.urlopen(r, timeout=180))['candidates'][0]['content']['parts'][0]['text']); j = j[0] if isinstance(j, list) else j
+            j = json.loads(json.load(urllib.request.urlopen(r, timeout=110))['candidates'][0]['content']['parts'][0]['text']); j = j[0] if isinstance(j, list) else j
             res.append(dict(j, model=m)); print('VIEWER', seed, m, json.dumps(j['marks']), 'swipe', j.get('swipe_second'), flush=True); break
-        except Exception as e: print('ERR', m, str(e)[:100], flush=True); time.sleep(4)
+        except Exception as e: print('ERR', m, str(e)[:100], (e.read().decode()[:160].replace(chr(10), ' ') if hasattr(e, 'read') else ''), flush=True); time.sleep(4)
 json.dump(res, open(OUT, 'w'), indent=1, ensure_ascii=False)
