@@ -1,0 +1,64 @@
+name: vb-voice-compare
+# Real VoxelBrief lines, head-to-head: Chatterbox emotion model (voice cells mode B) on refs vs Orpheus dan (vb-vo-orpheus test zip), blind Gemini.
+# Trigger: push jobs/vb_voice_compare.txt (line1 kit Drive path, line2 day, line3 Drive folder with the Orpheus voice_cache zip)
+on:
+  push: { paths: ["jobs/vb_voice_compare.txt"] }
+permissions: { contents: write }
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          K=$(sed -n 1p jobs/vb_voice_compare.txt); DAY=$(sed -n 2p jobs/vb_voice_compare.txt); OF=$(sed -n 3p jobs/vb_voice_compare.txt)
+          sudo apt-get -qq install -y ffmpeg >/dev/null; curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          [ -n "$CID" ] && printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf
+          D="$(dirname "$K")"; mkdir -p kitdl p; rclone copy "gd:$D" kitdl --include "$(basename "$K")*" -q
+          if [ -f "kitdl/$(basename "$K")" ]; then mv "kitdl/$(basename "$K")" kit.tar; else cat $(ls kitdl/$(basename "$K").part* | sort) > kit.tar; fi
+          mkdir kit && tar -xf kit.tar -C kit; cp "$(find kit -name 'vo_jobs_*.json' | head -1)" p/vo_jobs.json; cp "$(find kit -name voxelbrief_host_ref.wav | head -1)" p/old_ref.wav
+          cp voicetests/2026-12-24b/ref_orpheus_dan.wav voicetests/2026-12-24b/ref_orpheus_zac.wav p/
+          rclone copy "gd:$OF/voice_cache" z --include "vo_colab_${DAY}_*.zip" -q; mkdir -p zz && cd zz && unzip -q ../z/vo_colab_${DAY}_*.zip && cd ..; mkdir -p p/orph && cp zz/vo_long/l0*.wav p/orph/; ls p p/orph
+      - uses: actions/upload-artifact@v4
+        with: { name: prep, path: p, retention-days: 2 }
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { r: [zac, dan, old] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { name: prep, path: p }
+      - run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
+          R=${{ matrix.r }}; REF=p/ref_orpheus_$R.wav; [ $R = old ] && REF=p/old_ref.wav
+          mkdir -p out; python voice/vb_compare.py render p/vo_jobs.json $REF chatterbox_$R out vo_long 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "r-${{ matrix.r }}", path: "out/*.mp3", if-no-files-found: ignore, retention-days: 2 }
+  judge:
+    needs: [prep, render]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: arts }
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install librosa soundfile "numpy<2"
+          D=voicetests/2026-12-24c; mkdir -p $D; cp arts/r-*/*.mp3 $D/ 2>/dev/null || true
+          python voice/vb_compare.py join arts/prep/orph orpheus_dan $D 10
+          python voice/vb_compare.py judge $D | tee $D/judge.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add $D; git commit -qm "vb voice compare" && git pull -q --rebase && git push -q || true
