@@ -60,6 +60,13 @@ jobs:
           for n in "${T[@]}"; do rclone copyto "gd:PX_build/music/$n.mp3" "m/$n.mp3" -q 2>/dev/null || curl -sfL -m 90 --retry 2 -A 'Mozilla/5.0' -o "m/$n.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${n// /%20}.mp3"; [ -s "m/$n.mp3" ] && { rclone copyto "m/$n.mp3" "gd:PX_build/music/$n.mp3" -q; echo "TRACK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "m/$n.mp3") $(ffmpeg -hide_banner -i "m/$n.mp3" -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; } || echo "NO TRACK $n"; done
           rclone copy "gd:PX_clips/$JOB" v -q --include '*trailer*.mp4' --include '*beneath*.mp4' --include '*foes*.mp4'
           find v -name '*.mp4' | while read f; do echo "CUTS $(basename "$f") $(ffmpeg -nostdin -hide_banner -i "$f" -vf "scale=320:-2,select='gt(scene,0.22)',showinfo" -an -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | tr '\n' ' ')"; done
+  asm:   # paragraph takes -> one read; spec = "p03:1,p07:0" (own picks) or "-", n = target words per second x 100
+    if: contains(inputs.steps, 'asm')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12; python3 px/assemble.py r read_L 0.7 "$SPEC" 2.75; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
