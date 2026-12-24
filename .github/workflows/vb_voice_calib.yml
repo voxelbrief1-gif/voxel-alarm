@@ -1,7 +1,7 @@
 name: vb-voice-calib
 # Test of the voice check on real American men vs our own voices. Audio comes from the private Drive, log has ids and numbers only.
 on:
-  push: { branches: [voice-check], paths: [jobs/voice_calib.txt] }
+  workflow_dispatch:
 permissions: { contents: read }
 jobs:
   j:

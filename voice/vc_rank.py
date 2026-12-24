@@ -11,7 +11,7 @@ def weak(m, H=None):
     H = H or human(); w, r = 0, []
     for k, side, why, f in RULE:
         v = m.get(k)
-        if v is None or (k in ("pauses_10s", "pause_share") and m["dur"] < 2.5): continue
+        if v is None or (k in ("pauses_10s", "pause_share", "pause_var", "rhythm_var") and m["dur"] < 3): continue   # too few syllables to say
         p5, p10, p25, p50, p75, p90, p95 = H[k]; sp = max((p90 - p10) / 2, 1e-6); d = (p10 - v) / sp if side == "low" else (v - p90) / sp
         if k == "pitch_sd" and side == "high": d -= 1   # our lines act more than audiobook readers do; only flag the extreme ones
         if d > 0: w += f * min(d, 2.5) + .15; r.append((f * d, why, v))
