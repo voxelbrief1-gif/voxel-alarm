@@ -1,0 +1,1 @@
+OK voice=orpheus_dan lines=49 missing=none weak(words<0.8)=['vo_s2/1=0.75', 'vo_long/9=0.75', 'vo_s1/0=0.73']
