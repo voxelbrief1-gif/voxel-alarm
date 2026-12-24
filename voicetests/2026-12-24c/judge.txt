@@ -1,0 +1,23 @@
+MODELS ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview-customtools', 'gemini-2.5-pro', 'gemini-pro-latest', 'gemini-4-argon', 'gemini-4-carbon']
+ERR gemini-3.1-pro-preview HTTP Error 429: Too Many Requests
+ERR gemini-3.1-pro-preview-customtools HTTP Error 429: Too Many Requests
+ERR gemini-2.5-pro HTTP Error 404: Not Found
+ERR gemini-pro-latest HTTP Error 429: Too Many Requests
+ERR gemini-4-argon HTTP Error 404: Not Found
+ERR gemini-4-carbon HTTP Error 429: Too Many Requests
+ERR gemini-3.1-pro-preview HTTP Error 429: Too Many Requests
+ERR gemini-3.1-pro-preview-customtools HTTP Error 429: Too Many Requests
+ERR gemini-2.5-pro HTTP Error 404: Not Found
+ERR gemini-pro-latest HTTP Error 429: Too Many Requests
+ERR gemini-4-argon HTTP Error 404: Not Found
+ERR gemini-4-carbon HTTP Error 429: Too Many Requests
+ERR gemini-3.1-pro-preview HTTP Error 429: Too Many Requests
+ERR gemini-3.1-pro-preview-customtools HTTP Error 429: Too Many Requests
+ERR gemini-2.5-pro HTTP Error 404: Not Found
+ERR gemini-pro-latest HTTP Error 429: Too Many Requests
+ERR gemini-4-argon HTTP Error 404: Not Found
+ERR gemini-4-carbon HTTP Error 429: Too Many Requests
+TOTAL chatterbox_dan human/emotion/energy none best in 0 rounds
+TOTAL chatterbox_old human/emotion/energy none best in 0 rounds
+TOTAL chatterbox_zac human/emotion/energy none best in 0 rounds
+TOTAL orpheus_dan human/emotion/energy none best in 0 rounds
