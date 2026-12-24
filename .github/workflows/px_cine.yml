@@ -57,6 +57,7 @@ jobs:
       - if: contains(inputs.steps, 'render')
         run: |
           python px/cine.py render work
+          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
           f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
           ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|LRA|Peak):" || true
           python - "$f" <<'PY'

@@ -308,6 +308,11 @@ def audio(L, R, total):
     else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
     sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
 
+NUM = {'twenty twenty-seven': '2027', 'twenty twenty-six': '2026', 'twenty twenty-five': '2025', 'twenty nineteen': '2019', 'twenty eighteen': '2018', 'twenty seventeen': '2017', 'twenty fourteen': '2014', 'thirty-five thousand': '35,000'}
+def digits(t):  # subtitles show years and sums as numbers
+    import re
+    for a, b in NUM.items(): t = re.sub(a, b, t, flags=re.I)
+    return t
 def main():
     if MODE == 'voice': return voice()
     L, total = timing(); R = shots(L); C = captions(L)
@@ -340,8 +345,8 @@ def main():
             with open(f"{OUT}/{S['name']}.srt", 'w') as fh:
                 for ln in L:
                     if ln.get('silent'): continue
-                    ws = ln['text'].split(); g = [ws[z:z + 10] for z in range(0, len(ws), 10)]
-                    if len(g) > 1 and len(g[-1]) < 4: g[-2] += g.pop()
+                    ws = digits(ln['text']).split(); g = [ws[z:z + 10] for z in range(0, len(ws), 10)]
+                    if len(g) > 1 and len(g[-1]) < 4: x = g.pop(); g[-1] += x
                     e = ln['t0']
                     for z in g: dd = (ln['t1'] - ln['t0']) * len(z) / len(ws); fh.write(f'{q}\n{ts(e)} --> {ts(e + dd)}\n{" ".join(z)}\n\n'); e += dd; q += 1
         print('RENDER OK', round(dur(fin), 1), 's', os.path.getsize(fin) // 1000000, 'MB'); return
