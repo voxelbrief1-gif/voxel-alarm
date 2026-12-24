@@ -85,6 +85,32 @@ def tryget(label, f):
     except Exception as e: out[label] = {"error": str(e)[:300]}
 tryget("sections", lambda: call(D + "channelSections", {"part": "snippet,contentDetails", "mine": "true"})["items"])
 tryget("playlists", lambda: call(D + "playlists", {"part": "snippet,contentDetails,status", "mine": "true", "maxResults": 50})["items"])
+def pl_items(pid):
+    o, t = [], None
+    while True:
+        q = {"part": "snippet,contentDetails", "playlistId": pid, "maxResults": 50}
+        if t: q["pageToken"] = t
+        r = call(D + "playlistItems", q); o += [{"item": i["id"], "video": i["contentDetails"]["videoId"], "pos": i["snippet"]["position"]} for i in r["items"]]; t = r.get("nextPageToken")
+        if not t: return o
+if mode == "channel_playlists":
+    # JOB: {"channel":..., "playlists":[{"id": existing or null, "title":..., "description":..., "videos":[ids in order]}]} ; adds missing videos, puts them in order, never removes
+    job = json.load(open("../" + os.environ["JOB"]))
+    if job.get("channel") != name: print("VB STOP: job is for another channel"); sys.exit(1)
+    have = {p["snippet"]["title"]: p["id"] for p in call(D + "playlists", {"part": "snippet", "mine": "true", "maxResults": 50})["items"]}
+    for p in job["playlists"]:
+        pid = p.get("id") or have.get(p["title"])
+        body = {"snippet": {"title": p["title"], "description": p["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}
+        if pid: body["id"] = pid; call(D + "playlists", {"part": "snippet,status"}, method="PUT", body=body)
+        else: pid = call(D + "playlists", {"part": "snippet,status"}, method="POST", body=body)["id"]
+        now = {i["video"] for i in pl_items(pid)}
+        for v in p["videos"]:
+            if v not in now: call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v}}})
+        for n, v in enumerate(p["videos"]):
+            cur = pl_items(pid); it = next(i for i in cur if i["video"] == v)
+            if it["pos"] != n: call(D + "playlistItems", {"part": "snippet"}, method="PUT", body={"id": it["item"], "snippet": {"playlistId": pid, "position": n, "resourceId": {"kind": "youtube#video", "videoId": v}}})
+        end = [i["video"] for i in sorted(pl_items(pid), key=lambda i: i["pos"])]
+        print("VB: playlist", pid, "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
+    sys.exit()
 ids, tok = [], None
 while True:
     q = {"part": "contentDetails", "playlistId": ch["contentDetails"]["relatedPlaylists"]["uploads"], "maxResults": 50}
@@ -95,6 +121,10 @@ vids = []
 for k in range(0, len(ids), 50): vids += call(D + "videos", {"part": "snippet,status,statistics,contentDetails", "id": ",".join(ids[k:k+50])})["items"]
 out["videos"] = vids
 t = dt.date.today()
+def rep(start, **p):
+    p.update(ids="channel==MINE", startDate=start, endDate=t.isoformat()); return call(ANA, p)
+tryget("playlist_items", lambda: {p["id"]: pl_items(p["id"]) for p in out["playlists"]})
+tryget("retention_90d", lambda: rep((dt.date.today() - dt.timedelta(days=90)).isoformat(), dimensions="video", metrics="views,averageViewPercentage,averageViewDuration", sort="-views", maxResults=100))
 def rep(start, **p):
     p.update(ids="channel==MINE", startDate=start, endDate=t.isoformat()); return call(ANA, p)
 tryget("last90_by_type", lambda: rep((t - dt.timedelta(days=90)).isoformat(), dimensions="creatorContentType", metrics="views,estimatedMinutesWatched"))
