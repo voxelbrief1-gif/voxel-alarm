@@ -67,6 +67,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12; python3 px/assemble.py r read_L 0.7 "$SPEC" 2.75; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
+  scenes:   # own drawn scenes (px/draw/scenes.py); spec = groups run side by side: "a,b c,d"
+    if: contains(inputs.steps, 'scenes')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install "numpy<2.3" opencv-python-headless pillow; mkdir -p s
+          for g in $SPEC; do python3 px/draw/scenes.py "$g" s & done; wait; ls -la s
+          rclone copy s "gd:PX_build/$JOB/scenes" -q --transfers 8 && echo uploaded
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
