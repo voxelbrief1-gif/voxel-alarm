@@ -32,6 +32,13 @@ jobs:
           R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gd:$R" work/ref.wav -q
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
           rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+  fetch:   # official press kits: spec = "hk:FOLDERID,ss:FOLDERID" -> Drive PX_clips/<job>
+    if: contains(inputs.steps, 'fetch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install pillow; mkdir -p out/sheets; python3 px/presskit.py "$SPEC" out; python3 px/sheet.py 'out/*/*.mp4' out/sheets 1.5 8; rclone copy out "gd:PX_clips/$JOB" -q --transfers 8 && echo uploaded
   judge:   # blind ranking of whole-script reads in Drive PX_build/<job>/<spec without .json>
     if: contains(inputs.steps, 'judge')
     runs-on: ubuntu-latest
