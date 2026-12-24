@@ -1,20 +1,26 @@
 name: vb-takes
-# Pick the best take per paragraph of our own voice track and cut it into script lines (private Drive)
+# Finish an already joined long: Instagram copy, hook sheet, upload to the private Drive
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
-permissions: { contents: read }
+      run: { required: true }
+      dir: { required: true }
+      tag: { required: true }
+permissions: { contents: read, actions: read }
 jobs:
-  pick:
+  up:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+    timeout-minutes: 30
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", TAG: "${{ inputs.tag }}" }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: final, path: out, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}" }
       - run: |
-          (sudo apt-get -qq install -y zip >/dev/null) & (pip -q install numpy soundfile) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/qv/Ryan" t -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; wait
-          python voice/qwen_pick.py t b "$(cat voice/picks_long_1226.txt)" job.json; cd b; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../r$i.l; done; for l in ../r*.l; do zip -q -0 ../qw_$(basename ${l%.l}).zip -@ < $l; done; cd ..
-          rclone copy . "gd:PX_build/$JOB" --include "qw_*.zip" --max-depth 1 -q; rclone sync b "gd:PX_build/$JOB/qvbest/Ryan" -q; ls -la qw_*.zip; echo DONE_PICK
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; D=out/final_$TAG; ls -la $D; rclone copy out "gd:PX_build/$JOB/$DIR" -q && echo UPLOADED1
+          ffmpeg -v error -y -t 48 -i $D/final.mp4 -vf "fps=2,scale=480:270,tile=6x8" -frames:v 2 -q:v 4 $D/hook_%d.jpg
+          ffmpeg -hide_banner -nostats -i $D/final.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | tail -14; ffprobe -v error -show_entries stream=width,height,codec_name,r_frame_rate,duration -of csv=p=0 $D/final.mp4
+          V="scale=1280:720:flags=lanczos,format=yuv420p"; ffmpeg -v error -y -i $D/final.mp4 -vf "$V" -c:v libx264 -b:v 930k -preset medium -pass 1 -an -f null /dev/null
+          ffmpeg -v error -y -i $D/final.mp4 -vf "$V" -c:v libx264 -b:v 930k -maxrate 1900k -bufsize 3800k -preset medium -pass 2 -c:a aac -b:a 96k -movflags +faststart $D/instagram_720p.mp4
+          ls -la $D; rclone copy out "gd:PX_build/$JOB/$DIR" -q && echo UPLOADED2
