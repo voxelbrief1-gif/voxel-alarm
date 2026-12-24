@@ -1,0 +1,5 @@
+You check raw footage for a video editor who will crop the picture. Report ONLY what you can see. If unsure, say UNSURE.
+1. Measure from the top edge (0%) to the bottom edge (100%) and from the left edge (0%) to the right edge (100%). Give the box (top%, bottom%, left%, right%) of each: the game picture; any person's camera window; any channel name, banner or logo; any title text added by the editor; word-by-word captions added by the editor; the game's own subtitles; mini-map or HUD. For each say from which second to which second it is visible, and whether it covers part of the game picture.
+2. The biggest box of game picture that has none of these added things in it, from which second to which second.
+3. At each of these moments say in one line what is visible inside that clean box: every 2 seconds from 00:00 to the end. Say clearly if the van, its back doors, or a large cat is inside the box.
+4. Does the picture look sharp, or blown up and soft?
