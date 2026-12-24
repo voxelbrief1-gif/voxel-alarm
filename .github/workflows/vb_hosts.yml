@@ -10,7 +10,7 @@ jobs:
   gen:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: ["vb_2202_worried", "vb_2202_curious", "px_4404_shocked", "px_4404_worried", "px_4404_curious"] } }
+    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: ["vb_2202_worried", "vb_2202_curious", "px_4404_worried", "px_4404_curious"] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,12 +32,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: "h_*", path: png, merge-multiple: true }
       - uses: actions/download-artifact@v4
-        with: { pattern: "h_*", path: png_prev, merge-multiple: true, run-id: "51487120997", github-token: "${{ github.token }}" }
+        with: { pattern: "h_*", path: png_prev, merge-multiple: true, run-id: "51497977291", github-token: "${{ github.token }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: cut-outs
         run: |
-          for f in png_prev/*.png; do b=$(basename "$f"); [ -e "png/$b" ] || cp "$f" "png/$b"; done
+          mkdir -p png; for f in png_prev/*.png; do b=$(basename "$f"); [ -e "png/$b" ] || cp "$f" "png/$b"; done; rm -f png/*_worried.png.v2
           pip -q install "rembg[cpu]==2.0.61" pillow
           mkdir -p cut
           python - <<'PY'

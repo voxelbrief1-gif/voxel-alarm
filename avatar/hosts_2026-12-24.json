@@ -1,5 +1,5 @@
 {
- "template": "{expr}, candid photo, head and shoulders of a {face}, facing the camera, plain light grey seamless background, soft window light, natural skin texture",
+ "template": "candid photo, head and shoulders of a {face}, {expr}, plain light grey seamless background, soft window light, natural skin texture",
  "negative": "cartoon, anime, 3d render, cgi, painting, airbrushed, glossy skin, plastic skin, smooth skin, makeup, deformed, disfigured, hands, fingers, text, logo, watermark, blurry, lowres, oversaturated",
  "hosts": [
   {
@@ -47,7 +47,7 @@
   "curious": "curious, one eyebrow raised, slight smirk",
   "confident": "confident, calm closed-mouth smile, chin slightly up"
  },
- "cfg": 2.0,
+ "cfg": 1.5,
  "used": {
   "vb": {
    "seed": 2202,
@@ -63,5 +63,13 @@
    "worried": "v2",
    "curious": "v2"
   }
- }
+ },
+ "template_v2": "{expr}, candid photo, head and shoulders of a {face}, facing the camera, plain light grey seamless background, soft window light, natural skin texture",
+ "expr_v2": {
+  "shocked": "shocked face, eyes very wide, jaw dropped, mouth wide open",
+  "worried": "very worried anxious face, eyebrows raised and pinched together, lips pressed tight",
+  "curious": "suspicious curious face, one eyebrow raised high, squinting eyes, small sideways smirk",
+  "confident": "confident face, calm closed-mouth smile, chin slightly up"
+ },
+ "note": "v2 (expression first, CFG 2.0) gave colour blotches and a changed face except px shocked; v3 = face first, strong expression words, CFG 1.5"
 }
