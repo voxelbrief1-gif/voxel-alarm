@@ -7,8 +7,9 @@ on:
       steps: { required: true, default: 'board' }   # any of: voice board render
       parts: { required: false, default: '[0,1,2,3]' }
       n: { required: false, default: '4' }
+      spec: { required: false, default: 'spec.json' }   # versioned spec file in the job folder
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPEC: "${{ inputs.spec }}" }
 jobs:
   voice:
     if: contains(inputs.steps, 'voice')
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include spec.json --include ref.wav -q && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
+      - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
@@ -36,7 +37,7 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
-          mkdir -p work/src && rclone copy "gd:PX_build/$JOB" work --include spec.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          mkdir -p work/src && rclone copyto "gd:PX_build/$JOB/$SPEC" work/spec.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
           python - <<'PY'
           import json, subprocess, os
           s = json.load(open('work/spec.json'))
