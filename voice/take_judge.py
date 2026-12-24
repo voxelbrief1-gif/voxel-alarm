@@ -1,6 +1,7 @@
 """Blind per-line take tournament with free Gemini. python take_judge.py <takes.json> <dir with ref/id_k.flac|wav> [rounds]  -> judge.json + log (ids and scores only)"""
 import sys, json, glob, os, random, base64, subprocess, time, re, urllib.request, collections, concurrent.futures as cf
 J, D = json.load(open(sys.argv[1])), sys.argv[2]; RN = int(sys.argv[3]) if len(sys.argv) > 3 else 2
+J["lines"] = [l for l in J["lines"] if not os.environ.get("ONLY") or l["id"] in os.environ["ONLY"].split(",")]
 K = os.environ["GEMINI_API_KEY"].strip(); H = {"x-goog-api-key": K, "Content-Type": "application/json"}; API = "https://generativelanguage.googleapis.com/v1beta/models"
 ml = [x["name"].split("/")[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API + "?pageSize=200", headers=H), timeout=60)).get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])]
 ver = lambda n: float((re.findall(r"gemini-(\d+(?:\.\d+)?)", n) or [0])[0])

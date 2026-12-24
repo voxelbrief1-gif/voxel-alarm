@@ -5,12 +5,13 @@ on:
     inputs:
       job: { required: true }
       dir: { required: false, default: 'takes' }
+      only: { required: false, default: '' }
 permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", ONLY: "${{ inputs.only }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
