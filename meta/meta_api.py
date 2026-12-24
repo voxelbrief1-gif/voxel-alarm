@@ -333,7 +333,8 @@ def ig_container(acct, t, job, path):
     http("POST", "https://www.googleapis.com/drive/v3/files/%s/permissions" % job["drive_id"], body=json.dumps({"role": "reader", "type": "anyone"}).encode(),
          headers={"Authorization": "Bearer " + drive_token(), "Content-Type": "application/json"})
     url = "https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t" % job["drive_id"]
-    c = http("POST", IG + uid + "/media", data=dict(p, video_url=url))
+    try: c = http("POST", IG + uid + "/media", data=dict(p, video_url=url))
+    except Exception: drive_unshare(job["drive_id"]); raise
     return c["id"], job["drive_id"]
 
 def drive_token():
@@ -482,6 +483,16 @@ def caps(path):
                 if w.get("description") != it["new"] or w.get("scheduled_publish_time") != v.get("scheduled_publish_time"): say("READ BACK DOES NOT MATCH")
         except RuntimeError as ex: say("CAP %s failed: %s" % (it["id"], str(ex)[:250]))
 
+def hold():
+    """Take every waiting IG item out of the queue run (state held) so another route can post it once; close temporary Drive links left by failed tries."""
+    q = drive_json(QUEUE, []) or []; n = 0
+    for x in q:
+        if x.get("state") == "queued":
+            x["state"] = "held"; n += 1; say("held:", x.get("account"), x.get("name"), x.get("publish_at"))
+            if x.get("tries"): drive_unshare(x.get("drive_id"))
+    if n: drive_put_json(QUEUE, q)
+    say("queue now:", [(x.get("name"), x.get("state")) for x in (drive_json(QUEUE, []) or [])][-8:])
+
 # ---------- token check (read only, prints status lines, never tokens or captions) ----------
 def tokcheck():
     cid, sec = env("META_APP_ID"), env("META_APP_SECRET"); at = cid + "|" + sec; mask(at)
@@ -596,7 +607,7 @@ def due():
             path = get_video(x["drive_id"], acct + "_" + uuid.uuid4().hex[:6] + ".mp4")
             cid, shared = ig_container(acct, t, x, path)
             ok = ig_wait(acct, t, cid)
-            if not ok: raise RuntimeError("container not ready")
+            if not ok: drive_unshare(shared); raise RuntimeError("container not ready")
             if x.get("publish_at"):
                 wait = (ts(x["publish_at"]) - now()).total_seconds()
                 if wait > 0: say("%s %s: waiting %d s for publish time" % (acct, nm, wait)); time.sleep(wait)
@@ -694,6 +705,7 @@ if __name__ == "__main__":
             try: vis(a)
             except RuntimeError as e: say(a, "vis failed:", str(e)[:200])
     elif mode == "caps": caps(job)
+    elif mode == "hold": hold()
     elif mode == "tokcheck": tokcheck()
     elif mode == "due": due()
     elif mode == "refresh": refresh()
