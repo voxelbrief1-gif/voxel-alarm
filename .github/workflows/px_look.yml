@@ -11,6 +11,7 @@ on:
       pages: { required: false, default: '' }    # page urls, comma separated: list + save images
       vids: { required: false, default: '' }     # YouTube ids: public title/channel via oembed
       imgs: { required: false, default: '' }     # direct image urls, comma separated
+      fs: { required: false, default: '24' }
       rows: { required: false, default: "6" }
       dest: { required: true }
 permissions: { contents: read }
@@ -20,7 +21,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: look
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", P: "${{ inputs.path }}", R: "${{ inputs.ranges }}", S: "${{ inputs.step }}", C: "${{ inputs.cols }}", W: "${{ inputs.width }}", PAGES: "${{ inputs.pages }}", VIDS: "${{ inputs.vids }}", ROWS: "${{ inputs.rows }}", IMGS: "${{ inputs.imgs }}", DEST: "${{ inputs.dest }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", P: "${{ inputs.path }}", R: "${{ inputs.ranges }}", S: "${{ inputs.step }}", C: "${{ inputs.cols }}", W: "${{ inputs.width }}", PAGES: "${{ inputs.pages }}", VIDS: "${{ inputs.vids }}", ROWS: "${{ inputs.rows }}", FS: "${{ inputs.fs }}", IMGS: "${{ inputs.imgs }}", DEST: "${{ inputs.dest }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone look
@@ -49,7 +50,7 @@ jobs:
             sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null
             rclone copyto "gd:$P" v.mp4 -q
             for r in ${R//,/ }; do a=${r%-*}; b=${r#*-}
-              ffmpeg -v error -y -ss $a -to $b -i v.mp4 -vf "fps=1/$S,scale=$W:-2,drawtext=text='%{pts\:flt\:$a}':x=6:y=6:fontsize=24:fontcolor=yellow:box=1:boxcolor=black,tile=${C}x${ROWS:-6}" -frames:v 1 -q:v 4 "look/$(basename "$P" .mp4)_$a.jpg"
+              ffmpeg -v error -y -ss $a -to $b -i v.mp4 -vsync vfr -vf "select='isnan(prev_selected_t)+gte(t-prev_selected_t\,$S-0.01)',scale=$W:-2,drawtext=text='%{pts\:flt\:$a}':x=6:y=6:fontsize=${FS:-24}:fontcolor=yellow:box=1:boxcolor=black,tile=${C}x${ROWS:-6}" -frames:v 1 -q:v 4 "look/$(basename "$P" .mp4)_$a.jpg"
             done
           fi
           ls -la look; rclone copy look "gd:PX_clips/$DEST/look" -q && echo uploaded
