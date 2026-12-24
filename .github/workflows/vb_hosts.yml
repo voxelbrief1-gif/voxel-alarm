@@ -1,0 +1,67 @@
+name: vb-hosts
+# Dec 24: made-up A.I. hosts for VoxelBrief + Playnox (2 seeds x 4 expressions each) + a Christmas background, on
+# GitHub CPU runners, one image per job. RealVisXL V5.0 Lightning (OpenRAIL++-M). Cut-outs with rembg (MIT) +
+# IS-Net model (Apache-2.0). Results: Drive VB_avatar/2026-12-24 and an encrypted hand-off on branch avatar-enc
+# (key encrypted to avatar/claude_pub.pem). Trigger: push jobs/hosts_run.txt.
+on:
+  push: { paths: ["jobs/hosts_run.txt"] }
+permissions: { contents: write }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 17, matrix: { job: ["vb_1101_shocked", "vb_1101_worried", "vb_1101_curious", "vb_1101_confident", "vb_2202_shocked", "vb_2202_worried", "vb_2202_curious", "vb_2202_confident", "px_3303_shocked", "px_3303_worried", "px_3303_curious", "px_3303_confident", "px_4404_shocked", "px_4404_worried", "px_4404_curious", "px_4404_confident", "bg_christmas"] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          pip -q install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip -q install diffusers==0.31.0 transformers==4.46.3 accelerate safetensors "huggingface_hub[hf_transfer]"
+          HF_HUB_ENABLE_HF_TRANSFER=1 python -u avatar/gen_hosts.py ${{ matrix.job }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "h_${{ matrix.job }}", path: "out/*.png", retention-days: 1, if-no-files-found: ignore }
+  deliver:
+    needs: gen
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "h_*", path: png, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: cut-outs
+        run: |
+          pip -q install "rembg[cpu]==2.0.61" pillow
+          mkdir -p cut
+          python - <<'PY'
+          import glob, os
+          from rembg import remove, new_session
+          from PIL import Image
+          s = new_session("isnet-general-use")
+          for f in sorted(glob.glob("png/*.png")):
+              if os.path.basename(f).startswith("bg_"): continue
+              remove(Image.open(f), session=s).save("cut/" + os.path.basename(f)[:-4] + "_cut.png")
+          print("cut", len(glob.glob("cut/*.png")))
+          PY
+      - name: Drive VB_avatar/2026-12-24
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+          rclone copy png gd:VB_avatar/2026-12-24 -q || true; rclone copy cut gd:VB_avatar/2026-12-24/cutouts -q || true
+      - name: encrypted hand-off
+        run: |
+          tar cf a.tar png cut; openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in a.tar -out a.tar.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey avatar/claude_pub.pem -pkeyopt rsa_padding_mode:oaep -in k.txt -out k.enc
+          rm -f k.txt a.tar; mkdir -p ../enc; mv a.tar.enc k.enc ../enc/
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git checkout -q --orphan avatar-enc; git rm -rq --cached . ; rm -rf ./*; mv ../enc/* .
+          git add a.tar.enc k.enc; git commit -qm "hosts enc"; git push -qf origin avatar-enc

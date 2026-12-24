@@ -1,0 +1,11 @@
+{"template": "candid photo, head and shoulders of a {face}, {expr}, facing the camera, plain light grey seamless background, soft window light, natural skin texture with pores, 50mm",
+ "negative": "cartoon, anime, 3d render, cgi, painting, airbrushed, glossy skin, plastic skin, smooth skin, makeup, deformed, disfigured, hands, fingers, text, logo, watermark, blurry, lowres, oversaturated",
+ "hosts": [
+  {"id": "vb", "seeds": [1101, 2202], "face": "27 year old white man, short dark brown hair neatly combed, short trimmed beard, blue-grey eyes, plain navy crew-neck t-shirt"},
+  {"id": "px", "seeds": [3303, 4404], "face": "25 year old white man, messy sandy blond hair, light stubble, hazel eyes, a few freckles, plain dark green crew-neck sweatshirt"}],
+ "expr": {"shocked": "shocked, eyes wide open, mouth open in surprise", "worried": "worried, eyebrows pulled together, tense frown",
+          "curious": "curious, one eyebrow raised, slight smirk", "confident": "confident, calm closed-mouth smile, chin slightly up"},
+ "w": 1024, "h": 1344,
+ "bg": {"id": "bg_christmas", "seed": 5505, "w": 1344, "h": 768,
+        "prompt": "photo of a dark living room at night, a television glowing with a bright red error screen, blurred christmas tree lights, a game controller on a coffee table, cinematic, moody",
+        "negative": "people, person, text, letters, logo, watermark, cartoon, 3d render, blurry, lowres"}}
