@@ -1,7 +1,3 @@
-PX_build/vb_short_1226/out_k01
-PX_build/vb_short_1226/out_k02
-PX_build/vb_short_1226/out_k03
-PX_build/vb_short_1226/out_k04
 PX_build/vb_short_1226/out_k05
 PX_build/vb_short_1226/out_k06
 PX_build/vb_short_1226/out_k07
