@@ -590,6 +590,29 @@ if __name__ == "__main__":
             except (RuntimeError, SystemExit) as e: res[a] = {"error": str(e)[:200]}; say(a, "profile failed:", str(e)[:200])
         drive_put_json(DRV + ":VB_analytics/meta_profiles.json", res)
     elif mode == "profile_set": profile_set(job)
+    elif mode == "baseline":
+        res = {}; now = int(time.time())
+        for a in ACC:
+            t = tok_load(a); r = {}
+            try:
+                r["profile"] = {k: v for k, v in profile(a).items() if k in ("followers_count", "media_count", "username", "name")}
+                ig = ACC[a]["kind"] == "ig"; base = IG + (t["user_id"] if t.get("host") == "fb" else "me") if ig else FB + t["page_id"]; tk = t["token"] if ig else t["page_token"]
+                for d in (7, 28):
+                    try:
+                        if ig: r[f"views_{d}d"] = http("GET", base + "/insights", {"metric": "views,reach", "period": "day", "metric_type": "total_value", "since": now - d * 86400, "until": now, "access_token": tk}).get("data")
+                        else: r[f"views_{d}d"] = [(x["name"], sum(v["value"] for v in x["values"])) for x in http("GET", base + "/insights", {"metric": "page_media_view", "period": "day", "since": now - d * 86400, "until": now, "access_token": tk})["data"]]
+                    except Exception as e: r[f"views_{d}d"] = "ERR " + str(e)[:200]
+                try: r["media"] = http("GET", base + ("/media" if ig else "/videos"), {"fields": "caption,timestamp,permalink,like_count,comments_count,view_count" if ig else "title,description,created_time,permalink_url,views", "limit": 50, "access_token": tk}).get("data")
+                except Exception as e:
+                    r["media_err"] = str(e)[:200]
+                    if ig: r["media"] = http("GET", base + "/media", {"fields": "caption,timestamp,permalink,like_count,comments_count", "limit": 50, "access_token": tk}).get("data")
+                if ig:
+                    for m in (r.get("media") or [])[:50]:
+                        try: m["views"] = http("GET", IG + m["id"] + "/insights", {"metric": "views", "access_token": tk})["data"][0]["values"][0]["value"]
+                        except Exception as e: m["views_err"] = str(e)[:80]
+            except Exception as e: r["error"] = str(e)[:200]
+            res[a] = r; say(a, "baseline read")
+        drive_put_json(DRV + ":VB_analytics/meta_baseline_2026-12-24.json", res)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()

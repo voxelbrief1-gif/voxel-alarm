@@ -106,6 +106,28 @@ if mode == "channel_brief":
     b = ch["brandingSettings"]["channel"]; print("VB: keywords", b.get("keywords")); print("VB: trailer", b.get("unsubscribedTrailer")); print("VB: about", (b.get("description") or "")[:110].replace("\n", " "))
     for p in out["playlists"]: print("VB: list", p["id"], p["snippet"]["title"], "|", " ".join(i["video"] for i in sorted(pl_items(p["id"]), key=lambda i: i["pos"])))
     sys.exit()
+if mode == "channel_fixdesc":
+    # JOB: {"channel":..., "edits":[{"video": id, "swap": [[old text, new text], ...]}]}
+    job = json.load(open("../" + os.environ["JOB"]))
+    for e in job["edits"]:
+        v = call(D + "videos", {"part": "snippet", "id": e["video"]})["items"][0]; z = v["snippet"]; t = z["description"]
+        if job["channel"] != name or z["channelId"] != want or any(t.count(o) != 1 for o, _ in e["swap"]): print("VB STOP:", e["video"], "text not found once, left alone"); continue
+        for o, n in e["swap"]: t = t.replace(o, n)
+        b = {k: z[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in z}; b["description"] = t
+        call(D + "videos", {"part": "snippet"}, method="PUT", body={"id": v["id"], "snippet": b}); time.sleep(8)
+        n = call(D + "videos", {"part": "snippet", "id": v["id"]})["items"][0]["snippet"]; print("VB:", e["video"], "description", "saved OK" if n["description"].split() == t.split() else "MISMATCH", "| title same", n["title"] == z["title"], "| tags same", sorted(n.get("tags", [])) == sorted(z.get("tags", [])))
+    sys.exit()
+if mode == "channel_baseline":
+    # starting line: public counts + Analytics; written to Drive only, never to the public log
+    t = dt.date.today(); A = lambda d, **p: call(ANA, {"ids": "channel==MINE", "startDate": (t - dt.timedelta(days=d)).isoformat(), "endDate": t.isoformat(), **p})
+    B = {"read_utc": out["read_utc"], "statistics": ch["statistics"]}
+    for k, d in (("d7", 7), ("d28", 28), ("d90", 90), ("d365", 365)):
+        for n, q in (("total", {}), ("by_type", {"dimensions": "creatorContentType"})):
+            try: B[f"{k}_{n}"] = A(d, metrics="views,estimatedMinutesWatched,averageViewPercentage" + ("" if n == "by_type" else ",subscribersGained,subscribersLost,comments"), **q).get("rows")
+            except Exception as e: B[f"{k}_{n}"] = str(e)[:200]
+    try: B["lastday"] = A(12, metrics="views,subscribersGained", dimensions="day", sort="-day").get("rows")
+    except Exception as e: B["lastday"] = str(e)[:200]
+    json.dump(B, open("channel_out.json", "w"), indent=1); print("VB: baseline read"); sys.exit()
 if mode == "channel_playlists":
     # JOB: {"channel":..., "playlists":[{"id": existing or null, "title":..., "description":..., "videos":[ids in order]}]} ; adds missing videos, puts them in order, never removes
     job = json.load(open("../" + os.environ["JOB"]))
