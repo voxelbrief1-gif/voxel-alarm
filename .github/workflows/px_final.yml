@@ -1,0 +1,44 @@
+name: px-final
+# Copies one finished Playnox video from PX_build/<job>/out to its delivery folder with an even loudness (video stream untouched).
+# mode=main: final file (+ srt if there is one). mode=small: copy under size_mb (Instagram limit or in-app preview).
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      name: { required: true }      # file name without .mp4 in PX_build/<job>/out
+      dest: { required: true }      # Drive folder path
+      as: { required: true }        # delivery file name without .mp4
+      small_mb: { required: false, default: '0' }   # also make <as>_small.mp4 below this size
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Drive (rclone)
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          chmod 600 ~/.config/rclone/rclone.conf
+      - name: Deliver
+        env: { JOB: "${{ inputs.job }}", N: "${{ inputs.name }}", DEST: "${{ inputs.dest }}", AS: "${{ inputs.as }}", MB: "${{ inputs.small_mb }}" }
+        run: |
+          set -e
+          command -v ffmpeg >/dev/null || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+          mkdir -p w out && rclone copy "gd:PX_build/$JOB/out" w --include "$N.mp4" --include "$N.srt" -q
+          loud() { ffmpeg -nostdin -hide_banner -i "$1" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tail -2 | awk '{print $2}' | tr '\n' ' '; }
+          read I P < <(loud "w/$N.mp4"); G=$(python3 -c "print(round(max(0,min(6,-14-($I))),2))")
+          echo "before I $I peak $P gain $G"
+          ffmpeg -nostdin -v error -y -i "w/$N.mp4" -c:v copy -af "volume=${G}dB,alimiter=limit=0.85:level=false" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "out/$AS.mp4"
+          echo "after $(loud "out/$AS.mp4")"
+          [ -f "w/$N.srt" ] && cp "w/$N.srt" "out/$AS.srt" || true
+          if [ "$MB" != "0" ]; then
+            D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$AS.mp4")
+            VB=$(python3 -c "print(min(12000,int(float('$MB')*0.96*8*1000*1000/float('$D')/1000) - 170))")
+            ffmpeg -nostdin -v error -y -i "out/$AS.mp4" -c:v libx264 -preset medium -b:v ${VB}k -pass 1 -an -f mp4 /dev/null
+            ffmpeg -nostdin -v error -y -i "out/$AS.mp4" -c:v libx264 -preset medium -b:v ${VB}k -pass 2 -c:a aac -b:a 160k -movflags +faststart "out/${AS}_small.mp4"
+          fi
+          ls -la out; rclone copy out "gd:$DEST" -q; echo DELIVERED
