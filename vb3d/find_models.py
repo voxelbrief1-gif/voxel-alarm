@@ -22,7 +22,7 @@ rows.sort(reverse=True)
 for r in rows[:70]: print(*r, sep=' | ')
 keep = []
 for r in rows:
-    if r[0] and r[4] in ('CC Attribution', 'CC0 Public Domain', 'CC Attribution-ShareAlike') and len(keep) < 14:
+    if r[0] and r[4] in ('CC Attribution', 'CC0 Public Domain', 'CC Attribution-ShareAlike') and len(keep) < 9:
         p = f'{out}/{r[2]}.glb'
         try: open(p, 'wb').write(get('https://huggingface.co/datasets/allenai/objaverse/resolve/main/' + paths[r[2]])); keep.append(r)
         except Exception as e: print('dl fail', r[2], e)

@@ -5,6 +5,7 @@ on:
     inputs:
       queries: { required: true }
 permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
 jobs:
   find:
     runs-on: ubuntu-latest
@@ -18,5 +19,6 @@ jobs:
           sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
           pip -q install bpy==5.3.1 pillow
           python vb3d/find_models.py "$Q" out; python vb3d/sheet_models.py out
-      - uses: actions/upload-artifact@v4
-        with: { name: models, path: out/SHEET.jpg, retention-days: 3 }
+      - env: { Q: "${{ inputs.queries }}" }
+        run: |
+          bash px/drive.sh; n=$(echo "$Q" | tr -c 'a-z0-9' '_' | cut -c1-24); rclone copyto out/SHEET.jpg "gd:PX_build/vb_long_1226/models/$n.jpg" -q; rclone copyto out/models.json "gd:PX_build/vb_long_1226/models/$n.json" -q
