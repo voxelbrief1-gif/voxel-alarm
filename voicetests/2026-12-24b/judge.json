@@ -1,72 +1,16 @@
 {
- "OLD_playnox_STORY": {
-  "human": 4.5,
-  "emotion": 4.0,
-  "real": 0,
-  "signs": "no natural breaths, repetitive cadence, slight metallic sheen, flat emotional dynamics | missing breaths, uniform pauses, repetitive cadence, slight metallic sheen",
-  "model": "gemini-4-hydrogen"
- },
- "cbexpr_zac_STORY": {
-  "human": 4.0,
-  "emotion": 5.0,
-  "real": 0,
-  "signs": "missing breaths, metallic timbre, repetitive cadence",
-  "model": "gemini-4-hydrogen"
- },
- "cbexpr_dan_HOOK": {
-  "human": 3.0,
-  "emotion": 3.0,
-  "real": 0,
-  "signs": "spells W H H, flat prosody, unnatural pauses, no breaths | glitched word, flat prosody, unnatural pauses",
-  "model": "gemini-4-hydrogen"
- },
- "cbexpr_dan_STORY": {
-  "human": 4.5,
-  "emotion": 4.5,
-  "real": 0,
-  "signs": "repetitive cadence, missing breaths, flat emotion, slight metallic timbre | missing breaths, uniform pacing, stiff inflection",
-  "model": "gemini-4-hydrogen"
- },
- "orpheus_dan_SAD": {
-  "human": 7.0,
-  "emotion": 6.0,
-  "real": 0,
-  "signs": "slight buzz in sigh, uniform cadence | slight metallic sheen on sigh, overly clean pauses",
-  "model": "gemini-4-hydrogen"
- },
- "OLD_voxelbrief_STORY": {
-  "human": 5.5,
-  "emotion": 5.0,
-  "real": 0,
-  "signs": "missing breaths, uniform pacing, slight metallic sheen | missing breaths, uniform cadence, generic emphasis",
-  "model": "gemini-4-hydrogen"
- },
- "cbexpr_zac_HOOK": {
-  "human": 5.0,
-  "emotion": 5.0,
-  "real": 0,
-  "signs": "missing breaths, stiff pauses, metallic timbre",
-  "model": "gemini-4-hydrogen"
- },
  "orpheus_zac_SAD": {
   "human": 7.0,
   "emotion": 6.0,
   "real": 1,
-  "signs": "slight monotone, clean transitions",
-  "model": "gemini-4-hydrogen"
- },
- "OLD_playnox_HOOK": {
-  "human": 6.0,
-  "emotion": 5.0,
-  "real": 0,
-  "signs": "Fake gasp, slight metallic timbre, predictable cadence",
+  "signs": "slight cadence flatness, measured pacing",
   "model": "gemini-4-hydrogen"
  },
  "cbexpr_zac_SAD": {
   "human": 7.0,
-  "emotion": 6.0,
+  "emotion": 7.0,
   "real": 1,
-  "signs": "missing breaths, slightly flat ending",
+  "signs": "None",
   "model": "gemini-4-hydrogen"
  }
 }
