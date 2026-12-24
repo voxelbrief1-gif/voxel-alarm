@@ -327,7 +327,15 @@ def use_read():
         if tm[k] is None:
             e = next((j for j in range(k, len(tm)) if tm[j]), None); a = tm[k - 1][1] if k else 0; b = tm[e][0] if e is not None else a + .3; n = (e or k + 1) - k; tm[k] = [a, a + (b - a) / n]
     sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,atempo={tp},{S.get('read_af', 'anull')},loudnorm=I=-16:TP=-2:LRA=11", '-ar', SR, '-ac', 1, f'{VO}/read.wav')
-    w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); T0 = len(x) / SR
+    w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); keep = np.ones(len(x), bool); mx = S.get('read_gap', .30)
+    q = np.flatnonzero(np.diff(np.r_[0, (np.convolve(x ** 2, np.ones(960) / 960, 'same') < (.0125 * 32767) ** 2).astype(np.int8), 0]))   # long silences shrink to read_gap, breaths stay
+    for a, b in zip(q[::2], q[1::2]):
+        if b - a > mx * SR: h = int(mx * SR / 2); keep[a + h:b - h] = False
+    cs = np.cumsum(keep); f = lambda t: cs[min(len(cs) - 1, max(0, int(t * SR)))] / SR
+    tm = [[f(a / tp) * tp, f(b / tp) * tp] for a, b in tm]; y = x[keep]
+    ed = np.flatnonzero(np.diff(np.flatnonzero(keep)) > 1); n = int(.006 * SR)
+    for k in ed: y[max(0, k - n):k + 1] *= np.linspace(1, 0, min(n, k) + 1); y[k + 1:k + 1 + n] *= np.linspace(0, 1, len(y[k + 1:k + 1 + n]))
+    print('read', round(len(x) / SR, 1), 's ->', round(len(y) / SR, 1), 's'); x = y; e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); T0 = len(x) / SR
     rng = [[tm[k] for k in range(len(sc)) if sc[k][0] == i] for i in range(len(S['lines']))]; cut = [0.0]
     for a, b in zip(rng, rng[1:]):   # cut at the quietest spot between two lines
         lo, hi = a[-1][1] / tp - .05, max(b[0][0] / tp + .03, a[-1][1] / tp + .04); seg = e[int(lo * SR):int(hi * SR)]; cut.append(lo + int(np.argmin(seg)) / SR)

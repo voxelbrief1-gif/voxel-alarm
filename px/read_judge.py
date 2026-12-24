@@ -9,7 +9,7 @@ ml = sorted([n for n in ml if n.startswith('gemini') and 'flash' in n and not re
 fs = []
 for f in sorted(glob.glob(D + '/*.wav')):
     j = f[:-4] + '.json'; q = json.load(open(j)) if os.path.exists(j) else {}
-    if q and (q.get('match', 1) < .9 or not 16 < q['dur'] < 40): print('SKIP', os.path.basename(f), round(q['match'], 2), round(q['dur'], 1)); continue
+    if q and (q.get('match', 1) < .9 or not 16 < q['dur'] < 50): print('SKIP', os.path.basename(f), round(q['match'], 2), round(q['dur'], 1)); continue
     m = f'/tmp/{os.path.basename(f)[:-4]}.mp3'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-af', 'loudnorm=I=-16:TP=-1.5', '-ar', '44100', '-b:a', '128k', m], check=True); fs.append(m)
 P = ('You hear %d recordings of the same short gaming story, each by a different voice. Some may be real people, some may be computer voices. You are a picky young American listener with good headphones. '
      'For each: "real" = how sure you are it is a real human being and not a computer voice (10 = surely human), "american" = native American accent, "age" = your guess of his age in years, "emotion" = does the feeling change with the story and pull you in, '
