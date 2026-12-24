@@ -23,7 +23,12 @@ jobs:
       - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null
-          pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
+          if grep -q '"voice": "orpheus_' work/spec.json; then
+            pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+            pip -q install snac soundfile huggingface_hub "numpy<2.3" faster-whisper llama-cpp-python opencv-python-headless pillow --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          else
+            pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
+          fi
           R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gd:$R" work/ref.wav -q
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
           rclone copy work/vo "gd:PX_build/$JOB/vo" -q

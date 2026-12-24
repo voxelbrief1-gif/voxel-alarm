@@ -27,22 +27,44 @@ def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 # ---------- voice ----------
 def voice():
     import torch, soundfile as sf
-    from huggingface_hub import snapshot_download
-    torch.set_num_threads(os.cpu_count())
-    from chatterbox.tts import ChatterboxTTS
-    m = ChatterboxTTS.from_local(snapshot_download('ResembleAI/chatterbox', token=False), device='cpu')
+    from huggingface_hub import snapshot_download, hf_hub_download
+    torch.set_num_threads(os.cpu_count()); ORPH = S.get('voice', '').startswith('orpheus_')
+    if ORPH:   # Orpheus 3B direct (built-in made-up voice); emotion tags such as <sigh> <chuckle> <gasp> go in "say"
+        from llama_cpp import Llama
+        from snac import SNAC
+        V = S['voice'].split('_', 1)[1]; m = type('M', (), {'sr': 24000})
+        llm = Llama(model_path=hf_hub_download('PkmX/orpheus-3b-0.1-ft-Q8_0-GGUF', 'orpheus-3b-0.1-ft-q8_0.gguf'), n_ctx=4096, n_threads=os.cpu_count(), verbose=False)
+        snac = SNAC.from_pretrained('hubertsiuzdak/snac_24khz').eval()
+        def orph(text, seed, temp):
+            llm.reset(); llm.set_seed(seed); cap = int(len(text.split()) / 1.9 * 84) + 220; o = []
+            ids = [128259] + llm.tokenize(f'{V}: {text}'.encode(), add_bos=True, special=False) + [128009, 128260]
+            for tk in llm.generate(ids, temp=temp, top_p=0.95, repeat_penalty=1.1, reset=True):
+                if tk == 128258 or len(o) >= cap: break
+                o.append(tk)
+            if 128257 in o: o = o[len(o) - o[::-1].index(128257):]
+            c = [t - 128266 for t in o if t >= 128266]; c = c[:len(c) // 7 * 7]; l1, l2, l3 = [], [], []
+            for q in range(len(c) // 7):
+                k = c[7 * q:7 * q + 7]; l1.append(k[0]); l2 += [k[1] - 4096, k[4] - 16384]; l3 += [k[2] - 8192, k[3] - 12288, k[5] - 20480, k[6] - 24576]
+            if not l1 or min(l1 + l2 + l3) < 0 or max(l1 + l2 + l3) > 4095: return None
+            with torch.inference_mode(): return snac.decode([torch.tensor(z).unsqueeze(0) for z in (l1, l2, l3)]).squeeze().numpy()
+    else:
+        from chatterbox.tts import ChatterboxTTS
+        m = ChatterboxTTS.from_local(snapshot_download('ResembleAI/chatterbox', token=False), device='cpu')
     from faster_whisper import WhisperModel
     asr = WhisperModel('small.en', device='cpu', compute_type='int8')
     import difflib, re
-    norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' ')).split()
+    norm = lambda s: re.sub(r'[^a-z0-9 ]', '', re.sub(r'<[a-z]+>', ' ', s.lower()).replace('-', ' ')).split()
     part = os.environ.get('PART', ''); a, b = (int(v) for v in part.split('/')) if part else (0, 1)
     rep = []
     for i, ln in enumerate(S['lines']):
         if i % b != a or ln.get('silent') or os.path.exists(f'{VO}/{vkey(ln)}.wav'): continue
         best = None
         for k in range(ln.get('takes', S.get('takes', 2))):
-            torch.manual_seed(ln.get('seed', S.get('seed', 7)) + 100 * k)
-            x = m.generate(ln.get('say', ln['text']), audio_prompt_path=f'{WORK}/ref.wav', exaggeration=ln.get('ex', 0.6), cfg_weight=ln.get('cfg', 0.4),
+            sd = ln.get('seed', S.get('seed', 7)) + 100 * k; torch.manual_seed(sd)
+            if ORPH:
+                x = orph(ln.get('say', ln['text']), sd, ln.get('temp', S.get('temp', 0.6)))
+                if x is None or len(x) < 2400: continue
+            else: x = m.generate(ln.get('say', ln['text']), audio_prompt_path=f'{WORK}/ref.wav', exaggeration=ln.get('ex', 0.6), cfg_weight=ln.get('cfg', 0.4),
                            temperature=ln.get('temp', 0.8)).squeeze().numpy()
             p = f'{OUT}/raw.wav'; sf.write(p, x, m.sr)
             words = [w for s in asr.transcribe(p, word_timestamps=True)[0] for w in (s.words or [])]
@@ -50,9 +72,13 @@ def voice():
             score = difflib.SequenceMatcher(None, want, got).ratio(); wps = len(want) / max(0.3, len(x) / m.sr)
             pen = 0.15 * max(0, wps - 3.9) + 0.15 * max(0, 2.0 - wps)
             if best is None or score - pen > best[0]: best = (score - pen, x, words, score, wps)
-            if k >= 1 and best[3] > 0.97: break
+            if best[3] > 0.97 and (k >= 1 or (ORPH and 2.0 < best[4] < 3.9)): break
+        if best is None: rep.append(f'line {i:03d} FAILED'); print(rep[-1], flush=True); continue
         _, x, words, score, wps = best
         lo, hi = (max(0, words[0].start - 0.06), min(len(x) / m.sr, words[-1].end + 0.16)) if words else (0, len(x) / m.sr)
+        if ORPH:   # keep breaths and sighs: cut on level, not on the first word
+            e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); q = np.where(e > 0.012 * max(0.05, np.abs(x).max()) * 2)[0]
+            if len(q): lo, hi = max(0, q[0] / m.sr - 0.03), min(len(x) / m.sr, q[-1] / m.sr + 0.08)
         x = x[int(lo * m.sr):int(hi * m.sr)]; n = int(0.012 * m.sr); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
         sf.write(f'{OUT}/raw.wav', x, m.sr); tp = ln.get('tempo', S.get('tempo', 1.0))
         sh('ffmpeg', '-v', 'error', '-y', '-i', f'{OUT}/raw.wav', '-af', f'atempo={tp},loudnorm=I={-16 + ln.get("gain", 0)}:TP=-2:LRA=11', '-ar', SR, '-ac', 1, f'{VO}/{vkey(ln)}.wav')

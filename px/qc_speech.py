@@ -7,6 +7,7 @@ W, V = sys.argv[1], sys.argv[2]; S = json.load(open(f'{W}/spec.json')); T = json
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 NUM = {'2018': 'twenty eighteen', '2014': 'twenty fourteen', '2017': 'twenty seventeen', '2019': 'twenty nineteen', '2025': 'twenty twenty five', '2026': 'twenty twenty six', '2027': 'twenty twenty seven', '35,000': 'thirty five thousand'}
 def norm(s):
+    s = re.sub(r'<[a-z]+>', ' ', s)
     for a, b in NUM.items(): s = s.replace(a, b)
     return re.sub(r'[^a-z0-9 ]', '', s.lower().replace('-', ' ')).split()
 m = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=os.cpu_count()); out = []; low = []
