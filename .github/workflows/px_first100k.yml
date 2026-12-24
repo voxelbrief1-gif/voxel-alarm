@@ -1,0 +1,22 @@
+name: px-first100k
+on:
+  workflow_dispatch:
+    inputs:
+      queries: { required: false, default: '' }
+      seeds: { required: false, default: '' }
+      own: { required: false, default: '' }
+      months: { required: false, default: '6' }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          QUERIES: ${{ inputs.queries }}
+          SEEDS: ${{ inputs.seeds }}
+          OWN: ${{ inputs.own }}
+          MONTHS: ${{ inputs.months }}
+        run: python3 px/first100k.py
