@@ -76,8 +76,11 @@ if mode == "channel_set":
         if (cur.get(k) or "") != v: print("VB STOP:", k, "changed since it was read, nothing written"); sys.exit(1)
     cur.update(job["set"])
     call(D + "channels", {"part": "brandingSettings"}, method="PUT", body={"id": ch["id"], "brandingSettings": {"channel": cur}})
+    import time; time.sleep(20)
     new = call(D + "channels", {"part": "brandingSettings", "mine": "true"})["items"][0]["brandingSettings"]["channel"]
-    for k, v in job["set"].items(): print("VB:", k, "saved OK" if (new.get(k) or "") == v else "MISMATCH")
+    import shlex
+    def nz(k, x): return sorted(shlex.split(x or "")) if k == "keywords" else " ".join((x or "").split())
+    for k, v in job["set"].items(): print("VB:", k, "saved OK" if nz(k, new.get(k)) == nz(k, v) else f"MISMATCH now starts: {(new.get(k) or '')[:80]!r}")
     sys.exit()
 out = {"read_utc": dt.datetime.utcnow().isoformat(timespec="seconds"), "channel": ch}
 def tryget(label, f):
@@ -92,6 +95,10 @@ def pl_items(pid):
         if t: q["pageToken"] = t
         r = call(D + "playlistItems", q); o += [{"item": i["id"], "video": i["contentDetails"]["videoId"], "pos": i["snippet"]["position"]} for i in r["items"]]; t = r.get("nextPageToken")
         if not t: return o
+if mode == "channel_brief":
+    b = ch["brandingSettings"]["channel"]; print("VB: keywords", b.get("keywords")); print("VB: trailer", b.get("unsubscribedTrailer")); print("VB: about", (b.get("description") or "")[:110].replace("\n", " "))
+    for p in out["playlists"]: print("VB: list", p["id"], p["snippet"]["title"], "|", " ".join(i["video"] for i in sorted(pl_items(p["id"]), key=lambda i: i["pos"])))
+    sys.exit()
 if mode == "channel_playlists":
     # JOB: {"channel":..., "playlists":[{"id": existing or null, "title":..., "description":..., "videos":[ids in order]}]} ; adds missing videos, puts them in order, never removes
     job = json.load(open("../" + os.environ["JOB"]))
@@ -102,14 +109,16 @@ if mode == "channel_playlists":
         body = {"snippet": {"title": p["title"], "description": p["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}
         if pid: body["id"] = pid; call(D + "playlists", {"part": "snippet,status"}, method="PUT", body=body)
         else: pid = call(D + "playlists", {"part": "snippet,status"}, method="POST", body=body)["id"]
-        now = {i["video"] for i in pl_items(pid)}
-        for v in p["videos"]:
-            if v not in now: call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v}}})
+        cur = sorted(pl_items(pid), key=lambda i: i["pos"])
         for n, v in enumerate(p["videos"]):
-            cur = pl_items(pid); it = next(i for i in cur if i["video"] == v)
-            if it["pos"] != n: call(D + "playlistItems", {"part": "snippet"}, method="PUT", body={"id": it["item"], "snippet": {"playlistId": pid, "position": n, "resourceId": {"kind": "youtube#video", "videoId": v}}})
+            rid = {"playlistId": pid, "position": n, "resourceId": {"kind": "youtube#video", "videoId": v}}
+            at = next((k for k, i in enumerate(cur) if i["video"] == v), None)
+            if at is None:
+                r = call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": rid}); cur.insert(n, {"item": r["id"], "video": v})
+            elif at != n:
+                call(D + "playlistItems", {"part": "snippet"}, method="PUT", body={"id": cur[at]["item"], "snippet": rid}); cur.insert(n, cur.pop(at))
         end = [i["video"] for i in sorted(pl_items(pid), key=lambda i: i["pos"])]
-        print("VB: playlist", pid, "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
+        print("VB: playlist", pid, " ".join(end), "|" , "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
     sys.exit()
 ids, tok = [], None
 while True:
