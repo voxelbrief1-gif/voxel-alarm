@@ -323,13 +323,19 @@ def audio(L, R, total):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
         fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
     else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
-    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
+    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]' + ('volume=-6dB,aresample=48000[o]' if S.get('linear') else 'loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]'), '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', *(['-c:a', 'pcm_f32le', f'{WORK}/mix0.wav'] if S.get('linear') else [f'{OUT}/mix.wav']))
+    if S.get('linear'): level(f'{WORK}/mix0.wav', f'{OUT}/mix.wav', S.get('mix_lufs', -14), 2)
 
 NUM = {'twenty twenty-seven': '2027', 'twenty twenty-six': '2026', 'twenty twenty-five': '2025', 'twenty nineteen': '2019', 'twenty eighteen': '2018', 'twenty seventeen': '2017', 'twenty fourteen': '2014', 'thirty-five thousand': '35,000'}
 def digits(t):  # subtitles show years and sums as numbers
     import re
     for a, b in NUM.items(): t = re.sub(a, b, t, flags=re.I)
     return t
+def lufs(p):   # whole-file loudness, for one steady gain (a moving gain would flatten the emotion)
+    import re
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+def level(src, dst, I, ch):
+    g = I - lufs(src); sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'aresample=192000,volume={g:.2f}dB,alimiter=limit=0.81:attack=4:release=70:level=false,aresample={SR}', '-ac', ch, dst); print('level', round(g, 1), 'dB ->', lufs(dst), 'LUFS')
 def use_read():
     """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
     import re, difflib, wave
@@ -343,7 +349,7 @@ def use_read():
     for k in range(len(tm)):   # words the ear check wrote differently (2018, let's ...): share the gap
         if tm[k] is None:
             e = next((j for j in range(k, len(tm)) if tm[j]), None); a = tm[k - 1][1] if k else 0; b = tm[e][0] if e is not None else a + .3; n = (e or k + 1) - k; tm[k] = [a, a + (b - a) / n]
-    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,{('rubberband=tempo=%s:transients=smooth:window=short' if S.get('read_rb') else 'atempo=%s') % tp},{S.get('read_af', 'anull')},loudnorm=I=-16:TP=-2:LRA=11", '-ar', SR, '-ac', 1, f'{VO}/read.wav')
+    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,{('rubberband=tempo=%s:transients=smooth:window=short' if S.get('read_rb') else 'atempo=%s') % tp},{S.get('read_af', 'anull')}{'' if S.get('linear') else ',loudnorm=I=-16:TP=-2:LRA=11'}", '-ar', SR, '-ac', 1, f'{VO}/read0.wav'); level(f'{VO}/read0.wav', f'{VO}/read.wav', -16, 1) if S.get('linear') else os.replace(f'{VO}/read0.wav', f'{VO}/read.wav')
     w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); keep = np.ones(len(x), bool); mx = S.get('read_gap', .30)
     q = np.flatnonzero(np.diff(np.r_[0, (np.convolve(x ** 2, np.ones(960) / 960, 'same') < (.0125 * 32767) ** 2).astype(np.int8), 0]))   # long silences shrink to read_gap, breaths stay
     for a, b in zip(q[::2], q[1::2]):
