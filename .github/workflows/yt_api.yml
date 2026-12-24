@@ -88,11 +88,9 @@ jobs:
         working-directory: ytapi
         env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", VIDS: "${{ github.event.inputs.text }}", JOB: "${{ github.event.inputs.job }}" }
         run: |
+          if [ "$MODE" = channel_refs ]; then pip install -q pillow; fi
           python yt_channel.py
           if [ -f channel_out.json ]; then rclone copyto channel_out.json "vbdrive:VB_analytics/channel_settings_${CHANNEL}.json" -q && echo "VB: on Drive VB_analytics"; fi
-      - uses: actions/upload-artifact@v4
-        if: env.MODE == 'channel_refs'
-        with: { name: refpics, path: ytapi/pics, retention-days: 3 }
       - name: Analytics
         if: env.MODE == 'analytics'
         working-directory: ytapi

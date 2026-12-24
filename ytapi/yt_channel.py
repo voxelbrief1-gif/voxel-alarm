@@ -35,6 +35,35 @@ if mode == "channel_refs":
             for v in get("videos", part="snippet,statistics,contentDetails,status", id=",".join(i["contentDetails"]["videoId"] for i in up))["items"]:
                 z = v["snippet"]; print(f"  {v['id']} {z['publishedAt'][:16]} {secs(v['contentDetails']['duration'])}s views {v['statistics'].get('viewCount')} cat {z.get('categoryId')} lang {z.get('defaultLanguage')}/{z.get('defaultAudioLanguage')} tags {len(z.get('tags', []))} cap {v['contentDetails'].get('caption')} desc {len(z.get('description',''))} | {z['title'][:80]}")
         except Exception as e: print("partly unread:", str(e)[:120])
+    # contact sheet: every picture at 160, 48 and 24 px (24 is about what a Shorts viewer sees), banner cut to the phone-safe area
+    from PIL import Image, ImageDraw
+    import glob, zipfile, subprocess
+    own = {"UC-L887lbfM2DsW5RoH--Jew": "OURS VoxelBrief", "UCavG0YJXc25KSWhZY2IG7vw": "OURS Playnox"}
+    for c in get("channels", part="snippet,brandingSettings", id=",".join(own))["items"]:
+        pic(c["snippet"]["thumbnails"]["high"]["url"].split("=")[0] + "=s0", c["id"] + "_pic.jpg"); pic(c["brandingSettings"]["image"]["bannerExternalUrl"] + "=s0", c["id"] + "_banner.jpg")
+    r = subprocess.run(["rclone", "cat", "vbdrive:VB_analytics/meta_profiles.json"], capture_output=True, text=True)
+    for a, d in (json.loads(r.stdout) if r.stdout else {}).items():
+        u = d.get("profile_picture_url") or ((d.get("picture") or {}).get("data") or {}).get("url")
+        if u: own[a] = "OURS " + a; pic(u, a + "_pic.jpg")
+        if (d.get("cover") or {}).get("source"): pic(d["cover"]["source"], a + "_banner.jpg")
+    ids = list(own) + [c for c in seen]
+    W = Image.new("RGB", (900, 170 * len(ids)), "white"); dr = ImageDraw.Draw(W)
+    for n, c in enumerate(ids):
+        y = 170 * n + 5; dr.text((5, y), own.get(c, c), fill="black")
+        try:
+            im = Image.open("pics/" + c + "_pic.jpg").convert("RGB"); x = 5
+            for z in (130, 48, 24): W.paste(im.resize((z, z), Image.LANCZOS), (x, y + 15)); x += z + 10
+        except Exception as e: print("no pic", c)
+        try:
+            b = Image.open("pics/" + c + "_banner.jpg").convert("RGB"); w, h = b.size
+            if abs(w / h - 16 / 9) < 0.05: b = b.crop((int(w * .198), int(h * .353), int(w * .802), int(h * .647)))
+            b.thumbnail((620, 150)); W.paste(b, (250, y + 5))
+        except Exception as e: dr.text((250, y + 40), "no banner", fill="red")
+    W.save("contact.jpg", quality=88)
+    with zipfile.ZipFile("ours.zip", "w") as zf:
+        for c in own:
+            for f in glob.glob("pics/" + c + "_*.jpg"): zf.write(f, os.path.basename(f))
+    for f in ("contact.jpg", "ours.zip"): subprocess.run(["rclone", "copyto", f, "vbdrive:VB_analytics/channel_" + f, "-q"])
     sys.exit()
 from yt_auth import call
 ch = call(D + "channels", {"part": "snippet,statistics,contentDetails,brandingSettings,status,localizations", "mine": "true"})["items"][0]
