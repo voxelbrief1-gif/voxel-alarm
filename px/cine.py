@@ -253,7 +253,7 @@ def captions(L):
         k = 0; keys = [x.upper() for x in ln.get('key', [])]
         while k < n:
             q = k + 1
-            while q < n and q - k < 3 and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
+            while q < n and q - k < S.get('cap_words', 3) and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
             C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q])]); k = q
         # last chunk of a line ends with the line
         C[-1][1] = ln['t1'] + .12

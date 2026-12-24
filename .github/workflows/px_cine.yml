@@ -34,7 +34,7 @@ jobs:
           rclone copy work/vo "gd:PX_build/$JOB/vo" -q
   render:
     needs: voice
-    if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render'))
+    if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -71,3 +71,11 @@ jobs:
           pip -q install faster-whisper
           python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
           rclone copy work/out/qc_transcript.txt "gd:PX_build/$JOB/out" -q
+      - if: contains(inputs.steps, 'score')   # cold viewer: free Gemini sees only the video, its title and cover
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          mkdir -p work/out sc; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); T=$(python -c "import json;print(json.load(open('work/spec.json')).get('title',''))")
+          [ -f "work/out/$N.mp4" ] || rclone copyto "gd:PX_build/$JOB/out/$N.mp4" "work/out/$N.mp4" -q
+          rclone copyto "gd:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
+          python px/viewer_score.py "work/out/$N.mp4" "$T" sc/cover.jpg work/out/viewer.json
+          rclone copyto work/out/viewer.json "gd:PX_build/$JOB/out/viewer_${SPEC}" -q && echo scored
