@@ -48,6 +48,18 @@ jobs:
       - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q; ls r | wc -l
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%.json}_judge.json" -q
+  prep:   # spec = track names split by |, job = clip folder: score tracks to Drive + exact cut times of the trailers
+    if: contains(inputs.steps, 'prep')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p m v
+          IFS='|' read -ra T <<< "$SPEC"
+          for n in "${T[@]}"; do rclone copyto "gd:PX_build/music/$n.mp3" "m/$n.mp3" -q 2>/dev/null || curl -sfL -m 90 --retry 2 -A 'Mozilla/5.0' -o "m/$n.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${n// /%20}.mp3"; [ -s "m/$n.mp3" ] && { rclone copyto "m/$n.mp3" "gd:PX_build/music/$n.mp3" -q; echo "TRACK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "m/$n.mp3") $(ffmpeg -hide_banner -i "m/$n.mp3" -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; } || echo "NO TRACK $n"; done
+          rclone copy "gd:PX_clips/$JOB" v -q --include '*trailer*.mp4' --include '*beneath*.mp4' --include '*foes*.mp4'
+          find v -name '*.mp4' | while read f; do echo "CUTS $(basename "$f") $(ffmpeg -nostdin -hide_banner -i "$f" -vf "scale=320:-2,select='gt(scene,0.22)',showinfo" -an -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | tr '\n' ' ')"; done
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
