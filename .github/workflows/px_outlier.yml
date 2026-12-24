@@ -1,0 +1,19 @@
+name: px-outlier
+on:
+  workflow_dispatch:
+    inputs:
+      queries: { required: true }
+      days: { required: false, default: '14' }
+      ratio: { required: false, default: '10' }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          QUERIES: ${{ inputs.queries }}
+          DAYS: ${{ inputs.days }}
+          RATIO: ${{ inputs.ratio }}
+        run: python3 px/outlier.py
