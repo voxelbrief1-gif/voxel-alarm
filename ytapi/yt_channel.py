@@ -65,7 +65,14 @@ if mode == "channel_refs":
             for f in glob.glob("pics/" + c + "_*.jpg"): zf.write(f, os.path.basename(f))
     for f in ("contact.jpg", "ours.zip"): subprocess.run(["rclone", "copyto", f, "vbdrive:VB_analytics/channel_" + f, "-q"])
     sys.exit()
-from yt_auth import call
+from yt_auth import call as call1
+import time
+def call(*a, **k):
+    for n in range(5):
+        try: return call1(*a, **k)
+        except RuntimeError as e:
+            if n == 4 or not any(f"-> {c}" in str(e) for c in ((404, 409, 500, 503) if mode == "channel_playlists" else (500, 503))): raise
+            time.sleep(6)
 ch = call(D + "channels", {"part": "snippet,statistics,contentDetails,brandingSettings,status,localizations", "mine": "true"})["items"][0]
 want = {"voxelbrief": "UC-L887lbfM2DsW5RoH--Jew", "playnox": "UCavG0YJXc25KSWhZY2IG7vw"}[name]
 if ch["id"] != want: print("VB STOP: token is for another channel"); sys.exit(1)
@@ -109,6 +116,7 @@ if mode == "channel_playlists":
         body = {"snippet": {"title": p["title"], "description": p["description"], "defaultLanguage": "en"}, "status": {"privacyStatus": "public"}}
         if pid: body["id"] = pid; call(D + "playlists", {"part": "snippet,status"}, method="PUT", body=body)
         else: pid = call(D + "playlists", {"part": "snippet,status"}, method="POST", body=body)["id"]
+        if not body.get("id"): time.sleep(8)
         cur = sorted(pl_items(pid), key=lambda i: i["pos"])
         for n, v in enumerate(p["videos"]):
             rid = {"playlistId": pid, "position": n, "resourceId": {"kind": "youtube#video", "videoId": v}}
@@ -117,8 +125,9 @@ if mode == "channel_playlists":
                 r = call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": rid}); cur.insert(n, {"item": r["id"], "video": v})
             elif at != n:
                 call(D + "playlistItems", {"part": "snippet"}, method="PUT", body={"id": cur[at]["item"], "snippet": rid}); cur.insert(n, cur.pop(at))
+        time.sleep(4)
         end = [i["video"] for i in sorted(pl_items(pid), key=lambda i: i["pos"])]
-        print("VB: playlist", pid, " ".join(end), "|" , "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
+        print("VB: playlist", pid, " ".join(end), "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
     sys.exit()
 ids, tok = [], None
 while True:
