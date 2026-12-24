@@ -1,0 +1,3 @@
+PX_build/vb_long_1225cb/vo
+g000 g001 g002 g003 g004 g005 g006 g007 g008 g082
+VB_voice_tests/emo_1225/long_chatterbox_sample.mp3

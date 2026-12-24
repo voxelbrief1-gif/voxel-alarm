@@ -1,0 +1,21 @@
+name: vo-join-sample
+# Joins chosen group wavs from a Drive vo folder into one listening mp3 on Drive (audio never in the repo).
+# Trigger: push jobs/vo_join_sample.txt  line1 Drive vo folder, line2 groups (space separated), line3 Drive out file path
+on:
+  push: { paths: ["jobs/vo_join_sample.txt"] }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null
+          F=$(sed -n 1p jobs/vo_join_sample.txt); GS=$(sed -n 2p jobs/vo_join_sample.txt); O=$(sed -n 3p jobs/vo_join_sample.txt)
+          mkdir -p v; for g in $GS; do rclone copy "gd:$F" v --include "$g.wav" -q; done
+          ffmpeg -v error -f lavfi -i anullsrc=r=24000:cl=mono -t 0.45 gap.wav; : > l.txt
+          for g in $GS; do echo "file '$PWD/v/$g.wav'" >> l.txt; echo "file '$PWD/gap.wav'" >> l.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i l.txt -ar 24000 -ac 1 -af loudnorm=I=-16:TP=-1.5 -b:a 128k sample.mp3; ffprobe -v error -show_entries format=duration -of csv=p=0 sample.mp3
+          rclone copyto sample.mp3 "gd:$O" -q
