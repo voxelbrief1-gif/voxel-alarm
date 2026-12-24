@@ -1,8 +1,20 @@
 {
-  "_note": "Dec 24 voice roster. Only voices that beat the old ones in the blind listening test. Change *_today daily (all of one day's videos on a channel use one voice), log each video's voice in style_experiments.md, keep the one with the best first-seconds retention + avg view %.",
-  "voxelbrief_today": "orpheus_dan",
-  "voxelbrief_rank": ["orpheus_dan", "orpheus_leo"],
-  "playnox_today": "orpheus_zac",
-  "playnox_rank": ["orpheus_zac", "orpheus_leo"],
-  "rejected": {"chatterbox clones of Orpheus refs": "judge 3-5/10: metallic, no breaths, same rhythm", "old voxelbrief_host_ref": "5.5/10", "old Kokoro puck (Playnox)": "4.5/10"}
+ "_note": "Dec 24 voice roster. Only voices that beat the old ones in the blind listening test. Change *_today daily (all of one day's videos on a channel use one voice), log each video's voice in style_experiments.md, keep the one with the best first-seconds retention + avg view %.",
+ "voxelbrief_today": "orpheus_dan",
+ "voxelbrief_rank": [
+  "chatterbox_old_host_ref_best2",
+  "chatterbox_zac_ref_best2",
+  "orpheus_dan"
+ ],
+ "playnox_today": "orpheus_zac",
+ "playnox_rank": [
+  "chatterbox_leo_ref (px/cine.py)",
+  "orpheus_zac"
+ ],
+ "rejected": {
+  "chatterbox clones of Orpheus refs": "judge 3-5/10: metallic, no breaths, same rhythm",
+  "old voxelbrief_host_ref": "5.5/10",
+  "old Kokoro puck (Playnox)": "4.5/10"
+ },
+ "_update_dec24": "Head-to-head on real lines: Chatterbox emotion model + best of 2 takes beat Orpheus (VB: old host ref 9.7 vs orpheus dan 3.3; Playnox: chatterbox leo 9.0 vs orpheus 5.3). Today's VB build still Dan (user heard it). Next: chatterbox refs."
 }
