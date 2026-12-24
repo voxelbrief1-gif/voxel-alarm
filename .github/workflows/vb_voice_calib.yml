@@ -22,9 +22,6 @@ jobs:
       - run: |
           pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
           pip -q install "transformers<5" praat-parselmouth soundfile remotezip librosa
-          git clone -q --depth 1 https://github.com/sarulab-speech/UTMOSv2 /tmp/utmosv2; echo "UTMOSv2 commit $(git -C /tmp/utmosv2 rev-parse HEAD)"; head -3 /tmp/utmosv2/LICENSE
-          grep -rnE "subprocess|os\.system|eval\(|exec\(|urlopen|requests\.|torch\.load|hf_hub|from_pretrained" /tmp/utmosv2/utmosv2 --include=*.py | head -30
-          pip -q install /tmp/utmosv2; pip list 2>/dev/null | grep -iE "^(torch|transformers|numpy|timm|utmosv2) "
       - run: python -W ignore voice/vc_calib.py o
       - if: always()
-        run: rclone copyto calib.json gd:PX_build/voice_check/calib.json -q || true
+        run: rclone copyto calib.json gd:PX_build/voice_check/calib2.json -q || true
