@@ -1,5 +1,5 @@
 {
- "template": "candid photo, head and shoulders of a {face}, {expr}, facing the camera, plain light grey seamless background, soft window light, natural skin texture with pores",
+ "template": "{expr}, candid photo, head and shoulders of a {face}, facing the camera, plain light grey seamless background, soft window light, natural skin texture",
  "negative": "cartoon, anime, 3d render, cgi, painting, airbrushed, glossy skin, plastic skin, smooth skin, makeup, deformed, disfigured, hands, fingers, text, logo, watermark, blurry, lowres, oversaturated",
  "hosts": [
   {
@@ -20,10 +20,10 @@
   }
  ],
  "expr": {
-  "shocked": "shocked, eyes wide open, mouth open in surprise",
-  "worried": "worried, eyebrows pulled together, tense frown",
-  "curious": "curious, one eyebrow raised, slight smirk",
-  "confident": "confident, calm closed-mouth smile, chin slightly up"
+  "shocked": "shocked face, eyes very wide, jaw dropped, mouth wide open",
+  "worried": "very worried anxious face, eyebrows raised and pinched together, lips pressed tight",
+  "curious": "suspicious curious face, one eyebrow raised high, squinting eyes, small sideways smirk",
+  "confident": "confident face, calm closed-mouth smile, chin slightly up"
  },
  "w": 896,
  "h": 1152,
@@ -39,5 +39,29 @@
   "w": 1080,
   "h": 1388,
   "note": "made at 896x1152 (runner RAM limit), resized to 1080x1388 with Lanczos + light sharpen"
+ },
+ "template_v1": "candid photo, head and shoulders of a {face}, {expr}, facing the camera, plain light grey seamless background, soft window light, natural skin texture with pores",
+ "expr_v1": {
+  "shocked": "shocked, eyes wide open, mouth open in surprise",
+  "worried": "worried, eyebrows pulled together, tense frown",
+  "curious": "curious, one eyebrow raised, slight smirk",
+  "confident": "confident, calm closed-mouth smile, chin slightly up"
+ },
+ "cfg": 2.0,
+ "used": {
+  "vb": {
+   "seed": 2202,
+   "shocked": "v1",
+   "confident": "v1",
+   "worried": "v2",
+   "curious": "v2"
+  },
+  "px": {
+   "seed": 4404,
+   "confident": "v1",
+   "shocked": "v2",
+   "worried": "v2",
+   "curious": "v2"
+  }
  }
 }

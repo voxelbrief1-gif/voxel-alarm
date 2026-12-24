@@ -19,7 +19,7 @@ pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config, 
 pipe.enable_attention_slicing(); pipe.enable_vae_tiling()
 print("tokens:", len(pipe.tokenizer(prompt).input_ids))
 t = time.time()
-im = pipe(prompt, negative_prompt=neg, width=w, height=h, num_inference_steps=6, guidance_scale=1.5,
+im = pipe(prompt, negative_prompt=neg, width=w, height=h, num_inference_steps=6, guidance_scale=C.get("cfg", 1.5) if job != C["bg"]["id"] else 1.5,
           generator=torch.Generator("cpu").manual_seed(seed)).images[0]
 if job != C["bg"]["id"]:
     from PIL import ImageFilter
