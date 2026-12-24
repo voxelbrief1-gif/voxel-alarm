@@ -462,6 +462,26 @@ def inv(acct):
                 url = (r.get("paging") or {}).get("next")
             say(acct, edge, "total:", n)
 
+# ---------- captions of our own Facebook videos: read, or change on one that is still scheduled ----------
+def caps(path):
+    """job: {"items":[{"account":"px_fb","id":"<video id>","new":"<optional new text>"}]}  text is changed only while the post is scheduled."""
+    j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
+    if not j: stop("job file not found: " + path)
+    for it in j["items"]:
+        pt = tok_load(it["account"])["page_token"]; f = {"fields": "description,title,published,scheduled_publish_time", "access_token": pt}
+        def show(tag):
+            v = http("GET", FB + it["id"], f); d = v.get("description") or ""
+            say("CAP %s %s %s | %d chars | %d tags | published %s | at %s | title %r | %r" % (tag, it["account"], it["id"], len(d), d.count("#"), v.get("published"), v.get("scheduled_publish_time"), v.get("title"), d))
+            return v
+        try:
+            v = show("now")
+            if it.get("new"):
+                if v.get("published") or not v.get("scheduled_publish_time"): say("not scheduled any more, text left alone"); continue
+                r = http("POST", FB + it["id"], data={"description": it["new"], "access_token": pt}); say("change ok:", r.get("success", r))
+                w = show("after")
+                if w.get("description") != it["new"] or w.get("scheduled_publish_time") != v.get("scheduled_publish_time"): say("READ BACK DOES NOT MATCH")
+        except RuntimeError as ex: say("CAP %s failed: %s" % (it["id"], str(ex)[:250]))
+
 # ---------- visibility check (read only): what is wrong with each Facebook video + app settings ----------
 def vis(acct):
     t = tok_load(acct); pt, pid = t["page_token"], t["page_id"]
@@ -645,6 +665,7 @@ if __name__ == "__main__":
         for a in ([acct] if acct in ACC else [k for k in ACC if ACC[k]["kind"] == "fb"]):
             try: vis(a)
             except RuntimeError as e: say(a, "vis failed:", str(e)[:200])
+    elif mode == "caps": caps(job)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "research":
