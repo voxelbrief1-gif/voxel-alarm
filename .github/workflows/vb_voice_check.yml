@@ -1,13 +1,13 @@
 name: vb-voice-check
 # Which lines of a voice track sound least human. Audio + report stay on the private Drive, log has ids and numbers only.
-# path = Drive wav, or Drive folder of line wavs; lines = optional Drive json [[start,end,"text"],..]; report -> gd:PX_build/voice_check/<name>.json
+# path = Drive wav, or Drive folder of line wavs/takes; include = name pattern without ending; lines = optional Drive json [[start,end,"text"],..]; report -> gd:PX_build/voice_check/<name>.json
 on:
   workflow_dispatch:
     inputs:
       name: { required: true }
       path: { required: true }
       lines: { required: false, default: '' }
-      include: { required: false, default: '*.wav' }
+      include: { required: false, default: '*' }
   push: { branches: [voice-check], paths: [jobs/voice_check.txt] }
 permissions: { contents: read }
 jobs:
@@ -21,7 +21,8 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
-          [ -n "$N" ] || { read -r N P I L < jobs/voice_check.txt; }
-          case "$P" in *.wav|*.mp3|*.flac) rclone copyto "gd:$P" track.wav -q; T=track.wav;; *) rclone copy "gd:$P" t --include "$I" --include "*.json" -q; T=t;; esac
-          X=""; if [ -n "$L" ]; then rclone copyto "gd:$L" lines.json -q; X="--lines lines.json"; fi
-          python -W ignore voice/voice_check.py $T $X --rows --out rep.json; rclone copyto rep.json "gd:PX_build/voice_check/$N.json" -q
+          run() { rm -rf t track.wav lines.json; X=""
+            case "$2" in *.wav|*.mp3|*.flac) rclone copyto "gd:$2" track.wav -q; T=track.wav;; *) rclone copy "gd:$2" t --include "$3.wav" --include "$3.json" -q; T=t;; esac
+            if [ -n "$4" ]; then rclone copyto "gd:$4" lines.json -q; X="--lines lines.json"; fi
+            echo "=== $1"; python -W ignore voice/voice_check.py $T $X --out rep.json --top 12 && rclone copyto rep.json "gd:PX_build/voice_check/$1.json" -q; }
+          if [ -n "$N" ]; then run "$N" "$P" "${I:-*}" "$L"; else grep -v '^#' jobs/voice_check.txt | while read -r n p i l; do run "$n" "$p" "${i:-*}" "$l" < /dev/null || true; done; fi

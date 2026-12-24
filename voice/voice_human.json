@@ -1,0 +1,79 @@
+{
+ "about": "Ranges of real men, mostly American (LibriSpeech dev-clean CC BY 4.0, VCTK CC BY 4.0, CMU ARCTIC, CREMA-D ODbL), test of Dec 24 2026. pct = percentiles 5,10,25,50,75,90,95. real_mark: 85% of real clips score at or above it, 17% of our Chatterbox/Orpheus clips do (Qwen3-TTS 93%).",
+ "n": 122,
+ "real_mark": 0.4,
+ "pct": {
+  "pitch_sd": [
+   1.866,
+   2.027,
+   2.467,
+   3.159,
+   3.837,
+   4.528,
+   4.851
+  ],
+  "pitch_range": [
+   5.464,
+   6.467,
+   7.713,
+   10.292,
+   12.324,
+   14.831,
+   16.129
+  ],
+  "loud_sd": [
+   5.481,
+   5.865,
+   6.452,
+   6.91,
+   7.29,
+   7.945,
+   8.304
+  ],
+  "speed": [
+   2.028,
+   2.504,
+   3.267,
+   3.768,
+   4.199,
+   4.443,
+   4.763
+  ],
+  "pause_share": [
+   0.0,
+   0.0,
+   0.0,
+   0.05,
+   0.113,
+   0.162,
+   0.198
+  ],
+  "pauses_10s": [
+   0.0,
+   0.0,
+   0.0,
+   1.752,
+   3.698,
+   5.128,
+   6.296
+  ],
+  "pause_var": [
+   0.08,
+   0.167,
+   0.231,
+   0.366,
+   0.53,
+   0.63,
+   0.654
+  ],
+  "rhythm_var": [
+   0.288,
+   0.304,
+   0.326,
+   0.367,
+   0.408,
+   0.427,
+   0.478
+  ]
+ }
+}

@@ -1,5 +1,5 @@
-"""Shared bits of the voice check: loading, equal treatment of every clip, pitch/pause/speed numbers, two open models.
-UTMOSv2 (MIT) = predicted listener score 1-5. Detector garystafford/wav2vec2-deepfake-voice-detector (Apache-2.0) = chance that it is a real person, 0-1."""
+"""Shared bits of the voice check: loading, equal treatment of every clip, pitch/pause/speed numbers, one open model.
+Detector = Gustking wav2vec2 (Apache-2.0), the only one of 5 free judges that told real men from our voices (test Dec 24 2026)."""
 import numpy as np, subprocess, os, io, soundfile as sf
 SR = 16000
 def load(p, a=None, b=None):
@@ -56,19 +56,17 @@ def acoustic(x):
     iv = np.diff(k) / 100.; iv = iv[iv < .45]; m["speed"] = len(k) / max(.5, L - sum(r)); m["rhythm_var"] = float(iv.std() / iv.mean()) if len(iv) > 3 else None
     h = s.to_harmonicity(time_step=.01).values; h = h[h > -100]; m["hnr"] = float(h.mean()) if len(h) else None
     return m
+MODEL, REV = "Gustking/wav2vec2-large-xlsr-deepfake-audio-classification", "f7050b58"  # tested version
 _D = None
 def detector(x):
-    """0-1, 1 = sounds like a real person"""
+    """0-1, high = no trace of a computer voice heard. Mean of 3 listens: clean, with 40 dB and with 30 dB room noise (so a quiet studio is not punished)"""
     global _D
     import torch
     if _D is None:
         from transformers import AutoFeatureExtractor, AutoModelForAudioClassification as A
-        n = "garystafford/wav2vec2-deepfake-voice-detector"; _D = (AutoFeatureExtractor.from_pretrained(n), A.from_pretrained(n, use_safetensors=True).eval()); print("LABELS", _D[1].config.id2label, flush=True)
-    fe, m = _D; lab = {k: v.lower() for k, v in m.config.id2label.items()}; ri = next((k for k, v in lab.items() if "real" in v or "bona" in v or "human" in v), 0)
-    with torch.no_grad(): return float(torch.softmax(m(**fe(x[:13 * SR], sampling_rate=SR, return_tensors="pt")).logits, -1)[0, ri])
-def utmos(d, reps=1):
-    """folder of wavs -> {name: score}"""
-    global _U
-    import torch, utmosv2
-    if "_U" not in globals(): _U = utmosv2.create_model(pretrained=True, device="cpu") if "device" in utmosv2.create_model.__code__.co_varnames else utmosv2.create_model(pretrained=True)
-    return {os.path.basename(str(r["file_path"]))[:-4]: float(r["predicted_mos"]) for r in _U.predict(input_dir=d, device="cpu", num_workers=0, batch_size=8, num_repetitions=reps, verbose=False)}
+        from huggingface_hub import model_info
+        sha = model_info(MODEL).sha
+        if not sha.startswith(REV): print("WARN model changed since the test:", sha[:8], "- run vb-voice-calib again before trusting the mark")
+        _D = (AutoFeatureExtractor.from_pretrained(MODEL, revision=sha), A.from_pretrained(MODEL, revision=sha, use_safetensors=True).eval())
+    fe, m = _D; ri = next(int(k) for k, v in m.config.id2label.items() if "real" in v.lower())
+    with torch.no_grad(): return float(np.mean([float(torch.softmax(m(**fe(y[:8 * SR], sampling_rate=SR, return_tensors="pt")).logits, -1)[0, ri]) for y in (x, noisy(x, 40), noisy(x, 30))]))
