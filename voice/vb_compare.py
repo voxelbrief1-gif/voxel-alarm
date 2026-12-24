@@ -51,7 +51,7 @@ else:
     API = "https://generativelanguage.googleapis.com/v1beta/models"
     ml = [x["name"].split("/")[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API + "?pageSize=200", headers=H), timeout=60)).get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])]
     ver = lambda n: float((re.findall(r"gemini-(\d+(?:\.\d+)?)", n) or [0])[0])
-    ml = sorted([n for n in ml if n.startswith("gemini") and not re.search("tts|image|embed|live|audio|exp|thinking|nano|lite", n)], key=lambda n: ("pro" in n, ver(n), "preview" not in n), reverse=True)[:6]; print("MODELS", ml)
+    ml = sorted([n for n in ml if n.startswith("gemini") and not re.search("tts|image|embed|live|audio|exp|thinking|nano|lite|customtools", n)], key=lambda n: ("flash" in n, ver(n), "preview" not in n), reverse=True)[:6]; print("MODELS", ml, flush=True)
     clips = {os.path.basename(f)[:-4]: f for f in sorted(glob.glob(D + "/*.mp3"))}
     P = ("You hire voice actors. You hear %d takes of the same script by different male narrators for a YouTube gaming story/news channel. Judge the voice only. "
          "Would a normal viewer believe a real person recorded it? Listen for flat or repeating melody, buzz/metallic sound, missing breaths, slurred or cut words, wrong emphasis, "

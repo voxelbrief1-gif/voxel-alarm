@@ -25,7 +25,7 @@ else:
     K = os.environ["GEMINI_API_KEY"].strip(); H = {"x-goog-api-key": K, "Content-Type": "application/json"}; API = "https://generativelanguage.googleapis.com/v1beta/models"
     ml = [x["name"].split("/")[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API + "?pageSize=200", headers=H), timeout=60)).get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])]
     ver = lambda n: float((re.findall(r"gemini-(\d+(?:\.\d+)?)", n) or [0])[0])
-    ml = sorted([n for n in ml if n.startswith("gemini") and not re.search("tts|image|embed|live|audio|exp|thinking|nano|lite", n)], key=lambda n: ("pro" in n, ver(n), "preview" not in n), reverse=True)[:6]
+    ml = sorted([n for n in ml if n.startswith("gemini") and not re.search("tts|image|embed|live|audio|exp|thinking|nano|lite|customtools", n)], key=lambda n: ("flash" in n, ver(n), "preview" not in n), reverse=True)[:6]; print("MODELS", ml, flush=True)
     def mp3(f):
         q = f[:-4] + ".mp3"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-b:a", "96k", q], check=True); return base64.b64encode(open(q, "rb").read()).decode()
     wins = {}; tally = {v: 0 for v in VAR}; rows = []

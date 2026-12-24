@@ -1,0 +1,17 @@
+name: vb-cmp-judge
+# Re-judge an existing compare folder (voicetests/<dir>), then remove its audio from the repo (unreleased script). Trigger: push jobs/vb_cmp_judge.txt (line1 = dir)
+on:
+  push: { paths: ["jobs/vb_cmp_judge.txt"] }
+permissions: { contents: write }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          pip -q install "numpy<2"; D=voicetests/$(head -1 jobs/vb_cmp_judge.txt)
+          python3 voice/vb_compare.py judge $D | tee $D/judge2.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git rm -q $D/*.mp3 || true; git add $D; git commit -qm "re-judge + remove audio" && git pull -q --rebase && git push -q || true
