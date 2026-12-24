@@ -315,6 +315,12 @@ def digits(t):  # subtitles show years and sums as numbers
     return t
 def main():
     if MODE == 'voice': return voice()
+    if S.get('vo_speed'):   # tighter read without a new recording (pitch stays)
+        for ln in S['lines']:
+            q = f'{VO}/{vkey(ln)}'
+            if not os.path.exists(q + '.wav'): continue
+            v = ln.get('vo_speed', S['vo_speed']); os.replace(q + '.wav', q + '_raw.wav'); sh('ffmpeg', '-v', 'error', '-y', '-i', q + '_raw.wav', '-af', f'atempo={v}', '-ar', SR, '-ac', 1, q + '.wav')
+            if os.path.exists(q + '.json'): j = json.load(open(q + '.json')); json.dump([[w, round(a / v, 3), round(b / v, 3)] for w, a, b in j], open(q + '.json', 'w'))
     L, total = timing(); R = shots(L); C = captions(L)
     json.dump({'total': total, 'shots': [[round(a, 2), round(b, 2), ln['i']] for a, b, _, ln in R]}, open(f'{OUT}/timing.json', 'w'))
     print('TOTAL', round(total, 1), 's', len(L), 'lines', len(R), 'shots avg', round(total / len(R), 2))
