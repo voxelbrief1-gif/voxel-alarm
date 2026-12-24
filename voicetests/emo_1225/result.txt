@@ -1,0 +1,9 @@
+line 000 mood W winner l000_A0.wav (-99.0, words 1.00) | best plain l000_A0.wav (-99.0)
+line 004 mood L winner l004_A0.wav (-99.0, words 1.00) | best plain l004_A0.wav (-99.0)
+line 008 mood S winner l008_A0.wav (-99.0, words 1.00) | best plain l008_A0.wav (-99.0)
+line 026 mood C winner l026_A0.wav (-99.0, words 1.00) | best plain l026_A0.wav (-99.0)
+line 053 mood S winner l053_A0.wav (-99.0, words 1.00) | best plain l053_A0.wav (-99.0)
+line 070 mood C winner l070_A1.wav (-99.0, words 1.00) | best plain l070_A1.wav (-99.0)
+line 100 mood L winner l100_A0.wav (-99.0, words 1.00) | best plain l100_A0.wav (-99.0)
+line 126 mood W winner l126_A0.wav (-99.0, words 1.00) | best plain l126_A0.wav (-99.0)
+VARIANT WINS {'A': 8, 'B': 0, 'C': 0}
