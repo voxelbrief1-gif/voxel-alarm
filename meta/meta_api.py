@@ -482,6 +482,34 @@ def caps(path):
                 if w.get("description") != it["new"] or w.get("scheduled_publish_time") != v.get("scheduled_publish_time"): say("READ BACK DOES NOT MATCH")
         except RuntimeError as ex: say("CAP %s failed: %s" % (it["id"], str(ex)[:250]))
 
+# ---------- token check (read only, prints status lines, never tokens or captions) ----------
+def tokcheck():
+    cid, sec = env("META_APP_ID"), env("META_APP_SECRET"); at = cid + "|" + sec; mask(at)
+    def dbg(label, tk):
+        if not tk: say("TOK", label, "none"); return
+        try:
+            d = http("GET", FB + "debug_token", {"input_token": tk, "access_token": at}).get("data", {})
+            say("TOK", label, "| type", d.get("type"), "| valid", d.get("is_valid"), "| user", str(d.get("user_id"))[-4:], "| expires", d.get("expires_at"), "| data access", d.get("data_access_expires_at"), "| err", d.get("error"))
+            say("TOK", label, "scopes:", ",".join(d.get("scopes", [])))
+            say("TOK", label, "granular:", [(g.get("scope"), [x[-4:] for x in (g.get("target_ids") or [])]) for g in d.get("granular_scopes", [])])
+        except RuntimeError as ex: say("TOK", label, "debug failed:", str(ex))
+    for acct in ACC:
+        t = tok_load(acct); say("TOK ==", acct, "kind", t.get("token_kind"), "host", t.get("host"))
+        for k in ("token", "page_token"): 
+            if t.get(k): dbg(acct + " " + k, t[k])
+        if ACC[acct]["kind"] == "ig":
+            for path, f in ((t["user_id"], "username,media_count"), (t["user_id"] + "/content_publishing_limit", "config,quota_usage"), (t["user_id"] + "/media", "id,timestamp,media_product_type,permalink")):
+                try: say("TOK read", path[-30:], json.dumps(http("GET", FB + path, {"fields": f, "limit": 6, "access_token": t["token"]}))[:900])
+                except RuntimeError as ex: say("TOK read", path[-30:], "FAILED", str(ex))
+        else: ut = t.get("user_token")
+    dbg("user", ut)
+    try: say("TOK user permissions:", [(x["permission"], x["status"]) for x in http("GET", FB + "me/permissions", {"access_token": ut}).get("data", [])])
+    except RuntimeError as ex: say("TOK user permissions FAILED", str(ex))
+    try: say("TOK me/accounts:", [(p["id"], p.get("name"), p.get("tasks"), (p.get("instagram_business_account") or {}).get("id")) for p in http("GET", FB + "me/accounts", {"fields": "id,name,tasks,instagram_business_account", "access_token": ut}).get("data", [])])
+    except RuntimeError as ex: say("TOK me/accounts FAILED", str(ex))
+    for x in drive_json(QUEUE, []) or []:
+        if x.get("state") != "published": say("TOK queue:", x.get("account"), x.get("name"), x.get("publish_at"), x.get("state"), "tries", x.get("tries", 0), x.get("drive_id"), "cover", bool(x.get("cover_url")), "keys", sorted(x))
+
 # ---------- visibility check (read only): what is wrong with each Facebook video + app settings ----------
 def vis(acct):
     t = tok_load(acct); pt, pid = t["page_token"], t["page_id"]
@@ -666,6 +694,7 @@ if __name__ == "__main__":
             try: vis(a)
             except RuntimeError as e: say(a, "vis failed:", str(e)[:200])
     elif mode == "caps": caps(job)
+    elif mode == "tokcheck": tokcheck()
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "research":
