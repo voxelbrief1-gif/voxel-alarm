@@ -1,0 +1,22 @@
+name: vb-3d-models
+# Find openly licensed (CC BY / CC0) 3D models for our own renders, check sheet as artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      queries: { required: true }
+permissions: { contents: read }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - env: { Q: "${{ inputs.queries }}" }
+        run: |
+          sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
+          pip -q install bpy==5.3.1 pillow
+          python vb3d/find_models.py "$Q" out; python vb3d/sheet_models.py out
+      - uses: actions/upload-artifact@v4
+        with: { name: models, path: out/SHEET.jpg, retention-days: 3 }
