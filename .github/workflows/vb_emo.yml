@@ -4,6 +4,7 @@ name: vb-emo
 on:
   push: { paths: ["jobs/vb_emo.txt"] }
 permissions: { contents: write }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
 jobs:
   render:
     runs-on: ubuntu-latest
