@@ -3,7 +3,7 @@
 usage: cine.py voice|board|render WORK      WORK has spec.json, src/ (clips, images), ref.wav, music.mp3 (optional)
 No script text is printed (public repo log). Lines without a wav get a timing placeholder, so the storyboard works before the voice.
 shot: {src, ss, w|dur, cam:[cx0,cy0,z0,cx1,cy1,z1] (0..1 focus, zoom vs cover), freeze, speed, dark, ov:[...], sfx}
-      {split:[shotA, shotB]}  {art:png, bg:{src,ss,..}, pos:[x0,y0,s0,x1,y1,s1]}  {card:png|jpg, crop:[x0,y0,x1,y1], bg:{...}, hl:[x0,y0,x1,y1]}
+      {split:[shotA, shotB], cut:.5}  {art:png, bg:{src,ss,..}, pos:[x0,y0,s0,x1,y1,s1]}  {card:png|jpg, crop:[x0,y0,x1,y1], bg:{...}, hl:[x0,y0,x1,y1]}
 ov:   ring{x,y,r,t}  arrow{x,y,a,t}  big{text,y,t,color,size}  tag{text}  chap{text}  time{years,at}"""
 import json, math, os, subprocess, sys, glob
 import numpy as np, cv2
@@ -170,7 +170,7 @@ _card = {}
 def frame(sh_, t, d, w=W, h=H, slot=0):
     if 'split' in sh_:
         a, b = sh_['split']; g = int(8 * U)
-        if VERT: A, _ = frame(a, t, d, w, h // 2 - g // 2, 1); B, _ = frame(b, t, d, w, h - h // 2 - g // 2, 2); o = np.vstack([A, np.full((g, w, 3), 255, np.uint8), B])
+        if VERT: c = int(h * sh_.get('cut', .5)); A, _ = frame(a, t, d, w, c - g // 2, 1); B, _ = frame(b, t, d, w, h - c - g // 2, 2); o = np.vstack([A, np.full((g, w, 3), 255, np.uint8), B])
         else: A, _ = frame(a, t, d, w // 2 - g // 2, h, 1); B, _ = frame(b, t, d, w - w // 2 - g // 2, h, 2); o = np.hstack([A, np.full((h, g, 3), 255, np.uint8), B])
         return o, None
     if 'art' in sh_:
