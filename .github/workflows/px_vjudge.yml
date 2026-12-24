@@ -1,0 +1,21 @@
+name: px-vjudge
+# Blind ranking of the same lines recorded by several voices. Prints scores only.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      specs: { required: true }   # "w_dan.json w_leo.json"
+permissions: { contents: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", JOB: "${{ inputs.job }}", SPECS: "${{ inputs.specs }}" }
+        run: |
+          bash px/drive.sh; mkdir -p work/vo
+          rclone copy "gd:PX_build/$JOB" work --include "w_*.json" --include "spec*.json" --max-depth 1 -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & pip -q install numpy soundfile librosa; wait
+          python3 px/vjudge.py work $SPECS
+          rclone copy work/out "gd:PX_build/$JOB/out" -q
