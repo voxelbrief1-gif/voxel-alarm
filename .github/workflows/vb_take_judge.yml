@@ -33,7 +33,10 @@ jobs:
         with: { path: w/parts_in, merge-multiple: true }
       - run: |
           (sudo apt-get -qq install -y ffmpeg libgl1 zip >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w/out; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w; ls parts_in | wc -l
-          python compose.py join local "$3" "$4"; ls -la out/*; rclone copy out "gd:PX_build/$JOB/out_${1%%.*}" -q && echo UPLOADED
+          python compose.py join local "$3" "$4"; D=out/final_$3
+          ffmpeg -v error -y -i vo_only.wav -ac 1 -b:a 160k $D/voice_only.mp3; ffmpeg -v error -y -t 48 -i final.mp4 -vf "fps=2,scale=480:270,tile=6x8" -frames:v 2 -q:v 4 $D/hook_%d.jpg
+          V="scale=1280:720:flags=lanczos,format=yuv420p"; for q in 1 2; do ffmpeg -v error -y -i final.mp4 -vf "$V" -c:v libx264 -b:v 930k -maxrate 1900k -bufsize 3800k -preset medium -pass $q $([ $q = 1 ] && echo "-an -f null /dev/null" || echo "-c:a aac -b:a 96k -movflags +faststart $D/instagram_720p.mp4"); done
+          ls -la out/*; rclone copy out "gd:PX_build/$JOB/out_${1%%.*}" -q && echo UPLOADED
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: final, path: w/out, retention-days: 3, compression-level: 0 }
