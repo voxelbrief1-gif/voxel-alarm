@@ -1,0 +1,5 @@
+You check raw footage for a video editor. Report ONLY what you can see in the picture, not the title, captions, comments or spoken words. If something is not visible, say NOT SEEN. Do not guess.
+A. Go through the video in steps of 2 seconds, from 00:00 to the end. One line per step: mm:ss | game picture fills the WHOLE upright frame, or only part of it (which part, in % from the top) | person's camera window: yes/no and where | text added by the editor (not the game's own subtitles or HUD): yes/no and what | the game's own subtitles: yes/no | what is happening in the game | bright, dim or very dark.
+B. Say whether each cut jumps in time.
+C. If a large cat comes out of a vehicle: exact mm:ss of the doors opening, of the first frame with the animal, and who is knocked down (the player's character or another man), and the exact mm:ss when the animal is best visible. Which species, and what you see that tells you.
+D. The best stretches of at least 2 seconds with no camera window and no added text, as mm:ss-mm:ss, with what each shows.
