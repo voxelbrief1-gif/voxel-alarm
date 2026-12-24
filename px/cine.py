@@ -326,7 +326,7 @@ def use_read():
     for k in range(len(tm)):   # words the ear check wrote differently (2018, let's ...): share the gap
         if tm[k] is None:
             e = next((j for j in range(k, len(tm)) if tm[j]), None); a = tm[k - 1][1] if k else 0; b = tm[e][0] if e is not None else a + .3; n = (e or k + 1) - k; tm[k] = [a, a + (b - a) / n]
-    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,atempo={tp},{S.get('read_af', 'anull')},loudnorm=I=-16:TP=-2:LRA=11", '-ar', SR, '-ac', 1, f'{VO}/read.wav')
+    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,{('rubberband=tempo=%s:transients=smooth:window=short' if S.get('read_rb') else 'atempo=%s') % tp},{S.get('read_af', 'anull')},loudnorm=I=-16:TP=-2:LRA=11", '-ar', SR, '-ac', 1, f'{VO}/read.wav')
     w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); keep = np.ones(len(x), bool); mx = S.get('read_gap', .30)
     q = np.flatnonzero(np.diff(np.r_[0, (np.convolve(x ** 2, np.ones(960) / 960, 'same') < (.0125 * 32767) ** 2).astype(np.int8), 0]))   # long silences shrink to read_gap, breaths stay
     for a, b in zip(q[::2], q[1::2]):
