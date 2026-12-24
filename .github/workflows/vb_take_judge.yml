@@ -18,7 +18,7 @@ jobs:
         with: { python-version: '3.13' }
       - run: |
           (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w/out; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
-          SHARD=${{ matrix.p }} NSHARDS=10 python compose.py part "$2" "$3" "$4"; mv out/parts_$3 ../parts_in; ls ../parts_in | wc -l
+          SHARD=${{ matrix.p }} NSHARDS=10 timeout 420 python compose.py part "$2" "$3" "$4" || { echo RETRY; rm -rf /home/user/lm/parts; SHARD=${{ matrix.p }} NSHARDS=10 timeout 600 python compose.py part "$2" "$3" "$4"; }; mv out/parts_$3 ../parts_in; ls ../parts_in | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "p${{ matrix.p }}", path: parts_in, retention-days: 1, compression-level: 0 }
   join:
