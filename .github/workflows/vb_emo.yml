@@ -1,0 +1,35 @@
+name: vb-emo
+# More emotion on Orpheus lines: 8 lines in parallel, 3 variants x 5 takes, blind Gemini pick. Text + audio stay on Drive.
+# Trigger: push jobs/vb_emo.txt (line1 = Drive path of the job json, line2 = Drive output folder). Logs show scores only.
+on:
+  push: { paths: ["jobs/vb_emo.txt"] }
+permissions: { contents: write }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          bash px/drive.sh; JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gd:$JF" job.json -q
+          pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip -q install snac soundfile huggingface_hub "numpy<2" librosa faster-whisper imageio-ffmpeg llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+          python voice/emo_takes.py render job.json ${{ matrix.p }} takes && rclone copy takes "gd:$OF/takes" -q
+  judge:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2"
+          JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gd:$JF" job.json -q; rclone copy "gd:$OF/takes" takes -q
+          python3 voice/emo_takes.py judge job.json takes win | tee judge.txt; rclone copy win "gd:$OF/winners" -q
+          mkdir -p voicetests/emo_1225; grep -E "^line|VARIANT" judge.txt > voicetests/emo_1225/result.txt
+          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
+          git add voicetests/emo_1225; git commit -qm "emo result (scores only)" && git pull -q --rebase && git push -q || true
