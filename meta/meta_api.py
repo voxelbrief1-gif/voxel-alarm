@@ -470,6 +470,31 @@ def profile(acct):
             except RuntimeError as e: r["ERR " + f.split(".")[0]] = str(e)[:160]
     return r
 
+def profile_set(path):
+    """JOB repo:<file>: {"<fb account>": {"expect_about": old, "about": new, "cover": "path in repo or empty"}}. Pages only; Instagram has no API for this."""
+    j = json.load(open(path[5:]))
+    for a, w in j.items():
+        if ACC[a]["kind"] == "ig": stop("Instagram profile text cannot be set by API")
+        t = tok_load(a); pid = t["page_id"]; tk = t["page_token"]
+        if w.get("about"):
+            cur = http("GET", FB + pid, {"fields": "about", "access_token": tk}).get("about", "")
+            if cur != w["expect_about"] and cur != w["about"]: say(a, "about text changed since it was read, left alone")
+            else:
+                try:
+                    http("POST", FB + pid, data={"about": w["about"], "access_token": tk})
+                    say(a, "about", "saved OK" if http("GET", FB + pid, {"fields": "about", "access_token": tk}).get("about") == w["about"] else "MISMATCH")
+                except RuntimeError as e: say(a, "about refused:", str(e)[:200])
+        if w.get("cover"):
+            try:
+                b = uuid.uuid4().hex; img = open(w["cover"], "rb").read()
+                body = b"".join([("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n%s\r\n" % (b, k, v)).encode() for k, v in (("published", "false"), ("access_token", tk))])
+                body += ("--%s\r\nContent-Disposition: form-data; name=\"source\"; filename=\"cover.jpg\"\r\nContent-Type: image/jpeg\r\n\r\n" % b).encode() + img + ("\r\n--%s--\r\n" % b).encode()
+                ph = http("POST", FB + pid + "/photos", headers={"Content-Type": "multipart/form-data; boundary=" + b}, body=body)["id"]
+                http("POST", FB + pid, data={"cover": ph, "no_story": "true", "no_feed_story": "true", "access_token": tk})
+                c = http("GET", FB + pid, {"fields": "cover", "access_token": tk}).get("cover", {})
+                say(a, "cover", "saved OK" if c.get("cover_id") == ph or c.get("id") == ph else "check: page shows another cover id")
+            except RuntimeError as e: say(a, "cover refused:", str(e)[:200])
+
 # ---------- jobs ----------
 def load_jobs(path):
     j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
@@ -564,6 +589,7 @@ if __name__ == "__main__":
             try: res[a] = profile(a); say(a, "profile read")
             except (RuntimeError, SystemExit) as e: res[a] = {"error": str(e)[:200]}; say(a, "profile failed:", str(e)[:200])
         drive_put_json(DRV + ":VB_analytics/meta_profiles.json", res)
+    elif mode == "profile_set": profile_set(job)
     elif mode == "due": due()
     elif mode == "refresh": refresh()
     elif mode == "probe": probe()

@@ -1,0 +1,12 @@
+{
+ "vb_fb": {
+  "expect_about": "Daily gaming news in 60 seconds 🎮 Breaking • Leaks • Free games | Follow for GTA 6, PS5 & Xbox updates daily",
+  "about": "The real stories behind gaming 🎮 How games are made, sold and killed. GTA 6, Rockstar, PlayStation, Xbox. New story every day.",
+  "cover": "jobs/vb_fb_cover.jpg"
+ },
+ "px_fb": {
+  "expect_about": "GTA 6 tips, secrets & missables you don't want to miss 🎮 New videos every day. Watch the full guides on YouTube: Playnox",
+  "about": "Trailer breakdowns, hidden details and full game stories 🎮 GTA 6, Silksong and every big trailer. Full videos on YouTube: Playnox",
+  "cover": "jobs/px_fb_cover.jpg"
+ }
+}
