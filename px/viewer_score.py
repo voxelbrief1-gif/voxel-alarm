@@ -3,7 +3,7 @@ Public log gets marks only; the reasons go to out.json (Drive)."""
 import base64, json, os, re, subprocess, sys, time, urllib.request
 V, TITLE, OUT = sys.argv[1], sys.argv[2], sys.argv[-1]; COVER = sys.argv[3] if len(sys.argv) > 4 and os.path.exists(sys.argv[3]) else None
 K = os.environ['GEMINI_API_KEY'].strip(); H = {'x-goog-api-key': K, 'Content-Type': 'application/json'}; API = 'https://generativelanguage.googleapis.com/v1beta/models'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V, '-vf', "scale='if(gt(iw,ih),960,540)':-2", '-r', '24', '-c:v', 'libx264', '-crf', '27', '-c:a', 'aac', '-b:a', '96k', '/tmp/v.mp4'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V, '-vf', "scale='if(gt(iw,ih),1280,720)':-2", '-r', '24', '-c:v', 'libx264', '-crf', '23', '-c:a', 'aac', '-b:a', '96k', '/tmp/v.mp4'], check=True)
 b = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 P = ('You are a normal American gamer scrolling your phone. You were not told anything about this video and nobody told you what it tries to do. Be a harsh, honest critic; 7 means good, 9 is rare. '
      f'Its title is: "{TITLE}". ' + ('The picture before the video is its cover. ' if COVER else '') + 'Watch with sound. Answer ONLY JSON: {"swipe_second": number or null, "story_in_one_sentence": "...", '
