@@ -1,23 +1,31 @@
-# VoxelBrief digest (2026-12-24 19:28 UTC)
+# VoxelBrief digest (2026-12-24 20:10 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com | Google News, Nintendo Life, Pure Xbox, Push Square | SALE
-- [2] Pokémon Winds and Waves Could Completely Revitalize the Franchise in 2027 | Google News, IGN | -
+- [3] Fortnite refunds: over $48 million in new US payments - KarloBag.eu | Eurogamer, Google News, PC Gamer | -
+- [3] The 25 Best PS5 Games in 2026 - Polygon.com | Google News, Insider Gaming, Push Square | LEAK
+- [3] Top 10 Lowest-Rated Games Of 2026 | Google News, Insider Gaming, Push Square | -
+- [2] Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt you | Dexerto, IGN | -
 - [2] Everything We Loved In 2026 (That Wasn’t A Video Game) | Google News, Kotaku | -
 - [2] Meta smart glasses sales banned in another country with massive fines threatened | Dexerto, PC Gamer | CONTROVERSY,SALE
-- [2] The Best 2026 Games No One Is Talking About - GameSpot | Google News, PC Gamer | AWARDS
 - [2] Crimson Desert is coming to Switch 2, and studio Pearl Abyss is making a brand new "Desert MMO" | Eurogamer, Google News | -
+- [2] Why Nintendo Must Release a 3D Mario on Switch 2 in 2027 | Google News, Insider Gaming | LEAK
 - [2] All Games Added To PlayStation Plus In 2026 | Google News, Insider Gaming | LEAK
-- [2] Year In Review: Capcom May Have Had The Best 2026 of Anyone | Google News, Insider Gaming | LEAK
-- [2] NYT Connections Hints Today (#1292)—Answers for Thursday, December 24 | Google News, Insider Gaming | -
-- [2] Of all the GTA 6 details, throwing dog poop at NPCs is one Rockstar boss Rob Nelson's favorites | GamesRadar, Google News | -
-- [2] GTA San Andreas technical director: "We were just trying to stay ahead of the pack" | GamesRadar, Google News | -
+- [2] NYT ‘Connections’ Hints And Answers For Friday, December 25 - Forbes | Google News, Insider Gaming | -
+- [2] Build an Army codes (December 2026) | Dexerto, Google News | -
 - [2] "The genre shifted, but the ambition didn't": Crimson Desert's MMORPG to "everything game" evolution | GamesRadar, Google News | -
+- [2] GTA San Andreas technical director: "We were just trying to stay ahead of the pack" | GamesRadar, Google News | -
 - [2] Star Wars: Knights of the Old Republic Remake "was too big" for its original devs, says Saber CEO | GamesRadar, Google News | -
-- [2] Final Fantasy 7 Revelation lead is on his 51st playthrough of the JRPG before it's even out | GamesRadar, Google News | -
+- [2] Final Fantasy Resonance lead says 3D action-focused RPGs can be "less accessible for some players" | GamesRadar, Google News | -
 - [2] Ace Combat's Excellent Soundtracks Celebrated in Special Live Music Fest Video | Google News, Push Square | -
 - [2] 'I Recreated It': Gran Turismo Creator Under Fire for AI Slop Anniversary Post | Google News, Push Square | -
+- [1] Save 20% on Select eGift Cards for the Perfect Last-Minute Gift | IGN | -
+- [1] Save 50% Off a 1-Year Paramount+ Premium (Ad-Free) Subscription With This Limited Time Coupon Code | IGN | REWARD
+- [1] The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month | IGN | REWARD,SALE
+- [1] The New 2026 Legion 5a 15" OLED RTX 5070 Gaming Laptop Drops to Just $1,299 at Walmart | IGN | -
+- [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Today’s Top Deals: 007 First Light, Sony WH-1000XM6 Headphones, Up to 20% Off Select eGift Cards, and More. | IGN | SALE
+- [1] Pokémon Winds and Waves Could Completely Revitalize the Franchise in 2027 | IGN | -
 - [1] OpenAI Shares Full Report on Its Rogue AI Agents, Including Images From Their Video Game 'Wedding' | IGN | -
 - [1] Will The Mummy: Book of the Dead Revive the Romantic Blockbuster? | IGN | -
 - [1] Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants | IGN | -
@@ -27,6 +35,7 @@
 - [1] Path of Exile 2 review: The pinnacle of modern action RPGs has arrived | PC Gamer | -
 - [1] Star Wars: Galactic Racer was such a good time it gave me a blister on my thumb | PC Gamer | -
 - [1] 2026 was the year I got into MOBAs, but only one managed to stick | PC Gamer | -
+- [1] Our GOTY 2026 list is the best one because we included 3 whole strategy games | PC Gamer | AWARDS
 - [1] I foolishly thought Valve's full ecosystem might just complete PC gaming this year | PC Gamer | -
 - [1] Valve is terrorising its own MOBA with game-breaking items | PC Gamer | -
 - [1] The Simpsons Hit & Run is finally coming back, but what kind of remake are we getting? | VGC | -
@@ -34,18 +43,9 @@
 - [1] What's the secret of Capcom's recent success? Good QA, company says - it's "a huge factor enabling Capcom to do what it's been able to do" | Eurogamer | -
 - [1] Gen-AI malware attacks claim two more victims as 2026 draws to a close, including popular ROM website and indie game's Steam Workshop page | Eurogamer | -
 - [1] With a single line of dialogue, Fire Emblem Fortune's Weave has changed the way I play games for good | Eurogamer | -
-- [1] Some Fortnite players are waking up to V-Buck refunds as Epic faces consequences of old FTC legal battle | Eurogamer | -
 - [1] How To Register Advanced Tracker Cars in GTA 6—Keep Stolen Cars & Remove All Trackers | Insider Gaming | -
 - [1] All GTA 6 Permanent Stat Boosts For Health, Focus & Stamina—Every Location | Insider Gaming | -
 - [1] Dear Santa, Can We Please Never Talk About Scrims Again? | Insider Gaming | -
-- [1] Top 10 Lowest-Rated Games Of 2026 | Insider Gaming | -
-- [1] Fun Off-Meta Builds to Try Before League Classic is Gone | Insider Gaming | -
-- [1] YouTube is changing how creator collaborations appear on channels | Dexerto | -
-- [1] Steam players are rejecting “lazy” and “soulless” generative AI games, study finds | Dexerto | -
-- [1] Build an Army codes (December 2026) | Dexerto | -
-- [1] PewDiePie’s custom AI assistant could be hijacked by a single news headline | Dexerto | -
-- [1] Girl uncovers 700,000-year-old mammoth tooth and wanted to throw it away | Dexerto | -
-- [1] Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt you | Dexerto | -
 
 ## Google Trends US (game related)
 
