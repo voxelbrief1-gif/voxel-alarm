@@ -28,7 +28,7 @@ def n2w(n):
     if n < 1000000: return n2w(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + n2w(n % 1000))
     return n2w(n // 1000000) + " million" + ("" if n % 1000000 == 0 else " " + n2w(n % 1000000))
 def norm(s):
-    s = s.lower().replace(".com", " dotcom").replace("dot com", "dotcom").replace("ddos", "dee doss").replace("dee-doss", "dee doss").replace("a.i.", "ai").replace("%", " percent")
+    s = s.lower().replace(".com", " dotcom").replace("dot com", "dotcom").replace("dot-com", "dotcom").replace("ddos", "dee doss").replace("dee-doss", "dee doss").replace("a.i.", "ai").replace("%", " percent")
     s = re.sub(r"\$(\d[\d,]*)", lambda m: m.group(1) + " dollars", s)
     s = re.sub(r"\d[\d,]*", lambda m: n2w(m.group(0).replace(",", "")), s)
     return re.sub(r"[^a-z ]", " ", s.replace("-", " ")).split()
@@ -45,13 +45,14 @@ for gi, g in enumerate(G):
     if gi % B != A or (not ONLY and os.path.exists(f"{OUT}/{g['file']}.wav")): continue
     t0 = time.time(); parts = []; rs = []
     for li, (text, mood) in enumerate(zip(g["lines"], g["mood"])):
+        text = text.replace("Kim Dotcom", "Kim Dot Com")   # say-as: the model reads the joined name badly
         ex, cfg = par(mood); key = any(k in mood.lower() for k in KEY) or gi in (0, len(G) - 1)
         n = (6 if ONLY else 4) if key else (4 if ONLY else 2); best = None
         for k in range(n):
             t = take(text, ex, cfg, 1234 + 97 * k + li)
             if best is None or t[0] > best[0]: best = t
             if t[1] > .96 and 2.0 < t[2] < 3.8 and k >= 1: break
-        x = np.trim_zeros(best[3], "fb"); parts += [x, np.zeros(int(m.sr * 0.3), dtype=x.dtype)]; rs.append(best[1])
+        print(f"  {g['file']} line {li} match {best[1]:.2f} wps {best[2]:.1f}", flush=True); x = np.trim_zeros(best[3], "fb"); parts += [x, np.zeros(int(m.sr * 0.3), dtype=x.dtype)]; rs.append(best[1])
     a = np.concatenate(parts[:-1]); p = f"{OUT}/{g['file']}"; sf.write(p + ".wav", a, m.sr)
     ws = [w for s in asr.transcribe(p + ".wav", word_timestamps=True)[0] for w in (s.words or [])]
     json.dump([[w.word.strip(), round(w.start, 3), round(w.end, 3)] for w in ws], open(p + ".json", "w"))
