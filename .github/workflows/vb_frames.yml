@@ -1,0 +1,42 @@
+name: vb_frames
+# Pull still frames from our own Drive videos (by file id) for cover making; pushes JPGs to branch frames-tmp.
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "name=driveId;name=driveId"
+        required: true
+      times:
+        description: "seconds, comma list"
+        default: "0.5,1.5,3,5,7,9,12,15,18,22,26,30"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: rclone
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+      - name: frames
+        env: { ITEMS: "${{ github.event.inputs.items }}", TIMES: "${{ github.event.inputs.times }}", GH: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          mkdir -p out && cd out
+          IFS=';' read -ra A <<< "$ITEMS"
+          for it in "${A[@]}"; do
+            n="${it%%=*}"; id="${it#*=}"
+            case "$n" in *[!a-z0-9_]*|"") echo "VB: bad name"; continue;; esac
+            case "$id" in *[!A-Za-z0-9_-]*|"") echo "VB: bad id"; continue;; esac
+            mkdir -p ../dl && rclone backend copyid vbdrive: "$id" ../dl/$n.mp4 -q && echo "VB: got $n" || { echo "VB: fail $n"; continue; }
+            IFS=',' read -ra T <<< "$TIMES"
+            for t in "${T[@]}"; do ffmpeg -v error -y -ss "$t" -i ../dl/$n.mp4 -frames:v 1 -q:v 2 "${n}_${t}.jpg" || true; done
+            ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 ../dl/$n.mp4 | tr '\n' ' ' > ${n}_info.txt
+          done
+          ls | head -100
+          git init -q && git checkout -q -b frames-tmp && git add . && git -c user.name=vb -c user.email=noreply@anthropic.com commit -qm frames
+          git push -q -f "https://x-access-token:${GH}@github.com/${REPO}.git" frames-tmp && echo "VB: pushed frames"
