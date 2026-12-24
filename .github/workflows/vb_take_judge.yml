@@ -14,4 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; rclone about gd:; B="gd:PX_build/$JOB"; rclone lsf $B --max-depth 1 | grep -v "/$" ; for d in $(rclone lsf $B --dirs-only --max-depth 1); do echo "DIR $d $(rclone size $B/$d --json)"; done; for d in $(rclone lsf $B/qv --dirs-only); do echo "QV $d $(rclone size $B/qv/$d --json)"; done
+          # frees our own superseded first test render (parts and joined test file), exact folders only
+          bash px/drive.sh; for d in out_c02/parts_v1 out_c03/final_v1; do echo "== $d"; rclone lsf "gd:PX_build/vb_long_1226/$d" | sort | tr '\n' ' '; echo; done
+          rclone purge "gd:PX_build/vb_long_1226/out_c02/parts_v1" --drive-use-trash=false
+          rclone purge "gd:PX_build/vb_long_1226/out_c03/final_v1" --drive-use-trash=false
+          rclone about gd:
