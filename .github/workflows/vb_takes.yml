@@ -10,15 +10,15 @@ jobs:
   qwen:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], v: [Ryan] } }
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5], v: [Ryan] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job2.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
+          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job3.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper librosa soundfile
-          K0=2 python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 12 ${{ matrix.v }} 3; rclone copy out "gd:PX_build/$JOB/qv" -q
+          K0=5 python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 6 ${{ matrix.v }} 4; rclone copy out "gd:PX_build/$JOB/qv" -q
   check:
     needs: qwen
     if: always()
@@ -31,4 +31,5 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
-          for k in 2 3 4; do rm -rf t; rclone copy "gd:PX_build/$JOB/qv/Ryan" t --include "q*_$k.wav" --include "q*_$k.json" -q; echo "=== $k"; python -W ignore voice/voice_check.py t --out rep$k.json --top 3; done
+          mkdir t; rclone copy "gd:PX_build/$JOB/qv/Ryan" t --include "q*_[5678].wav" --include "q*_[5678].json" -q; for q in $(ls t | cut -c1-3 | sort -u); do mkdir -p u/$q; mv t/${q}_* u/$q/; done
+          ls u | xargs -P 4 -I{} sh -c 'python -W ignore voice/voice_check.py u/{} --out rep{}.json --top 3 > log_{} 2>&1'; cat log_*; python -c "import glob,json; [print('WPS',f[-9:-5],round(json.load(open(f))['wps'],2),round(json.load(open(f))['match'],2)) for f in sorted(glob.glob('u/*/*.json'))]"
