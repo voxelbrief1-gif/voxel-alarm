@@ -7,12 +7,20 @@ P = ("You are a strict audio producer who hires voice actors. Listen to this mal
      "wrong emphasis, emotion that does not match the words (excited lines must sound excited, sad lines sad), slurred words, glitches. "
      'Answer ONLY JSON: {"human": 1-10 (10 = indistinguishable from a real human), "emotion": 1-10, "robotic_signs": "short list", '
      '"best_quality": "short", "real_human": true/false}')
-models = ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.0-flash"]
+H = {"x-goog-api-key": K, "Content-Type": "application/json"}
+ml = json.load(urllib.request.urlopen(urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers=H), timeout=60))
+names = [m["name"].split("/")[-1] for m in ml.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+def rank(n):
+    import re as _r
+    v = _r.findall(r"gemini-(\d+(?:\.\d+)?)", n); v = float(v[0]) if v else 0
+    bad = any(x in n for x in ("tts", "image", "embedding", "lite", "live", "audio", "exp", "preview", "thinking", "learnlm", "gemma", "nano"))
+    return (not bad, v, "pro" in n, "flash" in n)
+models = sorted(names, key=rank, reverse=True)[:4]; print("MODELS", models, flush=True)
 def ask(b64, m):
     body = {"contents": [{"parts": [{"text": P}, {"inline_data": {"mime_type": "audio/mp3", "data": b64}}]}],
             "generationConfig": {"temperature": 0.2, "response_mime_type": "application/json"}}
-    r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={K}",
-                               data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    r = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent",
+                               data=json.dumps(body).encode(), headers=H)
     j = json.load(urllib.request.urlopen(r, timeout=120))
     return json.loads(j["candidates"][0]["content"]["parts"][0]["text"])
 files = sorted(f for f in os.listdir(D) if f.endswith(".mp3") and not f.startswith("ref_")); random.seed(3); random.shuffle(files)
@@ -24,7 +32,7 @@ for f in files:
             try: out.append(ask(b64, models[mi])); break
             except Exception as e:
                 print("ERR", models[mi], f, str(e)[:120], flush=True)
-                if "404" in str(e) or "400" in str(e): mi = min(mi + 1, len(models) - 1)
+                if any(c in str(e) for c in ("404", "400", "429", "403")): mi = (mi + 1) % len(models)
                 time.sleep(8)
         time.sleep(4)
     if out:
