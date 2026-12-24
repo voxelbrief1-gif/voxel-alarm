@@ -533,6 +533,44 @@ def refresh():
             tok_save(acct, t); say(acct, "token refreshed, valid days:", int((r.get("expires_in") or 0) / 86400))
         except RuntimeError as e: say(acct, "REFRESH FAILED (sign in again):", str(e)[:200])
 
+def research(acct):
+    """Read-only: recent reels/media with captions, insights and comments -> private Drive file. Log prints numbers only."""
+    a = ACC[acct]; t = tok_load(acct); out = []
+    if a["kind"] == "fb":
+        pt = t["page_token"]; pid = t["page_id"]
+        r = http("GET", FB + pid + "/video_reels", {"fields": "id,created_time,description,length,permalink_url", "limit": 30, "access_token": pt}).get("data", [])
+        for x in r:
+            vid = x["id"]; row = dict(x)
+            try: row["insights"] = {i["name"]: (i.get("values") or [{}])[0].get("value") for i in http("GET", FB + vid + "/video_insights", {"access_token": pt}).get("data", [])}
+            except RuntimeError as e: row["insights_err"] = str(e)[:150]
+            try:
+                c = http("GET", FB + vid + "/comments", {"fields": "message,like_count,comment_count,created_time", "filter": "toplevel", "summary": "true", "limit": 100, "access_token": pt})
+                row["comments"] = [{k: y.get(k) for k in ("message", "like_count", "comment_count", "created_time")} for y in c.get("data", [])]
+            except RuntimeError as e: row["comments_err"] = str(e)[:150]
+            out.append(row)
+            ins = row.get("insights", {})
+            say("%s | %s | len %s | plays %s | avg watch ms %s | comments read %s" % (vid, x.get("created_time"), x.get("length"),
+                ins.get("blue_reels_play_count") or ins.get("fb_reels_total_plays"), ins.get("post_video_avg_time_watched"), len(row.get("comments", []))))
+    else:
+        tk = t["token"]; uid = t.get("user_id") or http("GET", IG + "me", {"fields": "user_id", "access_token": tk})["user_id"]
+        m = http("GET", IG + "%s/media" % uid, {"fields": "id,caption,media_product_type,media_type,timestamp,like_count,comments_count,permalink", "limit": 25, "access_token": tk}).get("data", [])
+        for x in m:
+            row = dict(x)
+            for met in ("views,reach,saved,shares,total_interactions,ig_reels_avg_watch_time,ig_reels_video_view_total_time", "views,reach,saved,shares,total_interactions"):
+                try:
+                    row["insights"] = {i["name"]: (i.get("values") or [{}])[0].get("value", i.get("total_value", {}).get("value")) for i in http("GET", IG + x["id"] + "/insights", {"metric": met, "access_token": tk}).get("data", [])}
+                    break
+                except RuntimeError as e: row["insights_err"] = str(e)[:150]
+            try:
+                c = http("GET", IG + x["id"] + "/comments", {"fields": "text,like_count,timestamp", "limit": 50, "access_token": tk})
+                row["comments"] = [{k: y.get(k) for k in ("text", "like_count", "timestamp")} for y in c.get("data", [])]
+            except RuntimeError as e: row["comments_err"] = str(e)[:150]
+            out.append(row); ins = row.get("insights", {})
+            say("%s | %s | %s | views %s | reach %s | shares %s | saved %s | avg watch %s" % (x["id"], x.get("timestamp"), x.get("media_product_type"),
+                ins.get("views"), ins.get("reach"), ins.get("shares"), ins.get("saved"), ins.get("ig_reels_avg_watch_time")))
+    drive_put_json(DRV + ":VB_meta/research/%s_%s.json" % (acct, now().strftime("%Y%m%d_%H%M")), out)
+    say(acct, "saved", len(out), "items to Drive VB_meta/research")
+
 if __name__ == "__main__":
     mode = os.environ.get("MODE", "due"); acct = os.environ.get("ACCOUNT", "")
     job = os.environ.get("JOB", "")
@@ -552,6 +590,10 @@ if __name__ == "__main__":
             except RuntimeError as e: say(a, "inv failed:", str(e)[:200])
     elif mode == "due": due()
     elif mode == "refresh": refresh()
+    elif mode == "research":
+        for a in ([acct] if acct in ACC else ["vb_fb", "vb_ig"]):
+            try: research(a)
+            except RuntimeError as e: say(a, "research failed:", str(e)[:200])
     elif mode == "probe": probe()
     elif mode == "token": token_input()
     else: stop("unknown mode " + mode)
