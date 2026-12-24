@@ -14,4 +14,17 @@ for r in range(rounds):
             d=req(B+m+':generateContent',{'contents':[{'parts':[{'inline_data':{'mime_type':'video/mp4','data':v},'video_metadata':{'fps':4}},{'text':P}]}],'generationConfig':{'temperature':.6,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; res.append(j); print(m,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); break
         except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(4)
     time.sleep(6)
-json.dump(res,open(sys.argv[3],'w'),indent=1)
+# the same marks for public reference Shorts (YouTube ids), then a blind head to head with ours
+P2='''You are a US gamer in your 20s who owns a PS5, scrolling Shorts. Watch and LISTEN to video A, then video B. Different creators made them. Be harsh and fair; do not assume either one is better.
+Return only JSON: {"rows":[{"moment":"frame 0|1 s|3 s|5 s|middle reveal|ending","A":"what is on screen and heard","B":"..","better":"A|B|same","why":"max 15 words"}],"marks":{"A":{"hook":n,"clarity":n,"pace":n,"visual_quality":n,"voice":n,"sound":n,"ending":n,"overall":n},"B":{..same..}},"which_would_you_watch_to_the_end":"A|B|both|none","A_is_weaker_because":["max 4, concrete, with the second"],"B_is_weaker_because":[".."]} Marks 0-10.'''
+def ask(parts,pool):
+    for m in pool:
+        try:
+            d=req(B+m+':generateContent',{'contents':[{'parts':parts}],'generationConfig':{'temperature':.5,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; return j
+        except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(4)
+    return {}
+ours={'inline_data':{'mime_type':'video/mp4','data':v}}; out={'ours':res,'refs':{},'versus':[]}
+for k,i in enumerate([x for x in os.environ.get('REFS','').split(',') if x]):
+    yt={'file_data':{'file_uri':'https://www.youtube.com/watch?v='+i}}; j=ask([dict(yt,video_metadata={'fps':4}),{'text':P}],pool); out['refs'][i]=j; print('REF',i,{a:x for a,x in j.items() if isinstance(x,(int,float))},flush=True); time.sleep(6)
+    a,b=(ours,yt) if k%2==0 else (yt,ours); j=ask([{'text':'Video A:'},a,{'text':'Video B:'},b,{'text':P2}],pool); j['ours_is']='A' if k%2==0 else 'B'; j['ref']=i; out['versus'].append(j); print('VS',i,'ours is',j['ours_is'],j.get('marks'),j.get('which_would_you_watch_to_the_end'),flush=True); time.sleep(6)
+json.dump(out if os.environ.get('REFS') else res,open(sys.argv[3],'w'),indent=1)

@@ -6,12 +6,13 @@ on:
       job: { required: true }
       file: { required: true }
       rounds: { required: false, default: '3' }
+      refs: { required: false, default: '' }   # public YouTube ids to compare with, comma separated
 permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
