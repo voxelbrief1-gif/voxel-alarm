@@ -1,20 +1,22 @@
 name: vb-takes
-# Pick the best take per paragraph of our own voice track and cut it into script lines (private Drive)
+# Test which step of our sound chain lowers the voice check (private Drive audio, log has numbers only)
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
 permissions: { contents: read }
 jobs:
-  pick:
+  t:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
+    strategy: { fail-fast: false, matrix: { v: [raw, rubber107, atempo107, eq, eq_comp, up48, room, mp3] } }
     env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: main, path: m }
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "3.11" }
       - run: |
-          (sudo apt-get -qq install -y zip >/dev/null) & (pip -q install numpy soundfile) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/qv/Ryan" t -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; wait
-          python voice/qwen_pick.py t b "$(cat voice/picks_long_1226.txt)" job.json; cd b; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../r$i.l; done; for l in ../r*.l; do zip -q -0 ../qw_$(basename ${l%.l}).zip -@ < $l; done; cd ..
-          rclone copy . "gd:PX_build/$JOB" --include "qw_*.zip" --max-depth 1 -q; rclone sync b "gd:PX_build/$JOB/qvbest/Ryan" -q; ls -la qw_*.zip; echo DONE_PICK
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile scipy) & bash px/drive.sh; wait
+          rclone copy "gd:PX_build/$JOB/qvbest/Ryan" b --include "*.flac" -q; python voice/chain_test.py b o; echo "=== ${{ matrix.v }}"; python -W ignore m/voice/voice_check.py "o/${{ matrix.v }}" --out r.json --top 1
