@@ -311,9 +311,14 @@ def ig_container(acct, t, job, path):
     tk, uid = t["token"], t["user_id"]
     p = {"media_type": "REELS", "caption": job.get("caption", ""), "share_to_feed": "true", "access_token": tk}
     if job.get("thumb_offset_ms") is not None: p["thumb_offset"] = str(int(job["thumb_offset_ms"]))
+    if job.get("cover_url"): p["cover_url"] = job["cover_url"]      # custom Reel cover (public JPEG); wins over thumb_offset
     size = os.path.getsize(path)
     try:
-        c = http("POST", IG + uid + "/media", data=dict(p, upload_type="resumable"))
+        try: c = http("POST", IG + uid + "/media", data=dict(p, upload_type="resumable"))
+        except RuntimeError as e:
+            if "cover_url" not in p: raise
+            say("%s: custom cover not accepted (%s) -> frame cover" % (acct, str(e)[:160])); p.pop("cover_url")
+            c = http("POST", IG + uid + "/media", data=dict(p, upload_type="resumable"))
         cid = c["id"]
         up = c.get("uri") or ("https://rupload.facebook.com/ig-api-upload/%s/%s" % (V, cid))
         with open(path, "rb") as f:
