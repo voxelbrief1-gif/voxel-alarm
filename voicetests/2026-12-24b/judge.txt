@@ -1,0 +1,129 @@
+MODELS ['gemini-4-argon', 'gemini-4-carbon', 'gemini-4-hydrogen', 'gemini-4-neon']
+ERR gemini-4-argon OLD_playnox_STORY.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_playnox_STORY.mp3 HTTP Error 429: Too Many Requests
+JUDGE human 4.5 emotion 4.0 real 0/2 OLD_playnox_STORY :: no natural breaths, repetitive cadence, slight metallic sheen, flat emotional dynamics | missing breaths, uniform pauses, repetitive cadence, slight metallic sheen
+ERR gemini-4-hydrogen cbexpr_zac_STORY.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_zac_STORY.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_zac_STORY.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_zac_STORY.mp3 HTTP Error 503: Service Unavailable
+JUDGE human 4.0 emotion 5.0 real 0/1 cbexpr_zac_STORY :: missing breaths, metallic timbre, repetitive cadence
+ERR gemini-4-hydrogen cbexpr_dan_HOOK.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_dan_HOOK.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_dan_HOOK.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_dan_HOOK.mp3 HTTP Error 503: Service Unavailable
+JUDGE human 3.0 emotion 3.0 real 0/2 cbexpr_dan_HOOK :: spells W H H, flat prosody, unnatural pauses, no breaths | glitched word, flat prosody, unnatural pauses
+ERR gemini-4-hydrogen cbexpr_dan_STORY.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_dan_STORY.mp3 HTTP Error 503: Service Unavailable
+JUDGE human 4.5 emotion 4.5 real 0/2 cbexpr_dan_STORY :: repetitive cadence, missing breaths, flat emotion, slight metallic timbre | missing breaths, uniform pacing, stiff inflection
+JUDGE human 7.0 emotion 6.0 real 0/2 orpheus_dan_SAD :: slight buzz in sigh, uniform cadence | slight metallic sheen on sigh, overly clean pauses
+JUDGE human 5.5 emotion 5.0 real 0/2 OLD_voxelbrief_STORY :: missing breaths, uniform pacing, slight metallic sheen | missing breaths, uniform cadence, generic emphasis
+ERR gemini-4-hydrogen cbexpr_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_zac_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+JUDGE human 5.0 emotion 5.0 real 0/1 cbexpr_zac_HOOK :: missing breaths, stiff pauses, metallic timbre
+ERR gemini-4-hydrogen OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_voxelbrief_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_voxelbrief_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_voxelbrief_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_zac_HOOK.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen orpheus_zac_HOOK.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen orpheus_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_zac_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_zac_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_zac_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_zac_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+JUDGE human 7.0 emotion 6.0 real 1/1 orpheus_zac_SAD :: slight monotone, clean transitions
+ERR gemini-4-hydrogen OLD_playnox_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_playnox_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_playnox_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_playnox_HOOK.mp3 HTTP Error 429: Too Many Requests
+JUDGE human 6.0 emotion 5.0 real 0/1 OLD_playnox_HOOK :: Fake gasp, slight metallic timbre, predictable cadence
+ERR gemini-4-hydrogen cbexpr_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_zac_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_zac_SAD.mp3 HTTP Error 429: Too Many Requests
+JUDGE human 7.0 emotion 6.0 real 1/1 cbexpr_zac_SAD :: missing breaths, slightly flat ending
+ERR gemini-4-hydrogen OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_playnox_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_playnox_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_playnox_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_dan_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_dan_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_dan_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_STORY.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_leo_STORY.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_leo_STORY.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_voxelbrief_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon OLD_voxelbrief_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon OLD_voxelbrief_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_leo_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_leo_HOOK.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_leo_HOOK.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_leo_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon orpheus_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen orpheus_leo_SAD.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen orpheus_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon orpheus_leo_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon orpheus_leo_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-argon cbexpr_dan_SAD.mp3 HTTP Error 404: Not Found
+ERR gemini-4-carbon cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-hydrogen cbexpr_dan_SAD.mp3 HTTP Error 503: Service Unavailable
+ERR gemini-4-hydrogen cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
+ERR gemini-4-neon cbexpr_dan_SAD.mp3 HTTP Error 429: Too Many Requests
