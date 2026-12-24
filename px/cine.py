@@ -266,6 +266,15 @@ def shots(L):
         fx = sum(s.get('dur', 0) for s in ss); fw = sum(s.get('w', 1) for s in ss if 'dur' not in s) or 1
         for s in ss: d = s['dur'] if 'dur' in s and fx < span else s.get('w', 1) / fw * (span - fx) if 'dur' not in s else span / len(ss); R.append((st, st + d, s, ln)); st += d
         R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
+    CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
+    for k, (a, b, s, ln) in enumerate(R):
+        q = s.get('bg') if 'art' in s else s; cu = CU.get((q or {}).get('src', ''))
+        if not cu or q.get('freeze'): continue
+        sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
+        if (b - a) * sp > av:
+            q['speed'] = max(.05, av / (b - a))
+            if q['speed'] < .55 * min(1, sp) and 'art' not in s: bad.append(f"{k} L{ln['i']} {q['src']} {q['ss']} speed {q['speed']:.2f} of {b - a:.1f}s")
+    if bad and MODE == 'board': print('SLOWED', len(bad)); print('\n'.join(bad))
     return R
 _g = np.linspace(0, 1, H); SHADE = np.repeat(np.repeat(((1 - .42 * np.clip((_g - .55) / .2, 0, 1) * np.clip((.98 - _g) / .2, 0, 1)) * 255).astype(np.uint8)[:, None, None], W, 1), 3, 2)
 def draw(T, R, C, idx=None):
