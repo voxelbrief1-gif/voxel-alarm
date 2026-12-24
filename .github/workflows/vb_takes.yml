@@ -10,24 +10,25 @@ jobs:
   qwen:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5], v: [Ryan, Aiden] } }
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], v: [Ryan] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
+          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job2.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper librosa soundfile
-          python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 6 ${{ matrix.v }} 2; rclone copy out "gd:PX_build/$JOB/qv" -q
-  pack:
+          K0=2 python -W ignore voice/qwen_long.py job.json out ${{ matrix.p }} 12 ${{ matrix.v }} 3; rclone copy out "gd:PX_build/$JOB/qv" -q
+  check:
     needs: qwen
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
       - run: |
-          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; rclone copy "gd:PX_build/$JOB/qv" t -q
-          pip -q install numpy soundfile
-          for v in $(ls t); do python voice/qwen_pick.py t/$v b/$v; (cd b/$v; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../../$v.$i.l; done; for l in ../../$v.*.l; do zip -q -0 ../../qv_$(basename ${l%.l}).zip -@ < $l; done); done
-          ls -la qv_*.zip; rclone copy . "gd:PX_build/$JOB" --include "qv_*.zip" -q; rclone copy b "gd:PX_build/$JOB/qvbest" -q
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
+          for k in 2 3 4; do rm -rf t; rclone copy "gd:PX_build/$JOB/qv/Ryan" t --include "q*_$k.wav" --include "q*_$k.json" -q; echo "=== $k"; python -W ignore voice/voice_check.py t --out rep$k.json --top 3; done
