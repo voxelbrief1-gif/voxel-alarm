@@ -22,7 +22,9 @@ jobs:
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
           mkdir -p vo; rclone copy "gd:$OF/vo" vo -q || true
-          python -W ignore voice/cb_groups.py job.json ref.wav vo ${{ matrix.p }} 12
+          ONLY="$(sed -n 4p jobs/vb_cb_long.txt | tr -d '\r ')"; NS=12; P=${{ matrix.p }}
+          if [ -n "$ONLY" ]; then NS=1; [ "$P" != 0 ] && exit 0; P=0; fi
+          ONLY="$ONLY" python -W ignore voice/cb_groups.py job.json ref.wav vo $P $NS
           rclone copy vo "gd:$OF/vo" -q
   pack:
     needs: voice

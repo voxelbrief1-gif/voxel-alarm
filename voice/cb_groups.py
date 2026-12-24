@@ -28,7 +28,7 @@ def n2w(n):
     if n < 1000000: return n2w(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + n2w(n % 1000))
     return n2w(n // 1000000) + " million" + ("" if n % 1000000 == 0 else " " + n2w(n % 1000000))
 def norm(s):
-    s = s.lower().replace("ddos", "dee doss").replace("dee-doss", "dee doss").replace("a.i.", "ai").replace("%", " percent")
+    s = s.lower().replace(".com", " dotcom").replace("dot com", "dotcom").replace("ddos", "dee doss").replace("dee-doss", "dee doss").replace("a.i.", "ai").replace("%", " percent")
     s = re.sub(r"\$(\d[\d,]*)", lambda m: m.group(1) + " dollars", s)
     s = re.sub(r"\d[\d,]*", lambda m: n2w(m.group(0).replace(",", "")), s)
     return re.sub(r"[^a-z ]", " ", s.replace("-", " ")).split()
@@ -39,12 +39,14 @@ def take(text, ex, cfg, seed):
     y = librosa.resample(x, orig_sr=m.sr, target_sr=16000); heard = " ".join(s.text for s in asr.transcribe(y, language="en")[0])
     want, got = norm(text), norm(heard); r = difflib.SequenceMatcher(None, want, got).ratio(); wps = len(want) / max(.3, len(x) / m.sr)
     return r - .15 * max(0, wps - 3.8) - .15 * max(0, 1.8 - wps), r, wps, x
+ONLY = set(x for x in os.environ.get("ONLY", "").split(",") if x)   # redo list: these groups only, more takes
 for gi, g in enumerate(G):
-    if gi % B != A or os.path.exists(f"{OUT}/{g['file']}.wav"): continue
+    if ONLY and g["file"] not in ONLY: continue
+    if gi % B != A or (not ONLY and os.path.exists(f"{OUT}/{g['file']}.wav")): continue
     t0 = time.time(); parts = []; rs = []
     for li, (text, mood) in enumerate(zip(g["lines"], g["mood"])):
         ex, cfg = par(mood); key = any(k in mood.lower() for k in KEY) or gi in (0, len(G) - 1)
-        n = 4 if key else 2; best = None
+        n = (6 if ONLY else 4) if key else (4 if ONLY else 2); best = None
         for k in range(n):
             t = take(text, ex, cfg, 1234 + 97 * k + li)
             if best is None or t[0] > best[0]: best = t
