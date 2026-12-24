@@ -1,0 +1,28 @@
+MODELS ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash']
+ERR gemini-3.8-flash HTTP Error 503: Service Unavailable
+ERR gemini-3.7-flash HTTP Error 503: Service Unavailable
+gemini-3.6-flash orpheus_dan 1 1 2 severely robotic tone and unnatural cadence
+gemini-3.6-flash chatterbox_dan 2 2 3 choppy robotic pacing and flat delivery
+gemini-3.6-flash chatterbox_zac 8 7 7 slight synthetic inflection on dates
+gemini-3.6-flash chatterbox_old 10 9 9 none
+BEST chatterbox_old Take 4 is a completely natural, expressive, and engaging human performance perfectly suited for a YouTube news script.
+ERR gemini-3.8-flash HTTP Error 503: Service Unavailable
+ERR gemini-3.7-flash HTTP Error 429: Too Many Requests
+ERR gemini-3.6-flash HTTP Error 503: Service Unavailable
+ERR gemini-3.5-flash HTTP Error 503: Service Unavailable
+gemini-3-flash-preview chatterbox_old 9 7 8 None
+gemini-3-flash-preview chatterbox_zac 6 5 6 Awkward pauses
+gemini-3-flash-preview orpheus_dan 7 6 7 Repetitive melody
+gemini-3-flash-preview chatterbox_dan 5 4 5 Mispronounced AI
+BEST chatterbox_old Most natural flow and professional delivery for a news channel.
+ERR gemini-3.8-flash HTTP Error 429: Too Many Requests
+ERR gemini-3.7-flash HTTP Error 429: Too Many Requests
+gemini-3.6-flash orpheus_dan 2 3 6 choppy robotic cadence, unnatural pacing
+gemini-3.6-flash chatterbox_dan 3 3 5 stiff TTS inflection, mispronounces AI as A-I-I
+gemini-3.6-flash chatterbox_zac 9 7 7 none
+gemini-3.6-flash chatterbox_old 10 8 8 none
+BEST chatterbox_old Take 4 sounds completely human with ideal pacing, natural inflections, and vibrant energy suited for YouTube gaming news.
+TOTAL chatterbox_dan human/emotion/energy [3.3, 3.0, 4.3] best in 0 rounds
+TOTAL chatterbox_old human/emotion/energy [9.7, 8.0, 8.3] best in 3 rounds
+TOTAL chatterbox_zac human/emotion/energy [7.7, 6.3, 6.7] best in 0 rounds
+TOTAL orpheus_dan human/emotion/energy [3.3, 3.3, 5.0] best in 0 rounds
