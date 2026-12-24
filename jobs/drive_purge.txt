@@ -1,11 +1,5 @@
-VB_2026-12-22_OUT/clips_cache
-VoxelBrief 2026-12-12 GTA 6 Lost Its 99 + Roundup
-VB_2026-12-21_OUT/FINAL
-PX_build/L01_cars_bikes_garages/out/PXL01_gta6_fastest_car_bike_garages.mp4.tmp
-VB_render_2026-12-15/work
-PX_clips/01_fastest_car
-PX_clips/02_missable_garages
-PX_clips/03_fastest_bike
-VB_voice_tools
-VB_long_2026-12-16/work
-VB_2026-12-22/work
+PX_build/vb_short_1226/out_k05
+PX_build/vb_short_1226/out_k06
+PX_build/vb_short_1226/out_k07
+PX_build/vb_short_1226/out_k09
+PX_build/vb_short_1226/ps5_v1_small.mp4
