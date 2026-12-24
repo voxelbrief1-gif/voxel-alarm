@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "exchange | token | probe | list | schedule | dryrun | due | refresh"
+        description: "exchange | token | probe | list | schedule | swap | dryrun | due | refresh"
         default: list
       account:
         description: "auto (unified sign-in) | vb_ig | px_ig | vb_fb | px_fb (list also: all)"

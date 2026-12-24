@@ -21,6 +21,11 @@ for e in json.load(open(sys.argv[1])):
             if "title" in e: sn["title"] = e["title"][:100]
             if "tags" in e: sn["tags"] = e["tags"]
             call(API + "videos", {"part": "snippet"}, "PUT", {"id": vid, "snippet": sn}); print("snippet updated")
+        if e.get("unschedule"):   # stays on the channel as private, never goes public by itself
+            if v["status"]["privacyStatus"] != "private": raise RuntimeError("already public, left as it is")
+            keep = {k: x for k, x in v["status"].items() if k in ("embeddable","license","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia")}
+            keep["privacyStatus"] = "private"
+            call(API + "videos", {"part": "status"}, "PUT", {"id": vid, "status": keep}); print("schedule taken off")
         if e.get("publishAt"):
             keep = {k: x for k, x in v["status"].items() if k in ("privacyStatus","embeddable","license","publicStatsViewable","selfDeclaredMadeForKids","containsSyntheticMedia")}
             keep["privacyStatus"] = "private"; keep["publishAt"] = e["publishAt"]
@@ -39,6 +44,8 @@ for e in json.load(open(sys.argv[1])):
             from datetime import datetime as D
             f=lambda t: D.fromisoformat(t.replace("Z","+00:00"))
             if not a["status"].get("publishAt") or f(a["status"]["publishAt"]) != f(e["publishAt"]): ok = False; print("VB CHECK FAIL new schedule not set")
+        elif e.get("unschedule"):
+            if a["status"].get("publishAt") or a["status"]["privacyStatus"] != "private": ok = False; print("VB CHECK FAIL still scheduled")
         elif a["status"].get("publishAt") != v["status"].get("publishAt"): ok = False; print("VB CHECK FAIL schedule changed")
     except Exception as ex:
         ok = False; print("VB ERROR", vid, str(ex)[:400])

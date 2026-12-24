@@ -486,6 +486,25 @@ def schedule(path):
             say("%s %s queued for %s" % (x["account"], nm, x.get("publish_at") or "next run (now)"))
     drive_put_json(QUEUE, q)
 
+def swap(path):
+    """Put a corrected file in place of one that is scheduled but not public yet.
+    {"ig":[{account,old,new}], "fb":[{account,old,new}]}  ig: drive ids in the queue. fb: video ids; the old one goes only when the new one is ready at the same time."""
+    j = json.load(open(path[5:])) if path.startswith("repo:") else drive_json(DRV + ":" + path.lstrip("/"))
+    if not j: stop("job file not found: " + path)
+    q = drive_json(QUEUE, []) or []; n = 0
+    for x in j.get("ig", []):
+        for y in q:
+            if y["account"] == x["account"] and y["drive_id"] == x["old"] and y.get("state") == "queued": y["drive_id"] = x["new"]; n += 1; say("ig queue file changed:", y.get("name"), y.get("publish_at"))
+    if n != len(j.get("ig", [])): stop("ig items changed %d, wanted %d -> nothing saved" % (n, len(j.get("ig", []))))
+    if n: drive_put_json(QUEUE, q)
+    for x in j.get("fb", []):
+        pt = tok_load(x["account"])["page_token"]; f = {"fields": "status,published,scheduled_publish_time", "access_token": pt}
+        o, w = http("GET", FB + x["old"], f), http("GET", FB + x["new"], f)
+        if o.get("published") or w.get("published") or (w.get("status") or {}).get("video_status") != "ready" or not w.get("scheduled_publish_time") or w["scheduled_publish_time"] != o.get("scheduled_publish_time"):
+            stop("fb check failed, old copy kept: old %s | new %s" % (o, w))
+        r = http("DELETE", FB + x["old"], {"access_token": pt}); say("fb old copy removed:", x["old"], r.get("success"))
+        log({"name": "swap", "account": x["account"], "result": "removed %s, new %s" % (x["old"], x["new"])})
+
 def due():
     q = drive_json(QUEUE, []) or []
     todo = [x for x in q if x.get("state") == "queued" and (not x.get("publish_at") or (ts(x["publish_at"]) - now()).total_seconds() <= PREP_MIN * 60)]
@@ -582,6 +601,7 @@ if __name__ == "__main__":
             except SystemExit: pass
             except RuntimeError as e: say(a, "read failed:", str(e)[:200])
     elif mode == "schedule": schedule(job)
+    elif mode == "swap": swap(job)
     elif mode == "dryrun": dryrun(job)
     elif mode == "thumbs": thumbs(job)
     elif mode == "inv":
