@@ -1,55 +1,20 @@
 name: vb-takes
-# Score every take of chosen paragraphs of our own voice (private Drive audio, log has numbers only)
+# Pick the best take per paragraph of our own voice track and cut it into script lines (private Drive)
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
-      q: { required: true }
 permissions: { contents: read }
 jobs:
-  gen:
+  pick:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7] } }
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", P: "${{ matrix.p }}" }
+    timeout-minutes: 20
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; sudo apt-get -qq install -y ffmpeg sox >/dev/null
-          pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper librosa soundfile
-          python - <<'Q'
-          import json,os
-          d=json.load(open('job.json')); n=int(os.environ['P'])%3
-          I={'q00':['Amazed, half laughing in disbelief, like he just found this out and has to tell a friend. Quick start. Worried and quieter on the last two sentences.','Leaning in, hooked by his own story, playful at first, voice rising and falling a lot. Real worry at the end.','Warm, excited, talking fast with little pauses, like on a call with a friend. Then serious at the end.'],
-             'q01':['Building up fast, then almost laughing with shock on the second sentence. Curious and teasing after that.','Can not believe it himself. Big jump in energy on the second sentence, then low and curious.','Excited gossip, uneven rhythm, a laugh in the voice on the second sentence, then a teasing tone.']}
-          for g in d['groups']:
-              if g['id'] in I: g['instr']=I[g['id']][n]
-          json.dump(d,open('job.json','w'))
-          Q
-          ONLY=q00,q01 K0=$((20+2*P)) python -W ignore voice/qwen_long.py job.json out 0 1 Ryan 2; rclone copy out "gd:PX_build/$JOB/qv" -q
-  t:
-    needs: gen
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    strategy: { fail-fast: false, matrix: { q: "${{ fromJSON(inputs.q) }}" } }
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", Q: "${{ matrix.q }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with: { ref: main, path: m }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile scipy) & bash px/drive.sh; wait
-          rclone copy "gd:PX_build/$JOB/qv/Ryan" t --include "${Q}_[23]?.*" -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; ls t | wc -l
-          for w in t/*.json; do k=$(basename ${w%.json}); mkdir -p s/$k; cp t/$k.* s/$k/; python voice/qwen_pick.py s/$k b/$k "" job.json || continue; python voice/chain_test.py b/$k c/$k t104; mkdir -p o; for f in c/$k/*.wav; do cp $f o/${k}_$(basename $f); done; done
-          python -W ignore m/voice/voice_check.py o --out r.json --top 1 | grep LINES
-          python - <<'P'
-          import json;r=json.load(open('r.json'))['lines'];T={}
-          for k,v in r.items(): a=k.split('_g')[0]; T.setdefault(a,{})[k.split('_g')[1][:3]]=v['real']
-          import glob
-          for a,v in sorted(T.items(),key=lambda x:-sum(min(.6,y) for y in x[1].values())/len(x[1])): j=json.load(open(f't/{a}.json')); print('TAKE',a,'wps',j['wps'],'match',j['match'],'ok',j['ok'],[v[z] for z in sorted(v)])
-          P
+          (sudo apt-get -qq install -y zip >/dev/null) & (pip -q install numpy soundfile) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/qv/Ryan" t -q; rclone copyto "gd:PX_build/$JOB/qwen_job.json" job.json -q; wait
+          python voice/qwen_pick.py t b "$(cat voice/picks_long_1226.txt)" job.json; cd b; i=0; n=0; for f in *; do z=$(stat -c %s $f); n=$((n+z)); if [ $n -gt 6500000 ]; then i=$((i+1)); n=$z; fi; echo $f >> ../r$i.l; done; for l in ../r*.l; do zip -q -0 ../qw_$(basename ${l%.l}).zip -@ < $l; done; cd ..
+          rclone copy . "gd:PX_build/$JOB" --include "qw_*.zip" --max-depth 1 -q; rclone sync b "gd:PX_build/$JOB/qvbest/Ryan" -q; ls -la qw_*.zip; echo DONE_PICK
