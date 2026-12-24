@@ -306,7 +306,7 @@ def audio(L, R, total):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
         fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
     else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
-    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
+    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
 
 def main():
     if MODE == 'voice': return voice()
