@@ -78,7 +78,7 @@ jobs:
           r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
-          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "qc/**" -q && echo uploaded
+          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
