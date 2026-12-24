@@ -1,0 +1,20 @@
+name: px-read-judge
+# Blind ranking of the whole-script reads in Drive PX_build/<job>/reads. Reasons stay on the private Drive.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      dir: { required: false, default: 'reads' }
+      rounds: { required: false, default: '4' }
+      sheet: { required: false, default: '' }   # also save these takes as small mp3 (comma list)
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", D: "${{ inputs.dir }}" }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; rclone copy "gd:PX_build/$JOB/$D" r -q; ls r | wc -l
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 px/read_judge.py r judge.json "${{ inputs.rounds }}"; rclone copyto judge.json "gd:PX_build/$JOB/${D}_judge.json" -q
