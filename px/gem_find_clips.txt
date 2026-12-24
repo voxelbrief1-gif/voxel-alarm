@@ -1,0 +1,5 @@
+Watch this video. I need clean, sharp shots with NO burned-in text, logo, watermark or face. List every usable shot of 2 seconds or longer, one line each:
+mm:ss-mm:ss | exactly what is visible (object, action, model of console if you can tell) | how sharp and close (1-10) | burned-in text/logo/watermark/face: no, or what and where
+Only list shots that show: gallium or liquid metal, a console being opened, its chip, heatsink, fan or dust, a repair tool at work, a console with warning lights, or a room with many consoles.
+Then one line: ORIGINAL: does it look filmed by this channel itself, or a compilation of other people's footage?
+Then one line: ORIENTATION: landscape or vertical.
