@@ -1,29 +1,37 @@
-# VoxelBrief digest (2026-12-24 13:26 UTC)
+# VoxelBrief digest (2026-12-24 14:24 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [3] LEGO The Incredibles Suddenly Delisted on PS4 without Warning | Google News, PC Gamer, Push Square | SALE
+- [4] Is Call of Duty Declining? Activision Coy on Modern Warfare 4's Sales | Google News, Nintendo Life, Pure Xbox, Push Square | SALE
+- [2] The Simpsons Hit & Run is finally coming back, but what kind of remake are we getting? | Google News, VGC | -
 - [2] Merry Christmas from VGC! | Google News, VGC | -
 - [2] Gen-AI malware attacks claim two more victims as 2026 draws to a close, including popular ROM website and indie game's Steam Workshop page | Eurogamer, Google News | -
-- [2] With a single line of dialogue, Fire Emblem Fortune's Weave has changed the way I play games for good | Eurogamer, Google News | -
-- [2] Some Fortnite players are waking up to V-Buck refunds as Epic faces consequences of old FTC legal battle | Eurogamer, Google News | -
+- [2] Insider Gaming’s Best Action-Adventure Game Of The Year 2026 | Google News, Insider Gaming | LEAK
 - [2] Top 10 Lowest-Rated Games Of 2026 | Google News, Insider Gaming | LEAK
 - [2] Scott the Woz Says GTA 6 Needed a Smaller Budget - destroy all fanboys! | Dexerto, Google News | STREAMER
+- [2] Video game movies leveled up in 2026, and the future looks even brighter | GamesRadar, Google News | -
 - [2] Final Fantasy 7 Revelation lead is on his 51st playthrough of the JRPG before it's even out | GamesRadar, Google News | -
 - [2] 'We're Not Five Years Off Anymore': Saber CEO Shares Update on Jurassic Park: Survival | GamesRadar, Push Square | -
+- [2] Game of the Year: Liam's Top 5 PS5 Games of 2026 | Google News, Push Square | -
 - [2] GTA 6's Lucia Actress Stars in New Travis Scott Music Video | Google News, Push Square | PROBLEM->FIX
-- [2] Activision Issues Official Statement In Response To Modern Warfare 4 Sales Report | Google News, Pure Xbox | SALE
-- [2] Nintendo To Acquire New Subsidiary To Strengthen Its Game Development | Google News, Nintendo Life | -
+- [2] New Tomb Raider Gameplay Gets Mixed Response, But It Looks Cool | Google News, Nintendo Life | -
+- [1] Avengers: Doomsday, Dune: Part 3, and Why We Keep Falling for Tyrants | IGN | -
+- [1] OpenAI Investor Amazon Ditched Sam Altman Biopic Artificial After CEO Watched It, Report Claims | IGN | -
 - [1] 27 Years Since its Launch, LEGO Racers Just Got New Tracks | IGN | LAUNCH
 - [1] Tokyo’s Many Gaming Christmas Lights Are Cool, But Exist For A Reason | Kotaku | -
 - [1] Pazuzu, King Of The Wind Demons’ Head Found In Luggage, So It’s Definitely The End Times | Kotaku | -
-- [1] Valve Surprises Deadlock Players With 67 Christmas-Themed Items That Destroy The Game’s Ranked Mode | Kotaku | -
+- [1] I foolishly thought Valve's full ecosystem might just complete PC gaming this year | PC Gamer | -
 - [1] Valve is terrorising its own MOBA with game-breaking items | PC Gamer | -
 - [1] System Shock 2's NPCs had such unusual shooting animations because the developers forgot to record mocap for enemies with guns | PC Gamer | -
 - [1] What's the secret of Capcom's recent success? Good QA, company says - it's "a huge factor enabling Capcom to do what it's been able to do" | Eurogamer | -
 - [1] Crimson Desert is coming to Switch 2, and studio Pearl Abyss is making a brand new "Desert MMO" | Eurogamer | -
+- [1] With a single line of dialogue, Fire Emblem Fortune's Weave has changed the way I play games for good | Eurogamer | -
+- [1] Some Fortnite players are waking up to V-Buck refunds as Epic faces consequences of old FTC legal battle | Eurogamer | -
 - [1] Dear Santa, Can We Please Never Talk About Scrims Again? | Insider Gaming | -
 - [1] NYT Connections Hints Today (#1292)—Answers for Thursday, December 24 | Insider Gaming | -
 - [1] Fun Off-Meta Builds to Try Before League Classic is Gone | Insider Gaming | -
+- [1] Meta smart glasses sales banned in another country with massive fines threatened | Dexerto | CONTROVERSY,SALE
+- [1] Girl uncovers 700,000-year-old mammoth tooth and wanted to throw it away | Dexerto | -
+- [1] Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt you | Dexerto | -
 - [1] 102-year-old man finally retires despite still ‘outworking’ some colleagues | Dexerto | -
 - [1] Nintendo fans convinced Avengers: Doomsday has “exact same” plot as Super Smash Bros Brawl | Dexerto | -
 - [1] Destroy Planets for Powers codes (December 2026) | Dexerto | -
@@ -35,17 +43,9 @@
 - [1] Avengers: Doomsday storyboards reveal cut moment where Bucky and Captain America fought Doom guards | GamesRadar | -
 - [1] The Russos reveal what Doom’s experiment was for in Avengers: Doomsday | GamesRadar | -
 - [1] Bungie isn't trying to "save the franchise" by unvaulting Destiny 2 content, comms lead says | GamesRadar | -
-- [1] 'I Recreated It': Gran Turismo Creator Underfire for AI Slop Anniversary Post | Push Square | -
-- [1] Game of the Year: Liam's Top 5 PS5 Games of 2026 | Push Square | -
+- [1] Guide: All PS Plus Games Available Now | Push Square | LAUNCH
+- [1] 'I Recreated It': Gran Turismo Creator Under Fire for AI Slop Anniversary Post | Push Square | -
 - [1] 12 Xbox Games Are Now Getting Delisted In The Final Month Of 2026 | Pure Xbox | -
-- [1] Feature: Making Music In Ocarina Of Time Using The Game, The Zelda App & An Actual Instrument | Nintendo Life | -
-- [1] Activision Shares Statement As Call Of Duty Struggles Against Tough Competition | Nintendo Life | -
-- [1] LEGO The Incredibles Disappears From The Switch eShop | Nintendo Life | -
-- [1] Guide: Got Yourself A New Nintendo Switch 2? Here's What To Do First | Nintendo Life | -
-- [1] Nintendo's Switch Online 2026 Icons Return For A Limited Time | Nintendo Life | -
-- [1] ICYMI: Here's A Look At The Legend Of Zelda's Movie Poster | Nintendo Life | -
-- [1] THQ Nordic Is Releasing Two More SpongeBob SquarePants Games On Switch 2 | Nintendo Life | -
-- [1] AI Has Made Gaming an Exceedingly Expensive Hobby - Bloomberg.com | Google News | -
 
 ## Google Trends US (game related)
 
