@@ -1,4 +1,3 @@
-VB_voice_tests/long_final_1225.json
+VB_voice_tests/long_fix_1225.json
 VB_daily/2026-12-24h/kit.tar
-PX_build/vb_long_1225cb
-g032
+PX_build/vb_long_1225cbfix
