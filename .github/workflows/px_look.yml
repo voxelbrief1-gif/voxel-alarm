@@ -10,6 +10,7 @@ on:
       width: { required: false, default: '480' }
       pages: { required: false, default: '' }    # page urls, comma separated: list + save images
       vids: { required: false, default: '' }     # YouTube ids: public title/channel via oembed
+      imgs: { required: false, default: '' }     # direct image urls, comma separated
       rows: { required: false, default: "6" }
       dest: { required: true }
 permissions: { contents: read }
@@ -19,13 +20,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: look
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", P: "${{ inputs.path }}", R: "${{ inputs.ranges }}", S: "${{ inputs.step }}", C: "${{ inputs.cols }}", W: "${{ inputs.width }}", PAGES: "${{ inputs.pages }}", VIDS: "${{ inputs.vids }}", ROWS: "${{ inputs.rows }}", DEST: "${{ inputs.dest }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", P: "${{ inputs.path }}", R: "${{ inputs.ranges }}", S: "${{ inputs.step }}", C: "${{ inputs.cols }}", W: "${{ inputs.width }}", PAGES: "${{ inputs.pages }}", VIDS: "${{ inputs.vids }}", ROWS: "${{ inputs.rows }}", IMGS: "${{ inputs.imgs }}", DEST: "${{ inputs.dest }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone look
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           for v in ${VIDS//,/ }; do echo "VID $v"; curl -s "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=$v" | head -c 600; echo; done
+          n=0; for u in ${IMGS//,/ }; do curl -sL "$u" -o "look/img_$n.jpg"; n=$((n+1)); done
           if [ -n "$PAGES" ]; then python3 - <<'PY'
           import os, re, urllib.request, html
           H={'User-Agent':'Mozilla/5.0'}
