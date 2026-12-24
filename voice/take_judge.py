@@ -5,8 +5,8 @@ K = os.environ["GEMINI_API_KEY"].strip(); H = {"x-goog-api-key": K, "Content-Typ
 ml = [x["name"].split("/")[-1] for x in json.load(urllib.request.urlopen(urllib.request.Request(API + "?pageSize=200", headers=H), timeout=60)).get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])]
 ver = lambda n: float((re.findall(r"gemini-(\d+(?:\.\d+)?)", n) or [0])[0])
 ml = sorted([n for n in ml if n.startswith("gemini") and "flash" in n and not re.search("tts|image|embed|live|audio|exp|thinking|customtools|omni", n)], key=lambda n: ("lite" not in n, ver(n)), reverse=True)[:6]; print("MODELS", ml, flush=True)
-P = ("You cast voice actors for a 26-second YouTube Short about a hidden feature of a game console. Below are %d takes of ONE line. The line: \"%s\". How it should feel: %s. "
-     "Judge like a picky viewer with headphones: does it sound like a real man talking to a friend, with natural breath, stress and melody? Punish robotic or sing-song melody, metallic buzz, slurred, cut or extra words, "
+P = ("You cast voice actors for a 10-minute YouTube story about the PS5. The narrator must sound like a REAL American man in his twenties, full of real feeling. Viewers leave at once if it sounds like A.I. Below are %d takes of ONE line. The line: \"%s\". How it should feel: %s. "
+     "Judge like a picky viewer with headphones: does it sound like a real young American man talking to a friend, with natural breath, stress and melody? Punish robotic or sing-song melody, metallic buzz, slurred, cut or extra words, "
      "wrong emphasis, dragging or rushing. Use the whole 1-10 scale and do not give two takes the same total. Answer ONLY JSON: {\"takes\":[{\"take\":1,\"human\":1-10,\"feel\":1-10,\"clean\":1-10,\"note\":\"max 8 words\"}]}")
 def one(l, rd):
     fs = sorted(glob.glob(f"{D}/*/{l['id']}_*.flac") + glob.glob(f"{D}/*/{l['id']}_*.wav")); random.Random(rd * 7 + hash(l["id"]) % 99).shuffle(fs); pt = [{"text": P % (len(fs), l["text"], l.get("feel", "curious, direct"))}]
