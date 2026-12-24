@@ -1,26 +1,26 @@
-# VoxelBrief digest (2026-12-24 20:10 UTC)
+# VoxelBrief digest (2026-12-24 20:54 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com | Google News, Nintendo Life, Pure Xbox, Push Square | SALE
 - [3] Fortnite refunds: over $48 million in new US payments - KarloBag.eu | Eurogamer, Google News, PC Gamer | -
-- [3] The 25 Best PS5 Games in 2026 - Polygon.com | Google News, Insider Gaming, Push Square | LEAK
+- [3] Game of the Year: Best PS5 Open World Game of 2026 | Google News, Insider Gaming, Push Square | LEAK
 - [3] Top 10 Lowest-Rated Games Of 2026 | Google News, Insider Gaming, Push Square | -
 - [2] Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt you | Dexerto, IGN | -
+- [2] Amazon coupon knocks $300 off this premium Ryzen 7 9800X3D and RTX 5070 Ti gaming PC - PC Guide | Google News, IGN | REWARD
 - [2] Everything We Loved In 2026 (That Wasn’t A Video Game) | Google News, Kotaku | -
 - [2] Meta smart glasses sales banned in another country with massive fines threatened | Dexerto, PC Gamer | CONTROVERSY,SALE
 - [2] Crimson Desert is coming to Switch 2, and studio Pearl Abyss is making a brand new "Desert MMO" | Eurogamer, Google News | -
 - [2] Why Nintendo Must Release a 3D Mario on Switch 2 in 2027 | Google News, Insider Gaming | LEAK
 - [2] All Games Added To PlayStation Plus In 2026 | Google News, Insider Gaming | LEAK
-- [2] NYT ‘Connections’ Hints And Answers For Friday, December 25 - Forbes | Google News, Insider Gaming | -
 - [2] Build an Army codes (December 2026) | Dexerto, Google News | -
-- [2] "The genre shifted, but the ambition didn't": Crimson Desert's MMORPG to "everything game" evolution | GamesRadar, Google News | -
+- [2] Of all the GTA 6 details, throwing dog poop at NPCs is one Rockstar boss Rob Nelson's favorites | GamesRadar, Google News | -
 - [2] GTA San Andreas technical director: "We were just trying to stay ahead of the pack" | GamesRadar, Google News | -
+- [2] "The genre shifted, but the ambition didn't": Crimson Desert's MMORPG to "everything game" evolution | GamesRadar, Google News | -
 - [2] Star Wars: Knights of the Old Republic Remake "was too big" for its original devs, says Saber CEO | GamesRadar, Google News | -
 - [2] Final Fantasy Resonance lead says 3D action-focused RPGs can be "less accessible for some players" | GamesRadar, Google News | -
 - [2] Ace Combat's Excellent Soundtracks Celebrated in Special Live Music Fest Video | Google News, Push Square | -
 - [2] 'I Recreated It': Gran Turismo Creator Under Fire for AI Slop Anniversary Post | Google News, Push Square | -
 - [1] Save 20% on Select eGift Cards for the Perfect Last-Minute Gift | IGN | -
-- [1] Save 50% Off a 1-Year Paramount+ Premium (Ad-Free) Subscription With This Limited Time Coupon Code | IGN | REWARD
 - [1] The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month | IGN | REWARD,SALE
 - [1] The New 2026 Legion 5a 15" OLED RTX 5070 Gaming Laptop Drops to Just $1,299 at Walmart | IGN | -
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
