@@ -1,0 +1,6 @@
+# name  drive path  pattern  lines
+ps5_dust_reads PX_build/vb_short_1226/reads *
+ps5_dust_reads_b PX_build/vb_short_1226b/reads *
+hit_list_reads PX_build/2026-12-25_S/reads *
+hit_list_vo PX_build/2026-12-25_S/vo *
+vb_long_1226 PX_build/vb_long_1226/cb/vo *
