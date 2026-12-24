@@ -118,16 +118,23 @@ if mode == "channel_playlists":
         else: pid = call(D + "playlists", {"part": "snippet,status"}, method="POST", body=body)["id"]
         if not body.get("id"): time.sleep(8)
         cur = sorted(pl_items(pid), key=lambda i: i["pos"])
+        manual = True
         for n, v in enumerate(p["videos"]):
-            rid = {"playlistId": pid, "position": n, "resourceId": {"kind": "youtube#video", "videoId": v}}
+            rid = {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v}}
             at = next((k for k, i in enumerate(cur) if i["video"] == v), None)
-            if at is None:
-                r = call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": rid}); cur.insert(n, {"item": r["id"], "video": v})
-            elif at != n:
-                call(D + "playlistItems", {"part": "snippet"}, method="PUT", body={"id": cur[at]["item"], "snippet": rid}); cur.insert(n, cur.pop(at))
+            if at == n or (at is not None and not manual): continue
+            ex = {} if at is None else {"id": cur[at]["item"]}; m = "POST" if at is None else "PUT"
+            try: r = call(D + "playlistItems", {"part": "snippet"}, method=m, body={**ex, "snippet": {**rid, **({"position": n} if manual else {})}})
+            except RuntimeError as e:
+                if "manualSortRequired" not in str(e): raise
+                manual = False; print("VB: this list sorts itself, videos added without a fixed order")
+                if at is not None: continue
+                r = call(D + "playlistItems", {"part": "snippet"}, method="POST", body={"snippet": rid})
+            if at is None: cur.insert(n, {"item": r["id"], "video": v})
+            else: cur.insert(n, cur.pop(at))
         time.sleep(4)
         end = [i["video"] for i in sorted(pl_items(pid), key=lambda i: i["pos"])]
-        print("VB: playlist", pid, " ".join(end), "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else "MISMATCH")
+        print("VB: playlist", pid, " ".join(end), "|", p["title"], "|", len(end), "videos | order", "OK" if end[:len(p["videos"])] == p["videos"] else ("automatic, all in" if not manual and set(p["videos"]) <= set(end) else "MISMATCH"))
     sys.exit()
 ids, tok = [], None
 while True:
