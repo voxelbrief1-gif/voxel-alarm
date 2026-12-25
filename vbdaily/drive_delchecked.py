@@ -2,7 +2,7 @@
 """Checked permanent delete. jobs/drive_delete.txt lines: path|expected_MB|expected_files|final_path[|include1,include2]
 expected_MB: number (must be within 5% or 3 MB) or <N (must be below N MB). expected_files: number or * (any).
 final_path: folder that must hold an .mp4 over 5 MB (the kept final), or - when the item has no video final.
-include list: delete only files matching these patterns (folder stays), size check counts only them.
+optional 6th field today_ok: files made today are expected (user named them). include list: delete only files matching these patterns (folder stays), size check counts only them.
 Always: no matching file changed today (UTC). Otherwise SKIP with the reason."""
 import json, subprocess, datetime as dt, fnmatch
 today = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
@@ -12,7 +12,7 @@ for line in open('jobs/drive_delete.txt'):
     line = line.strip()
     if not line or line.startswith('#'): continue
     parts = [x.strip() for x in line.split('|')]
-    p, mb, n, fin = parts[:4]; inc = [x for x in (parts[4].split(',') if len(parts) > 4 else []) if x]
+    p, mb, n, fin = parts[:4]; inc = [x for x in (parts[4].split(',') if len(parts) > 4 else []) if x]; today_ok = len(parts) > 5 and parts[5] == 'today_ok'
     if '..' in p or p.startswith('/') or not p or p.count('/') < 0: print('SKIP bad path', p); continue
     c, out, err = rc('lsjson', 'gd:' + p, '-R', '--files-only')
     if c: print('SKIP %s: not found (%s)' % (p, err.strip()[-120:])); continue
@@ -24,7 +24,7 @@ for line in open('jobs/drive_delete.txt'):
     ok_n = n == '*' or len(fs) == int(n)
     if not (ok_size and ok_n):
         print('SKIP %s: now %.0f MB %d files, reported %s MB %s files' % (p, size, len(fs), mb, n)); continue
-    if newest >= today: print('SKIP %s: a file changed today (%s), may be in use' % (p, newest)); continue
+    if newest >= today and not today_ok: print('SKIP %s: a file changed today (%s), may be in use' % (p, newest)); continue
     kept = 'no video final needed'
     if fin != '-':
         if fin == p or fin.startswith(p + '/'): print('SKIP %s: final is inside it' % p); continue
