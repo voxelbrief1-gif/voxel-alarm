@@ -18,4 +18,6 @@ jobs:
     strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
       - run: P="${{ matrix.p }}" bash "vb3d/fleas/$S" $ARGS
