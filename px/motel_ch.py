@@ -15,7 +15,7 @@ for h in H:
     for i in range(0, len(ids), 50):
         for v in api('videos', part='snippet,status,contentDetails,statistics', id=','.join(ids[i:i+50]))['items']:
             s = v['snippet']; txt = s['title'] + '\n' + s.get('description', '')
-            if not re.search(r'gta|vice|auto (6|vi)', txt, re.I) or not RX.search(txt): continue
+            if not RX.search(txt): continue
             print(f"  {v['status']['license'][:8]} | {v['contentDetails']['definition']} | {v['contentDetails']['duration'][2:]} | {int(v['statistics'].get('viewCount',0)):,} v | {s['publishedAt'][:10]} | {s['title'][:100]} | {v['id']}")
             ch = re.findall(r'(?m)^\W*(\d{1,2}:\d{2}(?::\d{2})?\W+.{0,60})', s.get('description', ''))
             if ch and v['status']['license'] == 'creativeCommon': print('      ' + ' ; '.join(x.strip() for x in ch)[:1800])
