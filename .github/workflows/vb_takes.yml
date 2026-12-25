@@ -10,12 +10,13 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.args }}" }
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.args }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
+          case "$A" in PACK*) bash px/drive.sh; bash drive2/setup.sh; set -- $A; rclone copy "gd:PX_build/$JOB/vobest/$2" vo_raw -q; tar -cf "vo_$2.tar" vo_raw; rclone copy "vo_$2.tar" vb2drive:BUILDS/VB_build/2026-12-27_door -q && echo PACKED; exit 0;; esac
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile librosa) & bash px/drive.sh; wait; set -- $A
           rclone copy "gd:PX_build/$JOB/reads" t --include "$1__q*" -q; rclone copyto "gd:PX_build/$JOB/$2" groups.json -q; ls t | wc -l
           rm -rf only; mkdir only; ln -s "$PWD"/t/*.wav only/; python -W ignore voice/voice_check.py only --out rep.json --top 12 || true
