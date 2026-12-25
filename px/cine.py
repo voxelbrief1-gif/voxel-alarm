@@ -288,7 +288,7 @@ def captions(L):
         k = 0; keys = [x.upper() for x in ln.get('key', [])]
         while k < n:
             q = k + 1
-            while q < n and q - k < S.get('cap_words', 3) and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
+            while q < n and q - k < S.get('cap_words', 3) and len(' '.join(ws[k:q + 1])) <= S.get('cap_chars', 13) and ws[q - 1][-1] not in ',.!?': q += 1
             C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q]), ln.get('cap_y')]); k = q
         # last chunk of a line ends with the line
         C[-1][1] = ln['t1'] + .12
@@ -318,10 +318,10 @@ def draw(T, R, C, idx=None):
     o, m = frame(s, t, d); o = np.ascontiguousarray(o)
     if VERT: o = cv2.multiply(o, SHADE, scale=1 / 255)
     o = overlays(o, s, m, t, d)
-    if S.get('captions'):
+    if S.get('captions') and not s.get('nocap'):
         for c in C:
             if c[0] <= T < c[1] and c[2]:
-                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
+                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * (.46 if VERT else .5), H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
     return o
 
 # ---------- sound ----------
