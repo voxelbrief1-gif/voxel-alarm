@@ -107,6 +107,18 @@ jobs:
           for f in ("r/M__p03_9", "X2"): json.dump({"match": 1, "words": [[a.word.strip(), a.start, a.end] for s in W.transcribe(librosa.load(f + ".wav", sr=16000)[0], word_timestamps=True, language="en")[0] for a in s.words]}, open(f + ".json", "w"))
           P
           python3 px/assemble.py r read_L 0.7 "$PK" 3.6 0.55; for f in read_L.wav read_L.json X2.wav X2.json; do rclone copyto $f "$V/lu/$f" -q && echo up $f; done
+  put:   # finished files on vb2drive -> upload storage; private list on Drive: kind|file|size|url (v = resumable, b = one PUT). Log: names, sizes, http codes only
+    if: contains(inputs.steps, 'putfiles')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -u; umask 077; bash px/drive.sh; bash drive2/setup.sh; mkdir -p up; cd up; rclone copyto "gd:PX_build/$JOB/$SPEC" list.txt -q || { echo "STOP list missing"; exit 1; }
+          one() { IFS='|' read -r K FN SZ UE <<< "$1"; rclone copyto "vb2drive:BUILDS/PX_FINAL_${JOB%%_*}/$FN" "$FN" -q; A=$(wc -c < "$FN"); [ "$A" = "$SZ" ] || { echo "$FN size $A want $SZ, skipped"; return; }; U=$(printf '%b' "$UE")
+            if [ "$K" = v ]; then X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" < /dev/null 2>/dev/null | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//'); [ -n "$X" ] || { echo "$FN link refused"; return; }; W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T "$FN" "$X" < /dev/null 2>/dev/null)
+            else W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT --data-binary "@$FN" "$U" < /dev/null 2>/dev/null); fi; echo "$FN $A put $W"; }
+          while read -r L; do [ -n "$L" ] && one "$L" & done < list.txt; wait; rclone deletefile "gd:PX_build/$JOB/$SPEC" -q && echo "list removed"
   human:   # human-voice check of finished voice tracks on vb2drive; spec = "preview_x/vo.mp3 ..."
     if: contains(inputs.steps, 'human')
     runs-on: ubuntu-latest
