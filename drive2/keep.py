@@ -20,10 +20,11 @@ def auth():
     names = [n for n in json.loads(run("rclone", "config", "dump").stdout) if n in ("gd", "vbdrive")]
     if not names: sys.exit("VB STOP: old Drive remote missing")
     n = names[0]
-    st = run("rclone", "lsjson", f"{n}:VB_keys", "--stat")          # also refreshes the access token
-    if st.returncode: sys.exit("VB STOP: old Drive not readable")
+    if run("rclone", "lsf", f"{n}:VB_keys").returncode: sys.exit("VB STOP: old Drive not readable")   # also refreshes the access token
     tok = json.loads(json.loads(run("rclone", "config", "dump").stdout)[n]["token"])["access_token"]
-    return tok, json.loads(st.stdout)["ID"]
+    ks = find(tok, "root", "VB_keys")
+    if len(ks) != 1: sys.exit(f"VB STOP: {len(ks)} VB_keys folders found, need exactly 1")
+    return tok, ks[0]["id"]
 
 
 def call(tok, method, url, body=None):
