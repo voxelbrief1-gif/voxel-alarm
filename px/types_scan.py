@@ -1,6 +1,8 @@
 # Counts video types: winners (viewCount, last DAYS) + an unbiased sample (every upload matching, 5-8 days old), channel normal. Public data, log only.
 import os, json, re, urllib.request, urllib.parse, datetime as dt, statistics as st, time
 from concurrent.futures import ThreadPoolExecutor
+_t = dt.datetime.now(dt.timezone.utc); _w = _t.replace(hour=8, minute=1, second=0) - _t
+if os.environ.get('QFILE', '').endswith('all.txt') and 0 < _w.total_seconds() < 1500: time.sleep(_w.total_seconds())  # daily search limit resets 08:00 UTC
 KEY = os.environ['YOUTUBE_API_KEY']; DAYS = int(os.environ.get('DAYS') or 30); IDS = os.environ.get('IDS', ''); CHART = os.environ.get('CHART', '')
 QF = os.environ.get('QFILE', ''); Q = [l.strip() for l in open(QF) if l.strip() and not l.startswith('#')] if QF else []
 used = [0]
