@@ -24,5 +24,5 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
           mkdir -p w/out w/models; rclone copyto "gd:PX_build/$JOB/$K" kit.tgz -q; tar -xzf kit.tgz -C w
-          rclone copy "gd:PX_build/$JOB/kit3d" k3d -q || true; if ls k3d/m3.* >/dev/null 2>&1; then mkdir -p w/m; cat k3d/m3.* | tar -xz -C w/m; else python vb3d/get_models.py w/models.txt w/models; fi
+          rclone copy "gd:PX_build/$JOB/kit3d" k3d -q || true; if ls k3d/m3n.* >/dev/null 2>&1; then mkdir -p w/m; cat k3d/m3n.* | tar -xz -C w/m; else python vb3d/get_models.py w/models.txt w/models; fi
           cd w; SHARD=${{ matrix.p }} NSHARDS=$N python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"; ls out | head; rclone copy out "gd:PX_build/$JOB/out_${K%%.*}" -q
