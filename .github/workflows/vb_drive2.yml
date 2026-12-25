@@ -1,0 +1,54 @@
+name: vb-drive2
+# VoxelBrief account's own Drive as a second place for builds (Dec 25). Public repo: status lines only, never names, codes or tokens.
+# connect = one-time sign-in (needs code) + small test. check = space only. precheck = can we store the token (no code needed).
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Sign-in code"
+        default: ""
+      mode:
+        description: "connect (leave as it is)"
+        type: choice
+        options: [connect, check, precheck]
+        default: connect
+permissions: { contents: read }
+concurrency: { group: vb-drive2 }
+jobs:
+  drive2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MODE: ${{ github.event.inputs.mode }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Old Drive remote
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone; umask 077
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          rclone lsf gd:VB_keys >/dev/null 2>&1 && echo "VB: old Drive readable" || { echo "VB STOP: old Drive not readable"; exit 1; }
+      - name: Room for the token file?
+        if: env.MODE != 'check'
+        run: |
+          P="gd:VB_keys/_probe_${GITHUB_RUN_ID}.txt"; echo ok > /tmp/p.txt
+          if rclone copyto /tmp/p.txt "$P" --retries 1 -q 2>/tmp/e.txt; then rclone deletefile "$P" --drive-use-trash=false -q; echo "VB: old Drive takes a small file"
+          else grep -qi quota /tmp/e.txt && echo "VB STOP: old Drive is full, code NOT used" || echo "VB STOP: old Drive write failed, code NOT used"; exit 1; fi
+      - name: Sign-in code to token
+        if: env.MODE == 'connect'
+        run: |
+          python3 drive2/connect.py
+          rclone copyto vb_drive_token.json gd:VB_keys/vb_drive_token.json -q && echo "VB: token stored" || { shred -u vb_drive_token.json; echo "VB STOP: token not stored"; exit 1; }
+          shred -u vb_drive_token.json
+      - name: New remote
+        if: env.MODE != 'precheck'
+        run: |
+          bash drive2/setup.sh
+          rclone about vb2drive: --json | python3 -c 'import json,sys;d=json.load(sys.stdin);print("VB: VoxelBrief Drive free %.2f GiB of %.0f"%(d["free"]/2**30,d["total"]/2**30))'
+      - name: Small test
+        if: env.MODE == 'connect'
+        run: bash drive2/selftest.sh
