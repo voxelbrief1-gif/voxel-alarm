@@ -86,7 +86,7 @@ jobs:
         env: { LID: "${{ inputs.long_id }}", TID: "${{ inputs.teaser_id }}", ONLY: "${{ inputs.long_name }}" }
         run: |
           set -eu; mkdir -p k out
-          rclone copy "gd:PX_build/vb_long_1226/$TID" k -q; tar -xf k/ig_kit.tar -C k
+          rclone copy "gd:PX_build/vb_long_1226/$TID" k -q; tar -xf k/ig_kit2.tar -C k
           rclone backend copyid gd: "$LID" k/src.mp4 -q
           python3 parts_cut.py
           rclone copy out "gd:PX_build/vb_long_1226/$TID/out$ONLY" -q
