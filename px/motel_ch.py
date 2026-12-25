@@ -4,11 +4,13 @@ K = os.environ['YOUTUBE_API_KEY']; H = [h for h in os.environ['HANDLES'].split('
 def api(ep, **p):
     p['key'] = K; return json.load(urllib.request.urlopen(f'https://www.googleapis.com/youtube/v3/{ep}?' + urllib.parse.urlencode(p), timeout=60))
 for h in H:
+    if h.startswith('v:'): h = api('videos', part='snippet', id=h[2:])['items'][0]['snippet']['channelId']
     c = api('channels', part='snippet,statistics,contentDetails', **({'id': h} if h.startswith('UC') else {'forHandle': h})).get('items')
     if not c: print('NO CHANNEL', h); continue
     c = c[0]; up = c['contentDetails']['relatedPlaylists']['uploads']; tok = None; ids = []
     for _ in range(6):
-        d = api('playlistItems', part='contentDetails', playlistId=up, maxResults=50, **({'pageToken': tok} if tok else {}))
+        try: d = api('playlistItems', part='contentDetails', playlistId=up, maxResults=50, **({'pageToken': tok} if tok else {}))
+        except Exception as e: print('LIST FAIL', h, e); break
         ids += [x['contentDetails']['videoId'] for x in d['items']]; tok = d.get('nextPageToken')
         if not tok: break
     print(f"\n## {c['snippet']['title']} | {c['statistics'].get('subscriberCount')} subs | {len(ids)} uploads read")
