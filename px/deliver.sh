@@ -15,4 +15,4 @@ for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
     echo "SMALL ${AS}_small $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/${AS}_small.mp4") s $(stat -c %s "out/${AS}_small.mp4") bytes ${VB}k"
   fi
 done
-rclone copy out "$DST" -q; rclone lsf -R --format sp "$DST" | head -40; mkdir -p t; for f in out/*_small.mp4; do [ -f "$f" ] && ffmpeg -nostdin -v error -y -sseof -0.05 -i "$f" -frames:v 1 -vf scale=360:-1 "t/$(basename "$f" .mp4)_last.jpg"; done; rclone copy t "gd:PX_build/$JOB/last" -q || true; echo DELIVERED
+rclone copy out "$DST" -q; rclone lsf -R --format sp "$DST" | head -40; mkdir -p t; for f in out/*_small.mp4; do [ -f "$f" ] && ffmpeg -nostdin -v error -y -sseof -0.05 -i "$f" -frames:v 1 -vf scale=360:-2 -pix_fmt yuvj420p "t/$(basename "$f" .mp4)_last.jpg" || true; done; rclone copy t "gd:PX_build/$JOB/last" -q || true; echo DELIVERED
