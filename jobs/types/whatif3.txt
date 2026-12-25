@@ -1,0 +1,3 @@
+NST|S|"never stopped"~"never stops getting"
+HOT|S|"hotter every"~"colder every"~"every second" what if
+PHO|S|"what if your ps5"~"what if your console"~"what if your playstation"~"what if your xbox"~"what if your pc"
