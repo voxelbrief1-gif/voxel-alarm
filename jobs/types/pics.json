@@ -1,0 +1,42 @@
+[
+ {
+  "name": "door",
+  "prompt": "A man in his mid twenties with brown hair kneels in a dark 1990s bedroom at night and lifts open a small hidden hatch on the underside of a light grey plastic retro 1990s game console lying upside down on the wooden floor. Bright golden light pours out of the open hatch onto his amazed face and hands. Deep purple light from behind him. The console and the glowing hatch are large in the foreground on the right, his face close above it. Dark empty space on one side for a title. Movie poster photo, cinematic, dramatic two-colour rim light, sharp focus, 85mm lens, high contrast, photorealistic, no text, no letters, no logo.",
+  "w": 1600,
+  "h": 896,
+  "seeds": [
+   11,
+   42
+  ]
+ },
+ {
+  "name": "deal",
+  "prompt": "A businessman in a black suit, face hidden in shadow, sits behind a heavy dark desk and tears a paper contract in half with both hands. In front of him on the desk, large in the foreground, stands a light grey plastic retro 1990s game console with an open disc drive glowing electric blue. Strong red light from the left, electric blue light from the right. Dark empty space on one side for a title. Movie poster photo, cinematic, dramatic two-colour rim light, sharp focus, 85mm lens, high contrast, photorealistic, no text, no letters, no logo.",
+  "w": 1600,
+  "h": 896,
+  "seeds": [
+   11,
+   42
+  ]
+ },
+ {
+  "name": "bike",
+  "prompt": "A sweating man in his mid twenties wearing a red headband and a 1990s tank top pedals hard on an exercise bike in a dark living room at night, staring forward in shock, holding a small grey game controller. A thick black cable with sparks runs from the bike to a light grey plastic retro 1990s game console on the floor in the foreground. Strong orange light from the left, teal light from the right. Dark empty space on one side for a title. Movie poster photo, cinematic, dramatic two-colour rim light, sharp focus, 85mm lens, high contrast, photorealistic, no text, no letters, no logo.",
+  "w": 1600,
+  "h": 896,
+  "seeds": [
+   11,
+   42
+  ]
+ },
+ {
+  "name": "motel",
+  "prompt": "A young man in a dirty white tank top and a dark baseball cap, seen from behind, stands at the edge of an abandoned empty motel swimming pool at dusk, holding a single old motel key on a plastic tag. Behind the pool a two-storey run-down Florida motel with boarded doors, police tape and one glowing office window. Pink and orange neon light from the left, deep blue light from the right, palm trees. Dark empty space on one side for a title. Movie poster photo, cinematic, dramatic two-colour rim light, sharp focus, 85mm lens, high contrast, photorealistic, no text, no letters, no logo.",
+  "w": 1600,
+  "h": 896,
+  "seeds": [
+   11,
+   42
+  ]
+ }
+]
