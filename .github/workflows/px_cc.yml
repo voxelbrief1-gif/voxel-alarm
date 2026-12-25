@@ -13,6 +13,7 @@ on:
       tovb: { required: false, default: '' }   # 'src on gd>dst under vb2drive:BUILDS;...' copy + size check + does every clip open
       waitn: { required: false, default: '1' }   # look for the folder this many times, 45 s apart
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
+      proxy: { required: false, default: '' }   # 'clip folder>out folder': small copies (own times kept), parts under 9 MB, to choose shots from
 permissions: { contents: read, models: read }
 jobs:
   run:
@@ -53,3 +54,9 @@ jobs:
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; IFS=';'
           for q in $Q; do a="gd:${q%%>*}"; b="vb2drive:BUILDS/${q##*>}"; rclone copy "$a" "$b" -q --transfers 6; echo "CHECK $(rclone size "$a" | tr '\n' ' ') | $(rclone size "$b" | tr '\n' ' ')"; rclone check "$a" "$b" 2>&1 | tail -3
           rm -rf v; mkdir v; rclone copy "$b" v -q --transfers 6 --include '*.mp4'; for f in v/*.mp4; do [ -e "$f" ] || continue; e=$(ffmpeg -v error -i "$f" -an -vf scale=160:-2 -f null - 2>&1 | wc -l); echo "$(basename "$f") $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s, read errors $e"; done; done; rclone about vb2drive: | grep -i free
+      - if: inputs.proxy != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.proxy }}" }
+        run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; a="${Q%%>*}"; b="${Q##*>}"; mkdir -p c p; rclone lsf "gd:$b" 2>/dev/null > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt > want.txt || true; rclone copy "gd:$a" c -q --transfers 8 --files-from want.txt
+          ls c | xargs -P 4 -I{} ffmpeg -v error -y -i c/{} -vf "scale=-2:432,fps=30" -c:v libx264 -preset veryfast -crf 31 -g 15 -c:a aac -b:a 56k -ac 1 -ar 24000 p/{}
+          cd p; ls -l | awk '{print $5,$9}'; i=1; z=0; for f in *.mp4; do n=$(stat -c %s "$f"); [ $z -gt 0 ] && [ $((z+n)) -gt 9300000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../px_$i.zip" "$f"; done; cd ..; for z in px_*.zip; do rclone copyto $z "gd:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z $(stat -c %s $z); done
