@@ -66,7 +66,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12; python3 px/assemble.py r read_L 0.7 "$SPEC" 2.75 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
+      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "L__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
   scenes:   # own drawn scenes (px/draw/scenes.py); spec = groups run side by side: "a,b c,d"
     if: contains(inputs.steps, 'scenes')
     runs-on: ubuntu-latest
