@@ -7,6 +7,8 @@ on:
       rx: { required: false, default: "" }
       days: { required: false, default: '21' }
       council: { required: false, default: '' }   # Drive path of a prompt; answers go back to Drive, nothing in the log
+      cp: { required: false, default: '' }   # Drive copies: src>dst;src>dst  (own job files)
+      ls: { required: false, default: '' }   # Drive folder: names and sizes
 permissions: { contents: read, models: read }
 jobs:
   run:
@@ -26,3 +28,9 @@ jobs:
           bash px/drive.sh; rclone copyto "gd:$C" /tmp/prompt.txt -q
           python3 vb_router.py all /tmp/prompt.txt /tmp/out.md > /dev/null 2>&1 || true
           ls -l /tmp/out.md; rclone copyto /tmp/out.md "gd:${C%.txt}_answers.md" -q && echo saved
+      - if: inputs.cp != '' || inputs.ls != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", CP: "${{ inputs.cp }}", LS: "${{ inputs.ls }}" }
+        run: |
+          bash px/drive.sh
+          IFS=';'; for q in $CP; do rclone copyto "gd:${q%%>*}" "gd:${q##*>}" -q && echo copied; done; unset IFS
+          if [ -n "$LS" ]; then rclone lsl "gd:$LS" | awk '{print $1/1e6" MB",$4}' | sort -k3; rclone about gd: | grep -i free; fi
