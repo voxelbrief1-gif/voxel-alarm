@@ -83,4 +83,4 @@ jobs:
               if f not in got: sp.run(['rclone', 'copy', f'{R}/{f}', 'cl', '-q'], check=True); got.add(f)
               sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - s), '-i', f'cl/{f}', '-frames:v', '1', '-q:v', '2', f'st/{n[:4]}_{t:.2f}.jpg'], check=True)
           PY
-          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; rclone copyto stills.zip "vb2drive:BUILDS/PX_2026-12-26_GB/stills/$(date -u +%H%M)_stills.zip" -q && echo stills up
+          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; mkdir sp; split -b 9000000 -d -a 1 stills.zip sp/$(date -u +%H%M)_stills_; for x in sp/*; do mv $x $x.bin; done; rclone copy sp "gd:PX_build/2026-12-26_GB/stills" -q && ls -l sp && echo stills up

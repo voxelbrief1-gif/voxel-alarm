@@ -45,9 +45,9 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q; ls r | wc -l
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; F="${SPEC#*#}"; [ "$F" = "$SPEC" ] && F='*'; SPEC="${SPEC%%#*}"; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q --include "$F"; ls r | wc -l
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-        run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%.json}_judge.json" -q
+        run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%%#*}_judge.json" -q
   prep:   # spec = track names split by |, job = clip folder: score tracks to Drive + exact cut times of the trailers
     if: contains(inputs.steps, 'prep')
     runs-on: ubuntu-latest
@@ -130,12 +130,12 @@ jobs:
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
           rclone copy work/out "vb2drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
-          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; rclone copy pv "vb2drive:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q && echo preview
+          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null; rclone copy pv "gd:PX_build/$JOB/preview_${SPEC%.json}" -q && echo preview
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
           python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
-          rclone copy work/out/qc_transcript.txt "vb2drive:BUILDS/PX_$JOB/out" -q
+          rclone copy work/out/qc_transcript.txt "gd:PX_build/$JOB/preview_${SPEC%.json}" -q
       - if: contains(inputs.steps, 'score')   # cold viewer: free Gemini sees only the video, its title and cover
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
@@ -143,4 +143,4 @@ jobs:
           [ -f "work/out/$N.mp4" ] || rclone copyto "vb2drive:BUILDS/PX_$JOB/out/$N.mp4" "work/out/$N.mp4" -q
           rclone copyto "gd:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
           python px/viewer_score.py "work/out/$N.mp4" "$T" sc/cover.jpg work/out/viewer.json
-          rclone copyto work/out/viewer.json "vb2drive:BUILDS/PX_$JOB/out/viewer_${SPEC}" -q && echo scored
+          rclone copyto work/out/viewer.json "gd:PX_build/$JOB/viewer_${SPEC}" -q && echo scored
