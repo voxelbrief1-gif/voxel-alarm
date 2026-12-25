@@ -1,0 +1,11 @@
+You log raw GTA 6 gameplay footage for a video editor. Report only what is visible in the picture. One line per shot or change of place, in order:
+mm:ss-mm:ss | place (name it: Jason's house, Starlet Motel lot, motel pool, motel office, room, farm, barn, road ...) | day/night/weather | who is visible | what happens | state of the place (intact, damaged, burned, boarded up, police tape, pool water level and colour)
+Times are counted from the start of the video file, also when you see only a part of it.
+Then answer, each with exact times or NOT SEEN:
+A) Jason's house intact from outside; the same house burning; the same house as a burned ruin; a snake; a metal lockbox or photos
+B) Starlet Motel: sign; pool with green water; pool empty/drained; rooms boarded up with police tape; the woman who runs the office (Linda)
+C) Kyle's farm: barn normal; barn damaged or taped; strawberries; Kyle normal; Kyle as a giant
+D) sinkhole; roadside stall with a globe or Hollow Earth signs
+E) a mansion facade broken open; a boarded apartment building; flowers and candles as a memorial; a destroyed bridge; a sunken ship
+F) burned-in channel logo, captions, face camera, watermark: where on screen and when
+G) the 8 best-looking clean stretches (steady camera, no menu, no text) with times and what they show
