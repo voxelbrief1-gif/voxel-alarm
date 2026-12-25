@@ -37,7 +37,7 @@ SP=[]; cur=None; print('mine',len(MINE),flush=True)
 for n,d,i,u in MINE:
     if time.time()-T0_>LIM: print('time limit'); break
     if n!=cur:
-        bpy.ops.wm.read_factory_settings(use_empty=True); parts.CAM=None; CAMX.clear(); eng(RW,RH,spp); A=None; cur=n
+        bpy.ops.wm.read_factory_settings(use_empty=True); parts.CAM=None; CAMX.clear(); eng(RW,RH,spp); c_=bpy.context.scene.cycles; c_.adaptive_threshold=.1; c_.max_bounces=4; c_.diffuse_bounces=2; c_.glossy_bounces=2; A=None; cur=n   # 8 samples at 900p looks the same as 20 at 720p and takes about half the time
         try: A=S[n]()
         except Exception: import traceback; traceback.print_exc()
     if A is None: continue
