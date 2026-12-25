@@ -16,7 +16,7 @@ jobs:
   r:
     runs-on: ubuntu-latest
     timeout-minutes: 170
-    strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
+    strategy: { fail-fast: false, max-parallel: 7, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
