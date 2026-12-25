@@ -20,13 +20,11 @@ jobs:
           python3 px/steam_fetch.py src "$APPS"
           python3 px/sheet.py 'src/**/*.mp4' sheets "$STEP"
           for a in ${APPS//,/ }; do ffmpeg -v error -y -pattern_type glob -i "src/$a/shot_*.jpg" -vf "scale=480:-2,tile=4x6" -frames:v 1 -q:v 5 "sheets/shots_$a.jpg"; done
-      - uses: actions/upload-artifact@v4
-        with: { name: sheets, path: sheets, retention-days: 2 }
       - name: Drive
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", DEST: "${{ inputs.dest }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", DEST: "${{ inputs.dest }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
-          rclone copy src "gd:PX_clips/$DEST" -q && rclone copy sheets "gd:PX_clips/$DEST/sheets" -q && echo uploaded
+          bash drive2/setup.sh; rclone copy src "vb2drive:BUILDS/PX_clips/$DEST" -q --transfers 8 && rclone copy sheets "vb2drive:BUILDS/PX_clips/$DEST/sheets" -q && echo uploaded
