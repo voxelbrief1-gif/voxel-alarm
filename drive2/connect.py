@@ -20,10 +20,11 @@ def stop(msg):
     print("VB STOP: " + msg); sys.exit(1)
 
 
-def exchange():
-    """code from the event file -> (refresh_token, about)"""
-    ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
-    code = clean_code((ev.get("inputs") or {}).get("code"))
+def exchange(code=None):
+    """code (given, or from the event file) -> (refresh_token, about)"""
+    if code is None:
+        ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+        code = clean_code((ev.get("inputs") or {}).get("code"))
     if not code: stop("no code given")
     print("::add-mask::" + code)
     g = lambda k: os.environ[k].strip().strip('"').strip("'").strip()

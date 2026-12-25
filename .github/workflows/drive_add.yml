@@ -1,18 +1,15 @@
 name: Naya Drive jodo
-# One more Google account of the user as storage for builds (Dec 26). He signs in with the link, copies the code, pastes it here.
+# One more Google account of the user as storage for builds (Dec 26). Started ahead of time, it waits up to 90 minutes; he signs
+# in with the link and pastes the code into a private Google Doc on his own Drive (drive2/wait.py), so the code can't expire in line.
 # Public repo: status lines only, never an address, code or token.
 on:
   workflow_dispatch:
-    inputs:
-      code:
-        description: "Code yahan paste karo"
-        required: true
 permissions: { contents: read }
 concurrency: { group: vb-drive-add }
 jobs:
   add:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 110
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -27,14 +24,5 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           python3 drive2/keep.py probe && bash drive2/setup.sh || { echo "VB STOP: preparation failed, code NOT used"; exit 1; }
-      - name: Connect
-        id: c
-        run: python3 drive2/add.py
-      - name: Keep
-        run: |
-          python3 drive2/keep.py put vb_drive_token.json "${{ steps.c.outputs.slot }}" || { shred -u vb_drive_token.json; echo "VB STOP: token not stored"; exit 1; }
-          shred -u vb_drive_token.json
-      - name: Small test
-        run: |
-          N="${{ steps.c.outputs.slot }}"; sed -i "/^\[vb${N}drive\]/,/^\$/d" ~/.config/rclone/rclone.conf
-          bash drive2/setup.sh && bash drive2/selftest.sh "vb${N}drive" && bash drive2/free.sh
+      - name: Wait for the code and connect
+        run: python3 -u drive2/wait.py
