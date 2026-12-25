@@ -34,7 +34,8 @@ jobs:
           rclone lsf gd:VB_keys >/dev/null 2>&1 && echo "VB: old Drive readable" || { echo "VB STOP: old Drive not readable"; exit 1; }
       - name: Can the token be stored? (works while the old Drive is full)
         if: env.MODE != 'check'
-        run: python3 drive2/keep.py probe || { echo "VB STOP: cannot store, code NOT used"; exit 1; }
+        run: |
+          python3 drive2/keep.py probe || { echo "VB STOP: cannot store, code NOT used"; exit 1; }
       - name: Sign-in code to token
         if: env.MODE == 'connect'
         run: |
