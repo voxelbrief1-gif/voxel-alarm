@@ -116,6 +116,10 @@ jobs:
           import zipfile
           for z in s.get('zips', []):   # own drawn scenes, packed
               subprocess.run(['rclone', 'copyto', 'gd:' + z, 'work/z.zip', '-q'], check=True); zipfile.ZipFile('work/z.zip').extractall('work/src'); print('zip ok', flush=True)
+          if s.get('draw'):   # own drawn scenes: from Drive, else drawn here once
+              j = 'gd:PX_build/' + os.environ['JOB'] + '/keys'; subprocess.run(['rclone', 'copy', j, 'work/src', '-q'])
+              if not os.path.exists('work/src/rack_end.mp4'): subprocess.run(['python', 'px/draw/' + s['draw'], 'work/draw'], check=True); subprocess.run('cp work/draw/* work/src/; rclone copy work/draw ' + j + ' -q', shell=True)
+              print('drawn', len(os.listdir('work/src')), flush=True)
           for k, q in enumerate(s.get('music_parts', [])): subprocess.run(['rclone', 'copyto', 'gd:PX_build/music/' + q['name'] + '.mp3', f'work/music_{k}.mp3', '-q'], check=True)
           m = s.get('music')
           if m:   # own copy on Drive first, the site only when the copy is missing (it can hang)
