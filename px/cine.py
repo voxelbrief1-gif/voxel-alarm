@@ -282,7 +282,7 @@ _g = np.linspace(0, 1, H); SHADE = np.repeat(np.repeat(((1 - .42 * np.clip((_g -
 def draw(T, R, C, idx=None):
     k = idx if idx is not None else next((j for j, r in enumerate(R) if r[0] <= T < r[1]), len(R) - 1); a, b, s, ln = R[k]; t, d = T - a, b - a
     o, m = frame(s, t, d); o = np.ascontiguousarray(o)
-    if VERT: o = cv2.multiply(o, SHADE, scale=1 / 255)
+    if VERT and not s.get('raw'): o = cv2.multiply(o, SHADE, scale=1 / 255)
     o = overlays(o, s, m, t, d)
     if S.get('captions'):
         for c in C:
