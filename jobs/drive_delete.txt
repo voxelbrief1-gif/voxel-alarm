@@ -1,2 +1,2 @@
-# List 3 retry: PS5 ig_parts/out (faulty first parts, id 1q4pI0...), bound was too tight (294 MB, 9 files incl covers)
-PX_build/vb_long_1226/ig_parts/out|<300|9|PX_build/vb_long_1226/out_c11/final_v6||today_ok
+# List 3 rest (user yes 07:57Z, coordinator 08:30Z): Playnox old Part1+Part3; v2 + v2_small of both checked on Drive 08:3xZ
+PX_FINAL_2026-12-25/ig_parts|225|2|-|PX_IG_Part1.mp4,PX_IG_Part3.mp4|today_ok
