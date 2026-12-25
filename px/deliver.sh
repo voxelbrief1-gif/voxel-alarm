@@ -5,7 +5,7 @@ SRC="vb2drive:BUILDS/PX_$JOB/out"; DST="vb2drive:BUILDS/PX_FINAL_${JOB%%_*}"; mk
 IFS=';' read -ra A <<< "$1"
 for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
   rclone copyto "$SRC/$N.mp4" "out/$AS.mp4" -q; rclone copyto "$SRC/$N.srt" "out/$AS.srt" -q 2>/dev/null || true
-  D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$AS.mp4"); read W H < <(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0:s=' ' "out/$AS.mp4")
+  D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$AS.mp4"); XX
   echo "FULL $AS ${W}x$H $D s $(stat -c %s "out/$AS.mp4") bytes $(ffmpeg -nostdin -hide_banner -i "out/$AS.mp4" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tail -2 | awk '{print $2}' | tr '\n' ' ')"
   if [ "${MB:-0}" != 0 ]; then
     VB=$(python3 -c "print(min(12000,int(float('$MB')*.96*8e6/(float('$D')+.1)/1000)-170))")
