@@ -9,7 +9,8 @@ for n,p in C.items():
     for i,(a,b) in enumerate(p['seg']):
         # frame-exact lengths taken from the running total, so the picture never drifts from the sound
         s=p['joins'][i]; e=p['joins'][i+1] if i+1<len(p['joins']) else p['T']; m=r(e)-r(s); f0=r(a)
-        L.append(f"[0:v]trim=start_frame={f0}:end_frame={f0+m},setpts=PTS-STARTPTS[s{i}]"); V.append(f'[s{i}]'); acc+=m
+        # first and last frame of a piece can belong to the skipped neighbour shot: drop them, hold the next one instead
+        x=1 if f0>0 else 0; L.append(f"[0:v]trim=start_frame={f0+x}:end_frame={f0+m-1},setpts=PTS-STARTPTS,tpad=start={x}:stop=1:start_mode=clone:stop_mode=clone[s{i}]"); V.append(f'[s{i}]'); acc+=m
     c0,c1=r(p['cover'][0]),r(p['cover'][1]); d=c1-c0
     L.append(''.join(V)+f"concat=n={len(V)}:v=1:a=0,fps={FPS},format=yuv420p[b]")
     L.append(f"[1:v]scale=3840:-2,zoompan=z='1+0.045*on/{d}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={d}:s=1920x1080:fps={FPS},setpts=PTS+{c0}/{FPS}/TB,format=yuv420p[c]")
