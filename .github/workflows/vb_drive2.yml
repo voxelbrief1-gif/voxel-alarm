@@ -32,17 +32,14 @@ jobs:
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           rclone lsf gd:VB_keys >/dev/null 2>&1 && echo "VB: old Drive readable" || { echo "VB STOP: old Drive not readable"; exit 1; }
-      - name: Room for the token file?
+      - name: Can the token be stored? (works while the old Drive is full)
         if: env.MODE != 'check'
-        run: |
-          P="gd:VB_keys/_probe_${GITHUB_RUN_ID}.txt"; echo ok > /tmp/p.txt
-          if rclone copyto /tmp/p.txt "$P" --retries 1 -q 2>/tmp/e.txt; then rclone deletefile "$P" --drive-use-trash=false -q; echo "VB: old Drive takes a small file"
-          else grep -qi quota /tmp/e.txt && echo "VB STOP: old Drive is full, code NOT used" || echo "VB STOP: old Drive write failed, code NOT used"; exit 1; fi
+        run: python3 drive2/keep.py probe || { echo "VB STOP: cannot store, code NOT used"; exit 1; }
       - name: Sign-in code to token
         if: env.MODE == 'connect'
         run: |
           python3 drive2/connect.py
-          rclone copyto vb_drive_token.json gd:VB_keys/vb_drive_token.json -q && echo "VB: token stored" || { shred -u vb_drive_token.json; echo "VB STOP: token not stored"; exit 1; }
+          python3 drive2/keep.py put vb_drive_token.json || { shred -u vb_drive_token.json; echo "VB STOP: token not stored"; exit 1; }
           shred -u vb_drive_token.json
       - name: New remote
         if: env.MODE != 'precheck'
