@@ -86,7 +86,7 @@ def build(part=None):
     for f in range(-1,N+1):
         fb=f-B if f>=B-1 else f+N-B; t=fb/30; p=ease(0,1,f,146,B) if f<B else 1-sm(fb/16); p=p if f>=100 else max(0,1-sm(fb/16)); m=.85*sm((f-13)/28)*(1 if part=='A' else 1-sm((f-56)/16)) if f<B-1 else 0
         k=max(p,m); sh=.0035*math.exp(-6*t)*S(t*60) if t<1.5 else 0
-        L=Vector((.006*S(E_*f/60)+sx*.35*k+sh,-.60+.125*k,.315-.055*k+sh)); T=Vector((sx*.45*k,.03-.03*k,  .087-.020*k)); key(c,f,L,(T-L).to_track_quat('-Z','Y').to_euler())
+        sw_=S(E_*f/60); sw_=lerp(sw_,1,sm((f-92)/28)) if (part=='B' and f<120) else sw_; L=Vector((.006*sw_+sx*.35*k+sh,-.60+.125*k,.315-.055*k+sh)); T=Vector((sx*.45*k,.03-.03*k,  .087-.020*k)); key(c,f,L,(T-L).to_track_quat('-Z','Y').to_euler())
         cd.dof.focus_distance=(Vector((sx,sy+.03,.03))-L).length; cd.dof.keyframe_insert('focus_distance',frame=f)
     # flour specks thrown by the sneeze
     m_=D.materials.new('speck'); m_.use_nodes=True; m_.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.9,.86,.78,1); r=random.Random(8)
