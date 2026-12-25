@@ -10,7 +10,7 @@ on:
       mode:
         description: "connect (leave as it is)"
         type: choice
-        options: [connect, check, precheck]
+        options: [connect, check, precheck, share]
         default: connect
 permissions: { contents: read }
 concurrency: { group: vb-drive2 }
@@ -33,7 +33,7 @@ jobs:
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
           rclone lsf gd:VB_keys >/dev/null 2>&1 && echo "VB: old Drive readable" || { echo "VB STOP: old Drive not readable"; exit 1; }
       - name: Can the token be stored? (works while the old Drive is full)
-        if: env.MODE != 'check'
+        if: env.MODE == 'connect' || env.MODE == 'precheck'
         run: |
           python3 drive2/keep.py probe || { echo "VB STOP: cannot store, code NOT used"; exit 1; }
       - name: Sign-in code to token
@@ -50,3 +50,6 @@ jobs:
       - name: Small test
         if: env.MODE == 'connect'
         run: bash drive2/selftest.sh
+      - name: Share BUILDS with the old Drive's account (viewer)
+        if: env.MODE == 'share'
+        run: python3 drive2/share.py
