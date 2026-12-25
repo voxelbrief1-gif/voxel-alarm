@@ -12,7 +12,7 @@ P = ('You are a normal American gamer scrolling your phone. You were not told an
 pt = ([{'text': 'COVER:'}, {'inline_data': {'mime_type': 'image/jpeg', 'data': b(COVER)}}] if COVER else []) + [{'inline_data': {'mime_type': 'video/mp4', 'data': b('/tmp/v.mp4')}, 'video_metadata': {'fps': 4 if os.path.getsize('/tmp/v.mp4') < 9e6 else 1}}, {'text': P}]
 ml = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(urllib.request.Request(API + '?pageSize=200', headers=H), timeout=60)).get('models', []) if 'generateContent' in m.get('supportedGenerationMethods', [])]
 ver = lambda n: float((re.findall(r'gemini-(\d+(?:\.\d+)?)', n) or [0])[0])
-ml = sorted([n for n in ml if n.startswith('gemini') and 'flash' in n and not re.search('tts|image|embed|live|audio|exp|omni|nano', n)], key=lambda n: ('lite' not in n, ver(n), 'preview' not in n), reverse=True)[:6]
+ml = sorted([n for n in ml if n.startswith('gemini') and 'flash' in n and not re.search('tts|image|embed|live|audio|exp|omni|nano', n)], key=lambda n: ('lite' not in n, ver(n), 'preview' not in n), reverse=True); ml = ['gemini-3.5-flash-lite'] + [m for m in ml if 'lite' not in m][:4]
 print('MODELS', ml, os.path.getsize('/tmp/v.mp4') // 1000, 'KB', flush=True); res = []; T0 = time.time()
 for seed in (1, 2):
     for m in ml:

@@ -23,12 +23,12 @@ except Exception as e: print('or', str(e)[:60])
 GM = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
 try:
     ids = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': os.environ['GEMINI_API_KEY'].strip()}), timeout=40))['models']]
-    M = [(GM, 'GEMINI_API_KEY', x) for x in [i for i in ids if i.startswith('gemma')][-3:] + [i for i in ids if 'flash-lite' in i and 'preview' not in i][-2:]] + M; print([m[2] for m in M])
+    M = [(GM, 'GEMINI_API_KEY', 'gemini-3.5-flash-lite')] * 2 + [(GM, 'GEMINI_API_KEY', x) for x in [i for i in ids if i.startswith('gemma')][-3:] + []]; print([m[2] for m in M])
 except Exception as e: print('gm', str(e)[:60])
 R, S = [], {}
 for u, k, m in M:
     for rep in range(3):
-        n = list(T); random.Random(hash(m) + rep).shuffle(n)
+        n = list(T); random.Random(time.time()).shuffle(n)
         try:
             j = json.loads(re.search(r'\{.*\}', oai(u, k, m, feed(n)), re.S)[0]); o = [n[int(x) - 1] for x in j['order'] if 0 < int(x) <= len(n)]
             for p, x in enumerate(o): S.setdefault(x, []).append(p + 1)
