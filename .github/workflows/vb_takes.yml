@@ -19,5 +19,5 @@ jobs:
           case "$A" in PACK*) bash px/drive.sh; bash drive2/setup.sh; set -- $A; rclone copy "gd:PX_build/$JOB/vobest/$2" vo_raw -q; mkdir pk; tar -cf - vo_raw | split -b 9000000 -d - "pk/vo_$2.tar."; rclone copy pk vb2drive:BUILDS/VB_build/2026-12-27_door -q && echo PACKED; exit 0;; esac
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile librosa) & bash px/drive.sh; wait; set -- $A
           rclone copy "gd:PX_build/$JOB/reads" t --include "$1__q*" -q; rclone copyto "gd:PX_build/$JOB/$2" groups.json -q; ls t | wc -l
-          rm -rf only; mkdir only; ln -s "$PWD"/t/*.wav only/; python -W ignore voice/voice_check.py only --out rep.json --top 12 || true
+          rm -rf only; mkdir only; ln -s "$PWD"/t/*.wav only/; if [ "$5" = reuse ]; then rclone copyto "gd:PX_build/$JOB/vcheck_$1.json" rep.json -q; else python -W ignore voice/voice_check.py only --out rep.json --top 12 || true; fi
           python -W ignore voice/door_pick.py t groups.json rep.json "$1" best "$4"; rclone sync best "gd:PX_build/$JOB/vobest/$3" -q; rclone copyto rep.json "gd:PX_build/$JOB/vcheck_$1.json" -q
