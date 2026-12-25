@@ -1,19 +1,34 @@
 name: vb-take-judge
-# Blind ranking of voice takes (audio stays on the private Drive, log has ids and scores only)
+# Join our own long: parts on free CPUs in parallel, then one join that mixes sound. All files go through the private Drive folder, nothing is kept in the run.
 on:
   workflow_dispatch:
     inputs:
       job: { required: true }
-      dir: { required: false, default: 'takes' }
-      only: { required: false, default: '' }
+      dir: { required: true }     # "<kit.tar.gz> <frame folders, comma separated> <tag> <voice> [join]"
 permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.dir }}" }
 jobs:
-  j:
+  part:
+    if: ${{ !endsWith(inputs.dir, ' join') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", ONLY: "${{ inputs.only }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t --include "*.wav" -q; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; wait
-          python3 voice/take_judge.py job.json t 2
+          (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          SHARD=${{ matrix.p }} NSHARDS=12 python compose.py part "$2" "$3" "$4"
+  join:
+    needs: part
+    if: ${{ !cancelled() && (needs.part.result == 'success' || needs.part.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg libgl1 zip >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          python compose.py join "$2" "$3" "$4"; ls -la out/*; rclone copy out "gd:PX_build/$JOB/out" -q && echo UPLOADED
