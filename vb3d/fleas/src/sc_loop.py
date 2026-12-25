@@ -1,5 +1,10 @@
 from anim import *
 F0,F1,N=0,239,240; B=235; TAP=60; STAR=(1,0)
+def path_(f,ks):
+    if f<=ks[0][0]: return ks[0][1]
+    for (a,u),(b,v) in zip(ks,ks[1:]):
+        if f<=b: return u+(v-u)*sm((f-a)/(b-a))
+    return ks[-1][1]
 scared_=lambda f: sm((f-196)/14)
 def build(part=None):
     global TAP
@@ -63,11 +68,15 @@ def build(part=None):
             hornet_idle(h,f,sway=.25*S(E_*b)*sm((f-112)/10)*(1-sm((f-150)/8))-.8*lift+(1.2*spring(ta,3,4) if ta>0 else 0)+.5*scared,horn=(-.9*spring(ta,4,5) if ta>0 else 0)-.25*lift+.35*scared,head=6*S(E_*b)*sm((f-112)/10)*(1-sm((f-150)/8))-8*lift+(9*math.exp(-6*ta) if ta>0 else 0)-6*peek+11*scared+1.2*S(f*2.3)*sm((f-218)/6),lean=-4*lift+6*scared,bob=bob+.10*lift+(-.16*math.exp(-9*ta)*math.cos(ta*24) if ta>0 else 0)-.06*scared,flare=.7*math.exp(-6*ta)*(ta>0) if ta>0 else 0)
             key(h.root,f,(base[0]+.006*scared,.133,top+hopz),(0,0,0))
         h.needle(nd[0],nd[1]+nz,nd[2]); h.nd.keyframe_insert('location',frame=f); h.nd.keyframe_insert('rotation_euler',frame=f)
-    if part=='A':   # she has seen enough: crouch, jump out to hunt
-        for f in range(44,N+1):
-            u=sm((f-46)/9); v=(f-57)/30; up=max(0,v); jx=-1.05*up; jz=2.6*up-2.2*up*up; cr=-.34*u if f<57 else .42*math.exp(-6*v)
-            hornet_idle(h,f,sway=-.5*u if f<57 else 2.6,horn=.35*u if f<57 else 1.5,head=-7*u if f<57 else 10,lean=9*u if f<57 else -24,bob=cr,flare=.25*u if f<57 else .7)
-            key(h.root,f,(base[0]+.006*(1-u)+jx,.133,top+jz),(0,0,0)); h.needle(205,455-60*u if f<57 else 455,80-10*u if f<57 else 62); h.nd.keyframe_insert('location',frame=f); h.nd.keyframe_insert('rotation_euler',frame=f)
+    if part=='A':   # looks left, looks right, sighs.. then crouch and jump out to hunt
+        G=59
+        for f in range(16,N+1):
+            if f<44:
+                lk=path_(f,((16,0),(20,1),(25,1),(29,-1),(34,-1),(38,0))); sg=sm((f-36)/4)*(1-sm((f-43)/6)); u0=sm((f-15)/5)
+                hornet_idle(h,f,sway=.25*lk*u0+.2,horn=-.35*lk*u0,head=-15*lk*u0+9*sg,lean=-3.5*lk*u0+3*sg,bob=-.13*sg+.03*abs(lk),flare=.15*sg); key(h.root,f,(base[0]+.022*(1-u0)*0+.004*lk,.133,top),(0,0,0)); continue
+            sg=1-sm((f-43)/6); u=sm((f-49)/8); v=(f-G)/30; up=max(0,v); jx=-.55*up; jz=1.15*up-.35*up*up; cr=-.38*u-.13*sg if f<G else .46*math.exp(-4*v)
+            hornet_idle(h,f,sway=(.2-.6*u) if f<G else 2.6,horn=.40*u if f<G else 1.5,head=(9*sg-9*u) if f<G else 10,lean=(3*sg+10*u) if f<G else -22,bob=cr,flare=.25*u if f<G else .7)
+            key(h.root,f,(base[0]+jx,.133,top+jz),(0,0,0)); h.needle(205,455-60*u if f<G else 455,80-10*u if f<G else 62); h.nd.keyframe_insert('location',frame=f); h.nd.keyframe_insert('rotation_euler',frame=f)
     if part=='B':   # back from the hunt: drops onto the cup, needle first
         for f in range(56,72):
             v=(f-60)/30; k_=-.40*math.exp(-9*max(0,v))*math.cos(max(0,v)*26) if f>=60 else .30

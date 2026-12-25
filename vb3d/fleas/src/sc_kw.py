@@ -24,7 +24,7 @@ def build():
                         elif f>=go-3: bob-=.20*sm((f-go+3)/3)
         if f>=30 and f<P:   # freeze.. then looks down
             t=(f-30)/30; look=sm((f-35)/4); head=-13*look; horn+=-.25*look; hz=FH*(1-.36*math.exp(-5*t)*abs(math.cos(t*12)))-.004+.0012*S(f*2.4)*look; lean=-3*look; sway+=.05*S(f*2)
-        if f>=P: t=(f-P)/30; hx=FX+.20*t; hz=FH+1.75*t-.9*t*t; bob=.42*math.exp(-3*t); sway=2.4; horn=1.3; head=14; lean=-14-150*max(0,t-.1); fla=.8
+        if f>=P: t=(f-P)/30; hx=FX+.13*t; hz=FH+1.08*t-.30*t*t; bob=.42*math.exp(-3*t); sway=2.4; horn=1.3; head=14; lean=-10-230*max(0,t-.05); fla=.8
         hornet_idle(h,f,sway=sway,horn=horn,head=head,lean=lean,bob=bob,flare=fla); key(h.root,f,(hx,.0,tb+hz),(0,0,0)); nkey(h,f,205,455+(60 if f<3 or f>=P else 0),80+(18 if f<3 else 0)-(7*math.exp(-7*(f-30)/30)*math.cos((f-30)) if 30<=f<P else 0))
         # kiwis give a little
         for i,k in enumerate(KS):

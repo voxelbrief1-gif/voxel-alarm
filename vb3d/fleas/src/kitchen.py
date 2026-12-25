@@ -26,7 +26,7 @@ def tray(loc=(0,0,0),rot=0):
         for i in range(nx+1): x,y=-hx+2*hx*i/nx,-hy+2*hy*j/ny; V.append((x,y,trayz(x,y)))
     for j in range(ny):
         for i in range(nx): a=j*(nx+1)+i; F.append((a,a+1,a+nx+2,a+nx+1))
-    F=[q for q in F if max(V[i][2] for i in q)>.0024]   # no flat skirt on the counter
+    F=[q for q in F if max(V[i][2] for i in q)>.00122]   # no flat skirt on the counter
     me=D.meshes.new('tray'); me.from_pydata(V,[],F); me.materials.append(pulp()); [setattr(p,'use_smooth',True) for p in me.polygons]; o=D.objects.new('tray',me); C.collection.objects.link(o); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.0018; o.location=loc; o.rotation_euler[2]=rot; return o
 def counter(top='kitchen_wood',sc=1.6,rough=.8,size=(2.4,.75),y=.12,tint=(1,1,1)):
     m=texmat(top,sc,rough,tint); return box((size[0],size[1],.04),(0,y,-.02),m,.004)
