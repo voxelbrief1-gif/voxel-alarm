@@ -20,7 +20,8 @@ def stop(msg):
     print("VB STOP: " + msg); sys.exit(1)
 
 
-def main():
+def exchange():
+    """code from the event file -> (refresh_token, about)"""
     ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
     code = clean_code((ev.get("inputs") or {}).get("code"))
     if not code: stop("no code given")
@@ -39,11 +40,16 @@ def main():
         if v: print("::add-mask::" + v)
     if not rt: stop("no refresh token (open the sign-in link again)")
     if SCOPE not in t.get("scope", "").split(): stop("Drive permission was not given")
-    req = urllib.request.Request("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress),storageQuota(limit,usage)",
+    req = urllib.request.Request("https://www.googleapis.com/drive/v3/about?fields=user(emailAddress,permissionId),storageQuota(limit,usage)",
                                  headers={"Authorization": "Bearer " + at})
     try:
         about = json.load(urllib.request.urlopen(req, timeout=30))
     except urllib.error.HTTPError as e: stop(f"Drive check failed ({e.code})")
+    return rt, about
+
+
+def main():
+    rt, about = exchange()
     if not account_ok(about): stop("this sign-in is not the VoxelBrief account, token NOT saved")
     q = about.get("storageQuota", {})
     if q.get("limit"): print("VB: account OK, free %.2f GiB" % ((int(q["limit"]) - int(q.get("usage", 0))) / 2**30))

@@ -1,0 +1,40 @@
+name: Naya Drive jodo
+# One more Google account of the user as storage for builds (Dec 26). He signs in with the link, copies the code, pastes it here.
+# Public repo: status lines only, never an address, code or token.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code yahan paste karo"
+        required: true
+permissions: { contents: read }
+concurrency: { group: vb-drive-add }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Drives so far
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone; umask 077
+          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          python3 drive2/keep.py probe && bash drive2/setup.sh || { echo "VB STOP: preparation failed, code NOT used"; exit 1; }
+      - name: Connect
+        id: c
+        run: python3 drive2/add.py
+      - name: Keep
+        run: |
+          python3 drive2/keep.py put vb_drive_token.json "${{ steps.c.outputs.slot }}" || { shred -u vb_drive_token.json; echo "VB STOP: token not stored"; exit 1; }
+          shred -u vb_drive_token.json
+      - name: Small test
+        run: |
+          N="${{ steps.c.outputs.slot }}"; sed -i "/^\[vb${N}drive\]/,/^\$/d" ~/.config/rclone/rclone.conf
+          bash drive2/setup.sh && bash drive2/selftest.sh "vb${N}drive" && bash drive2/free.sh
