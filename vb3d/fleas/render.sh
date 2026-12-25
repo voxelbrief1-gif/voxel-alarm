@@ -1,0 +1,14 @@
+#!/bin/bash
+# render.sh <kit files comma list> <scene> <scale> <spp> <frames total> ; shard P of N, contiguous chunk -> private Drive only
+set -eo pipefail
+KITS=$1; SC=$2; Q=$3; SPP=$4; F=$5; mkdir -p w; 
+(sudo apt-get -qq update; sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg) >/dev/null 2>&1 &
+(python3 -m pip -q install bpy==5.3.1 pillow 2>&1 | tail -1) &
+(git clone -q --depth 1 -b px-fleas-assets "https://github.com/${GITHUB_REPOSITORY}" w/a) &
+bash px/drive.sh; bash drive2/setup.sh
+for k in ${KITS//,/ }; do rclone copy "gd:PX_build/$k" kit/ -q; tar xzf kit/$k -C w; done
+wait
+A=$(( P*F/N )); B=$(( (P+1)*F/N-1 )); cd w; echo "frames $A-$B"
+timeout 3300 python3 run.py $SC out $Q $SPP $A-$B | tail -2
+cd out; n=$(ls *.png | wc -l); [ $n = $((B-A+1)) ] || { echo "missing frames: $n"; }
+tar cf ../$(printf %03d $P).tar *.png; cd ..; rclone copy $(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/" -q && echo SAVED $n

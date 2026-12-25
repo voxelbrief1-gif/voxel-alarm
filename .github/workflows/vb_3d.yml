@@ -10,7 +10,7 @@ on:
       shards: { required: false, default: '[0]' }
       n: { required: false, default: '1' }
 permissions: { contents: write }
-env: { JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", GH_TOKEN: "${{ github.token }}" }
+env: { JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", GH_TOKEN: "${{ github.token }}", P: "", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -18,4 +18,4 @@ jobs:
     strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
     steps:
       - uses: actions/checkout@v4
-      - run: bash "vb3d/fleas/$S" $ARGS
+      - run: P="${{ matrix.p }}" bash "vb3d/fleas/$S" $ARGS
