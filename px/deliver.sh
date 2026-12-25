@@ -1,0 +1,18 @@
+#!/bin/bash
+# deliver.sh "NAME>AS>cover.jpg>small_mb;..." : finished renders on vb2drive -> delivery folder; the small copy (Instagram, under size_mb) ends on 2 frames of its own cover
+set -e
+SRC="vb2drive:BUILDS/PX_$JOB/out"; DST="vb2drive:BUILDS/PX_FINAL_${JOB%%_*}"; mkdir -p c out; rclone copyto "gd:PX_build/$JOB/covers_final.zip" c.zip -q; unzip -qoj c.zip -d c
+IFS=';' read -ra A <<< "$1"
+for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
+  rclone copyto "$SRC/$N.mp4" "out/$AS.mp4" -q; rclone copyto "$SRC/$N.srt" "out/$AS.srt" -q 2>/dev/null || true
+  D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$AS.mp4"); read W H < <(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0:s=' ' "out/$AS.mp4")
+  echo "FULL $AS ${W}x$H $D s $(stat -c %s "out/$AS.mp4") bytes $(ffmpeg -nostdin -hide_banner -i "out/$AS.mp4" -vn -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tail -2 | awk '{print $2}' | tr '\n' ' ')"
+  if [ "${MB:-0}" != 0 ]; then
+    VB=$(python3 -c "print(min(12000,int(float('$MB')*.96*8e6/(float('$D')+.1)/1000)-170))")
+    F="[1:v]scale=$W:$H,setsar=1,fps=30,trim=duration=0.067,setpts=PTS-STARTPTS,format=yuv420p[c];[0:v]setsar=1,fps=30,format=yuv420p[v];[v][c]concat=n=2:v=1[o]"
+    ffmpeg -nostdin -v error -y -i "out/$AS.mp4" -loop 1 -t 1 -i "c/$CV" -filter_complex "$F" -map "[o]" -c:v libx264 -preset medium -b:v ${VB}k -pass 1 -an -f mp4 /dev/null
+    ffmpeg -nostdin -v error -y -i "out/$AS.mp4" -loop 1 -t 1 -i "c/$CV" -filter_complex "$F" -map "[o]" -map 0:a -af apad=pad_dur=0.067 -c:v libx264 -preset medium -b:v ${VB}k -maxrate $((VB*2))k -bufsize $((VB*3))k -pass 2 -c:a aac -b:a 160k -movflags +faststart "out/${AS}_small.mp4"
+    echo "SMALL ${AS}_small $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/${AS}_small.mp4") s $(stat -c %s "out/${AS}_small.mp4") bytes ${VB}k"
+  fi
+done
+rclone copy out "$DST" -q; rclone lsf -R --format sp "$DST" | head -40; mkdir -p t; for f in out/*_small.mp4; do [ -f "$f" ] && ffmpeg -nostdin -v error -y -sseof -0.05 -i "$f" -frames:v 1 -vf scale=360:-1 "t/$(basename "$f" .mp4)_last.jpg"; done; rclone copy t "gd:PX_build/$JOB/last" -q || true; echo DELIVERED
