@@ -11,7 +11,7 @@ def get(i, names):
             if len(b) > 2500: return Image.open(io.BytesIO(b)).convert('RGB'), n
         except Exception: pass
     return None, None
-for tag, names, w, h in (('S', ('frame0',), 200, 356), ('S', ('oardefault', 'oar1'), 200, 356), ('L', ('maxresdefault', 'hq720', 'hqdefault'), 320, 180)):
+for tag, names, w, h in (('S', ('frame0',), 200, 356), ('S', ('oardefault', 'oar1'), 200, 356), ('O', ('frame0',), 200, 356), ('O', ('oar1',), 200, 356), ('O', ('oardefault',), 200, 356), ('L', ('maxresdefault', 'hq720', 'hqdefault'), 320, 180)):
     f = f'jobs/types/pairs_{tag}.txt'
     if not os.path.exists(f): continue
     rows = [l.strip().split('|') for l in open(f) if l.strip()]
