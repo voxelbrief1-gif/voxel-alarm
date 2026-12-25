@@ -1,3 +1,2 @@
-# List 4 (user yes 13:41Z, relay): 1) px_goback_1226 only if all files are on VoxelBrief Drive copy; 2) OLD small Part1/Part3 by id. parts waits.
-px_goback_1226|<2500|29|-||today_ok|copy=vb2drive:BUILDS/PX_clips/px_goback_1226
-PX_FINAL_2026-12-25/ig_parts|176|2|-|PX_IG_Part1_small.mp4,PX_IG_Part3_small.mp4|today_ok|ids=1l-Y72u7JwEmJjYlmaD2szL47PLy3rRPI,1DAHhp_okQe9uXPcO61AQIJmvCeQzeTEf
+# List 4 last item (user yes 13:41Z; coordinator 13:51Z: RDR2 vs GTA 6 Short final, needs nothing from parts). Only .mp4 backup clips, none changed today; other files stay.
+parts|<1300|*|-|*.mp4
