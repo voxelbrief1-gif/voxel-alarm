@@ -13,7 +13,9 @@ print('MODELS TRY:', models[:6]); print('ALL:', ' '.join(n[7:] for n in names))
 PROMPT = open(os.environ.get('PROMPT_FILE') or 'px/gem_prompt.txt').read()
 for vid in VIDS:
     vid, _, note = vid.partition(':')
-    body = {'contents': [{'parts': [{'file_data': {'file_uri': f'https://www.youtube.com/watch?v={vid}'}}, {'text': PROMPT + ('\nThis video is: ' + note if note else '')}]}],
+    vid, _, rng = vid.partition('@'); vm = {}
+    if rng: a, b = rng.split('-'); vm = {'video_metadata': {'start_offset': a+'s', 'end_offset': b+'s'}}
+    body = {'contents': [{'parts': [{'file_data': {'file_uri': f'https://www.youtube.com/watch?v={vid}'}, **vm}, {'text': PROMPT + ('\nThis video is: ' + note if note else '')}]}],
             'generationConfig': {'temperature': 0.2, 'mediaResolution': 'MEDIA_RESOLUTION_LOW' if os.environ.get('LOWRES') else 'MEDIA_RESOLUTION_MEDIUM'}}
     out = None
     for m in models[:6]:
@@ -23,5 +25,5 @@ for vid in VIDS:
         except Exception as e:
             msg = e.read().decode() if hasattr(e, 'read') else str(e); q = re.findall(r'"quotaId": "([^"]+)"|"retryDelay": "([^"]+)"', msg); msg = f'{getattr(e, "code", "")} {q}' if q else msg[:200]
             print(f'FAIL {vid} {m}: {msg}'); time.sleep(5)
-    print(f'\n\n######## VIDEO {vid} ({used if out else "none"}) ########\n{out or "NO OUTPUT"}\n######## END {vid} ########', flush=True)
+    print(f'\n\n######## VIDEO {vid} {rng} ({used if out else "none"}) ########\n{out or "NO OUTPUT"}\n######## END {vid} ########', flush=True)
     time.sleep(8)
