@@ -1,27 +1,2 @@
-# List 3, user yes 07:57Z (relay). Playnox Part1+Part3 old kept: no v2 of them on Drive.
-PX_build/vb_long_1226/out_f01|<130|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_f02|<152|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_f04|<72|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_f05|<46|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_f06|<22|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_loc|<28|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_b01|<6|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_b02|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_t01|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_t02|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_t03|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_t05|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_op1|<4|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_op2|<3|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_op3|<5|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/cb|<48|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/takes|<34|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/assets|<39|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/models|<4|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/reels|<5|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/judge|<2|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/qvbest|<33|*|PX_build/vb_long_1226/out_c11/final_v6
-PX_FINAL_2026-12-25/ig_parts|194|2|-|PX_IG_Part2.mp4,PX_IG_Part2_small.mp4|today_ok
-PX_build/vb_long_1226/ig_parts/out|<290|*|PX_build/vb_long_1226/out_c11/final_v6||today_ok
-VB_buffer_copies|205|4|-|ps5_metal_1080p_buffer.mp4,VB_destiny_long_buffer.mp4,VB_dani_teaser_vertical.mp4,VB_dani_teaser_vertical_frame.jpg|today_ok
-PX_build/vb_short_1225a|70|71|VoxelBrief 2026-12-25 ALL FINAL/Short 1 - Cops in EVERY GTA
+# List 3 retry: PS5 ig_parts/out (faulty first parts, id 1q4pI0...), bound was too tight (294 MB, 9 files incl covers)
+PX_build/vb_long_1226/ig_parts/out|<300|9|PX_build/vb_long_1226/out_c11/final_v6||today_ok
