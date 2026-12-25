@@ -6,7 +6,7 @@ on:
       job: { required: true }
       dir: { required: true }     # "<kit.tar.gz> <frame folders, comma separated> <tag> <voice> [join]"
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.dir }}" }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.dir }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   part:
     if: ${{ !endsWith(inputs.dir, ' join') }}
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; bash drive2/setup.sh; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
           SHARD=${{ matrix.p }} NSHARDS=12 python compose.py part "$2" "$3" "$4"
   join:
     needs: part
@@ -30,5 +30,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg libgl1 zip >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
-          python compose.py join "$2" "$3" "$4"; ls -la out/*; rclone copy out "gd:PX_build/$JOB/out" -q && echo UPLOADED
+          (sudo apt-get -qq install -y ffmpeg libgl1 zip >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; bash drive2/setup.sh; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          python compose.py join "$2" "$3" "$4"; ls -la out/*; rclone copy out "vb2drive:BUILDS/VB_build/2026-12-27_door/out" -q && echo UPLOADED
