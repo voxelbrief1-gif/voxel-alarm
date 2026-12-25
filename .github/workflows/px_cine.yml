@@ -107,6 +107,17 @@ jobs:
           for f in ("r/M__p03_9", "X2"): json.dump({"match": 1, "words": [[a.word.strip(), a.start, a.end] for s in W.transcribe(librosa.load(f + ".wav", sr=16000)[0], word_timestamps=True, language="en")[0] for a in s.words]}, open(f + ".json", "w"))
           P
           python3 px/assemble.py r read_L 0.7 "$PK" 3.6 0.55; for f in read_L.wav read_L.json X2.wav X2.json; do rclone copyto $f "$V/lu/$f" -q && echo up $f; done
+  human:   # human-voice check of finished voice tracks on vb2drive; spec = "preview_x/vo.mp3 ..."
+    if: contains(inputs.steps, 'human')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait
+          for q in $SPEC; do rclone copyto "vb2drive:BUILDS/PX_$JOB/$q" t.mp3 -q; ffmpeg -v error -y -i t.mp3 -ac 1 track.wav; echo "=== $q"; python -W ignore voice/voice_check.py track.wav --out rep.json --top 4; done
   names:   # spec = "folder:pattern folder:pattern" on gd:PX_build/$JOB : how the name is said in each take
     if: contains(inputs.steps, 'names')
     runs-on: ubuntu-latest
