@@ -55,6 +55,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; bash px/deliver.sh "$SPEC"
+  doubles:   # spec = "list" or "delete NAME NAME" : files of the build folder that are byte for byte in the delivery folder too
+    if: contains(inputs.steps, 'doubles')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash px/drive.sh; bash drive2/setup.sh; python3 px/doubles.py $SPEC
   sidelong:   # spec = "RENDERNAME>ID:seconds,ID:seconds" : long beside its models in three windows
     if: contains(inputs.steps, 'sidelong')
     runs-on: ubuntu-latest
