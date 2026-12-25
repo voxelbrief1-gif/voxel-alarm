@@ -10,6 +10,7 @@ on:
       cp: { required: false, default: '' }   # Drive copies: src>dst;src>dst  (own job files)
       ls: { required: false, default: '' }   # Drive folder: names and sizes
       hear: { required: false, default: '' }   # Drive folder of own clips: what is said, with times
+      tovb: { required: false, default: '' }   # 'src on gd>dst under vb2drive:BUILDS;...' copy + size check + does every clip open
       waitn: { required: false, default: '1' }   # look for the folder this many times, 45 s apart
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
 permissions: { contents: read, models: read }
@@ -45,4 +46,10 @@ jobs:
       - if: inputs.hear != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.hear }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper) & bash px/drive.sh; wait; mkdir -p h; rclone copy "gd:$Q" h -q --transfers 8 --include '*.mp4'; python3 px/hear.py h
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; wait; mkdir -p h; rclone copy "gd:$Q" h -q --transfers 8 --include '*.mp4'; python3 px/hear.py h
+      - if: inputs.tovb != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.tovb }}" }
+        run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; IFS=';'
+          for q in $Q; do a="gd:${q%%>*}"; b="vb2drive:BUILDS/${q##*>}"; rclone copy "$a" "$b" -q --transfers 6; echo "CHECK $(rclone size "$a" | tr '\n' ' ') | $(rclone size "$b" | tr '\n' ' ')"; rclone check "$a" "$b" 2>&1 | tail -3
+          rm -rf v; mkdir v; rclone copy "$b" v -q --transfers 6 --include '*.mp4'; for f in v/*.mp4; do [ -e "$f" ] || continue; e=$(ffmpeg -v error -i "$f" -an -vf scale=160:-2 -f null - 2>&1 | wc -l); echo "$(basename "$f") $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s, read errors $e"; done; done; rclone about vb2drive: | grep -i free
