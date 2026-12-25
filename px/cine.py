@@ -225,6 +225,8 @@ def overlays(o, sh_, m, t, d):
         elif ty == 'big':
             im = text_im(v['text'], v.get('size', 150 if VERT else 130) * U, COL[v.get('color', 'y')]); mx = W * (.80 if VERT else .92); s = min(1, mx / im.shape[1])
             o = paste(o, im, W * v.get('x', .46 if VERT else .5), H * v.get('y', .25), s * pop(tt), v.get('rot', 0), False)
+        elif ty == 'img':   # a picture on top (game logo), y = middle, w = share of the width
+            im = img(v['src']); o = paste(o, im, W * v.get('x', .46 if VERT else .5), H * v.get('y', .3), W * v.get('w', .3) / im.shape[1], 0, True)
         elif ty == 'tag':
             c = {'CONFIRMED': (20, 150, 70, 235), 'THEORY': (130, 50, 190, 235), 'REPORTED': (200, 110, 10, 235)}.get(v['text'], (20, 24, 32, 235))
             im = text_im(v['text'], (52 if VERT else 56) * U, WHT, 0, OSW, c); o = paste(o, im, W * v.get('x', .46 if VERT else .5) if VERT else W - im.shape[1] / 2 - 40 * U, H * v.get('y', .13) if VERT else 60 * U, pop(tt), 0, False)
