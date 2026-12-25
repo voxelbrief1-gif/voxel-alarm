@@ -157,7 +157,7 @@ def base(sh_, t, d, w, h, slot=0):
     if len(c) == 3: c = c + [c[0], c[1], c[2] * 1.08]
     cx, cy, z = (c[k] + (c[k + 3] - c[k]) * x for k in range(3))
     n = sh_['src']
-    f = img(n) if n.lower().endswith(('.png', '.jpg')) else clip(n, slot).at(sh_.get('ss', 0) + (0 if sh_.get('freeze') else t * sh_.get('speed', 1.0)))
+    f = img(n) if n.lower().endswith(('.png', '.jpg')) else clip(n, slot).at(sh_.get('ss', 0) + (0 if sh_.get('freeze') else max(0, sh_['rev'] - t * sh_.get('speed', 1.0)) if sh_.get('rev') else t * sh_.get('speed', 1.0)))   # rev: seconds, the take runs backwards from there
     if sh_.get('freeze_at') is not None and not sh_.get('freeze'):
         f = clip(n, slot).at(sh_['ss'] + min(t, sh_['freeze_at']) * sh_.get('speed', 1.0))
     o, m = crop_cover(f[:, :, :3], cx, cy, z, w, h)
@@ -304,7 +304,7 @@ def shots(L):
     CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
     for k, (a, b, s, ln) in enumerate(R):
         q = s.get('bg') if 'art' in s else {} if 'wipe' in s or 'split' in s else s; cu = CU.get((q or {}).get('src', ''))
-        if not cu or q.get('freeze'): continue
+        if not cu or q.get('freeze') or q.get('rev'): continue
         sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
         if (b - a) * sp > av:
             q['speed'] = max(.05, av / (b - a))
@@ -328,6 +328,7 @@ def draw(T, R, C, idx=None):
 def sfx(kind, rng=np.random.default_rng(3)):
     def bp(x, lo, hi): F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F[(f < lo) | (f > hi)] = 0; return np.fft.irfft(F, len(x))
     if kind == 'whoosh': n = int(.42 * SR); e = np.sin(np.linspace(0, math.pi, n)) ** 3; return bp(rng.normal(size=n), 300, 3800) * e * .55
+    if kind == 'boom': n = int(1.9 * SR); t = np.arange(n) / SR; r = rng.normal(size=n); x = bp(r, 28, 420) * np.exp(-t * 2.6) * 2.6 + bp(r[::-1], 420, 5200) * np.exp(-t * 7) * .8 + .8 * np.sin(2 * math.pi * (34 * t + 9 * (1 - np.exp(-t * 7)))) * np.exp(-t * 2.4); return np.tanh(x * 1.3) * .8
     if kind == 'hit': n = int(1.3 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * (46 * t + 22 * (1 - np.exp(-t * 14)) / 14 * 6)) * np.exp(-t * 3.6) * .95 + bp(rng.normal(size=n), 60, 1800) * np.exp(-t * 22) * .5
     if kind == 'rise': n = int(1.1 * SR); t = np.linspace(0, 1, n); return bp(rng.normal(size=n), 500, 6000) * t ** 3 * .35 + np.sin(2 * math.pi * np.cumsum(180 + 520 * t ** 2) / SR) * t ** 3 * .14
     if kind == 'tick': n = int(.09 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * 1700 * t) * np.exp(-t * 70) * .4
