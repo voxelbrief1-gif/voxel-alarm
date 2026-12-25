@@ -143,7 +143,7 @@ jobs:
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
           rclone copy work/out "vb2drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
-          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null || true; rclone copy pv "gd:PX_build/$JOB/preview_${SPEC%.json}" -q && echo preview
+          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null || true; ffmpeg -v error -y -i work/out/vo.wav -ac 1 -b:a 128k pv/vo.mp3 || true; rclone copy pv "gd:PX_build/$JOB/preview_${SPEC%.json}" -q && echo preview
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
