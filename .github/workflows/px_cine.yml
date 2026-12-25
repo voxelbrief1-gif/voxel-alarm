@@ -64,7 +64,7 @@ jobs:
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null
-          rclone copyto "vb2drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vb2drive:BUILDS/PX_$JOB/side_long.json" -q && echo ok
+          rclone copyto "vb2drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; WINDOWS="${SPEC##*@}"; [[ "$SPEC" == *@* ]] && export WINDOWS && SPEC="${SPEC%@*}" || unset WINDOWS; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vb2drive:BUILDS/PX_$JOB/side_long.json" -q && echo ok
   look:   # spec = "RENDERNAME>folder;..." : 480p look copy of a finished render, in pieces the connector can read
     if: contains(inputs.steps, 'look')
     runs-on: ubuntu-latest
