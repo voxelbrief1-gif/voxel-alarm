@@ -102,9 +102,9 @@ jobs:
           V="vb2drive:BUILDS/PX_$JOB"; IFS='|' read -r PK A X <<< "$SPEC"; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "M__p*"; ls r/*.wav | wc -l
           rclone copyto "$V/reads_lu/$A.wav" r/M__p03_9.wav -q; rclone copyto "$V/reads_lu/$X.wav" X2.wav -q; ffmpeg -v error -y -i r/M__p03_9.wav -c:a pcm_s16le t.wav && mv t.wav r/M__p03_9.wav; ffmpeg -v error -y -i X2.wav -c:a pcm_s16le t.wav && mv t.wav X2.wav
           python3 - <<'P'
-          import json; from faster_whisper import WhisperModel
+          import json, librosa; from faster_whisper import WhisperModel
           W = WhisperModel("small.en", device="cpu", compute_type="int8")
-          for f in ("r/M__p03_9", "X2"): json.dump({"match": 1, "words": [[a.word.strip(), a.start, a.end] for s in W.transcribe(f + ".wav", word_timestamps=True, language="en")[0] for a in s.words]}, open(f + ".json", "w"))
+          for f in ("r/M__p03_9", "X2"): json.dump({"match": 1, "words": [[a.word.strip(), a.start, a.end] for s in W.transcribe(librosa.load(f + ".wav", sr=16000)[0], word_timestamps=True, language="en")[0] for a in s.words]}, open(f + ".json", "w"))
           P
           python3 px/assemble.py r read_L 0.7 "$PK" 3.6 0.55; for f in read_L.wav read_L.json X2.wav X2.json; do rclone copyto $f "$V/lu/$f" -q && echo up $f; done
   names:   # spec = "folder:pattern folder:pattern" on gd:PX_build/$JOB : how the name is said in each take
