@@ -10,7 +10,7 @@ on:
       shards: { required: false, default: '[0]' }
       n: { required: false, default: '1' }
 permissions: { contents: write }
-env: { JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", GH_TOKEN: "${{ github.token }}", P: "", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
+env: { JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", GH_TOKEN: "${{ github.token }}", P: "", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
 jobs:
   r:
     runs-on: ubuntu-latest
