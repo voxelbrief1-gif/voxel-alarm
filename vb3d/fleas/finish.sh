@@ -6,7 +6,7 @@ NAME=$1; RD=${2:-0}; CRF=${3:-15}; X="vb2drive:BUILDS/PX_build/$JOB"
 rclone copy "$X/frames/" t/ -q --transfers 8; mkdir -p f w/o; for x in t/*.tar; do tar xf $x -C f; done; n=$(ls f | wc -l); echo "frames $n"; [ $n = 495 ] || { ls t; exit 1; }
 rclone copy gd:PX_build/loop_kit_b_v2.tgz kit/ -q; tar xzf kit/loop_kit_b_v2.tgz -C w; cp vb3d/fleas/src/{hud,audio_full}.py w/; cd w; FD=$GITHUB_WORKSPACE/vb3d/fleas/fonts python3 hud.py; python3 audio_full.py
 L=$(ffmpeg -hide_banner -nostats -i o/full2.wav -af "acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160:makeup=1,ebur128=framelog=quiet" -f null - 2>&1 | awk '/ I:/{print $2}' | tail -1)
-g=$(python3 -c "print(round(-14.0-($L)+0.6,2))"); echo "in $L gain $g"
+g=$(python3 -c "print(round(-14.0-($L)+0.1,2))"); echo "in $L gain $g"
 A="acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160:makeup=1,volume=${g}dB,aresample=192000,alimiter=limit=0.79:attack=1.5:release=70:level=0,aresample=48000"
 ffmpeg -v error -y -i o/full2.wav -af "$A,atrim=16.5:33,asetpts=PTS-STARTPTS" a.wav
 G="scale=1080:1920:flags=lanczos,eq=gamma=1.07:saturation=1.08:contrast=1.02,unsharp=5:5:.32:5:5:0"

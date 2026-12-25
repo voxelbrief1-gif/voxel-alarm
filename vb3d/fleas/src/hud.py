@@ -1,7 +1,7 @@
 import sys,os,math
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 # HUD: one text block, "SILKSONG FLEA HUNT" + n/12. global frames 0..494, loops
-FD=os.environ.get('FD','/home/user/fonts'); N=495; CNT=[(122,4),(197,10),(277,12)]; SN=490
+FD=os.environ.get('FD','/home/user/fonts'); N=495; CNT=[(122,3),(197,10),(277,12)]; SN=490
 F7=lambda s: ImageFont.truetype(''+FD+'/bc8.ttf',s)
 fl=Image.open('art/p_f_big.png').convert('RGBA'); fl.thumbnail((118,118),3)
 def cnt(f):
