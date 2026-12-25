@@ -111,7 +111,9 @@ jobs:
             echo "--- second level of big folders (>0.3 GB):" >> $R
             sort -nr sizes.txt | awk '$1>3e8{ $1=$2=$3=""; sub(/^ +/,""); print}' | while IFS= read -r n; do
               echo "## $n" >> $R
-              rclone lsjson "gd:$n" --max-depth 1 | python3 -c 'import json,sys;[print("   %s  %s%s"%(d["ModTime"][:10],d["Name"],"/" if d["IsDir"] else " %.2f GB"%(d["Size"]/1e9))) for d in json.load(sys.stdin)]' | head -40 >> $R
+              rclone lsjson "gd:$n" --max-depth 1 --dirs-only | python3 -c 'import json,sys;[print(d["ModTime"][:10]+"\t"+d["Name"]) for d in json.load(sys.stdin)]' | while IFS=$'\t' read -r m s; do
+                b=$(rclone size "gd:$n/$s" --json 2>/dev/null | python3 -c 'import json,sys;j=json.load(sys.stdin);print("%.0f MB %d files"%(j["bytes"]/1e6,j["count"]))'); echo "   $m  $s/  $b" >> $R; done
+              rclone lsjson "gd:$n" --max-depth 1 --files-only | python3 -c 'import json,sys;[print("   %s  %s %.0f MB"%(d["ModTime"][:10],d["Name"],d["Size"]/1e6)) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"])[:8]]' >> $R
             done
           fi
           rclone copyto $R gd:VB_daily/_space/report.txt -q && S="OK $MODE: report on Drive" || S="FAIL $MODE: report upload"
