@@ -89,6 +89,24 @@ jobs:
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts soundfile transformers faster-whisper librosa
           rclone copyto "gd:PX_build/$JOB/$SPEC" job.json -q; mkdir -p refs; rclone copy "gd:PX_build/$JOB/refs" refs -q; python -W ignore px/name_takes.py job.json out ${{ matrix.p }}
           rm -rf w; cp -r out w; python -W ignore px/name_check.py n.json || true
+  relu:   # long read again with other takes: spec = "p16:2,p19:1,p03:9|p03_w1_0|X2_w1_0" (picks | new take that becomes p03 take 9 | new X2) -> vb2drive
+    if: contains(inputs.steps, 'relu')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; pip -q install faster-whisper numpy soundfile librosa
+          V="vb2drive:BUILDS/PX_$JOB"; IFS='|' read -r PK A X <<< "$SPEC"; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "M__p*"; ls r/*.wav | wc -l
+          rclone copyto "$V/reads_lu/$A.wav" r/M__p03_9.wav -q; rclone copyto "$V/reads_lu/$X.wav" X2.wav -q; ffmpeg -v error -y -i r/M__p03_9.wav -c:a pcm_s16le t.wav && mv t.wav r/M__p03_9.wav; ffmpeg -v error -y -i X2.wav -c:a pcm_s16le t.wav && mv t.wav X2.wav
+          python3 - <<'P'
+          import json; from faster_whisper import WhisperModel
+          W = WhisperModel("small.en", device="cpu", compute_type="int8")
+          for f in ("r/M__p03_9", "X2"): json.dump({"match": 1, "words": [[a.word.strip(), a.start, a.end] for s in W.transcribe(f + ".wav", word_timestamps=True, language="en")[0] for a in s.words]}, open(f + ".json", "w"))
+          P
+          python3 px/assemble.py r read_L 0.7 "$PK" 3.6 0.55; for f in read_L.wav read_L.json X2.wav X2.json; do rclone copyto $f "$V/lu/$f" -q && echo up $f; done
   names:   # spec = "folder:pattern folder:pattern" on gd:PX_build/$JOB : how the name is said in each take
     if: contains(inputs.steps, 'names')
     runs-on: ubuntu-latest
