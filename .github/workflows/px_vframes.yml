@@ -20,5 +20,5 @@ jobs:
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
-          mkdir -p /tmp/fr; if [ "$TIMES" = thumbs ]; then python3 px/thumbpairs.py; elif [ "$TIMES" = sheets ]; then python3 px/sheets.py; else python3 px/open3.py || true; fi
+          mkdir -p /tmp/fr; if [ "$TIMES" = sheets ]; then python3 -m pip install -q --break-system-packages pillow; python3 px/sheets.py; python3 px/thumbpairs.py || true; else python3 px/open3.py || true; fi
           rclone copy /tmp/fr "gd:$DEST" -q && echo uploaded

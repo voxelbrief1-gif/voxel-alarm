@@ -1,8 +1,7 @@
 # For each listed video's channel: its best long upload beside two normal ones (closest to the channel's median), as contact sheets for our private study. Public data; no picture is committed.
 import os, io, json, re, statistics as st, urllib.request, urllib.parse, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-try: from PIL import Image, ImageDraw
-except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'], check=True); from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw
 KEY = os.environ['YOUTUBE_API_KEY']; O = '/tmp/fr'; os.makedirs(O, exist_ok=True); IDS = open('jobs/types/tp.txt').read().split()
 def api(ep, **p):
     p['key'] = KEY; return json.load(urllib.request.urlopen(f'https://www.googleapis.com/youtube/v3/{ep}?' + urllib.parse.urlencode(p), timeout=60))

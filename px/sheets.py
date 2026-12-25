@@ -1,8 +1,7 @@
 # Contact sheets of public first frames (Shorts) or thumbnails (longs) for our own private study: six per row, strong left, weak right. Nothing is committed.
 import os, io, urllib.request, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-try: from PIL import Image, ImageDraw
-except ImportError: subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'pillow'], check=True); from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw
 O = '/tmp/fr'; os.makedirs(O, exist_ok=True)
 def get(i, names):
     for n in names:
