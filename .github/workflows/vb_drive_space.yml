@@ -2,7 +2,7 @@ name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
 # list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
-  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt", "jobs/drive_trashlist.txt", "jobs/drive_emptytrash.txt", "jobs/drive_purge_ids.txt"] }
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt", "jobs/drive_trashlist.txt", "jobs/drive_emptytrash.txt", "jobs/drive_purge_ids.txt", "jobs/drive_delete.txt"] }
   schedule: [{ cron: "30 5 * * *" }]   # 11:00 AM IST daily auto-clean (user yes Dec 22)
   workflow_dispatch: {}
 permissions: { contents: write }
@@ -28,9 +28,14 @@ jobs:
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_trashlist.txt$' && MODE=trashlist
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_emptytrash.txt$' && MODE=emptytrash
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_purge_ids.txt$' && MODE=purgeid
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_delete.txt$' && MODE=delchecked
           [ "${{ github.event_name }}" = schedule ] && MODE=auto
           R=report.txt; : > $R
-          if [ "$MODE" = purgeid ]; then
+          if [ "$MODE" = delchecked ]; then
+            echo "CHECKED DELETE $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            python3 vbdaily/drive_delchecked.py >> $R 2>&1
+            sleep 30; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
+          elif [ "$MODE" = purgeid ]; then
             # Permanently delete everything INSIDE folders given by id (e.g. a stopped Computers backup). The folder itself stays.
             echo "PURGE BY ID $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
             while IFS= read -r fid; do fid="$(printf '%s' "$fid" | tr -d '\r ')"; [ -z "$fid" ] && continue

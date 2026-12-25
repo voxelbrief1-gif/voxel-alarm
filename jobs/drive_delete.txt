@@ -1,0 +1,11 @@
+# Dec 25 user yes (main chat): five items, checked delete
+PX_clips/L02_missables|1495|10|PX_build/L02_v2/out
+PX_clips/L02_old|106|8|PX_build/L02_v2/out
+PX_clips/04_jewelry|121|1|PX_build/04_jewelry/out
+PX_build/2026-12-24_L|53|220|PX_FINAL_2026-12-24/PX_Long_Silksong_Steelslayer.mp4
+PX_build/2026-12-24_S1|61|168|PX_FINAL_2026-12-24/PX_Short1_Villain_Invented_By_A_Fan.mp4
+PX_build/vb_long_1225|5|29|PX_build/vb_long_1225fin
+PX_build/vb_long_1225cb|37|168|PX_build/vb_long_1225fin
+PX_build/vb_long_1225cbfix|2|9|PX_build/vb_long_1225fin
+PX_build/vb_long_1225d|45|169|PX_build/vb_long_1225fin
+PX_build/vb_long_1225z|37|167|PX_build/vb_long_1225fin
