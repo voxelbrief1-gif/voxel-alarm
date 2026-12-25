@@ -8,8 +8,19 @@ on:
 permissions: { contents: read }
 env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", A: "${{ inputs.dir }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
+  scan:
+    if: ${{ endsWith(inputs.dir, ' scan') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg libgl1 >/dev/null) & pip -q install pillow & bash px/drive.sh; wait; bash drive2/setup.sh; set -- $A; mkdir -p w; rclone copyto "gd:PX_build/$JOB/$1" kit.tgz -q; tar -xzf kit.tgz -C w; cd w
+          python compose.py scan "$2" "$3" "$4"
   part:
-    if: ${{ !endsWith(inputs.dir, ' join') }}
+    if: ${{ !endsWith(inputs.dir, ' join') && !endsWith(inputs.dir, ' scan') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: { fail-fast: false, max-parallel: 7, matrix: { p: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] } }
@@ -22,7 +33,7 @@ jobs:
           SHARD=${{ matrix.p }} NSHARDS=12 python compose.py part "$2" "$3" "$4"
   join:
     needs: part
-    if: ${{ !cancelled() && (needs.part.result == 'success' || needs.part.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.part.result == 'success' || needs.part.result == 'skipped') && !endsWith(inputs.dir, ' scan') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
