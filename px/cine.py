@@ -350,7 +350,7 @@ def audio(L, R, total):
     for a, b, s, ln in R:
         if not s.get('game'): continue
         tp = tempfile.mktemp('.wav'); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, s.get('gss', s.get('ss', 0)))), '-i', f"{SRC}/{s.get('gsrc', s.get('src'))}", '-t', f"{s.get('gdur', b - a):.3f}", '-vn', '-ar', str(SR), '-ac', '1', tp])
-        if r.returncode or not os.path.exists(tp): print('NO GAME SOUND', s['src']); continue
+        if r.returncode or not os.path.exists(tp): print('NO GAME SOUND', s.get('gsrc', s.get('src'))); continue
         w = wave.open(tp); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); os.remove(tp); x = x.copy()
         e = np.sqrt(np.convolve(x ** 2, np.ones(4800) / 4800, 'same')); lv = np.percentile(e, 85) + 1e-6; x = np.clip(x * min(8, .11 / lv) * s['game'], -.9, .9)
         for q0, q1 in s.get('bleep', []): i0, i1 = int(q0 * SR), min(len(x), int(q1 * SR)); x[i0:i1] = .13 * np.sin(2 * np.pi * 1000 * np.arange(max(0, i1 - i0)) / SR)
