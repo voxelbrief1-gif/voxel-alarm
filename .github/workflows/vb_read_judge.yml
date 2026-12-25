@@ -17,5 +17,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           (sudo apt-get -qq install -y ffmpeg zip >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t -q; wait
+          case "$M" in TAKES*) set -- $M; shift; for g in "$@"; do echo "=== $g"; MIND=4 python3 voice/read_judge.py t "$R" "${g}_[0-9]"; done; exit 0;; esac   # "TAKES M__q00 M__q01": takes of one paragraph against each other, log only
           python3 voice/read_judge.py t "$R" "$M"; rclone copyto read_judge.json "gd:PX_build/$JOB/read_judge.json" -q
           cd t; for f in *.wav; do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done; for v in $(ls *.json | sed 's/__.*//' | sort -u); do zip -q -0 "../reads_$v.zip" ${v}__*; done; cd ..; rclone copy . "gd:PX_build/$JOB" --include "reads_*.zip" -q

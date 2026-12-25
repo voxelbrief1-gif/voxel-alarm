@@ -9,7 +9,7 @@ fs = []
 for f in sorted(glob.glob(D + "/*.wav")):
     j = f[:-4] + ".json"; q = json.load(open(j)) if os.path.exists(j) else {"match": 1, "dur": 25}; n = os.path.basename(f)[:-4]
     if FL and not re.search(FL, n): continue
-    ok = q["match"] >= .9 and 15 < q["dur"] < 42; print(n, "match %.2f dur %.1f" % (q["match"], q["dur"]), "" if ok else "OUT")
+    ok = q["match"] >= .9 and float(os.environ.get("MIND",15)) < q["dur"] < 42; print(n, "match %.2f dur %.1f" % (q["match"], q["dur"]), "" if ok else "OUT")
     if ok: fs.append(f)
 P = ("You screen narrators for a US gaming YouTube channel. Some clips are real people, some are A.I. voices. Listen to each of the %d reads of the same short script with headphones and be suspicious. "
      "Score 1-10 each: real (10 = certainly a real human recording, 1 = obvious text to speech; punish even melody, equal gaps, metallic sheen, odd stress, glitches), american (native US accent), young (sounds 20-29 years old), emotion (surprise, disgust, humor, excitement you actually feel), clean (every word clear, no cut or invented words, no noise). "
