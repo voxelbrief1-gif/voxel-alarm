@@ -14,6 +14,7 @@ on:
       waitn: { required: false, default: '1' }   # look for the folder this many times, 45 s apart
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
       proxy: { required: false, default: '' }   # 'clip folder>out folder': small copies (own times kept), parts under 9 MB, to choose shots from
+      cut9: { required: false, default: '' }   # Drive folder: files over 9.5 MB get 9 MB pieces beside them
 permissions: { contents: read, models: read }
 jobs:
   run:
@@ -60,3 +61,7 @@ jobs:
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; a="${Q%%>*}"; b="${Q##*>}"; mkdir -p c p; rclone lsf "gd:$b" 2>/dev/null > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt > want.txt || true; rclone copy "gd:$a" c -q --transfers 8 --files-from want.txt
           ls c | xargs -P 4 -I{} ffmpeg -v error -y -i c/{} -vf "scale=-2:432,fps=30" -c:v libx264 -preset veryfast -crf 31 -g 15 -c:a aac -b:a 56k -ac 1 -ar 24000 p/{}
           cd p; ls -l | awk '{print $5,$9}'; i=1; z=0; for f in *.mp4; do n=$(stat -c %s "$f"); [ $z -gt 0 ] && [ $((z+n)) -gt 9300000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../px_$i.zip" "$f"; done; cd ..; for z in px_*.zip; do rclone copyto $z "gd:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z $(stat -c %s $z); done
+      - if: inputs.cut9 != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.cut9 }}" }
+        run: |
+          bash px/drive.sh; mkdir -p z q; rclone copy "gd:$Q" z -q --transfers 6 --min-size 9500k --include '*.zip'; for f in z/*.zip; do split -b 9000000 -d -a 1 "$f" "q/$(basename "$f" .zip).part"; done; for f in q/*; do mv "$f" "$f.bin"; done; rclone copy q "gd:$Q" -q --transfers 8 && ls -l q | awk '{print $5,$9}'
