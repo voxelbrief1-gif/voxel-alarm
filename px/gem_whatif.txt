@@ -1,0 +1,10 @@
+You watch one short YouTube video with sound. Report only what is really there; write null when unsure. No opinion on quality. Answer in at most 260 words, plain lines:
+STYLE: 2D cartoon / stickman / 3D animation / A.I.-generated video / game footage / real video; one sentence on colours, background, characters.
+VOICE: narrator (man/woman, sounds synthetic or human), character voices, or none. MUSIC/SOUND: one line.
+0.0s: exact picture on screen, exact text on screen.
+0-2s: what moves or changes, exact first words spoken.
+BEATS: each beat with its time in seconds: what is shown.
+STAKES: how it gets worse or bigger step by step (days, numbers, levels).
+END: the last picture and last words, and does it join the first picture (loop) or not.
+ON-SCREEN TEXT STYLE: captions/labels/counters.
+NUMBER OF DIFFERENT SCENES/SETS: n. HARD CUTS: n.
