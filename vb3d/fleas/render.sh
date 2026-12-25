@@ -11,4 +11,4 @@ wait
 A=$(( P*F/N )); B=$(( (P+1)*F/N-1 )); cd w; echo "frames $A-$B"
 timeout 3300 python3 run.py $SC out $Q $SPP $A-$B | tail -2
 cd out; n=$(ls *.png | wc -l); [ $n = $((B-A+1)) ] || { echo "missing frames: $n"; }
-tar cf ../$(printf %03d $P).tar *.png; cd ..; rclone copy $(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/" -q && echo SAVED $n
+tar cf ../$(printf %03d $P).tar *.png; cd ..; rclone copy $(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/"  --ignore-times -q && echo SAVED $n
