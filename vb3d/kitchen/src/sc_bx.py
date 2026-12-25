@@ -40,7 +40,7 @@ def build(kam=0):
         for d_ in('scale','rotation_euler','location'): e.keyframe_insert(d_,frame=f)
         il.data.energy=.6+3.5*max(0,k)+3*(f>=78)*math.exp(-(f-78)/14); il.data.keyframe_insert('energy',frame=f)
     # --- three cops skid into a half circle, noses to the shop
-    for i,(tx,ty,yw,sx,f0) in enumerate(((-.072,-.215,math.pi-.20,-.30,20),(.072,-.220,math.pi+.20,.34,24),(0,-.275,math.pi,.0,29)) if kam==1 else ((-.118,-.055,math.pi-.95,-.30,20),(.120,-.070,math.pi+.95,.34,24),(.006,-.275,math.pi+.05,.0,29)) if A_ else ((-.19,-.20,math.pi-.95,-.30,20),(.19,-.22,math.pi+.95,.34,24),(.0,-.75,math.pi,.0,29))):
+    for i,(tx,ty,yw,sx,f0) in enumerate(((-.063,-.215,math.pi-.20,-.30,20),(.063,-.220,math.pi+.20,.34,24),(0,-.275,math.pi,.0,29)) if kam==1 else ((-.118,-.055,math.pi-.95,-.30,20),(.120,-.070,math.pi+.95,.34,24),(.006,-.275,math.pi+.05,.0,29)) if A_ else ((-.19,-.20,math.pi-.95,-.30,20),(.19,-.22,math.pi+.95,.34,24),(.0,-.75,math.pi,.0,29))):
         c=Car('cop',i); out=(-1.25,1.25,0)[i]; 
         for f in range(-1,N+2):
             t=max(0,min(1,(f-f0+16)/18)); w=(1-t)**2; x=lerp(tx,sx*2.0,w); y=lerp(ty,-1.05,w); yaw=yw+(1.1*(1,-1,1)[i])*sm(w*2.2); nose=.13*math.exp(-6*max(0,f-f0-2)/30)*math.cos(max(0,f-f0-2)*.55)*(f>=f0+2)
@@ -58,6 +58,7 @@ def build(kam=0):
             q=random.Random(n*31+i); bpy.ops.mesh.primitive_cylinder_add(radius=.0009,depth=.0062,vertices=10); s_=C.object; s_.data.materials.append(mat('spr%d'%i,cols[i],.3,0,.4)); s_['x']=1; fly(s_,b+q.uniform(0,2),(q.uniform(-.08,.08),YF+q.uniform(0,.12),H),(q.uniform(-.5,.5),q.uniform(-.6,.15),q.uniform(.8,1.6)),(q.uniform(-25,25),q.uniform(-25,25),0),r=.001,fb=N+1)
     kk=lambda f: sum(shake((f-b)/30,.003) for b in(18,42,49.5,57,64.5,72))
     def wide(f): u=sm((f-4)/70); return (.030-.030*u,-.745+.045*u,.275-.01*u+kk(f)),(0,.0,.078),(0,YF-.03,.05)
-    def cops(f): u=(f-44)/30; return (.020-.02*u,.150-.02*u,.112+.006*u+kk(f)*.6),(-.002,-.24,.062),(0,-.20,.03)       # from the door: three cops staring at the box
-    def out(f): v=sm((f-98)/34); hy=lerp(YF+.105,-.14,sm((f-90)/36)); return (-.040+.050*v,-.485+.025*v,.108+.010*v),(.0,-.03*v,.084-.008*v),(0,hy-.03,.03)
-    shoot((wide,cops,out)[kam],-1,N,(40,40,40)[kam])
+    def cops(f): u=(f-44)/30; return (.020-.02*u,.185-.02*u,.112+.006*u+kk(f)*.6),(-.002,-.24,.076),(0,-.20,.03)       # from the door: three cops staring at the box
+    def out(f): v=sm((f-98)/34); hy=lerp(YF+.105,-.14,sm((f-90)/36)); return (-.040+.045*v,-.575+.045*v,.118+.010*v),(.0,-.03*v,.100-.006*v),(0,hy-.03,.03)
+    def proud(f): u=(f-131)/34; return (.085-.045*u,-.372-.012*u,.060+.008*u),(.002,-.02,.082),(.0,-.17,.03)      # low, close: icing, drips, sprinkles
+    shoot((wide,cops,out,proud)[kam],-1,N,(40,40,40,32)[kam],7 if kam<3 else 6)

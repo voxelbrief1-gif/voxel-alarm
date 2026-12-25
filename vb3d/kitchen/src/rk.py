@@ -1,7 +1,7 @@
 import sys,importlib,time
 from anim import *
 # rk.py outdir scale spp A-B[:step],n,... : global frames of the whole Short
-SEG=[('ch',0,0,28,0),('ch',28,28,32,1),('jp',60,0,45,0),('bx',105,0,44,0),('bx',149,44,31,1),('bx',180,75,23,0),('bx',203,98,67,2),('df',270,0,32,0),('df',302,32,31,1),('df',333,63,27,0)]   # module, global start, local start, length, camera
+SEG=[('ch',0,0,28,0),('ch',28,28,32,1),('jp',60,0,45,0),('bx',105,0,44,0),('bx',149,44,31,1),('bx',180,75,23,0),('bx',203,98,33,2),('bx',236,131,34,3),('df',270,0,32,0),('df',302,32,31,1),('df',333,63,27,0)]   # module, global start, local start, length, camera
 a=sys.argv; fr=[]
 for p in a[4].split(','):
     if '-' in p: r,_,st=p.partition(':'); x,y=map(int,r.split('-')); fr+=list(range(x,y+1,int(st or 1)))
