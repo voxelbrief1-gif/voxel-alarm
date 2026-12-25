@@ -14,11 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: frames
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FID: "${{ inputs.file_id }}", TIMES: "${{ inputs.times }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", DEST: "${{ inputs.dest }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FID: "${{ inputs.file_id }}", TIMES: "${{ inputs.times }}", YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", DEST: "${{ inputs.dest }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
           printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
           if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
-          mkdir -p /tmp/fr; if [ "$TIMES" = sheets ]; then python3 px/sheets.py; else python3 px/open3.py || true; fi
+          mkdir -p /tmp/fr; if [ "$TIMES" = thumbs ]; then python3 px/thumbpairs.py; elif [ "$TIMES" = sheets ]; then python3 px/sheets.py; else python3 px/open3.py || true; fi
           rclone copy /tmp/fr "gd:$DEST" -q && echo uploaded
