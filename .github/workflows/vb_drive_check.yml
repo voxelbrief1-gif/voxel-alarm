@@ -1,28 +1,39 @@
 name: vb-drive-check
-# Tiny check that the Drive secrets work (Dec 21). Trigger: push jobs/drive_check.txt. Writes jobs/drive_check.status.txt (no names).
-on:
-  push: { paths: ["jobs/drive_check.txt"] }
-  workflow_dispatch: {}
-permissions: { contents: write }
+# Branch vb-door-1227 only: space list / removal of this build's own replaced joins. Report goes to Drive, only totals to the log.
+on: { workflow_dispatch: { inputs: { mode: { default: list } } } }
+permissions: { contents: read }
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: drive
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", MODE: "${{ inputs.mode }}" }
         run: |
-          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
-          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
-          printf '[gd]\ntype = drive\nscope = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf
-          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
-          if [ -z "$T" ]; then S="FAIL: RCLONE_DRIVE_TOKEN has no {...} token"
-          elif N=$(rclone lsf gd: --max-depth 1 2>err.txt | wc -l) && [ -s err.txt ] && ! [ "$N" -gt 0 ]; then S="FAIL: $(tail -1 err.txt | cut -c1-140)"
-          else
-            echo ok > t.txt; rclone copyto t.txt gd:VB_daily/_check.txt -q 2>err2.txt && rclone deletefile gd:VB_daily/_check.txt -q
-            [ -s err2.txt ] && S="PARTIAL: read OK ($N top items), write failed: $(tail -1 err2.txt | cut -c1-100)" || S="OK: Drive read ($N top items) + write works, client_id set=$([ -n "$CID" ] && echo yes || echo no)"
+          bash px/drive.sh; bash drive2/setup.sh
+          B="vb2drive:BUILDS/VB_build/2026-12-27_door"; R=space.txt
+          echo "MODE $MODE $(date -u +%FT%TZ)" > $R; rclone about vb2drive: | tee -a $R
+          if [ "$MODE" = remove ]; then
+            while IFS= read -r n; do
+              [ -z "$n" ] && continue
+              case "$n" in out/final_*|parts_*) ;; *) echo "SKIP $n" >> $R; continue;; esac
+              case "$n" in *..*|*\**|*/) echo "SKIP $n" >> $R; continue;; esac
+              s=$(rclone size "$B/$n" --json) || { echo "NOT FOUND $n" >> $R; continue; }
+              rclone purge "$B/$n" --drive-use-trash=false -q 2>>$R && echo "REMOVED $n $s" >> $R || echo "FAIL $n" >> $R
+            done < jobs/door_remove.txt
+            sleep 15; rclone about vb2drive: | tee -a $R
           fi
-          echo "$S"; printf '%s %s\n' "$(date -u +%FT%TZ)" "$S" > jobs/drive_check.status.txt
-          git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
-          git add jobs/drive_check.status.txt; git commit -qm "drive check" && git push -q || true
+          echo "--- this build" >> $R
+          rclone lsjson "$B" -R --files-only > f.json
+          rclone lsjson vb2drive:BUILDS -R --files-only > g.json
+          python3 - >> $R <<'PY'
+          import json, collections
+          for fn, dep in (('f.json', 2), ('g.json', 3)):
+              g = collections.defaultdict(lambda: [0, 0])
+              for f in json.load(open(fn)):
+                  p = f['Path'].split('/'); k = '/'.join(p[:dep] if fn == 'g.json' or p[0] == 'out' else p[:1]); g[k][0] += f['Size']; g[k][1] += 1
+              print('==', fn)
+              for k, (b, n) in sorted(g.items(), key=lambda x: -x[1][0])[:70]: print('%8.1f MB %5d  %s' % (b / 1e6, n, k))
+          PY
+          rclone copyto $R "$B/_space.txt" -q && echo REPORT SAVED
