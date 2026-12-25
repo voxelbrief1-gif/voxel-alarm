@@ -14,6 +14,7 @@ QUEUE = DRV + ":VB_meta/queue.json"
 LOG = DRV + ":VB_meta/log.jsonl"
 PREP_MIN = 25                                      # IG: start upload this many minutes before publish time
 
+FB_PAUSED = True   # user, Dec 25 2026: no new Facebook posts through this app while direct uploads are compared
 def say(*a): print("VB:", *a, flush=True)
 def stop(msg): print("VB STOP:", msg, flush=True); sys.exit(1)
 def mask(v):
@@ -567,6 +568,7 @@ def schedule(path):
     jobs = load_jobs(path); q = drive_json(QUEUE, []) or []
     for x in jobs:
         nm = x.get("name", (x.get("drive_id") or "url")[:8])
+        if ACC[x["account"]]["kind"] == "fb" and FB_PAUSED: say("%s %s: SKIPPED, Facebook through this app is paused (user, Dec 25 2026). Set FB_PAUSED = False to undo." % (x["account"], nm)); continue
         if ACC[x["account"]]["kind"] == "fb":
             try: res = fb_job(x["account"], x); log({"name": nm, "account": x["account"], "result": "fb ok", **res})
             except RuntimeError as e: say("%s %s: FAILED %s" % (x["account"], nm, e)); log({"name": nm, "account": x["account"], "result": "fb failed: " + str(e)[:200]})
