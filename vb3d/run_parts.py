@@ -44,7 +44,7 @@ for n,d,i,u in MINE:
     t=time.time(); A(u); sc_=bpy.context.scene; os.makedirs(f'out/{d}',exist_ok=True); sc_.render.image_settings.file_format='JPEG'; sc_.render.image_settings.quality=94; sc_.render.filepath=os.path.abspath(f'out/{d}/{i:03d}.jpg'); bpy.ops.render.render(write_still=True); print(d,i,round(time.time()-t,1),'s',flush=True); PK.append(f'{d}/{i:03d}'); SP.append(time.time()-t)
     if len(SP)==10: print('SPEED',round(sum(SP)/10,1),'s a frame, this part about',round(sum(SP)/10*len(MINE)/60),'min',flush=True)
     if time.time()-TP[0]>240: pack()
-for _ in range(20):
+for _ in range(8):
     pack()
     if not PK or not GA: break
     time.sleep(90)   # Drive full: wait for space instead of losing the frames
