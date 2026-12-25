@@ -29,7 +29,7 @@ UR=json.load(open('ur.json')) if os.path.exists('ur.json') else {}
 def vk(d,u):
     v=VV.get(d)
     if not v: return None
-    a,b=UR[d]; e=min(1,max(0,(u-a)/max(1e-6,b-a))); return (v[0]+(v[1]-v[0])*e,v[2]+(v[3]-v[2])*e,0)
+    a,b=UR[d]; e=min(1,max(0,(u-a)/max(1e-6,b-a))); return (v[0]+(v[1]-v[0])*e,v[2]+(v[3]-v[2])*e,v[4] if len(v)>4 else 0)
 PK=[]; PN=[int(time.time())]; TP=[time.time()]
 def pack():
     # finished frames go to the private Drive every few minutes, so a stop never loses them
