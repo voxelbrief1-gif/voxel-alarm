@@ -41,7 +41,7 @@ jobs:
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.sheets }}", WAITN: "${{ inputs.waitn }}" }
         run: |
           (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & bash px/drive.sh; wait; IFS='>' read -r a b st <<< "$Q"; mkdir -p c l; o=-1; for k in $(seq 1 ${WAITN:-1}); do n=$(rclone lsf "gd:$a" --include '*.mp4' 2>/dev/null | wc -l); [ "$WAITN" = 1 ] || echo "$(date -u +%H:%M) $n files"; [ $n -gt 0 ] && [ $n = $o ] && break; o=$n; [ "$WAITN" = 1 ] || sleep 45; done; rclone lsf "gd:$b" 2>/dev/null | sed -n 's/_1\.jpg$/.mp4/p' > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt > want.txt || true; rclone copy "gd:$a" c -q --transfers 6 --files-from want.txt
-          python3 px/gb_sheets.py c l "$st"; rclone copy l "gd:$b" -q --transfers 8 && echo uploaded; rclone about gd: | grep -i free
+          python3 px/gb_sheets.py c l "$st"; (cd l; i=1; z=0; for f in *.jpg; do n=$(stat -c %s "$f"); [ $((z+n)) -gt 9000000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../look_$i.zip" "$f"; done); for z in look_*.zip; do rclone copyto $z "gd:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z; done; rclone about gd: | grep -i free
       - if: inputs.hear != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.hear }}" }
         run: |
