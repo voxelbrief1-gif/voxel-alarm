@@ -1,0 +1,5 @@
+NEWS|S|gaming news
+NEWS|L|gaming news
+ANIM|S|minecraft animation~game animation funny
+STORY|S|game developer story~the story of this game
+AIV|S|ai generated story~ai video story

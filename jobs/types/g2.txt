@@ -1,0 +1,5 @@
+LORE|L|game story explained~game lore explained
+DEV|L|what happened to game studio~game developer documentary
+TIP|S|GTA 6 tips~GTA 6 missable~game tips you need
+CHA|L|can I beat game challenge~beating game but
+MEME|S|gaming meme~funny gaming moments

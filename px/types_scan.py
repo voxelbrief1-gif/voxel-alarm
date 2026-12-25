@@ -18,7 +18,7 @@ def secs(s):
     m = re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', s or ''); return sum(int(x or 0)*k for x, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
 src = {}
 for line in Q:   # code|S or L|query
-    code, f, q = line.split('|')[:3]
+    code, f, q = line.split('|')[:3]; q = q.replace('~', '|')
     for tag, kw in (('W', dict(order='viewCount', publishedAfter=iso(DAYS))), ('R', dict(order='date', publishedAfter=iso(9), publishedBefore=iso(4)))):
         try:
             d = api('search', 100, part='id', q=q, type='video', maxResults=50, videoDuration='short' if f == 'S' else 'medium', relevanceLanguage='en', regionCode='US', **kw)
@@ -42,7 +42,8 @@ cid = list({v['snippet']['channelId'] for v in V.values()})
 for i in range(0, len(cid), 50):
     for c in api('channels', part='snippet,statistics', id=','.join(cid[i:i+50]))['items']: C[c['id']] = c
 subs = lambda c: int(C.get(c, {}).get('statistics', {}).get('subscriberCount', 0) or 0)
-small = [c for c in cid if subs(c) < 100000]
+hot = {v['snippet']['channelId'] for v in V.values() if int(v['statistics'].get('viewCount', 0) or 0) >= 20000}
+small = [c for c in cid if subs(c) < 100000 and c in hot]
 def normal(c):
     try:
         it = api('playlistItems', part='contentDetails', playlistId='UU' + c[2:], maxResults=30)['items']
