@@ -54,6 +54,32 @@ jobs:
           rclone copy out gd:VB_buffer_copies -q
           for f in out/*; do echo "VB: $(basename "$f") $(stat -c %s "$f") bytes"; done
           rclone lsjson gd:VB_buffer_copies | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
+      - name: hd
+        if: inputs.mode == 'hd'
+        # 1080p copy just under 100 MB, 2-pass veryslow, compared with the 720p copy (teaser_id) at the same size
+        env: { LID: "${{ inputs.long_id }}", LN: "${{ inputs.long_name }}", TID: "${{ inputs.teaser_id }}" }
+        run: |
+          set -u; mkdir -p w out
+          rclone backend copyid gd: "$LID" w/src.mp4 -q; rclone backend copyid gd: "$TID" w/sd.mp4 -q
+          D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 w/src.mp4)
+          VK=$(python3 -c "print(int(98.5e6*8/float('$D')/1000) - 96 - 12)")
+          echo "VB: dur $D video kbps $VK"
+          X="-preset veryslow -profile:v high -pix_fmt yuv420p -b:v ${VK}k -maxrate $((VK*4))k -bufsize $((VK*8))k -g 150 -x264-params aq-mode=3"
+          ffmpeg -nostdin -v error -y -i w/src.mp4 -c:v libx264 $X -pass 1 -an -f mp4 /dev/null
+          ffmpeg -nostdin -v error -y -i w/src.mp4 -c:v libx264 $X -pass 2 -c:a aac -b:a 96k -movflags +faststart "out/$LN"
+          for f in "out/$LN" w/sd.mp4; do
+            echo "VB: $f $(stat -c %s "$f") $(ffprobe -v error -select_streams v -show_entries stream=width,height,r_frame_rate,nb_frames -of csv=p=0 "$f")"
+            ffmpeg -nostdin -v info -i "$f" -i w/src.mp4 -lavfi "[0:v]scale=1920:1080:flags=bicubic,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]ssim" -an -f null - 2>&1 | grep -oE 'SSIM.*' | sed 's/^/VB: /'
+          done
+          for t in 3.3 62 250 345 520 600 690; do
+            for k in src sd hd; do case $k in src) f=w/src.mp4;; sd) f=w/sd.mp4;; hd) f="out/$LN";; esac
+              ffmpeg -nostdin -v error -y -ss $t -i "$f" -frames:v 1 -vf "scale=1920:1080:flags=bicubic,crop=960:540:480:270" w/$k.png; done
+            ffmpeg -nostdin -v error -y -i w/src.png -i w/sd.png -i w/hd.png -filter_complex vstack=3 -q:v 2 w/c_$t.jpg
+          done
+          ffmpeg -nostdin -v error -y $(for t in 3.3 62 250 345; do echo "-i w/c_$t.jpg"; done) -filter_complex hstack=4 -q:v 3 out/cmp_a.jpg
+          ffmpeg -nostdin -v error -y $(for t in 520 600 690; do echo "-i w/c_$t.jpg"; done) -filter_complex hstack=3 -q:v 3 out/cmp_b.jpg
+          rclone copy out gd:VB_buffer_copies -q
+          rclone lsjson gd:VB_buffer_copies | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
       - name: put
         if: inputs.mode == 'put'
         env: { LIST: "${{ inputs.list }}" }
