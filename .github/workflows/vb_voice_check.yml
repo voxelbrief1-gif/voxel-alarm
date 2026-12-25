@@ -14,7 +14,7 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
