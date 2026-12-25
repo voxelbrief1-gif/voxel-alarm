@@ -4,7 +4,7 @@ name: vb-buffer-put
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "prep | put", required: true, default: put }
+      mode: { description: "prep | hd | parts | put", required: true, default: put }
       list: { description: "put: Drive path of private list file", required: false, default: "" }
       long_id: { description: "prep: Drive id of long to shrink (optional)", required: false, default: "" }
       long_name: { description: "prep: output name", required: false, default: "" }
@@ -80,6 +80,17 @@ jobs:
           ffmpeg -nostdin -v error -y $(for t in 520 600 690; do echo "-i w/c_$t.jpg"; done) -filter_complex hstack=3 -q:v 3 out/cmp_b.jpg
           rclone copy out gd:VB_buffer_copies -q
           rclone lsjson gd:VB_buffer_copies | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
+      - name: parts
+        if: inputs.mode == 'parts'
+        # Instagram parts cut from the finished long (long_id). teaser_id = Drive folder with ig_kit.tar + mix1-3.m4a
+        env: { LID: "${{ inputs.long_id }}", TID: "${{ inputs.teaser_id }}" }
+        run: |
+          set -eu; mkdir -p k out
+          rclone copy "gd:PX_build/vb_long_1226/$TID" k -q; tar -xf k/ig_kit.tar -C k
+          rclone backend copyid gd: "$LID" k/src.mp4 -q
+          python3 parts_cut.py
+          rclone copy out "gd:PX_build/vb_long_1226/$TID/out" -q
+          rclone lsjson "gd:PX_build/vb_long_1226/$TID/out" | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
       - name: put
         if: inputs.mode == 'put'
         env: { LIST: "${{ inputs.list }}" }
