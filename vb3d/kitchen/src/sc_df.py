@@ -4,7 +4,7 @@ N=90
 def build(k=0):
     stage(); backdrop(.95); lights((0,-.05,0),1.0)
     g=Car('red',9); GE,GO,GS=glaze(g,2,190); X0,Y0=0,-.10
-    donut((-.21,.22,.013),.036,3); donut((.20,.26,.013),.036,4)
+    donut((-.21,.22,.013),.036,3); donut((.180,.27,.013),.036,4)
     go=74
     def hy(f): t=max(0,f-go)/30; return Y0-(1.25*t*t+.10*t)
     for f in range(-1,N+2):
@@ -31,6 +31,6 @@ def build(k=0):
     burst(26,go+4,(0,Y0,.030),mat('icing',(.93,.20,.40),.22,0,.6,0,None,.25),(.2,.8),(.5,1.3),(.002,.006),4,(3.4,6.0),6,jit=(.03,.04),fb=N+1)
     fl=area((0,-.50,.16),(0,-.2,.05),.12,0,(1,.75,.8)); fl.data.energy=0; fl.data.keyframe_insert('energy',frame=80); fl.data.energy=5; fl.data.keyframe_insert('energy',frame=86)
     sh=lambda f: sum(shake((f-b)/30,.0022) for b in(61,64,67))
-    def wide(f): u=sm(f/40); w=sm((f-go)/20); return (-.055+.055*w,-.455-.02*w+.035*u,.128-.012*u+sh(f)),(.004,.02-.08*w,.070+.006*w),(0,lerp(-.02,hy(f)-.03,w),.04)
+    def wide(f): u=sm(f/40); w=sm((f-go)/20); return (-.055+.055*w,-.455-.02*w+.035*u,.128-.012*u+sh(f)),(.0015,.02-.08*w,.070+.006*w),(0,lerp(-.02,hy(f)-.03,w),.04)
     def nose(f): u=(f-32)/30; return (.016-.010*u,-.225+.03*u,.090+sh(f)),(.010,.12,.050),(.012,.095,.035)      # over the icing at the middle cop
-    shoot(nose if k else wide,-1,N,50 if k else 40,5 if k else 6.5)
+    shoot(nose if k else wide,-1,N,50 if k else 37.3,5 if k else 6.5)

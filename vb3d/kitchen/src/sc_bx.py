@@ -20,7 +20,7 @@ def shop():
     return e,hg,il
 def build(kam=0):
     A_=kam<2; stage(); (turned(lambda:(backdrop(.75),lights((0,-.2,0),.9)),math.pi) if kam==1 else backdrop(1.0)); lights((0,-.05,0),1.0); e,hg,il=shop()
-    donut((-.168,.085,.013),.036,3); donut((.172,.095,.013),.036,4)
+    A_ and (donut((-.156,.085,.013),.036,3),donut((.154,.095,.013),.036,4))
     h=Car('red'); g=Car('red',9); GE,GO,GS=glaze(g,2,190)
     for f in range(-1,N+2):
         # --- in
@@ -60,5 +60,5 @@ def build(kam=0):
     def wide(f): u=sm((f-4)/70); return (.030-.030*u,-.745+.045*u,.275-.01*u+kk(f)),(0,.0,.078),(0,YF-.03,.05)
     def cops(f): u=(f-44)/30; return (.020-.02*u,.185-.02*u,.112+.006*u+kk(f)*.6),(-.002,-.24,.076),(0,-.20,.03)       # from the door: three cops staring at the box
     def out(f): v=sm((f-98)/34); hy=lerp(YF+.105,-.14,sm((f-90)/36)); return (-.040+.045*v,-.575+.045*v,.118+.010*v),(.0,-.03*v,.100-.006*v),(0,hy-.03,.03)
-    def proud(f): u=(f-131)/34; return (.085-.045*u,-.372-.012*u,.060+.008*u),(.002,-.02,.082),(.0,-.17,.03)      # low, close: icing, drips, sprinkles
-    shoot((wide,cops,out,proud)[kam],-1,N,(40,40,40,32)[kam],7 if kam<3 else 6)
+    def proud(f): u=(f-131)/34; return (.085-.045*u,-.376-.012*u,.060+.008*u),(.006,-.02,.082),(.0,-.17,.03)      # low, close: icing, drips, sprinkles
+    shoot((wide,cops,out,proud)[kam],-1,N,(38.5,40,40,30.3)[kam],7 if kam<3 else 6)
