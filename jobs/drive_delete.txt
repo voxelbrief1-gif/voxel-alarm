@@ -1,25 +1,5 @@
-# List 2, user yes Dec 25 06:10Z (relay). Item 1 partial: PS5 long old versions + test renders only (scene pieces, qvbest, v6 kept).
-PX_build/vb_long_1226/out_c10|494|13|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_c08|483|12|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/out_c07|388|9|PX_build/vb_long_1226/out_c11/final_v6
-PX_build/vb_long_1226/qv|298|550|PX_build/vb_long_1226/out_c11/final_v6
-# Item 2: Hackers long split copies + tries
-PX_build/vb_long_1225fin|149|23|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_ig_1225|93|14|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_1225|5|29|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_1225cb|37|168|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_1225cbfix|2|9|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_1225d|45|169|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-PX_build/vb_long_1225z|37|167|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
-# Item 3: Playnox Shorts render temp
-PX_build/01_fastest_car/out/PX01_gta6_9_9_speed_trap.mp4.tmp|<55|*|PX_build/01_fastest_car/out
-PX_build/02_missable_garages/out/PX02_gta6_missable_garages.mp4.tmp|<40|*|PX_build/02_missable_garages/out
-PX_build/03_fastest_bike/out/PX03_gta6_fastest_bike.mp4.tmp|<55|*|PX_build/03_fastest_bike/out
-PX_build/04_jewelry/out/PX04_gta6_jewelry_safe_code.mp4.tmp|<27|*|PX_build/04_jewelry/out
-# Item 4: research heavy files only (transcripts/notes stay)
+# List 2 item 4 retry (include pattern fix): research heavy files only, transcripts/notes stay
 PX_research/guides1|<40|*|-|*.info.json,*.m4a
 PX_research/guides2|<9|*|-|*.info.json,*.m4a
 PX_research/guides3|<17|*|-|*.info.json,*.m4a
 PX_research/guides4|<145|*|-|*.info.json,*.m4a
-# Item 5: Dec 22 build work (voice test D ref + VB_daily/2026-12-23e kit kept: voice workflows read them)
-VB_2026-12-22|50|93|VB_2026-12-22_OUT/FINAL

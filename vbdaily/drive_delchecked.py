@@ -35,7 +35,7 @@ for line in open('jobs/drive_delete.txt'):
         v = max(vids, key=lambda v: v['Size']); kept = 'final kept: %s/%s %.0f MB' % (fin, v['Path'], v['Size'] / 1e6)
     if inc:
         args = ['delete', 'gd:' + p, '--drive-use-trash=false', '-q']
-        for pat in inc: args += ['--include', '**' + pat if pat.startswith('*') else pat]
+        for pat in inc: args += ['--include', pat]
         c, out, err = rc(*args)
     else:
         c, out, err = rc('purge', 'gd:' + p, '--drive-use-trash=false', '-q')
