@@ -20,5 +20,4 @@ jobs:
           DAYS: ${{ inputs.days }}
           IDS: ${{ inputs.handles }}
           CHART: ${{ inputs.all }}
-          NONORMAL: ${{ inputs.minv }}
-        run: python3 px/types_scan.py
+        run: python3 ${{ inputs.minv || 'px/types_scan.py' }}
