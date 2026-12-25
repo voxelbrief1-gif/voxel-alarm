@@ -83,14 +83,14 @@ jobs:
       - name: parts
         if: inputs.mode == 'parts'
         # Instagram parts cut from the finished long (long_id). teaser_id = Drive folder with ig_kit.tar + mix1-3.m4a
-        env: { LID: "${{ inputs.long_id }}", TID: "${{ inputs.teaser_id }}" }
+        env: { LID: "${{ inputs.long_id }}", TID: "${{ inputs.teaser_id }}", ONLY: "${{ inputs.long_name }}" }
         run: |
           set -eu; mkdir -p k out
           rclone copy "gd:PX_build/vb_long_1226/$TID" k -q; tar -xf k/ig_kit.tar -C k
           rclone backend copyid gd: "$LID" k/src.mp4 -q
           python3 parts_cut.py
-          rclone copy out "gd:PX_build/vb_long_1226/$TID/out" -q
-          rclone lsjson "gd:PX_build/vb_long_1226/$TID/out" | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
+          rclone copy out "gd:PX_build/vb_long_1226/$TID/out$ONLY" -q
+          rclone lsjson "gd:PX_build/vb_long_1226/$TID/out$ONLY" | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
       - name: put
         if: inputs.mode == 'put'
         env: { LIST: "${{ inputs.list }}" }
