@@ -1,5 +1,5 @@
 import numpy as np, random, wave, sys
-SR=48000; N=495; T=N/30; L=int(T*SR); rnd=np.random.default_rng(5); r=random.Random(3)
+SR=48000; N=465; T=N/30; L=int(T*SR); rnd=np.random.default_rng(5); r=random.Random(3)
 buf={'fx':np.zeros((L,2)),'mu':np.zeros((L,2)),'vo':np.zeros((L,2))}
 def add(bus,x,f,g=1,pan=0):
     i=int(f/30*SR); x=np.asarray(x)*g; idx=(i+np.arange(len(x)))%L; a=(pan+1)*np.pi/4; np.add.at(buf[bus][:,0],idx,x*np.cos(a)*1.2); np.add.at(buf[bus][:,1],idx,x*np.sin(a)*1.2)
@@ -22,7 +22,7 @@ def voice(p,d,vow='a',breath=.03,vib=.02,atk=.03,rel=.06):
 # ================= full Short. global frames, 495 = 16.5 s, 15 frames per beat
 _add=add
 OFF=255
-def add(bus,x,f,g=1,pan=0): _add(bus,x,f+(OFF if f>=57 else 0),g,pan)   # local < 57 is shot 1
+def add(bus,x,f,g=1,pan=0): _add(bus,x,f+(0 if f<57 else 255 if f<149.5 else 225),g,pan)   # local < 57 is shot 1
 B,TAP=235,60; land=[71.25+n*3.75 for n in range(11)]
 # sneeze: CH + OO, boom, flying squeaks
 add('vo',filt(noise(.10),2500,9000)*np.linspace(.2,1,int(.10*SR))**2,B-2.6,.55); add('vo',voice([(0,1150),(.12,900),(1,380)],.42,'u',.12,0,.004,.25),B+.3,.95)
@@ -42,12 +42,9 @@ for n,f in enumerate(land):
     add('fx',filt(noise(.30),600,2600)*(tt(.30)/.30)**2,f-9,.09,pn)
 for f,n in ((75,48),(90,53),(105,55)): add('mu',pizz(n,.5),f,.55)
 # choir, frames 112-150 (beats at 15)
-mel=[(112.5,72,.22),(120,76,.24),(127.5,74,.22),(135,79,.42)]
-for f,n,d in mel:
-    for det,pn,g in ((1,-.5,.30),(1.008,.5,.30),(.5,0,.20),(1.26,.15,.16)): add('vo',voice([(0,mid(n)*det*.97),(.2,mid(n)*det),(1,mid(n)*det)],d,'a',.03,.015),f,g,pn)
-    add('mu',bell(n+12,1.0),f,.16,.3)
-for f,n in ((112.5,48),(120,53),(127.5,55),(135,48),(142.5,43)): add('mu',pizz(n,.6),f,.75)
-for f in np.arange(112.5,150,7.5): add('mu',filt(noise(.05),6000,14000)*np.exp(-tt(.05)*90),f,.10,.4)
+for n,pn,g in ((60,0,.20),(72,-.5,.30),(76,.45,.26),(79,.1,.22)): add('vo',voice([(0,mid(n)*.97),(.15,mid(n)),(1,mid(n))],.34,'a',.03,.015),111,g,pn)      # all home: one proud chord
+for n,g in ((72,.16),(76,.13),(79,.13),(84,.12)): add('mu',bell(n+12,.8),111,g,.2)
+add('mu',pizz(48,.6),111,.75)
 add('mu',pizz(48,.5),150,.5); add('mu',pizz(60,.5),150,.35)                                   # everything stops
 # ah.. ah.. AH
 def inhale(f0,f1,p0,p1,g): d=(f1-f0)/30; add('vo',voice([(0,p0),(.75,p1),(1,p1*1.05)],d,'a',.16,.03,.10,.05),f0,g); add('vo',filt(noise(d),900,5000)*np.sin(np.pi*np.minimum(1,tt(d)/d))**1.5,f0,g*.35)

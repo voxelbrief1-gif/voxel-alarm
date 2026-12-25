@@ -9,7 +9,8 @@ bash px/drive.sh; bash drive2/setup.sh
 for k in ${KITS//,/ }; do rclone copy "gd:PX_build/$k" kit/ -q; tar xzf kit/$k -C w; done
 wait
 cp vb3d/fleas/src/*.py w/; RUN=run.py; [ $SC = full ] && RUN=run_full.py
-A=$(( P*F/N )); B=$(( (P+1)*F/N-1 )); cd w; echo "frames $A-$B"
+O=0; PRE=''; case "$F" in *-*) O=${F%%-*}; F=$(( ${F##*-}-O+1 )); PRE=z;; esac   # a range A-B = a later fix, wins over the first tars
+A=$(( O+P*F/N )); B=$(( O+(P+1)*F/N-1 )); cd w; echo "frames $A-$B"
 timeout 3300 python3 $RUN $SC out $Q $SPP $A-$B | tail -2 || true
 cd out; n=$(ls *.png | wc -l); [ $n = $((B-A+1)) ] || { echo "missing frames: $n"; }
-tar cf ../$(printf %03d $P).tar *.png; cd ..; rclone copy $(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/"  --ignore-times -q && echo SAVED $n
+tar cf ../$PRE$(printf %03d $P).tar *.png; cd ..; rclone copy $PRE$(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/"  --ignore-times -q && echo SAVED $n
