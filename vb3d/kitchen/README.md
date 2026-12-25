@@ -14,3 +14,9 @@
 - Width at distance d with a 40 mm lens = d x 0.5. A toy car is 11 cm.
 - Never key a jump between two shots in one segment (motion blur smears it): make a second segment.
 - Credit the car: "Car Concept" by Eric Chadwick / DGG, CC BY 4.0.
+
+## Order of runs (vb_3d.yml, ref=px-kitchen-next), learned Dec 26 2026
+1. Low-size animatic locally: rk.py o/as .3 8 0-359:3, look at every shot. 2. ONE full-size frame per shot locally (about 95 s each on 4 cores) and look at the frame edges BEFORE the farm run: signs, side props and side cars touched the edge here and cost a second render.
+3. kitchen/render.sh "1.0 24 0-359", 18 shards, about 25-30 min per shard; the queue is shared (20 at once). A fix = same job name with a prefix: "1.0 24 105-148 x" (letters win over the first run).
+4. kitchen/finish.sh "<name> 0 14 360" -> video + sound. 5. kitchen/final.sh "<name> <folder in BUILDS>" -> cover, Instagram/Facebook copy, all three on Drive.
+Next game: new sc_*.py + SEG in rk.py + hudg.py + audiog.py + cov.py; kitchen, lights, cars, camera moves, sound toolbox and the scripts above stay.
