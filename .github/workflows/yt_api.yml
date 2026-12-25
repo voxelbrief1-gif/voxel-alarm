@@ -92,6 +92,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: env.MODE == 'analytics'
         with: { name: yt_analytics, path: ytapi/yt_analytics.json, retention-days: 5 }
+      - name: Swipe study (read-only)
+        if: env.MODE == 'swipe'
+        working-directory: ytapi
+        run: |
+          python yt_swipe.py
+          rclone copyto yt_swipe.json "vbdrive:VB_analytics/swipe_${CHANNEL}_$(date +%F).json" -q && echo "VB: on Drive VB_analytics" || { echo "VB STOP: Drive copy failed"; exit 1; }
       - name: Upload + schedule
         if: env.MODE == 'upload'
         working-directory: ytapi
