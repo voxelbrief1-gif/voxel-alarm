@@ -2,10 +2,11 @@
 import sys,os,time,json; sys.path.insert(0,'.')
 import bpy,parts,base
 RW,RH,spp=map(int,sys.argv[1:4]); LIM=float(sys.argv[4])*60; I_=int(os.environ.get('SHARD',0)); N_=int(os.environ.get('NSHARDS',1)); T0_=time.time()
-JB=json.load(open('jobs.json')); GA=bool(os.environ.get('GITHUB_ACTIONS')); DR=f"gd:PX_build/{os.environ.get('JOB')}/out_{os.environ.get('K','x').split('.')[0]}"
+JB=json.load(open('jobs.json')); GA=bool(os.environ.get('GITHUB_ACTIONS')); DR=f"{os.environ.get('DEST') or 'gd:PX_build/'+str(os.environ.get('JOB'))}/out_{os.environ.get('OUTN') or os.environ.get('K','x').split('.')[0]}"
 import subprocess,glob
 done=set(json.load(open('done.json'))) if os.path.exists('done.json') else set()
 if GA:
+    if subprocess.run(f'echo ok > t.txt && rclone copyto t.txt {DR}/t_{I_}.txt -q && rclone deletefile {DR}/t_{I_}.txt -q',shell=True).returncode: sys.exit('STOP: cannot save to the Drive')
     subprocess.run(f'mkdir -p dn && rclone copy {DR} dn --include "done_*.json" -q',shell=True)
     for f in glob.glob('dn/done_*.json'): done|=set(json.load(open(f)))
 # the split is made on the full list, so shards that start at different times still agree
