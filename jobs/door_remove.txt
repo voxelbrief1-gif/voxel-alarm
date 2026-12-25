@@ -1,0 +1,12 @@
+out/final_long1
+out/final_long2
+out/final_long3
+parts_long1
+parts_long2
+parts_long3
+out/final_d1_p1
+out/final_d1_p2
+out/final_d1_p3
+parts_d1_p1
+parts_d1_p2
+parts_d1_p3
