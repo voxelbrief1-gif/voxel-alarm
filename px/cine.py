@@ -267,6 +267,25 @@ def overlays(o, sh_, m, t, d):
             if e > 0:
                 im = img(v['img']); an = 16 * math.exp(-tt * 1.6) * math.sin(tt * 7) ; o = paste(o, im, W * .085 + 0, -im.shape[0] * .5 * .8 * U + (im.shape[0] * .8 * U + 34 * U) * e, .8 * U, an, True)
                 nm = text_im(v['text'], 82 * U, WHT, 0, ANTON, (12, 14, 20, 225)); o = paste(o, nm, W * .085 + im.shape[1] * .42 * U + nm.shape[1] / 2 * e, 190 * U, max(.02, e), 0, False)
+        elif ty == 'stamp':   # ink stamp slams onto the picture: CONFIRMED / HINTED / NEVER SAID (colour by word)
+            k = ('st', v['text'], v.get('size', 190))
+            if k not in _tx:
+                c = v.get('rgb') or {'CONFIRMED': (24, 170, 78), 'HINTED': (240, 150, 20), 'NEVER SAID': (226, 34, 40)}.get(v['text'], (226, 34, 40)); f = font(ANTON, v.get('size', 190) * U); dd = ImageDraw.Draw(Image.new('L', (4, 4))); tw = int(dd.textlength(v['text'], font=f)); p = int(46 * U); hh = int(v.get('size', 190) * U * 1.12)
+                ma = Image.new('L', (tw + 4 * p, hh + 3 * p), 0); dr = ImageDraw.Draw(ma); dr.rounded_rectangle([4, 4, ma.width - 5, ma.height - 5], int(26 * U), outline=255, width=int(15 * U)); dr.rounded_rectangle([int(24 * U), int(24 * U), ma.width - int(25 * U), ma.height - int(25 * U)], int(16 * U), outline=255, width=int(5 * U)); dr.text((ma.width / 2, ma.height / 2), v['text'], font=f, fill=255, anchor='mm')
+                r = np.random.default_rng(len(v['text'])); g = cv2.resize(r.random((ma.height // 5 + 2, ma.width // 5 + 2)).astype(np.float32), ma.size, interpolation=cv2.INTER_CUBIC); g2 = cv2.resize(r.random((ma.height // 40 + 2, ma.width // 40 + 2)).astype(np.float32), ma.size, interpolation=cv2.INTER_CUBIC); a = np.asarray(ma, np.float32) * np.clip(1.28 - .62 * np.clip((g - .72) * 5, 0, 1) - .35 * np.clip((g2 - .6) * 3, 0, 1), 0, 1)
+                pl = np.asarray(ma.filter(ImageFilter.GaussianBlur(0)), np.float32) * 0; cv2.rectangle(pl, (10, 10), (ma.width - 11, ma.height - 11), 150, -1); im = np.zeros((ma.height, ma.width, 4), np.float32); im[:, :, 3] = np.maximum(a, pl); w_ = (a / 255)[:, :, None]; im[:, :, :3] = np.float32([244, 246, 248]) * (1 - w_) + np.float32(c[::-1]) * w_; _tx[k] = np.clip(im, 0, 255).astype(np.uint8)
+            im = _tx[k]; e = ease(tt / .13); z = 2.3 - 1.3 * e if tt < .13 else 1 + .035 * math.exp(-(tt - .13) * 16) * math.cos((tt - .13) * 40); s = min(1, W * (.80 if VERT else .62) / im.shape[1]) * z
+            if tt < .13: im = im.copy(); im[:, :, 3] = (im[:, :, 3] * (.35 + .65 * e)).astype(np.uint8)
+            o = paste(o, im, W * v.get('x', .46 if VERT else .5), H * v.get('y', .5), s, v.get('rot', 7), tt >= .13)
+        elif ty == 'pod':   # podcast player card: title, host line, moving wave (own drawing)
+            k = ('pod', v['title'], v.get('sub', ''))
+            if k not in _tx:
+                w2, h2 = int(760 * U), int(250 * U); im = Image.new('RGBA', (w2, h2), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); dr.rounded_rectangle([0, 0, w2 - 1, h2 - 1], int(30 * U), fill=(14, 16, 24, 232)); dr.rounded_rectangle([int(24 * U), int(24 * U), int(134 * U), int(134 * U)], int(18 * U), fill=(188, 28, 46, 255)); cx, cy = int(79 * U), int(70 * U)
+                dr.rounded_rectangle([cx - int(16 * U), cy - int(32 * U), cx + int(16 * U), cy + int(12 * U)], int(16 * U), fill=(255, 255, 255, 255)); dr.arc([cx - int(28 * U), cy - int(22 * U), cx + int(28 * U), cy + int(28 * U)], 0, 180, fill=(255, 255, 255, 255), width=int(6 * U)); dr.line([cx, cy + int(28 * U), cx, cy + int(44 * U)], fill=(255, 255, 255, 255), width=int(6 * U))
+                dr.text((int(160 * U), int(26 * U)), v['title'], font=font(ANTON, 58 * U), fill=(255, 255, 255, 255)); dr.text((int(160 * U), int(98 * U)), v.get('sub', ''), font=font(OSW, 36 * U), fill=(168, 176, 192, 255)); _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+            im = _tx[k].copy(); n = 46; y0 = int(196 * U)
+            for j in range(n): a = abs(math.sin(j * .9 + tt * 7.3) * math.sin(j * .37 + tt * 3.1)) * (.35 + .65 * abs(math.sin(tt * 2.3 + j * .11))); x = int((34 + j * 15.2) * U); q = int((4 + 34 * a) * U); cv2.line(im, (x, y0 - q), (x, y0 + q), (70, 60, 235, 255) if j / n < (tt / 9) % 1 else (190, 190, 200, 255), max(2, int(7 * U)), cv2.LINE_AA)
+            e = ease(tt / .25); o = paste(o, im, W * v.get('x', .5), H * v.get('y', .2) - (1 - e) * 60 * U, min(1, W * .86 / im.shape[1]) * (.9 + .1 * e), 0, True)
         elif ty == 'time':
             ys = v['years']; n = len(ys); y = int(H * v.get('y', .86)); x0, x1 = (.10, .84) if VERT else (.12, .88); X = lambda j: int(W * (x0 + (x1 - x0) * j / (n - 1)))
             cv2.line(o, (X(0), y), (X(n - 1), y), (0, 0, 0), int(14 * U)); cv2.line(o, (X(0), y), (X(n - 1), y), (170, 170, 170), int(6 * U))
