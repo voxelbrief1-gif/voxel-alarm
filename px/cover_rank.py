@@ -22,7 +22,7 @@ try: M += [(OR, 'OPENROUTER_API_KEY', m['id']) for m in json.load(urllib.request
 except Exception as e: print('or', str(e)[:60])
 R, S = [], {}
 for u, k, m in M:
-    for rep in range(2):
+    for rep in range(3):
         n = list(T); random.Random(hash(m) + rep).shuffle(n)
         try:
             j = json.loads(re.search(r'\{.*\}', oai(u, k, m, feed(n)), re.S)[0]); o = [n[int(x) - 1] for x in j['order'] if 0 < int(x) <= len(n)]
