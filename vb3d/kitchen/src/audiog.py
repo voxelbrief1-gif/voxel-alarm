@@ -68,7 +68,7 @@ for f in (202.5,217.5,232.5,247.5,262.5): snap_(f)
 for f,ns in ((195,(64,67,71,74)),(210,(64,67,71,74)),(225,(62,66,69,73)),(240,(62,66,69,73)),(255,(64,67,71,74))): 
     for k,n in enumerate(ns): A('mu',pizz(n,.7)+.25*bell(n+12,.7),f+k*.7,.15,.5-.3*k)
 for f,n,d in ((203,83,.42),(217.5,86,.2),(225,85,.42),(240,81,.22),(247.5,78,.2),(255,79,.55)): 
-    t=tt(d); A('mu',np.sin(2*np.pi*np.cumsum(mid(n)*(1+.012*np.sin(2*np.pi*5.6*t)*np.minimum(1,t*5)))/SR)*np.minimum(1,t*25)*np.minimum(1,(d-t)*16)+.10*filt(noise(d+.01)[:len(t)],2000,6000)*np.minimum(1,t*25)*np.minimum(1,(d-t)*16),f,.24,.15)      # somebody whistles
+    t=tt(d); A('mu',np.sin(2*np.pi*np.cumsum(mid(n)*(1+.012*np.sin(2*np.pi*5.6*t)*np.minimum(1,t*5)))/SR)*np.minimum(1,t*25)*np.minimum(1,(d-t)*16)+.10*filt(noise(d+.01)[:len(t)],2000,6000)*np.minimum(1,t*25)*np.minimum(1,(d-t)*16),f,.17,.15)      # somebody whistles
 A('fx',engine(1.1,62,70,.8),195,.22); A('fx',squeal(.10,900,820),229,.12)
 for i in range(6): A('fx',pop(760-70*i,.10,.62),219+6*i,.34,.5-.2*i)          # stars go out
 # ---------- suspicion
