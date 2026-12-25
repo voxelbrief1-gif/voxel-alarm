@@ -48,6 +48,15 @@ jobs:
       - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; F="${SPEC#*#}"; [ "$F" = "$SPEC" ] && F='*'; SPEC="${SPEC%%#*}"; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q --include "$F"; ls r | wc -l
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%%#*}_judge.json" -q
+  covers:   # blind look at the covers in PX_build/<job>/covers.zip at phone size
+    if: contains(inputs.steps, 'covers')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; rclone copyto "gd:PX_build/$JOB/$SPEC" c.zip -q; mkdir -p c; unzip -qoj c.zip -d c; ls c
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: python3 px/cover_look.py c look.json
   prep:   # spec = track names split by |, job = clip folder: score tracks to Drive + exact cut times of the trailers
     if: contains(inputs.steps, 'prep')
     runs-on: ubuntu-latest
