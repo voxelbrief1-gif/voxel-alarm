@@ -348,7 +348,7 @@ def audio(L, R, total):
     import tempfile
     for a, b, s, ln in R:
         if not s.get('game'): continue
-        tp = tempfile.mktemp('.wav'); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, s['ss'])), '-i', f"{SRC}/{s['src']}", '-t', f'{b - a:.3f}', '-vn', '-ar', str(SR), '-ac', '1', tp])
+        tp = tempfile.mktemp('.wav'); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, s.get('gss', s.get('ss', 0)))), '-i', f"{SRC}/{s.get('gsrc', s.get('src'))}", '-t', f"{s.get('gdur', b - a):.3f}", '-vn', '-ar', str(SR), '-ac', '1', tp])
         if r.returncode or not os.path.exists(tp): print('NO GAME SOUND', s['src']); continue
         w = wave.open(tp); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); os.remove(tp); x = x.copy()
         e = np.sqrt(np.convolve(x ** 2, np.ones(4800) / 4800, 'same')); lv = np.percentile(e, 85) + 1e-6; x = np.clip(x * min(8, .11 / lv) * s['game'], -.9, .9)
@@ -454,8 +454,9 @@ def main():
             ts = lambda x: f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(x % 1 * 1000):03d}'; q = 1
             with open(f"{OUT}/{S['name']}.srt", 'w') as fh:
                 for ln in L:
-                    if ln.get('silent'): continue
-                    ws = digits(ln['text']).split(); g = [ws[z:z + 10] for z in range(0, len(ws), 10)]
+                    qt = next((v['text'] for z in ln['shots'] for v in z.get('ov', []) if v['type'] == 'quote'), '') if ln.get('silent') else ln['text']
+                    if not qt: continue
+                    ws = digits(qt.replace('|', ' ')).split(); g = [ws[z:z + 10] for z in range(0, len(ws), 10)]
                     if len(g) > 1 and len(g[-1]) < 4: x = g.pop(); g[-1] += x
                     e = ln['t0']
                     for z in g: dd = (ln['t1'] - ln['t0']) * len(z) / len(ws); fh.write(f'{q}\n{ts(e)} --> {ts(e + dd)}\n{" ".join(z)}\n\n'); e += dd; q += 1

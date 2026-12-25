@@ -9,7 +9,7 @@ on:
       n: { required: false, default: '4' }
       spec: { required: false, default: 'spec.json' }   # versioned spec file in the job folder
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPEC: "${{ inputs.spec }}" }
+env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPEC: "${{ inputs.spec }}" }
 jobs:
   voice:
     if: contains(inputs.steps, 'voice')
@@ -66,7 +66,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "L__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
+      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "${RP:-M}__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
   scenes:   # own drawn scenes (px/draw/scenes.py); spec = groups run side by side: "a,b c,d"
     if: contains(inputs.steps, 'scenes')
     runs-on: ubuntu-latest
@@ -98,12 +98,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
-          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
+          bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
           mkdir -p work/src && rclone copyto "gd:PX_build/$JOB/$SPEC" work/spec.json -q; echo spec; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
           python - <<'PY'
           import json, subprocess, os
           s = json.load(open('work/spec.json'))
-          for name, path in s['files'].items(): print('get', name, flush=True); subprocess.run(['rclone', 'copyto', 'gd:' + path, 'work/src/' + name, '-q', '--timeout', '60s', '--contimeout', '20s'], check=True, timeout=300)
+          for name, path in s['files'].items(): print('get', name, flush=True); subprocess.run(['rclone', 'copyto', ('vb2drive:BUILDS/' + path[3:]) if path.startswith('vb:') else 'gd:' + path, 'work/src/' + name, '-q', '--timeout', '60s', '--contimeout', '20s'], check=True, timeout=300)
           import zipfile
           for z in s.get('zips', []):   # own drawn scenes, packed
               subprocess.run(['rclone', 'copyto', 'gd:' + z, 'work/z.zip', '-q'], check=True); zipfile.ZipFile('work/z.zip').extractall('work/src'); print('zip ok', flush=True)
