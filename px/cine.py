@@ -253,8 +253,8 @@ def captions(L):
         k = 0; keys = [x.upper() for x in ln.get('key', [])]
         while k < n:
             q = k + 1
-            while q < n and q - k < 3 and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
-            C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q])]); k = q
+            while q < n and q - k < S.get('cap_words', 3) and len(' '.join(ws[k:q + 1])) <= 13 and ws[q - 1][-1] not in ',.!?': q += 1
+            C.append([tm[k][0], None, ' '.join(ws[k:q]).upper().strip('.,"').replace('...', ''), any(w.upper().strip('.,!?"\'') in keys for w in ws[k:q]), ln.get('cap_y')]); k = q
         # last chunk of a line ends with the line
         C[-1][1] = ln['t1'] + .12
     for a, b in zip(C, C[1:]): a[1] = min(a[1] or 1e9, b[0])
@@ -266,6 +266,16 @@ def shots(L):
         fx = sum(s.get('dur', 0) for s in ss); fw = sum(s.get('w', 1) for s in ss if 'dur' not in s) or 1
         for s in ss: d = s['dur'] if 'dur' in s and fx < span else s.get('w', 1) / fw * (span - fx) if 'dur' not in s else span / len(ss); R.append((st, st + d, s, ln)); st += d
         R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
+    CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
+    for k, (a, b, s, ln) in enumerate(R):
+        q = s.get('bg') if 'art' in s else s; cu = CU.get((q or {}).get('src', ''))
+        if not cu or q.get('freeze'): continue
+        sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
+        if (b - a) * sp > av:
+            q['speed'] = max(.05, av / (b - a))
+            if q['speed'] < .5 * min(1, sp): q['freeze'] = 1   # too short a take: hold the picture, the camera keeps moving
+            if q['speed'] < .55 * min(1, sp) and 'art' not in s: bad.append(f"{k} L{ln['i']} {q['src']} {q['ss']} speed {q['speed']:.2f} of {b - a:.1f}s")
+    if bad and MODE == 'board': print('SLOWED', len(bad)); print('\n'.join(bad))
     return R
 _g = np.linspace(0, 1, H); SHADE = np.repeat(np.repeat(((1 - .42 * np.clip((_g - .55) / .2, 0, 1) * np.clip((.98 - _g) / .2, 0, 1)) * 255).astype(np.uint8)[:, None, None], W, 1), 3, 2)
 def draw(T, R, C, idx=None):
@@ -276,7 +286,7 @@ def draw(T, R, C, idx=None):
     if S.get('captions'):
         for c in C:
             if c[0] <= T < c[1] and c[2]:
-                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * S.get('cap_y', .66), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
+                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * .46, H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
     return o
 
 # ---------- sound ----------
@@ -302,19 +312,75 @@ def audio(L, R, total):
             i = max(0, i); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x * S.get('sfx_gain', .55)
     def wr(p, x): w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     wr(f'{OUT}/vo.wav', vo); wr(f'{OUT}/fx.wav', fx); mu = f'{WORK}/music.mp3'; args = ['-i', f'{OUT}/vo.wav', '-i', f'{OUT}/fx.wav']; g = S.get('music_db', -21)
+    if S.get('music_parts'):   # one bed out of several tracks: each starts at its line, 2.5 s crossfades
+        bed = np.zeros(n); MP = S['music_parts']; st = [L[q['line']]['t0'] - (1.2 if k else 0) for k, q in enumerate(MP)] + [total + .5]
+        for k, q in enumerate(MP):
+            d = st[k + 1] - st[k] + 2.5; sh('ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', q.get('ss', 0), '-i', f'{WORK}/music_{k}.mp3', '-t', f'{d:.2f}', '-af', f"loudnorm=I={-16 + q.get('db', 0)}:TP=-1.5:LRA=9,afade=t=in:d={2.5 if k else .3},afade=t=out:st={d - 2.5:.2f}:d=2.5", '-ar', SR, '-ac', 1, f'{WORK}/mp.wav')
+            w = wave.open(f'{WORK}/mp.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); i = max(0, int(st[k] * SR)); x = x[:n - i]; bed[i:i + len(x)] += x
+        for a, b in [(L[i]['t0'], L[i]['t1']) for i in S.get('music_mute', [])]: i0, i1 = int((a - .9) * SR), int((b + .2) * SR); r = int(.5 * SR); bed[i0:i0 + r] *= np.linspace(1, .08, r); bed[i0 + r:i1] *= .08; bed[i1:i1 + 2 * r] *= np.linspace(.08, 1, len(bed[i1:i1 + 2 * r]))
+        wr(f'{WORK}/bed.wav', bed); mu = f'{WORK}/bed.wav'
     if os.path.exists(mu):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
         fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
     else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
-    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]', '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', f'{OUT}/mix.wav')
+    sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]' + ('volume=-6dB,aresample=48000[o]' if S.get('linear') else 'loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]'), '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', *(['-c:a', 'pcm_f32le', f'{WORK}/mix0.wav'] if S.get('linear') else [f'{OUT}/mix.wav']))
+    if S.get('linear'): level(f'{WORK}/mix0.wav', f'{OUT}/mix.wav', S.get('mix_lufs', -14), 2)
 
 NUM = {'twenty twenty-seven': '2027', 'twenty twenty-six': '2026', 'twenty twenty-five': '2025', 'twenty nineteen': '2019', 'twenty eighteen': '2018', 'twenty seventeen': '2017', 'twenty fourteen': '2014', 'thirty-five thousand': '35,000'}
 def digits(t):  # subtitles show years and sums as numbers
     import re
     for a, b in NUM.items(): t = re.sub(a, b, t, flags=re.I)
     return t
+def lufs(p):   # whole-file loudness, for one steady gain (a moving gain would flatten the emotion)
+    import re
+    e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
+def level(src, dst, I, ch):
+    g = I - lufs(src); sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'aresample=192000,volume={g:.2f}dB,alimiter=limit=0.81:attack=4:release=70:level=false,aresample={SR}', '-ac', ch, dst); print('level', round(g, 1), 'dB ->', lufs(dst), 'LUFS')
+def use_read():
+    """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
+    import re, difflib, wave
+    src = f"{WORK}/src/{S['read']}"; q0 = f'{VO}/read_done'; tp = S.get('read_speed', 1.0)
+    if os.path.exists(q0): return   # segment workers run main() too
+    os.makedirs(VO, exist_ok=True); W_ = json.load(open(src[:-4] + '.json'))['words']; nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
+    sc = [(i, w) for i, ln in enumerate(S['lines']) for w in ln.get('say', ln['text']).split() if nz(w)]
+    tm = [None] * len(sc)
+    for a, b, n in difflib.SequenceMatcher(None, [nz(w) for _, w in sc], [nz(w[0]) for w in W_], autojunk=False).get_matching_blocks():
+        for k in range(n): tm[a + k] = W_[b + k][1:3]
+    for k in range(len(tm)):   # words the ear check wrote differently (2018, let's ...): share the gap
+        if tm[k] is None:
+            e = next((j for j in range(k, len(tm)) if tm[j]), None); a = tm[k - 1][1] if k else 0; b = tm[e][0] if e is not None else a + .3; n = (e or k + 1) - k; tm[k] = [a, a + (b - a) / n]
+    sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f"highpass=f=60,{('rubberband=tempo=%s:transients=smooth:window=short' if S.get('read_rb') else 'atempo=%s') % tp},{S.get('read_af', 'anull')}{'' if S.get('linear') else ',loudnorm=I=-16:TP=-2:LRA=11'}", '-ar', SR, '-ac', 1, f'{VO}/read0.wav'); level(f'{VO}/read0.wav', f'{VO}/read.wav', -16, 1) if S.get('linear') else os.replace(f'{VO}/read0.wav', f'{VO}/read.wav')
+    w = wave.open(f'{VO}/read.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close(); e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); keep = np.ones(len(x), bool); mx = S.get('read_gap', .30)
+    q = np.flatnonzero(np.diff(np.r_[0, (np.convolve(x ** 2, np.ones(960) / 960, 'same') < (.0125 * 32767) ** 2).astype(np.int8), 0]))   # long silences shrink to read_gap, breaths stay
+    for a, b in zip(q[::2], q[1::2]):
+        if b - a > mx * SR: h = int(mx * SR / 2); keep[a + h:b - h] = False
+    cs = np.cumsum(keep); f = lambda t: cs[min(len(cs) - 1, max(0, int(t * SR)))] / SR
+    tm = [[f(a / tp) * tp, f(b / tp) * tp] for a, b in tm]; y = x[keep]
+    ed = np.flatnonzero(np.diff(np.flatnonzero(keep)) > 1); n = int(.006 * SR)
+    for k in ed: y[max(0, k - n):k + 1] *= np.linspace(1, 0, min(n, k) + 1); y[k + 1:k + 1 + n] *= np.linspace(0, 1, len(y[k + 1:k + 1 + n]))
+    print('read', round(len(x) / SR, 1), 's ->', round(len(y) / SR, 1), 's'); x = y; e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); T0 = len(x) / SR
+    rng = [[tm[k] for k in range(len(sc)) if sc[k][0] == i] for i in range(len(S['lines']))]; cut = [0.0]
+    for a, b in zip(rng, rng[1:]):   # cut at the quietest spot between two lines
+        lo, hi = a[-1][1] / tp - .05, max(b[0][0] / tp + .03, a[-1][1] / tp + .04); seg = e[int(lo * SR):int(hi * SR)]; cut.append(lo + int(np.argmin(seg)) / SR)
+    cut.append(T0)
+    for i, ln in enumerate(S['lines']):
+        a, b = cut[i], cut[i + 1]; y = x[int(a * SR):int(b * SR)].copy(); g = np.where(np.sqrt(np.convolve(y ** 2, np.ones(480) / 480, 'same')) > .010 * 32767)[0]
+        h0, h1 = (max(0, g[0] - int(.03 * SR)), min(len(y), g[-1] + int(.07 * SR))) if len(g) else (0, len(y)); y = y[h0:h1]; n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); o = a + h0 / SR
+        w = wave.open(f'{VO}/{vkey(ln)}.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.astype(np.int16).tobytes()); w.close()
+        jw = [[sc[k][1], round(max(0, tm[k][0] / tp - o), 3), round(tm[k][1] / tp - o, 3)] for k in range(len(sc)) if sc[k][0] == i]
+        for k in range(len(jw) - 1, 0, -1):   # spoken year -> one written word
+            if len(ln['text'].split()) < len(jw) and digits(jw[k - 1][0] + ' ' + jw[k][0].strip(',.')) .isdigit(): jw[k - 1:k + 1] = [[digits(jw[k - 1][0] + ' ' + jw[k][0].strip(',.')), jw[k - 1][1], jw[k][2]]]
+        json.dump(jw, open(f'{VO}/{vkey(ln)}.json', 'w')); print('read line', i, round(len(y) / SR, 2), 's, gap after', round((len(x[int(a * SR):int(b * SR)]) - h1) / SR, 2), flush=True)
+    open(q0, 'w').write('1')
 def main():
     if MODE == 'voice': return voice()
+    if S.get('read'): use_read()
+    if S.get('vo_speed') and not S.get('read'):   # tighter read without a new recording (pitch stays)
+        for ln in S['lines']:
+            q = f'{VO}/{vkey(ln)}'
+            if not os.path.exists(q + '.wav') or os.path.exists(q + '_raw.wav'): continue   # once only: segment workers run main() too
+            v = ln.get('vo_speed', S['vo_speed']); os.replace(q + '.wav', q + '_raw.wav'); sh('ffmpeg', '-v', 'error', '-y', '-i', q + '_raw.wav', '-af', f'atempo={v}', '-ar', SR, '-ac', 1, q + '.wav')
+            if os.path.exists(q + '.json'): j = json.load(open(q + '.json')); json.dump([[w, round(a / v, 3), round(b / v, 3)] for w, a, b in j], open(q + '.json', 'w'))
     L, total = timing(); R = shots(L); C = captions(L)
     json.dump({'total': total, 'shots': [[round(a, 2), round(b, 2), ln['i']] for a, b, _, ln in R]}, open(f'{OUT}/timing.json', 'w'))
     print('TOTAL', round(total, 1), 's', len(L), 'lines', len(R), 'shots avg', round(total / len(R), 2))
@@ -356,4 +422,4 @@ def main():
     cv2.setNumThreads(1)
     for i in range(a, b): p.stdin.write(draw(i / FPS, R, C).tobytes())
     p.stdin.close(); assert p.wait() == 0
-main()
+if __name__ == "__main__": main()
