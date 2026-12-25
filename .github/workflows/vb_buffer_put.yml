@@ -15,7 +15,7 @@ permissions: { contents: read }
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - name: Drive (rclone)
@@ -89,7 +89,7 @@ jobs:
           rclone copy "gd:PX_build/vb_long_1226/$TID" k -q; tar -xf k/ig_kit2.tar -C k
           rclone backend copyid gd: "$LID" k/src.mp4 -q
           python3 parts_cut.py
-          rclone copy out "gd:PX_build/vb_long_1226/$TID/out$ONLY" -q
+          for t in $(seq 1 80); do rclone copy out "gd:PX_build/vb_long_1226/$TID/out$ONLY" -q --retries 1 2>w_err.txt && break; echo "VB: no room on Drive yet, try $t"; [ "$t" = 80 ] && exit 1; sleep 90; done
           rclone lsjson "gd:PX_build/vb_long_1226/$TID/out$ONLY" | python3 -c "import json,sys; [print('VB id:', x['Name'], x['ID'], x['Size']) for x in json.load(sys.stdin)]"
       - name: put
         if: inputs.mode == 'put'
