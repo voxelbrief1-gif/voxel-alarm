@@ -55,6 +55,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; bash px/deliver.sh "$SPEC"
+  sidelong:   # spec = "RENDERNAME>ID:seconds,ID:seconds" : long beside its models in three windows
+    if: contains(inputs.steps, 'sidelong')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+        run: |
+          bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null
+          rclone copyto "vb2drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "gd:PX_build/$JOB/side_long.json" -q && echo ok
   covers:   # blind look at the covers in PX_build/<job>/covers.zip at phone size
     if: contains(inputs.steps, 'covers')
     runs-on: ubuntu-latest
