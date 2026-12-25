@@ -2,7 +2,7 @@ name: vb-drive-space
 # Drive space report + trash (Dec 22). Public repo: names never go to the log; the report goes to Drive VB_daily/_space/report.txt.
 # list: push jobs/drive_space.txt (any content). trash: push jobs/drive_trash.txt (one path per line, e.g. VB_x or VB_x_OUT/clips_cache) -> moved to Drive trash (30 days, recoverable).
 on:
-  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt", "jobs/drive_trashlist.txt", "jobs/drive_emptytrash.txt", "jobs/drive_purge_ids.txt", "jobs/drive_delete.txt"] }
+  push: { paths: ["jobs/drive_space.txt", "jobs/drive_trash.txt", "jobs/drive_purge.txt", "jobs/drive_autoclean_dry.txt", "jobs/drive_trashlist.txt", "jobs/drive_emptytrash.txt", "jobs/drive_purge_ids.txt", "jobs/drive_delete.txt", "jobs/drive_detail.txt"] }
   schedule: [{ cron: "30 5 * * *" }]   # 11:00 AM IST daily auto-clean (user yes Dec 22)
   workflow_dispatch: {}
 permissions: { contents: write }
@@ -29,9 +29,15 @@ jobs:
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_emptytrash.txt$' && MODE=emptytrash
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_purge_ids.txt$' && MODE=purgeid
           git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_delete.txt$' && MODE=delchecked
+          git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^jobs/drive_detail.txt$' && MODE=detail
           [ "${{ github.event_name }}" = schedule ] && MODE=auto
           R=report.txt; : > $R
-          if [ "$MODE" = delchecked ]; then
+          if [ "$MODE" = detail ]; then
+            echo "DETAIL LIST $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+            python3 vbdaily/drive_detail.py >> $R 2>&1
+            echo "--- trash:" >> $R; rclone lsjson gd: -R --files-only --drive-trashed-only 2>/dev/null | python3 -c 'import json,sys;[print("   %.1f MB  %s  %s"%(d["Size"]/1e6,d["ModTime"][:10],d["Path"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"])[:40]]' >> $R
+          elif [ "$MODE" = delchecked ]; then
             echo "CHECKED DELETE $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
             python3 vbdaily/drive_delchecked.py >> $R 2>&1
             sleep 30; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1

@@ -1,0 +1,60 @@
+"""Read-only detail list. jobs/drive_detail.txt lines:
+  all                -> every top-level folder, its subfolders (size/count/date)
+  tree|<path>        -> subfolders + 40 biggest files of <path>
+  probe|<path>       -> each video file in <path> (<=600 MB): duration, size, resolution, md5 of first 2 MB
+Writes to stdout (goes to the Drive report, never to the Actions log)."""
+import json, subprocess, os, hashlib, sys
+def rc(*a):
+    return subprocess.run(['rclone', *a], capture_output=True, text=True).stdout
+def lsj(p, *a):
+    try: return json.loads(rc('lsjson', 'gd:' + p, *a) or '[]')
+    except Exception: return []
+def size(p):
+    try: j = json.loads(rc('size', 'gd:' + p, '--json')); return j['bytes'], j['count']
+    except Exception: return -1, -1
+VID = ('.mp4', '.mov', '.mkv', '.webm', '.m4v')
+for line in open('jobs/drive_detail.txt'):
+    line = line.strip()
+    if not line or line.startswith('#'): continue
+    kind, _, p = line.partition('|')
+    if kind == 'all':
+        print('=== ALL top-level folders with subfolders')
+        tops = sorted(lsj('', '--max-depth', '1', '--dirs-only'), key=lambda d: d['Name'])
+        rows = []
+        for t in tops:
+            b, c = size(t['Name']); rows.append((b, c, t))
+        for b, c, t in sorted(rows, key=lambda r: -r[0]):
+            print('%8.0f MB %5d f  %s  %s/' % (b / 1e6, c, t['ModTime'][:10], t['Name']))
+            if b > 50e6:
+                subs = []
+                for s in lsj(t['Name'], '--max-depth', '1', '--dirs-only'):
+                    sb, sc = size(t['Name'] + '/' + s['Name']); subs.append((sb, sc, s))
+                for sb, sc, s in sorted(subs, key=lambda r: -r[0]):
+                    if sb > 10e6: print('     %7.0f MB %5d f  %s  %s/' % (sb / 1e6, sc, s['ModTime'][:10], s['Name']))
+                for f in sorted(lsj(t['Name'], '--max-depth', '1', '--files-only'), key=lambda f: -f['Size'])[:6]:
+                    if f['Size'] > 10e6: print('     %7.0f MB  file  %s  %s' % (f['Size'] / 1e6, f['ModTime'][:10], f['Name']))
+        for f in sorted(lsj('', '--max-depth', '1', '--files-only'), key=lambda f: -f['Size']):
+            if f['Size'] > 5e6: print('%8.0f MB  top file  %s  %s' % (f['Size'] / 1e6, f['ModTime'][:10], f['Name']))
+    elif kind == 'tree':
+        b, c = size(p); print('=== TREE %s  %.0f MB %d files' % (p, b / 1e6, c))
+        subs = []
+        for s in lsj(p, '--max-depth', '1', '--dirs-only'):
+            sb, sc = size(p + '/' + s['Name']); subs.append((sb, sc, s))
+        for sb, sc, s in sorted(subs, key=lambda r: -r[0]):
+            print('   %7.0f MB %5d f  %s  %s/' % (sb / 1e6, sc, s['ModTime'][:16], s['Name']))
+        for f in sorted(lsj(p, '-R', '--files-only'), key=lambda f: -f['Size'])[:40]:
+            print('   %7.1f MB  %s  %s' % (f['Size'] / 1e6, f['ModTime'][:16], f['Path']))
+    elif kind == 'probe':
+        print('=== PROBE %s' % p)
+        for f in sorted(lsj(p, '-R', '--files-only'), key=lambda f: -f['Size']):
+            if not f['Path'].lower().endswith(VID) or f['Size'] > 600e6: continue
+            subprocess.run(['rclone', 'copyto', 'gd:%s/%s' % (p, f['Path']), '/tmp/pv', '-q'])
+            o = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=width,height,codec_type',
+                                '-of', 'json', '/tmp/pv'], capture_output=True, text=True).stdout
+            try:
+                j = json.loads(o); dur = float(j['format']['duration'])
+                v = [s for s in j['streams'] if s.get('codec_type') == 'video'][0]; res = '%sx%s' % (v['width'], v['height'])
+            except Exception: dur, res = -1, '?'
+            h = hashlib.md5(open('/tmp/pv', 'rb').read()[-2_000_000:]).hexdigest()[:10] if os.path.exists('/tmp/pv') else '-'
+            print('   %7.1f MB  %6.1fs  %-9s  tail-md5 %s  %s  %s' % (f['Size'] / 1e6, dur, res, h, f['ModTime'][:16], f['Path']))
+            os.remove('/tmp/pv') if os.path.exists('/tmp/pv') else None
