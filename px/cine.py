@@ -173,6 +173,16 @@ def frame(sh_, t, d, w=W, h=H, slot=0):
         if VERT: c = int(h * sh_.get('cut', .5)); A, _ = frame(a, t, d, w, c - g // 2, 1); B, _ = frame(b, t, d, w, h - c - g // 2, 2); o = np.vstack([A, np.full((g, w, 3), 255, np.uint8), B])
         else: A, _ = frame(a, t, d, w // 2 - g // 2, h, 1); B, _ = frame(b, t, d, w - w // 2 - g // 2, h, 2); o = np.hstack([A, np.full((h, g, 3), 255, np.uint8), B])
         return o, None
+    if 'wipe' in sh_:   # before -> after: a bright edge runs over the picture; labels BEFORE / AFTER
+        a, b = sh_['wipe']; t0, L = sh_.get('at', d * .42), sh_.get('len', .55); u = ease((t - t0) / L); A = B = None
+        if u < 1: A, _ = frame(a, t, d, w, h, 1)
+        if u > 0: B, _ = frame(b, max(0, t - t0), max(.1, d - t0), w, h, 2)
+        o = A if B is None else B if A is None else None
+        if o is None: x = int(w * (1 - u)); o = np.hstack([A[:, :x], B[:, x:]]) if x > 0 else B; o = np.ascontiguousarray(o); cv2.rectangle(o, (max(0, x - int(5 * U)), 0), (x + int(5 * U), h), (255, 255, 255), -1)
+        o = np.ascontiguousarray(o); lb = sh_.get('labels', ['BEFORE', 'NOW'])
+        for tx, on, c in ((lb[0], u < .5, (20, 24, 32, 235)), (lb[1], u >= .5, (196, 38, 48, 240))):
+            if on and tx: im = text_im(tx, 60 * U, WHT, 0, ANTON, c); o = paste(o, im, im.shape[1] / 2 + 48 * U, h * sh_.get('ly', .10), 1, 0, False)
+        return o, None
     if 'art' in sh_:
         o, _ = base(dict({'cam': [.5, .5, 1.1, .5, .5, 1.2], 'blur': 31, 'bright': .75}, **sh_['bg']), t, d, w, h, slot); im = img(sh_['art'])
         p = sh_.get('pos', [.5, .5, .8, .5, .5, .9]); x = ease(t / d); px, py, s = (p[k] + (p[k + 3] - p[k]) * x for k in range(3))
@@ -232,6 +242,31 @@ def overlays(o, sh_, m, t, d):
             im = text_im(v['text'], 74 * U, WHT, 0, ANTON, (12, 14, 20, 225)); e = ease(tt / .3) * (1 - ease((tt - 2.6) / .3))
             cy = H * v['y'] if 'y' in v else H - 130 * U
             if e > 0: o = paste(o, im, -im.shape[1] / 2 + (im.shape[1] + 60 * U) * e, cy, 1, 0, False); cv2.rectangle(o, (int(48 * U * e), int(cy - im.shape[0] / 2)), (int(58 * U * e), int(cy + im.shape[0] / 2)), (10, 214, 255), -1)
+        elif ty == 'quote':   # what a game character says: dark box, thin cyan bar
+            k = ('q', v['text'], v.get('who', ''))
+            if k not in _tx:
+                f1, f2 = font(OSW, 40 * U), font(OSW, 64 * U); dd = ImageDraw.Draw(Image.new('L', (4, 4))); ls = v['text'].split('|'); ww = int(max([dd.textlength(q, font=f2) for q in ls] + [dd.textlength(v.get('who', ''), font=f1)])) + int(84 * U); hh = int((46 if v.get('who') else 0) * U + len(ls) * 68 * U + 34 * U)
+                im = Image.new('RGBA', (ww, hh), (10, 12, 18, 205)); dr = ImageDraw.Draw(im); dr.rectangle([0, 0, int(9 * U), hh], fill=(90, 220, 255, 255)); y = 14 * U
+                if v.get('who'): dr.text((36 * U, y), v['who'], font=f1, fill=(90, 220, 255, 255)); y += 46 * U
+                for q in ls: dr.text((36 * U, y), q, font=f2, fill=(255, 255, 255, 255)); y += 68 * U
+                _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+            im = _tx[k]; o = paste(o, im, W * v.get('x', .5), H * v.get('y', .84) + 14 * U * (1 - ease(tt / .14)), min(1, W * .86 / im.shape[1]), 0, False)
+        elif ty == 'msg':   # phone messages, one under the other: {'msgs': [[who, text, at], ..]}
+            y = H * v.get('y', .30)
+            for who, tx, at in v['msgs']:
+                if tt < at: break
+                k = ('m', who, tx)
+                if k not in _tx:
+                    f1, f2 = font(OSW, 34 * U), font(OSW, 58 * U); dd = ImageDraw.Draw(Image.new('L', (4, 4))); ls = tx.split('|'); ww = int(max(dd.textlength(q, font=f2) for q in ls) + 88 * U); hh = int(len(ls) * 62 * U + 82 * U); me = who.startswith('>')
+                    im = Image.new('RGBA', (ww, hh), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); dr.rounded_rectangle([0, 0, ww - 1, hh - 1], 34 * U, fill=(38, 130, 255, 245) if me else (236, 238, 242, 248)); c = (255, 255, 255) if me else (18, 20, 26); dr.text((44 * U, 14 * U), who.strip('>'), font=f1, fill=(214, 232, 255) if me else (120, 126, 138))
+                    for j, q in enumerate(ls): dr.text((44 * U, (52 + 62 * j) * U), q, font=f2, fill=c)
+                    _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+                im = _tx[k]; o = paste(o, im, W * (v.get('x', .5) + (.09 if who.startswith('>') else -.09)), y + im.shape[0] / 2, pop(tt - at, .2), 0, True); y += im.shape[0] + 26 * U
+        elif ty == 'fob':   # the key of this place swings in at the top left, with its name
+            e = ease(tt / .35) * (1 - ease((tt - v.get('stay', 2.4)) / .3))
+            if e > 0:
+                im = img(v['img']); an = 16 * math.exp(-tt * 1.6) * math.sin(tt * 7) ; o = paste(o, im, W * .085 + 0, -im.shape[0] * .5 * .8 * U + (im.shape[0] * .8 * U + 34 * U) * e, .8 * U, an, True)
+                nm = text_im(v['text'], 82 * U, WHT, 0, ANTON, (12, 14, 20, 225)); o = paste(o, nm, W * .085 + im.shape[1] * .42 * U + nm.shape[1] / 2 * e, 190 * U, max(.02, e), 0, False)
         elif ty == 'time':
             ys = v['years']; n = len(ys); y = int(H * v.get('y', .86)); x0, x1 = (.10, .84) if VERT else (.12, .88); X = lambda j: int(W * (x0 + (x1 - x0) * j / (n - 1)))
             cv2.line(o, (X(0), y), (X(n - 1), y), (0, 0, 0), int(14 * U)); cv2.line(o, (X(0), y), (X(n - 1), y), (170, 170, 170), int(6 * U))
@@ -268,7 +303,7 @@ def shots(L):
         R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
     CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
     for k, (a, b, s, ln) in enumerate(R):
-        q = s.get('bg') if 'art' in s else s; cu = CU.get((q or {}).get('src', ''))
+        q = s.get('bg') if 'art' in s else {} if 'wipe' in s or 'split' in s else s; cu = CU.get((q or {}).get('src', ''))
         if not cu or q.get('freeze'): continue
         sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
         if (b - a) * sp > av:
@@ -310,6 +345,15 @@ def audio(L, R, total):
             if nm == 'whoosh': i -= int(.12 * SR)
             if nm == 'rise': i = int((b - 1.1) * SR)
             i = max(0, i); x = x[:max(0, n - i)]; fx[i:i + len(x)] += x * S.get('sfx_gain', .55)
+    import tempfile
+    for a, b, s, ln in R:
+        if not s.get('game'): continue
+        tp = tempfile.mktemp('.wav'); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, s['ss'])), '-i', f"{SRC}/{s['src']}", '-t', f'{b - a:.3f}', '-vn', '-ar', str(SR), '-ac', '1', tp])
+        if r.returncode or not os.path.exists(tp): print('NO GAME SOUND', s['src']); continue
+        w = wave.open(tp); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); os.remove(tp); x = x.copy()
+        e = np.sqrt(np.convolve(x ** 2, np.ones(4800) / 4800, 'same')); lv = np.percentile(e, 85) + 1e-6; x = np.clip(x * min(8, .11 / lv) * s['game'], -.9, .9)
+        for q0, q1 in s.get('bleep', []): i0, i1 = int(q0 * SR), min(len(x), int(q1 * SR)); x[i0:i1] = .13 * np.sin(2 * np.pi * 1000 * np.arange(max(0, i1 - i0)) / SR)
+        f = int(.05 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); i = int(a * SR); fx[i:i + len(x)] += x[:n - i]
     def wr(p, x): w = wave.open(p, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes()); w.close()
     wr(f'{OUT}/vo.wav', vo); wr(f'{OUT}/fx.wav', fx); mu = f'{WORK}/music.mp3'; args = ['-i', f'{OUT}/vo.wav', '-i', f'{OUT}/fx.wav']; g = S.get('music_db', -21)
     if S.get('music_parts'):   # one bed out of several tracks: each starts at its line, 2.5 s crossfades
@@ -317,7 +361,7 @@ def audio(L, R, total):
         for k, q in enumerate(MP):
             d = st[k + 1] - st[k] + 2.5; sh('ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-ss', q.get('ss', 0), '-i', f'{WORK}/music_{k}.mp3', '-t', f'{d:.2f}', '-af', f"loudnorm=I={-16 + q.get('db', 0)}:TP=-1.5:LRA=9,afade=t=in:d={2.5 if k else .3},afade=t=out:st={d - 2.5:.2f}:d=2.5", '-ar', SR, '-ac', 1, f'{WORK}/mp.wav')
             w = wave.open(f'{WORK}/mp.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; w.close(); i = max(0, int(st[k] * SR)); x = x[:n - i]; bed[i:i + len(x)] += x
-        for a, b in [(L[i]['t0'], L[i]['t1']) for i in S.get('music_mute', [])]: i0, i1 = int((a - .9) * SR), int((b + .2) * SR); r = int(.5 * SR); bed[i0:i0 + r] *= np.linspace(1, .08, r); bed[i0 + r:i1] *= .08; bed[i1:i1 + 2 * r] *= np.linspace(.08, 1, len(bed[i1:i1 + 2 * r]))
+        for a, b in [(L[i]['t0'], L[i]['t1']) for i in sorted(set(S.get('music_mute', []) + [k for k, q in enumerate(L) if any(z.get('game', 0) >= .6 for z in q['shots'])]))]: i0, i1 = int((a - .9) * SR), int((b + .2) * SR); r = int(.5 * SR); bed[i0:i0 + r] *= np.linspace(1, .08, r); bed[i0 + r:i1] *= .08; bed[i1:i1 + 2 * r] *= np.linspace(.08, 1, len(bed[i1:i1 + 2 * r]))
         wr(f'{WORK}/bed.wav', bed); mu = f'{WORK}/bed.wav'
     if os.path.exists(mu):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
@@ -342,7 +386,7 @@ def use_read():
     src = f"{WORK}/src/{S['read']}"; q0 = f'{VO}/read_done'; tp = S.get('read_speed', 1.0)
     if os.path.exists(q0): return   # segment workers run main() too
     os.makedirs(VO, exist_ok=True); W_ = json.load(open(src[:-4] + '.json'))['words']; nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
-    sc = [(i, w) for i, ln in enumerate(S['lines']) for w in ln.get('say', ln['text']).split() if nz(w)]
+    LN = [ln for ln in S['lines'] if not ln.get('silent')]; sc = [(i, w) for i, ln in enumerate(LN) for w in ln.get('say', ln['text']).split() if nz(w)]
     tm = [None] * len(sc)
     for a, b, n in difflib.SequenceMatcher(None, [nz(w) for _, w in sc], [nz(w[0]) for w in W_], autojunk=False).get_matching_blocks():
         for k in range(n): tm[a + k] = W_[b + k][1:3]
@@ -359,11 +403,11 @@ def use_read():
     ed = np.flatnonzero(np.diff(np.flatnonzero(keep)) > 1); n = int(.006 * SR)
     for k in ed: y[max(0, k - n):k + 1] *= np.linspace(1, 0, min(n, k) + 1); y[k + 1:k + 1 + n] *= np.linspace(0, 1, len(y[k + 1:k + 1 + n]))
     print('read', round(len(x) / SR, 1), 's ->', round(len(y) / SR, 1), 's'); x = y; e = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); T0 = len(x) / SR
-    rng = [[tm[k] for k in range(len(sc)) if sc[k][0] == i] for i in range(len(S['lines']))]; cut = [0.0]
+    rng = [[tm[k] for k in range(len(sc)) if sc[k][0] == i] for i in range(len(LN))]; cut = [0.0]
     for a, b in zip(rng, rng[1:]):   # cut at the quietest spot between two lines
         lo, hi = a[-1][1] / tp - .05, max(b[0][0] / tp + .03, a[-1][1] / tp + .04); seg = e[int(lo * SR):int(hi * SR)]; cut.append(lo + int(np.argmin(seg)) / SR)
     cut.append(T0)
-    for i, ln in enumerate(S['lines']):
+    for i, ln in enumerate(LN):
         a, b = cut[i], cut[i + 1]; y = x[int(a * SR):int(b * SR)].copy(); g = np.where(np.sqrt(np.convolve(y ** 2, np.ones(480) / 480, 'same')) > .010 * 32767)[0]
         h0, h1 = (max(0, g[0] - int(.03 * SR)), min(len(y), g[-1] + int(.07 * SR))) if len(g) else (0, len(y)); y = y[h0:h1]; n = int(.008 * SR); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); o = a + h0 / SR
         w = wave.open(f'{VO}/{vkey(ln)}.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(y.astype(np.int16).tobytes()); w.close()

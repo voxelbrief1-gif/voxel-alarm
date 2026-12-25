@@ -6,7 +6,8 @@ on:
       handles: { required: false, default: "" }
       rx: { required: false, default: "" }
       days: { required: false, default: '21' }
-permissions: { contents: read }
+      council: { required: false, default: '' }   # Drive path of a prompt; answers go back to Drive, nothing in the log
+permissions: { contents: read, models: read }
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -19,3 +20,9 @@ jobs:
       - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", HANDLES: "${{ inputs.handles }}", RX: "${{ inputs.rx }}" }
         if: inputs.handles != ''
         run: python3 px/motel_ch.py
+      - if: inputs.council != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", C: "${{ inputs.council }}" }
+        run: |
+          bash px/drive.sh; rclone copyto "gd:$C" /tmp/prompt.txt -q
+          python3 vb_router.py all /tmp/prompt.txt /tmp/out.md > /dev/null 2>&1 || true
+          ls -l /tmp/out.md; rclone copyto /tmp/out.md "gd:${C%.txt}_answers.md" -q && echo saved
