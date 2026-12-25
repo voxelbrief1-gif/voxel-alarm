@@ -44,6 +44,12 @@ for line in open('jobs/drive_detail.txt'):
             print('   %7.0f MB %5d f  %s  %s/' % (sb / 1e6, sc, s['ModTime'][:16], s['Name']))
         for f in sorted(lsj(p, '-R', '--files-only'), key=lambda f: -f['Size'])[:40]:
             print('   %7.1f MB  %s  %s' % (f['Size'] / 1e6, f['ModTime'][:16], f['Path']))
+    elif kind == 'md5':
+        print('=== MD5 %s' % p)
+        for l in sorted(rc('md5sum', 'gd:' + p).splitlines(), key=lambda x: x[33:]):
+            print('   ' + l)
+        for f in sorted(lsj(p, '-R', '--files-only'), key=lambda f: -f['Size'])[:12]:
+            print('   %7.1f MB  %s  %s' % (f['Size'] / 1e6, f['ModTime'][:16], f['Path']))
     elif kind == 'probe':
         print('=== PROBE %s' % p)
         for f in sorted(lsj(p, '-R', '--files-only'), key=lambda f: -f['Size']):

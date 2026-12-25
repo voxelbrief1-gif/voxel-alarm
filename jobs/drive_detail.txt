@@ -1,11 +1,13 @@
-all
-tree|PX_build/vb_long_1226
-tree|PX_build/2026-12-25_L
-tree|parts
-probe|PX_build/vb_long_1225fin
-probe|VoxelBrief 2026-12-25 ALL FINAL
-probe|PX_build/vb_long_1225
-probe|PX_build/vb_long_1225cb
-probe|PX_build/vb_long_1225cbfix
-probe|PX_build/vb_long_1225d
-probe|PX_build/vb_long_1225z
+md5|PX_build/vb_long_1225fin
+md5|PX_build/vb_long_ig_1225
+md5|VoxelBrief 2026-12-25 ALL FINAL/Long - Hackers Who Cancelled Christmas
+tree|PX_build/L01_cars_bikes_garages
+tree|PX_build/01_fastest_car
+tree|PX_build/02_missable_garages
+tree|PX_build/03_fastest_bike
+tree|PX_build/04_jewelry
+tree|PX_build/L02_v2
+tree|PX_build/vb_door
+tree|VB_buffer_copies
+tree|VB_2026-12-22
+tree|PX_research
