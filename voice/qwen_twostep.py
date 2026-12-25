@@ -2,7 +2,7 @@
 python qwen_twostep.py job.json out <shard>   job: {"text","ref_text","designs":[..],"lo":95,"hi":150,"seeds":4,"keep":2,"reads":3,"parts":[["a","text"],..] optional}"""
 import sys, json, os, time, re, subprocess, difflib, torch, numpy as np, soundfile as sf, librosa
 J = json.load(open(sys.argv[1])); out = sys.argv[2]; sh = int(sys.argv[3]); os.makedirs(out, exist_ok=True); torch.set_num_threads(os.cpu_count()); from qwen_tts import Qwen3TTSModel
-def push(): subprocess.run(["rclone", "copy", out, "gd:PX_build/" + os.environ["JOB"] + "/" + J.get("dest", "reads2"), "-q"])
+def push(): subprocess.run(["rclone", "copy", out, os.environ.get("OUTROOT", "gd:PX_build/") + os.environ["JOB"] + "/" + J.get("dest", "reads2") + "_%d" % sh, "-q"])
 def pitch(x, sr):
     y = librosa.resample(x, orig_sr=sr, target_sr=16000); f, _, _ = librosa.pyin(y, fmin=60, fmax=350, sr=16000, frame_length=1024); f = f[~np.isnan(f)]; return float(np.median(f)), float((12 * np.log2(f / np.median(f))).std())
 load = lambda n: Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + n, device_map="cpu", dtype=torch.float32)

@@ -11,7 +11,7 @@ on:
       shards: { required: false, default: '[0]' }
       n: { required: false, default: '1' }
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}" }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait; bash drive2/setup.sh
           mkdir -p w/out w/models; rclone copyto "gd:PX_build/$JOB/$K" kit.tgz -q; tar -xzf kit.tgz -C w
           python vb3d/get_models.py w/models.txt w/models
-          cd w; SHARD=${{ matrix.p }} NSHARDS=$N python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"; ls out | head; rclone copy out "gd:PX_build/$JOB/out_${K%%.*}" -q
+          cd w; SHARD=${{ matrix.p }} NSHARDS=$N python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"; ls out | head; rclone copy out "vb2drive:BUILDS/VB_build/$JOB/out_${K%%.*}_${{ matrix.p }}" -q

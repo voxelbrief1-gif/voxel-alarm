@@ -8,7 +8,7 @@ on:
       shards: { required: true }
       script: { required: false, default: 'qwen_reads.py' }   # or qwen_twostep.py
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", S: "${{ inputs.script }}" }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", S: "${{ inputs.script }}", OUTROOT: "vb2drive:BUILDS/VB_build/", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg sox libsox-dev >/dev/null) & bash px/drive.sh; wait
+          (sudo apt-get -qq install -y ffmpeg sox libsox-dev >/dev/null) & bash px/drive.sh; wait; bash drive2/setup.sh
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper soundfile
           rclone copyto "gd:PX_build/$JOB/$F" job.json -q; mkdir -p refs; rclone copy "gd:PX_build/$JOB/refs" refs -q || true
           python -W ignore "voice/$S" job.json out ${{ matrix.p }}
