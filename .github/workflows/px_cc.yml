@@ -9,6 +9,7 @@ on:
       council: { required: false, default: '' }   # Drive path of a prompt; answers go back to Drive, nothing in the log
       cp: { required: false, default: '' }   # Drive copies: src>dst;src>dst  (own job files)
       ls: { required: false, default: '' }   # Drive folder: names and sizes
+      art: { required: false, default: '' }   # Drive folder of own CC BY clips -> short-lived run artifact (saves Drive space)
       waitn: { required: false, default: '1' }   # look for the folder this many times, 45 s apart
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
 permissions: { contents: read, models: read }
@@ -41,3 +42,10 @@ jobs:
         run: |
           (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & bash px/drive.sh; wait; IFS='>' read -r a b st <<< "$Q"; mkdir -p c l; o=-1; for k in $(seq 1 ${WAITN:-1}); do n=$(rclone lsf "gd:$a" --include '*.mp4' 2>/dev/null | wc -l); [ "$WAITN" = 1 ] || echo "$(date -u +%H:%M) $n files"; [ $n -gt 0 ] && [ $n = $o ] && break; o=$n; [ "$WAITN" = 1 ] || sleep 45; done; rclone lsf "gd:$b" 2>/dev/null | sed -n 's/_1\.jpg$/.mp4/p' > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt > want.txt || true; rclone copy "gd:$a" c -q --transfers 6 --files-from want.txt
           python3 px/gb_sheets.py c l "$st"; rclone copy l "gd:$b" -q --transfers 8 && echo uploaded; rclone about gd: | grep -i free
+      - if: inputs.art != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.art }}" }
+        run: |
+          bash px/drive.sh; mkdir -p a; IFS=';'; for q in $Q; do rclone copy "gd:$q" "a/$(basename "$q")" -q --transfers 8; done; du -sh a; find a -type f | wc -l; rclone about gd: | grep -i free
+      - if: inputs.art != ''
+        uses: actions/upload-artifact@v4
+        with: { name: clips, path: a, retention-days: 3, compression-level: 0 }
