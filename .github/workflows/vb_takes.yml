@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          case "$A" in PACK*) bash px/drive.sh; bash drive2/setup.sh; set -- $A; rclone copy "gd:PX_build/$JOB/vobest/$2" vo_raw -q; tar -cf "vo_$2.tar" vo_raw; rclone copy "vo_$2.tar" vb2drive:BUILDS/VB_build/2026-12-27_door -q && echo PACKED; exit 0;; esac
+          case "$A" in PACK*) bash px/drive.sh; bash drive2/setup.sh; set -- $A; rclone copy "gd:PX_build/$JOB/vobest/$2" vo_raw -q; mkdir pk; tar -cf - vo_raw | split -b 9000000 -d - "pk/vo_$2.tar."; rclone copy pk vb2drive:BUILDS/VB_build/2026-12-27_door -q && echo PACKED; exit 0;; esac
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile librosa) & bash px/drive.sh; wait; set -- $A
           rclone copy "gd:PX_build/$JOB/reads" t --include "$1__q*" -q; rclone copyto "gd:PX_build/$JOB/$2" groups.json -q; ls t | wc -l
           rm -rf only; mkdir only; ln -s "$PWD"/t/*.wav only/; python -W ignore voice/voice_check.py only --out rep.json --top 12 || true
