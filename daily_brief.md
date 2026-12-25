@@ -1,26 +1,26 @@
-# VoxelBrief daily brief (2026-12-24 07:57 IST)
+# VoxelBrief daily brief (2026-12-25 07:58 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 71 | Happy Holidays, See You Next Year - Aftermath | holiday reward fix | 2 | 320 | REWARD,PROBLEM->FIX |
-| 2 | 62 | Resident Evil Requiem DLC and Anniversary Edition Pre-Orders Open - dLcompare | resident evil requiem preorder | 25 | 14305 | - |
-| 3 | 60 | The Best Horror Games Of 2026 | best horror games 2026 | 25 | 17123 | - |
-| 4 | 59 | Sonic Racing: CrossWorlds Kicks Off 2027 with the Evangelion DLC Pack | sonic racing evangelion dlc | 25 | 6697 | LAUNCH,STREAMER |
-| 5 | 52 | GTA 6's Lucia Actress Stars in New Travis Scott Music Video | lucia actress travis scott video | ? | ? | PROBLEM->FIX,STREAMER |
-| 6 | 51 | Star Wars KOTOR Remake devs discussed reviving Mass Effect, CEO says | kotor remake mass effect revival | ? | ? | LEAK,PROBLEM->FIX |
-| 7 | 48 | LEGO The Incredibles Suddenly Delisted on PS4 without Warning | lego incredibles ps4 delisted | ? | ? | SALE |
-| 8 | 43 | Jurassic Park: Survival "has to blow people away," says Saber boss, but "it's ta | jurassic park survival update | ? | ? | - |
-| 9 | 35 | Modern Warfare 4 is a reminder that Call of Duty can be fantastic when it's not  | modern warfare 4 review | 25 | 245 | - |
+| 1 | 73 | Game of the Year: Best PS5 Open World Game of 2026 | best PS5 open world 2026 | 10 | 2781 | LEAK |
+| 2 | 54 | 'We're Not Five Years Off Anymore': Saber CEO Shares Update on Jurassic Park: Su | Jurassic Park Survival update | 17 | 1909 | - |
+| 3 | 54 | Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com | Modern Warfare 4 sales claim | 4 | 24 | SALE |
+| 4 | 52 | On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass | Path of Exile 2 Karui weapon | 10 | 600 | - |
+| 5 | 48 | Final Fantasy VII MAI settings: planned player controls - NeoTeo | Final Fantasy VII MAI controls fix | 0 | 0 | PROBLEM->FIX |
+| 6 | 48 | Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt y | Fable marriage divorce cost | 3 | 26 | - |
+| 7 | 48 | Alienware’s 16 Aurora Gaming Laptop With an RTX 5060 Drops to $1,499.99 - FullCl | Alienware Aurora RTX 5060 price | 1 | 0 | - |
+| 8 | 43 | Fable devs know some players "just want to break s***" so they built the RPG "wa | Fable break things gameplay | 0 | 0 | - |
+| 9 | 33 | The Simpsons Hit & Run Remake Revealed for Summer 2027 - GamerBraves | Simpsons Hit & Run remake 2027 | 25 | 342 | - |
 
 ## Top 3 angles
-- **Happy Holidays, See You Next Year - Aftermath** (71): how to claim the after‑year holiday reward | top rival now: WORST DEV NOTE EVER! NEW EVENTS & REWARDS - SOLO LEVELING: ARISE
-- **Resident Evil Requiem DLC and Anniversary Edition Pre-Orders Open - dLcompare** (62): details on pre‑ordering the DLC and anniversary edition | top rival now: RESIDENT EVIL REQUIEM ECHOES OF SPENCER: DURACIÓN, PRECIO Y JUGABILIDA
-- **The Best Horror Games Of 2026** (60): list of top horror titles to play now | top rival now: 5TH DAY, FINDING THE BEST TERRIFYING ROBLOX CHRISTMAS HORROR GAMES TO 
+- **Game of the Year: Best PS5 Open World Game of 2026** (73): which open‑world title to focus on for PS5 this year | top rival now: TOP 2026 | I MIGLIORI VIDEOGIOCHI DELL'ANNO SECONDO PLAYERINSIDE
+- **'We're Not Five Years Off Anymore': Saber CEO Shares Update on Jurassic Park: Survival** (54): latest development timeline for the upcoming game | top rival now: FINALLY! SOME NEWS ABOUT JURASSIC PARK SURVIVAL'S RELEASE!
+- **Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com** (54): what the reported growth means for buying the game now | top rival now: Call of Duty Modern Warfare 4: Activision Claims Growth After Report
 
 ## Free right now (from digest)
-- Epic Free Now: Fortune Seller
+- Epic Free Now: Sea of Stars: Sunset Edition
 
 Competitors: see competitors.md. Sources per story: digest.md.
