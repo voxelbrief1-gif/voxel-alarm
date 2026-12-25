@@ -381,6 +381,15 @@ def lufs(p):   # whole-file loudness, for one steady gain (a moving gain would f
     e = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', p, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 def level(src, dst, I, ch):
     g = I - lufs(src); sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'aresample=192000,volume={g:.2f}dB,alimiter=limit=0.81:attack=4:release=70:level=false,aresample={SR}', '-ac', ch, dst); print('level', round(g, 1), 'dB ->', lufs(dst), 'LUFS')
+def sel_read():
+    """S['read_sel'] = [[wav, a, b], ..]: a new read out of pieces of finished reads (seconds), .35 s apart -> S['read'] with its word times"""
+    import wave
+    if os.path.exists(f'{VO}/read_done'): return
+    X, W_, T, sr0 = [], [], 0.0, None
+    for f, a, b in S['read_sel']:
+        w = wave.open(f'{WORK}/src/{f}'); sr = w.getframerate(); assert sr0 in (None, sr), (f, sr); sr0 = sr; w.setpos(max(0, int(a * sr))); x = np.frombuffer(w.readframes(int((b - max(0, a)) * sr)), np.int16).astype(np.float32); w.close(); n = int(.008 * sr); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
+        W_ += [[q[0], round(q[1] - a + T, 3), round(q[2] - a + T, 3)] for q in json.load(open(f"{WORK}/src/{f[:-4]}.json"))['words'] if q[1] >= a - .02 and q[2] <= b + .06]; X += [x, np.zeros(int(.35 * sr), np.float32)]; T += len(x) / sr + int(.35 * sr) / sr
+    w = wave.open(f"{WORK}/src/{S['read']}", 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr0); w.writeframes(np.concatenate(X).astype(np.int16).tobytes()); w.close(); json.dump({'words': W_}, open(f"{WORK}/src/{S['read'][:-4]}.json", 'w')); print('read from pieces', len(S['read_sel']), round(T, 1), 's', len(W_), 'words')
 def use_read():
     """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
     import re, difflib, wave
@@ -419,6 +428,7 @@ def use_read():
     open(q0, 'w').write('1')
 def main():
     if MODE == 'voice': return voice()
+    if S.get('read_sel'): sel_read()
     if S.get('read'): use_read()
     if S.get('vo_speed') and not S.get('read'):   # tighter read without a new recording (pitch stays)
         for ln in S['lines']:
