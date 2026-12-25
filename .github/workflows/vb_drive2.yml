@@ -10,7 +10,7 @@ on:
       mode:
         description: "connect (leave as it is)"
         type: choice
-        options: [connect, check, precheck, share]
+        options: [connect, check, precheck, share, sizes]
         default: connect
 permissions: { contents: read }
 concurrency: { group: vb-drive2 }
@@ -53,3 +53,6 @@ jobs:
       - name: Share BUILDS with the old Drive's account (viewer)
         if: env.MODE == 'share'
         run: python3 drive2/share.py
+      - name: Sizes (read only)
+        if: env.MODE == 'sizes'
+        run: python3 drive2/sizes.py
