@@ -1,22 +1,22 @@
 name: vb-3d-models
-# Find openly licensed (CC BY / CC0) 3D models for our own renders, check sheet as artifact.
+# Check sheets of openly licensed (CC BY / CC0) 3D models by id, light copies to the private Drive folder.
 on:
   workflow_dispatch:
     inputs:
-      queries: { required: true }
+      queries: { required: true }   # "<drive job> id id id | id id id"  (one shard per | block)
 permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.queries }}" }
 jobs:
   find:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { p: [0, 1, 2, 3, 4] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
-      - env: { Q: "${{ inputs.queries }}" }
-        run: |
-          sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
-          pip -q install bpy==5.3.1 pillow
-          python vb3d/find_models.py "$Q" out; python vb3d/sheet_models.py out
-      - uses: actions/upload-artifact@v4
-        with: { name: models, path: out/SHEET.jpg, retention-days: 3 }
+      - run: |
+          JOB="${Q%% *}"; B="$(printf '%s' "${Q#* }" | cut -d'|' -f$(( ${{ matrix.p }} + 1 )))"; [ -z "$(echo $B)" ] && exit 0
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
+          mkdir -p out; printf '%s\n' $B > ids.txt; python vb3d/get_models.py ids.txt out; python vb3d/sheet_ids.py out 2>&1 | grep -E "MODEL|fail|Error"
+          rclone copy out/light "gd:PX_build/$JOB/models" -q && echo UPLOADED
