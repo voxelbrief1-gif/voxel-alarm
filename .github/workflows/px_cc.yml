@@ -4,6 +4,7 @@ on:
     inputs:
       queries: { required: false, default: "" }
       handles: { required: false, default: "" }
+      credits: { required: false, default: '' }   # our clip sources: channel + licence
       rx: { required: false, default: "" }
       days: { required: false, default: '21' }
       council: { required: false, default: '' }   # Drive path of a prompt; answers go back to Drive, nothing in the log
@@ -24,6 +25,9 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+      - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", IDS: "${{ inputs.credits }}" }
+        run: python3 px/credits.py "$IDS"
+        if: inputs.credits != ''
       - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", QUERIES: "${{ inputs.queries }}", DAYS: "${{ inputs.days }}" }
         run: python3 px/motel_dig.py
         if: inputs.queries != ''
