@@ -99,9 +99,9 @@ def timing():
 # ---------- sources ----------
 _cap = {}
 class Clip:
-    def __init__(s, path): s.c = cv2.VideoCapture(path); s.fps = s.c.get(cv2.CAP_PROP_FPS) or 30; s.n = -1; s.last = None; assert s.c.isOpened(), path
+    def __init__(s, path): s.c = cv2.VideoCapture(path); s.fps = s.c.get(cv2.CAP_PROP_FPS) or 30; s.n = -1; s.last = None; s.N = int(s.c.get(cv2.CAP_PROP_FRAME_COUNT) or 1e9); assert s.c.isOpened(), path
     def at(s, t):
-        k = max(0, int(round(t * s.fps)))
+        k = max(0, min(s.N - 2, int(round(t * s.fps))))
         if k == s.n and s.last is not None: return s.last
         if k < s.n or k > s.n + 90 or s.n < 0: s.c.set(cv2.CAP_PROP_POS_FRAMES, k); s.n = k - 1
         while s.n < k:
@@ -268,7 +268,8 @@ def shots(L):
         R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
     CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
     for k, (a, b, s, ln) in enumerate(R):
-        q = s.get('bg') if 'art' in s else s; cu = CU.get((q or {}).get('src', ''))
+        q = s.get('bg') if 'art' in s else s; n_ = (q or {}).get('src', ''); cu = CU.get(n_)
+        if n_.endswith('.mp4') and CU and VERT: g_ = clip(n_, 9); cu = (cu or []) + [g_.N / g_.fps]   # the end of the file counts as a cut too
         if not cu or q.get('freeze'): continue
         sp = q.get('speed', 1.0); nx = next((c for c in cu if c > q['ss'] + .02), 1e9); av = nx - q['ss'] - .06
         if (b - a) * sp > av:
