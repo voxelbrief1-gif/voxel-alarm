@@ -14,10 +14,93 @@ env: { JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }
 jobs:
   r:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     strategy: { fail-fast: false, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_00", key: "kf-${{ inputs.job }}-main-00-x", restore-keys: "kf-${{ inputs.job }}-main-00-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_01", key: "kf-${{ inputs.job }}-main-01-x", restore-keys: "kf-${{ inputs.job }}-main-01-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_02", key: "kf-${{ inputs.job }}-main-02-x", restore-keys: "kf-${{ inputs.job }}-main-02-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_03", key: "kf-${{ inputs.job }}-main-03-x", restore-keys: "kf-${{ inputs.job }}-main-03-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_04", key: "kf-${{ inputs.job }}-main-04-x", restore-keys: "kf-${{ inputs.job }}-main-04-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_05", key: "kf-${{ inputs.job }}-main-05-x", restore-keys: "kf-${{ inputs.job }}-main-05-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_06", key: "kf-${{ inputs.job }}-main-06-x", restore-keys: "kf-${{ inputs.job }}-main-06-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_07", key: "kf-${{ inputs.job }}-main-07-x", restore-keys: "kf-${{ inputs.job }}-main-07-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_08", key: "kf-${{ inputs.job }}-main-08-x", restore-keys: "kf-${{ inputs.job }}-main-08-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_09", key: "kf-${{ inputs.job }}-main-09-x", restore-keys: "kf-${{ inputs.job }}-main-09-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_10", key: "kf-${{ inputs.job }}-main-10-x", restore-keys: "kf-${{ inputs.job }}-main-10-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_11", key: "kf-${{ inputs.job }}-main-11-x", restore-keys: "kf-${{ inputs.job }}-main-11-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_12", key: "kf-${{ inputs.job }}-main-12-x", restore-keys: "kf-${{ inputs.job }}-main-12-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_13", key: "kf-${{ inputs.job }}-main-13-x", restore-keys: "kf-${{ inputs.job }}-main-13-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_14", key: "kf-${{ inputs.job }}-main-14-x", restore-keys: "kf-${{ inputs.job }}-main-14-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_15", key: "kf-${{ inputs.job }}-main-15-x", restore-keys: "kf-${{ inputs.job }}-main-15-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_16", key: "kf-${{ inputs.job }}-main-16-x", restore-keys: "kf-${{ inputs.job }}-main-16-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/main_17", key: "kf-${{ inputs.job }}-main-17-x", restore-keys: "kf-${{ inputs.job }}-main-17-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_00", key: "kf-${{ inputs.job }}-fix-00-x", restore-keys: "kf-${{ inputs.job }}-fix-00-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_01", key: "kf-${{ inputs.job }}-fix-01-x", restore-keys: "kf-${{ inputs.job }}-fix-01-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_02", key: "kf-${{ inputs.job }}-fix-02-x", restore-keys: "kf-${{ inputs.job }}-fix-02-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_03", key: "kf-${{ inputs.job }}-fix-03-x", restore-keys: "kf-${{ inputs.job }}-fix-03-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_04", key: "kf-${{ inputs.job }}-fix-04-x", restore-keys: "kf-${{ inputs.job }}-fix-04-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_05", key: "kf-${{ inputs.job }}-fix-05-x", restore-keys: "kf-${{ inputs.job }}-fix-05-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_06", key: "kf-${{ inputs.job }}-fix-06-x", restore-keys: "kf-${{ inputs.job }}-fix-06-" }
+      - if: ${{ startsWith(inputs.script, 'kitchen/finish2') }}
+        uses: actions/cache/restore@v4
+        with: { path: "kc/fix_07", key: "kf-${{ inputs.job }}-fix-07-x", restore-keys: "kf-${{ inputs.job }}-fix-07-" }
       - run: case "$S" in */*) X="$S";; *) X="fleas/$S";; esac; P="${{ matrix.p }}" bash "vb3d/$X" $ARGS
+      - if: ${{ startsWith(inputs.script, 'kitchen/render2') }}
+        run: echo "PP=$(printf %02d ${{ matrix.p }})" >> "$GITHUB_ENV"
+      - if: ${{ startsWith(inputs.script, 'kitchen/render2') }}
+        uses: actions/cache/save@v4
+        with: { path: "kc/${{ inputs.kit }}_${{ env.PP }}", key: "kf-${{ inputs.job }}-${{ inputs.kit }}-${{ env.PP }}-${{ github.run_id }}" }
