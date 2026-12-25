@@ -10,10 +10,9 @@ on:
       args: { required: false, default: '' }
       shards: { required: false, default: '[0]' }
       n: { required: false, default: '1' }
-      save: { required: false, default: 'drive' }   # artifact = locked (encrypted) run artifacts for 5 days, when the Drive is full
       prev: { required: false, default: '' }   # "18:7,12" = parts of an earlier run that are already saved
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", SAVE: "${{ inputs.save }}", PREV: "${{ inputs.prev }}" }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", ARGS: "${{ inputs.args }}", N: "${{ inputs.n }}", PREV: "${{ inputs.prev }}" }
 jobs:
   r:
     runs-on: ubuntu-latest
@@ -28,9 +27,4 @@ jobs:
           mkdir -p w/out w/models; rclone copyto "gd:PX_build/$JOB/$K" kit.tgz -q; tar -xzf kit.tgz -C w
           rclone copy "gd:PX_build/$JOB/kit3d" k3d -q || true; if ls k3d/m3n.* >/dev/null 2>&1; then mkdir -p w/m; cat k3d/m3n.* | tar -xz -C w/m; else python vb3d/get_models.py w/models.txt w/models; fi
           cp vb3d/run_parts.py w/; cd w; SHARD=${{ matrix.p }} NSHARDS=$N python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"; ls out | wc -l
-          if [ "$SAVE" != artifact ]; then rclone copy out "gd:PX_build/$JOB/out_${K%%.*}" -q; fi
-      - if: ${{ always() && inputs.save == 'artifact' }}
-        run: tar -C w -cf - out | openssl enc -aes-256-cbc -pbkdf2 -pass env:CSEC -out frames_${{ matrix.p }}.bin; ls -la frames_*.bin
-      - if: ${{ always() && inputs.save == 'artifact' }}
-        uses: actions/upload-artifact@v4
-        with: { name: "frames_${{ matrix.p }}", path: "frames_${{ matrix.p }}.bin", retention-days: 5, compression-level: 0 }
+          if [ "$S" != run_parts.py ]; then rclone copy out "gd:PX_build/$JOB/out_${K%%.*}" -q; fi

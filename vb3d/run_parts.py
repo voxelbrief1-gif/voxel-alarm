@@ -26,7 +26,7 @@ from scenes5 import *
 PK=[]; PN=[int(time.time())]; TP=[time.time()]
 def pack():
     # finished frames go to the private Drive every few minutes, so a stop never loses them
-    if not PK or not GA or os.environ.get('SAVE')=='artifact': return
+    if not PK or not GA: return
     n=f'pk{I_:02d}_{PN[0]}'; PN[0]+=1; open('l.txt','w').write('\n'.join(p+'.jpg' for p in PK)); json.dump(PK,open(f'done_{n}.json','w'))
     r=subprocess.run(f'tar -C out -cf {n}.tar.00 -T l.txt && rclone copy {n}.tar.00 {DR} -q && rclone copy done_{n}.json {DR} -q && rm {n}.tar.00',shell=True); print('SAVED' if r.returncode==0 else 'SAVE FAILED',len(PK),flush=True)
     if r.returncode==0:
@@ -44,4 +44,8 @@ for n,d,i,u in MINE:
     t=time.time(); A(u); sc_=bpy.context.scene; os.makedirs(f'out/{d}',exist_ok=True); sc_.render.image_settings.file_format='JPEG'; sc_.render.image_settings.quality=94; sc_.render.filepath=os.path.abspath(f'out/{d}/{i:03d}.jpg'); bpy.ops.render.render(write_still=True); print(d,i,round(time.time()-t,1),'s',flush=True); PK.append(f'{d}/{i:03d}'); SP.append(time.time()-t)
     if len(SP)==10: print('SPEED',round(sum(SP)/10,1),'s a frame, this part about',round(sum(SP)/10*len(MINE)/60),'min',flush=True)
     if time.time()-TP[0]>240: pack()
-pack(); print('END',round(time.time()-T0_),'s')
+for _ in range(20):
+    pack()
+    if not PK or not GA: break
+    time.sleep(90)   # Drive full: wait for space instead of losing the frames
+print('LEFT UNSAVED',len(PK) if GA else 0); print('END',round(time.time()-T0_),'s')
