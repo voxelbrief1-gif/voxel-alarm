@@ -1,0 +1,10 @@
+You are a careful fact checker. Watch the whole gameplay video. List EVERY place in the game world that visibly changes (before / after) or is damaged, closed, emptied or rebuilt.
+For each: 
+- timestamp range(s) mm:ss-mm:ss
+- place name as said or shown
+- BEFORE: what you literally SEE (or "not shown")
+- AFTER: what you literally SEE (or "not shown")
+- what the narrator CLAIMS causes it (mission name / chapter), quoted
+- marks: SEEN (both states visible), HALF (only one state visible), CLAIM (only said)
+Pay special attention to: the Starlet Motel and its pool (is there water? what colour? empty? who says what), Jason's house, a sinkhole and T-shirt stall, Kyle's farm, a mansion with a hole in the wall, a bank, a sunken cargo ship, a bridge, any memorial with flowers.
+Do not guess. If you cannot see it, write "not visible". No introduction, just the list.

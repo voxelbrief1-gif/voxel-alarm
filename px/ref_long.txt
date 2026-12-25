@@ -1,0 +1,10 @@
+Break down this YouTube video for an editor who wants to copy its STRUCTURE (never its words or footage). Be literal, no praise.
+1) First 60 seconds, shot by shot: time | what is on screen | exact words spoken | text on screen | sound effect or music change.
+2) The question each section opens, when it is opened, when it is answered (mm:ss). List all sections with start time and length.
+3) Cuts: average seconds per shot in 0:00-1:00, in the middle, in the last 2 minutes. Camera moves added in the edit (zoom, push, freeze, circle, arrow, split screen, before/after wipe): list 12 examples with times.
+4) Voice: words per second, tone changes with times, pauses before reveals.
+5) Music and sound: styles, where it changes, silence.
+6) Graphics: fonts, colours, position, maps, icons, chapter cards.
+7) Every joke or emotional moment, with time.
+8) How it ends: last 30 seconds word for word, and the call to action.
+9) Two weakest stretches where a viewer would leave, with times and why.
