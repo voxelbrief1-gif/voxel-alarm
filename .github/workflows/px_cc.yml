@@ -2,7 +2,9 @@ name: px-cc
 on:
   workflow_dispatch:
     inputs:
-      queries: { required: true }
+      queries: { required: false, default: "" }
+      handles: { required: false, default: "" }
+      rx: { required: false, default: "" }
       days: { required: false, default: '21' }
 permissions: { contents: read }
 jobs:
@@ -13,3 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", QUERIES: "${{ inputs.queries }}", DAYS: "${{ inputs.days }}" }
         run: python3 px/motel_dig.py
+        if: inputs.queries != ''
+      - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", HANDLES: "${{ inputs.handles }}", RX: "${{ inputs.rx }}" }
+        if: inputs.handles != ''
+        run: python3 px/motel_ch.py
