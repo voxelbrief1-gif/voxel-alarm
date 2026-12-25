@@ -16,6 +16,6 @@ for k in range(R.get("n", 3)):
         if R["kind"] == "design": w, sr = m.generate_voice_design(text=text, language="English", instruct=ins, **kw)
         elif R["kind"] == "custom": w, sr = m.generate_custom_voice(text=text, language="English", speaker=R["speaker"], instruct=ins, **kw)
         else: w, sr = m.generate_voice_clone(text=text, language="English", ref_audio=R["ref"], ref_text=R["ref_text"], **kw)
-        x = np.asarray(w[0], "f4"); p = f"{out}/{R['id']}__{iid}_{k}"; sf.write(p + ".wav", x, sr)
+        x = np.asarray(w[0], "f4"); p = f"{out}/{R['id']}__{iid}_{k + R.get('k0', 0)}"; sf.write(p + ".wav", x, sr)
         ws = [[a.word.strip(), a.start, a.end] for s in W.transcribe(librosa.resample(x, orig_sr=sr, target_sr=16000), word_timestamps=True, language="en")[0] for a in s.words]; mt = difflib.SequenceMatcher(None, norm(text), norm(" ".join(a[0] for a in ws))).ratio()
         json.dump({"id": R["id"], "item": iid, "match": mt, "dur": len(x) / sr, "words": ws}, open(p + ".json", "w")); print(R["id"], iid, k, "%.1fs audio" % (len(x) / sr), "match %.2f" % mt, "%.0fs" % (time.time() - t), flush=True); subprocess.run(["rclone", "copy", out, "gd:PX_build/" + os.environ["JOB"] + "/reads", "-q"])
