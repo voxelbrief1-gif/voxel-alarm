@@ -12,6 +12,7 @@ def pic(i):
 with ThreadPoolExecutor(8) as ex: list(ex.map(pic, ids))
 print('PICS', len(os.listdir(O + '/img')), flush=True)
 if os.environ.get('TIMES') == 'pics': sys.exit()
+import shutil; shutil.rmtree(O + '/img')  # Drive is full: numbers only
 P = '''You see only the first 5 seconds of a YouTube Short, 10 frames a second, with sound. Report only what is really there; write null when unsure. Do not judge if it is good. Answer ONLY JSON:
 {"t0":{"picture":"what fills the screen at 0.0 s, one sentence","subject":"the one main thing","subject_share_of_frame_percent":n,"full_screen_9_16":true/false,"is":"gameplay|3d animation|2d animation|real photo|real video|graphic card|face cam|split screen","moving_already":true/false,"brightness":"bright|mid|dark","text":"exact words on screen or none","text_words":n},
 "t05":{"picture":"what changed since 0.0","text":"..."},"t1":{"picture":"...","text":"..."},"t2":{"picture":"...","text":"..."},
@@ -29,6 +30,6 @@ for i in ids:
         try:
             body = {'contents': [{'parts': [{'file_data': {'file_uri': f'https://www.youtube.com/watch?v={i}'}, 'video_metadata': {'start_offset': '0s', 'end_offset': '5s', 'fps': 10}}, {'text': P}]}], 'generationConfig': {'temperature': .1, 'response_mime_type': 'application/json'}}
             j = json.loads(json.load(urllib.request.urlopen(urllib.request.Request(f'{API}/{m}:generateContent', data=json.dumps(body).encode(), headers=H), timeout=150))['candidates'][0]['content']['parts'][0]['text']); j = j[0] if isinstance(j, list) else j
-            j['model'] = m; R[i] = j; print('OK', i, m, flush=True); break
+            j['model'] = m; R[i] = j; print('OK', i, m, json.dumps({k: j.get(k) for k in ('cut_times','first_cut_or_big_change_s','voice_starts_s','first_sentence_ends_s','sound_at_0','hard_sound_hit_s','viewer_knows_subject_at_s','question_or_conflict_opened_at_s','payoff_or_answer_shown_at_s','about_viewer_you','number_of_separate_objects_at_0')}), json.dumps({k: (j.get('t0') or {}).get(k) for k in ('subject','subject_share_of_frame_percent','full_screen_9_16','is')}), flush=True); break
         except Exception as e: print('ERR', i, m, str(e)[:80], (re.findall(r'"quotaId": "([^"]+)"', e.read().decode()) if hasattr(e, 'read') else ''), flush=True); time.sleep(3)
     json.dump(R, open(O + '/open3.json', 'w'), indent=1, ensure_ascii=False); time.sleep(4)
