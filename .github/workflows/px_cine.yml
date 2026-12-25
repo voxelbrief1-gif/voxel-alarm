@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; rclone copyto "gd:PX_build/$JOB/$SPEC" c.zip -q; mkdir -p c; unzip -qoj c.zip -d c; ls c
-      - env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
+      - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
         run: pip -q install pillow; python3 px/cover_rank.py c wAotciHLkS8,BUZC2O6Oyiw,grUw8Kwvgto rank.json
   prep:   # spec = track names split by |, job = clip folder: score tracks to Drive + exact cut times of the trailers
     if: contains(inputs.steps, 'prep')

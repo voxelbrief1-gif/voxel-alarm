@@ -20,6 +20,11 @@ try: M += [(GQ, 'GROQ_API_KEY', m['id']) for m in json.load(urllib.request.urlop
 except Exception as e: print('groq', str(e)[:60])
 try: M += [(OR, 'OPENROUTER_API_KEY', m['id']) for m in json.load(urllib.request.urlopen('https://openrouter.ai/api/v1/models', timeout=30))['data'] if m['id'].endswith(':free') and 'image' in (m.get('architecture', {}).get('input_modalities') or [])][:4]
 except Exception as e: print('or', str(e)[:60])
+GM = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+try:
+    ids = [m['name'].split('/')[-1] for m in json.load(urllib.request.urlopen(urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', headers={'x-goog-api-key': os.environ['GEMINI_API_KEY'].strip()}), timeout=40))['models']]
+    M = [(GM, 'GEMINI_API_KEY', x) for x in [i for i in ids if i.startswith('gemma')][-3:] + [i for i in ids if 'flash-lite' in i and 'preview' not in i][-2:]] + M; print([m[2] for m in M])
+except Exception as e: print('gm', str(e)[:60])
 R, S = [], {}
 for u, k, m in M:
     for rep in range(3):
