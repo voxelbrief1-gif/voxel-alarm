@@ -1,30 +1,18 @@
 name: council
+# Free-model marks on our own unreleased text. Question and answers stay on the private Drive (PX_build/<path>), the log only says which model answered.
 on:
   workflow_dispatch:
     inputs:
-      prompt:
-        description: "Council question (plain text)"
-        required: true
-permissions:
-  contents: read
-  models: read
+      prompt: { required: true }   # Drive files under PX_build/, space separated
+permissions: { contents: read, models: read }
 jobs:
   ask:
     runs-on: ubuntu-latest
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", P: "${{ inputs.prompt }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: council
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROMPT: ${{ inputs.prompt }}
-        run: |
-          printf '%s' "$PROMPT" > prompt.txt
-          python vb_router.py all prompt.txt council_out.md || true
-          cat council_out.md
-      - uses: actions/upload-artifact@v4
-        with: { name: council_out, path: council_out.md, retention-days: 3 }
+      - run: |
+          bash px/drive.sh
+          for f in $P; do ( b=$(echo "$f" | tr '/' '_'); rclone copyto "gd:PX_build/$f" "$b" -q; VB_ROUTER_STATE="s_$b.json" python vb_router.py all "$b" "$b.out.md" >/dev/null 2>&1 || true; wc -c "$b.out.md"; rclone copyto "$b.out.md" "gd:PX_build/$f.out.md" -q ) & done; wait
