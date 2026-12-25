@@ -115,7 +115,7 @@ add('fx',slide(420,840,.22),g0+38,.14,.2); add('fx',bell(93,.6),g0+45,.10,.4); g
 for q in (46,51,61,66): add('vo',yip(r.uniform(640,860),1,'u'),g0+q,.24,r.uniform(-.5,.1)); add('fx',pop(360,.08),g0+q,.18,-.3)
 add('fx',whoosh(.10,600,5000),312,.25)
 # counter ticks: one soft coin per flea
-CNT=[(10,1)]+[(75+47,4)]+[(150+47,10)]+[(240+37,12)]
+CNT=[(10,1)]+[(75+47,4),(75+58,4)]+[(150+47,10)]+[(240+37,12)]
 for f,n in CNT[1:]: add('fx',coin(84+{4:0,10:3,12:7}[n]),f+2,.15,-.1)
 # room: circular reverb, so the end rings into the start
 ir=noise(.5)*np.exp(-tt(.5)*11); ir2=noise(.5)*np.exp(-tt(.5)*11); IR=np.zeros((L,2)); IR[:len(ir),0]=ir; IR[:len(ir2),1]=ir2; IR/=np.sqrt((IR**2).sum(0))
