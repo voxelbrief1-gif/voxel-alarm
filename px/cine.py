@@ -344,6 +344,13 @@ def use_read():
     os.makedirs(VO, exist_ok=True); W_ = json.load(open(src[:-4] + '.json'))['words']; nz = lambda w: re.sub(r'[^a-z0-9]', '', w.lower())
     sc = [(i, w) for i, ln in enumerate(S['lines']) for w in ln.get('say', ln['text']).split() if nz(w)]
     tm = [None] * len(sc)
+    if S.get('read_keep'):   # shorter cut out of one long read: keep = [[gap before: lo, hi], [gap after: lo, hi]] in seconds, joined at the quietest spots
+        sh('ffmpeg', '-v', 'error', '-y', '-i', src, '-ar', SR, '-ac', 1, f'{VO}/k.wav'); w = wave.open(f'{VO}/k.wav', 'rb'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32); w.close()
+        en = np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, 'same')); P, Q, t0 = [], [], 0.0
+        for lo, hi in S['read_keep']:
+            z = [u + int(np.argmin(en[int(u * SR):max(int(u * SR) + 1, int(v * SR))])) / SR for u, v in (lo, hi)]; y = x[int(z[0] * SR):int(z[1] * SR)].copy(); m = int(.006 * SR); y[:m] *= np.linspace(0, 1, m); y[-m:] *= np.linspace(1, 0, m)
+            Q += [[k, p - z[0] + t0, q - z[0] + t0] for k, p, q in W_ if p >= z[0] - .08 and q <= z[1] + .12]; P.append(y); t0 += len(y) / SR
+        W_ = Q; src = f'{VO}/keep.wav'; w = wave.open(src, 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(np.concatenate(P).astype(np.int16).tobytes()); w.close(); tm = [None] * len(sc)
     for a, b, n in difflib.SequenceMatcher(None, [nz(w) for _, w in sc], [nz(w[0]) for w in W_], autojunk=False).get_matching_blocks():
         for k in range(n): tm[a + k] = W_[b + k][1:3]
     for k in range(len(tm)):   # words the ear check wrote differently (2018, let's ...): share the gap
