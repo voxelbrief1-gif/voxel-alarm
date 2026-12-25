@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - name: drive
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YTC: "${{ secrets.YT_CLIENT_ID }}", YTS: "${{ secrets.YT_CLIENT_SECRET }}" }
         run: |
           curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
           T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
@@ -39,6 +39,7 @@ jobs:
             echo "--- trash:" >> $R; rclone lsjson gd: -R --files-only --drive-trashed-only 2>/dev/null | python3 -c 'import json,sys;[print("   %.1f MB  %s  %s"%(d["Size"]/1e6,d["ModTime"][:10],d["Path"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"])[:40]]' >> $R
           elif [ "$MODE" = delchecked ]; then
             echo "CHECKED DELETE $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            YT_CLIENT_ID="$YTC" YT_CLIENT_SECRET="$YTS" bash drive2/setup.sh >/dev/null 2>&1 && echo "vb2drive ready" >> $R || echo "vb2drive not set" >> $R
             python3 vbdaily/drive_delchecked.py >> $R 2>&1
             sleep 30; echo "--- after:" >> $R; rclone about gd: >> $R 2>&1
           elif [ "$MODE" = purgeid ]; then
