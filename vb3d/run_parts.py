@@ -24,6 +24,12 @@ if os.environ.get('PREV'):
         acc+=x
 _n=len(MINE); MINE=[j for j in MINE if f'{j[1]}/{j[2]:03d}' not in done]; print('already saved',_n-len(MINE))
 from scenes5 import *
+VV=json.load(open('vv.json')) if os.path.exists('vv.json') else {}   # 9:16 view of each shot: lens factor start/end, sideways shift start/end
+UR=json.load(open('ur.json')) if os.path.exists('ur.json') else {}
+def vk(d,u):
+    v=VV.get(d)
+    if not v: return None
+    a,b=UR[d]; e=min(1,max(0,(u-a)/max(1e-6,b-a))); return (v[0]+(v[1]-v[0])*e,v[2]+(v[3]-v[2])*e,0)
 PK=[]; PN=[int(time.time())]; TP=[time.time()]
 def pack():
     # finished frames go to the private Drive every few minutes, so a stop never loses them
@@ -42,7 +48,7 @@ for n,d,i,u in MINE:
         try: A=S[n]()
         except Exception: import traceback; traceback.print_exc()
     if A is None: continue
-    t=time.time(); A(u); sc_=bpy.context.scene; os.makedirs(f'out/{d}',exist_ok=True); sc_.render.image_settings.file_format='JPEG'; sc_.render.image_settings.quality=94; sc_.render.filepath=os.path.abspath(f'out/{d}/{i:03d}.jpg'); bpy.ops.render.render(write_still=True); print(d,i,round(time.time()-t,1),'s',flush=True); PK.append(f'{d}/{i:03d}'); SP.append(time.time()-t)
+    t=time.time(); parts.VK=vk(d,u); A(u); sc_=bpy.context.scene; os.makedirs(f'out/{d}',exist_ok=True); sc_.render.image_settings.file_format='JPEG'; sc_.render.image_settings.quality=94; sc_.render.filepath=os.path.abspath(f'out/{d}/{i:03d}.jpg'); bpy.ops.render.render(write_still=True); print(d,i,round(time.time()-t,1),'s',flush=True); PK.append(f'{d}/{i:03d}'); SP.append(time.time()-t)
     if len(SP)==10: print('SPEED',round(sum(SP)/10,1),'s a frame, this part about',round(sum(SP)/10*len(MINE)/60),'min',flush=True)
     if time.time()-TP[0]>240: pack()
 for _ in range(8):

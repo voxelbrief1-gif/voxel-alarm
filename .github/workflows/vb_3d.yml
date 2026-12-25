@@ -27,6 +27,7 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait; [ -n "$DEST" ] && bash drive2/setup.sh
           mkdir -p w/out w/models; rclone copyto "gd:PX_build/$JOB/${K%%+*}" kit.tgz -q; tar -xzf kit.tgz -C w
+          case "$K" in *.ptgz*) p="${K#*+}"; p="${p%%+*}"; rclone copyto "gd:PX_build/$JOB/$p" p.tgz -q; tar -xzf p.tgz -C w; K="${K/+$p/}";; esac   # "kit.tar.gz+changes.ptgz": a few newer files over the kit
           case "$K" in *+scan:*) q="${K#*+scan:}"; for y in $(echo "${q%@*}" | tr , " "); do rclone copyto "$DEST/$y.json" "scan_in_$y.json" -q; done; python3 -c "import json,sys,glob; t=float(sys.argv[1]); J=sorted({(a,b,1000000+e,u) for f in glob.glob('scan_in_*.json') for a,b,e,u,s in json.load(open(f)) if s>t}); json.dump([list(j) for j in J],open('w/jobs.json','w')); print('exact frames',len(J))" "${q#*@}";;   # "kit.tar.gz+scan:<name>@<limit>": frames for the exact moments that would ghost
             *+*) rclone copyto "gd:PX_build/$JOB/${K#*+}" jobs.gz -q && gzip -dc jobs.gz > w/jobs.json;; esac   # "kit.tar.gz+other_jobs.json.gz"
           rclone copy "gd:PX_build/$JOB/kit3d" k3d -q || true; if ls k3d/m3n.* >/dev/null 2>&1; then mkdir -p w/m; cat k3d/m3n.* | tar -xz -C w/m; else python vb3d/get_models.py w/models.txt w/models; fi
