@@ -15,6 +15,7 @@ on:
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
       proxy: { required: false, default: '' }   # 'clip folder>out folder': small copies (own times kept), parts under 9 MB, to choose shots from
       cut9: { required: false, default: '' }   # Drive folder: files over 9.5 MB get 9 MB pieces beside them
+      words: { required: false, default: '' }   # 'clip@a-b,...' word times inside own clips (px_goback_1226)
 permissions: { contents: read, models: read }
 jobs:
   run:
@@ -65,3 +66,7 @@ jobs:
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.cut9 }}" }
         run: |
           bash px/drive.sh; mkdir -p z q; rclone copy "gd:$Q" z -q --transfers 6 --min-size 9500k --include '*.zip'; for f in z/*.zip; do split -b 9000000 -d -a 1 "$f" "q/$(basename "$f" .zip).part"; done; for f in q/*; do mv "$f" "$f.bin"; done; rclone copy q "gd:$Q" -q --transfers 8 && ls -l q | awk '{print $5,$9}'
+      - if: inputs.words != ''
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.words }}" }
+        run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; wait; mkdir -p h; rclone copy gd:px_goback_1226 h -q --transfers 8 $(echo "$Q" | tr ',' '\n' | sed 's/@.*//' | sort -u | sed "s/.*/--include &*.mp4/"); python3 px/hear_words.py h "$Q"
