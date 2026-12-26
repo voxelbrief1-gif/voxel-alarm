@@ -1,7 +1,7 @@
 """Waits for the two-step reads of both shards, checks every take (voice detector + names by sound), packs all to the connector-visible folder.
 python gw_check.py job.json out 0    env JOB, OUTROOT"""
 import sys, os, json, glob, subprocess, time
-J = os.environ["JOB"]; R = os.environ["OUTROOT"] + J + "/"; os.makedirs("t", exist_ok=True); need = 12; t0 = time.time(); last = (0, t0)
+J = os.environ["JOB"]; R = os.environ["OUTROOT"] + J + "/"; os.makedirs("t", exist_ok=True); need = 4; t0 = time.time(); last = (0, t0)
 while True:
     for k in (0, 1): subprocess.run(["rclone", "copy", R + "reads_%d" % k, "t", "-q"])
     n = len(glob.glob("t/*__*.json")); print("have", n, round(time.time() - t0), flush=True)
