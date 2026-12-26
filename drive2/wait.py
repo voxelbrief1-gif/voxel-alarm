@@ -1,7 +1,7 @@
 """Waits for the user's sign-in code in a private Google Doc on the old Drive, so GitHub's waiting line can't let the code
 expire: this job already runs when he signs in. He pastes the code into the Doc, the job swaps it at once for a token, tests
 the new Drive, and writes the result into the same Doc. Several accounts one after the other. Never prints a code or address.
-Env: WAIT_MIN (default 90). The Doc is made here, named DOC, in the root of the old Drive."""
+Env: WAIT_MIN (default 190). The Doc is made here, named DOC, in the root of the old Drive."""
 import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 import add, connect, keep
 DOC = "NAYA DRIVE CODE"
@@ -57,9 +57,10 @@ def one(code, tok, keys):
 
 
 def main():
-    tok, keys = keep.auth(); fid = the_doc(tok); write(tok, fid, ASK)
+    tok, keys = keep.auth(); fid = the_doc(tok)
+    if not find_code(read(tok, fid), set()): write(tok, fid, ASK)      # never wipe a code that is already there
     print("VB: READY, waiting for the code", flush=True)
-    end = time.time() + 60 * int(os.environ.get("WAIT_MIN") or 90); used, done, renew = set(), 0, time.time() + 1800
+    end = time.time() + 60 * int(os.environ.get("WAIT_MIN") or 190); used, done, renew = set(), 0, time.time() + 1800
     while time.time() < end:
         time.sleep(5)
         try:
