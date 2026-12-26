@@ -22,5 +22,6 @@ jobs:
           (sudo apt-get -qq install -y ffmpeg sox libsox-dev >/dev/null) & bash px/drive.sh; wait; bash drive2/setup.sh
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts faster-whisper soundfile
           rclone copyto "gd:PX_build/$JOB/$F" job.json -q; mkdir -p refs; rclone copy "gd:PX_build/$JOB/refs" refs -q || true
+          for k in 0 1 2 3; do rclone copy "${OUTROOT}$JOB/reads_$k" refs --include "ref_*.wav" -q || true; done; ls refs | wc -l
           python -W ignore "voice/$S" job.json out ${{ matrix.p }}
           [ "$S" = qwen_reads.py ] && rclone copy out "gd:PX_build/$JOB/reads" -q || true
