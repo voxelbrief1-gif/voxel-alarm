@@ -409,7 +409,7 @@ def sel_read():
     for f, a, b, *gp in S['read_sel']:
         gp = gp[0] if gp else .35
         w = wave.open(f'{WORK}/src/{f}'); sr = w.getframerate(); assert sr0 in (None, sr), (f, sr); sr0 = sr; w.setpos(max(0, int(a * sr))); x = np.frombuffer(w.readframes(int((b - max(0, a)) * sr)), np.int16).astype(np.float32); w.close(); n = int(.008 * sr); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
-        W_ += [[q[0], round(q[1] - a + T, 3), round(q[2] - a + T, 3)] for q in json.load(open(f"{WORK}/src/{f[:-4]}.json"))['words'] if q[1] >= a - .02 and q[2] <= b + .06]; X += [x, np.zeros(int(gp * sr), np.float32)]; T += len(x) / sr + int(gp * sr) / sr
+        W_ += [[q[0], round(q[1] - a + T, 3), round(q[2] - a + T, 3)] for q in [[z[0], max(0, z[1]), z[2]] for z in json.load(open(f"{WORK}/src/{f[:-4]}.json"))['words']] if q[1] >= a - .02 and q[2] <= b + .06]; X += [x, np.zeros(int(gp * sr), np.float32)]; T += len(x) / sr + int(gp * sr) / sr
     w = wave.open(f"{WORK}/src/{S['read']}", 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr0); w.writeframes(np.concatenate(X).astype(np.int16).tobytes()); w.close(); json.dump({'words': W_}, open(f"{WORK}/src/{S['read'][:-4]}.json", 'w')); print('read from pieces', len(S['read_sel']), round(T, 1), 's', len(W_), 'words')
 def use_read():
     """One continuous read (S['read'] = wav in work/src, its .json = word times) cut into the script's lines, so breath, melody and pauses stay real."""
