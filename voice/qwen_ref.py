@@ -4,7 +4,7 @@ import sys, json, os, time, re, subprocess, difflib, torch, numpy as np, soundfi
 J = json.load(open(sys.argv[1])); out = sys.argv[2]; sh = int(sys.argv[3]); os.makedirs(out, exist_ok=True); torch.set_num_threads(os.cpu_count()); from qwen_tts import Qwen3TTSModel
 from faster_whisper import WhisperModel
 W = WhisperModel("small.en", device="cpu", compute_type="int8"); m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="cpu", dtype=torch.float32); norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower()).split()
-push = lambda: subprocess.run(["rclone", "copy", out, os.environ.get("OUTROOT", "gd:PX_build/") + os.environ["JOB"] + "/" + J["dest"], "-q"])
+push = lambda: subprocess.run(["rclone", "copy", out, os.environ.get("OUTROOT", "gdsafe:PX_build/") + os.environ["JOB"] + "/" + J["dest"], "-q"])
 A = [(S, i, t) for S in J["sets"] for i, t in S["parts"]]; A = sorted(A, key=lambda a: -len(a[2]))[sh::J["n"]]; P = {}
 for k in range(max(S["takes"] for S in J["sets"])):
     for S, i, text in A:

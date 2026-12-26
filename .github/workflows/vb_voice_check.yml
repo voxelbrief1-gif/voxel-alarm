@@ -1,28 +1,35 @@
 name: vb-voice-check
-# Which lines of a voice track sound least human. Audio + report stay on the private Drive, log has ids and numbers only.
-# path = Drive wav, or Drive folder of line wavs/takes; include = name pattern without ending; lines = optional Drive json [[start,end,"text"],..]; report -> gd:PX_build/voice_check/<name>.json
+# this branch: checks FINISHED files behind signed addresses (kept out of the log). Reports go to the VoxelBrief Drive, the log has marks and numbers only.
 on:
   workflow_dispatch:
     inputs:
-      name: { required: true }
-      path: { required: true }
-      lines: { required: false, default: '' }
-      include: { required: false, default: '*' }
-  push: { branches: [voice-check], paths: [jobs/voice_check.txt] }
+      name: { required: true }            # voice | judge | judgelong
+      path: { required: true }            # signed address of the finished file
+      lines: { required: false, default: '' }   # [[start,end],..] times only
+      include: { required: false, default: 'x' } # report name
 permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
+    timeout-minutes: 40
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", N: "${{ inputs.name }}", I: "${{ inputs.include }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
-          run() { rm -rf t track.wav lines.json; X=""
-            case "$2" in *.wav|*.mp3|*.flac) rclone copyto "gd:$2" track.wav -q; T=track.wav;; *) rclone copy "gd:$2" t --include "$3.wav" --include "$3.json" -q; T=t;; esac
-            if [ -n "$4" ]; then rclone copyto "gd:$4" lines.json -q; X="--lines lines.json"; fi
-            echo "=== $1"; python -W ignore voice/voice_check.py $T $X --out rep.json --top 12 && rclone copyto rep.json "gd:PX_build/voice_check/$1.json" -q; }
-          if [ -n "$N" ]; then run "$N" "$P" "${I:-*}" "$L"; else grep -v '^#' jobs/voice_check.txt | while read -r n p i l; do run "$n" "$p" "${i:-*}" "$l" < /dev/null || true; done; fi
+          set -e
+          U=$(jq -r '.inputs.path' "$GITHUB_EVENT_PATH"); echo "::add-mask::$U"; curl -fsS -o v.mp4 "$U"; ls -l v.mp4
+          (sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg) >/dev/null 2>&1; bash px/drive.sh; bash drive2/setup.sh
+          D="vb2drive:BUILDS/VB_build/vb_pad_1228/check"
+          if [ "$N" = voice ]; then
+            pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile
+            ffmpeg -v error -y -i v.mp4 -vn -ac 1 track.wav; jq -r '.inputs.lines' "$GITHUB_EVENT_PATH" | python3 -c "import sys,json;json.dump([[a,b,''] for a,b in json.load(sys.stdin)],open('lines.json','w'))"
+            python -W ignore voice/voice_check.py track.wav --lines lines.json --out rep.json --top 12; rclone copyto rep.json "$D/voice_$I.json" -q
+          else
+            if [ "$N" = judgelong ]; then
+              ffmpeg -v error -y -i v.mp4 -vf scale=640:360,fps=15 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 64k s.mp4; mv s.mp4 v.mp4; ls -l v.mp4
+              sed -i "s/You are scrolling Shorts on your phone late at night. You are a US gamer in your 20s who owns a PS5. This vertical video comes up with sound on./You are a US gamer in your 20s who owns a PS5. This 6 minute YouTube video plays with sound on./; s/most Shorts deserve/most videos deserve/; s/'fps':4/'fps':1/" voice/view_judge.py
+            else ffmpeg -v error -y -i v.mp4 -vf scale=540:-2 -c:v libx264 -crf 25 -preset veryfast -c:a aac -b:a 96k s.mp4; mv s.mp4 v.mp4; fi
+            python3 voice/view_judge.py v.mp4 2 marks.json; rclone copyto marks.json "$D/marks_$I.json" -q
+          fi
