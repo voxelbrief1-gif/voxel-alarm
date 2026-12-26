@@ -59,7 +59,9 @@ def board(c, known, stamped, flip=None, fk=1.0, hit=None, ht=9):
 C0 = (BW / 2, BH / 2, 1.0); go = lambda i, z=2.35: (POS[i][0], POS[i][1] + 6, z)
 SC = {'intro': (4.0, (BW / 2, BH / 2 - 40, 1.28), C0)}
 for i in range(7): SC[f'to{i + 1}'] = (3.2, go(i - 1, 1.6) if i else C0, go(i)); SC[f'st{i + 1}'] = (3.0, go(i, 2.2), go(i, 2.42))
-SC['end'] = (7.0, go(6, 2.0), C0); SC['row'] = (8.0, (420, 400, 1.75), (2190, 400, 1.75))
+SC['end'] = (7.0, go(6, 2.0), C0); SC['row'] = (8.0, (420, 400, 1.75), (2190, 400, 1.75)); SC['rowd'] = (4.0, (420, 400, 1.75), (1700, 400, 1.75)); SC['rowq'] = (8.0,) + SC['row'][1:]
+for q in ('kca', 'khi', 'kns'): SC[q] = (2.4, C0, C0)   # a file nobody can read yet, and one of the three stamps
+WHO.append(('? ? ?', 'FILE CLOSED', 0)); BLANK = card(7, 0)
 def wallbase(w=3000, h=1500):
     n = noise(w, h, 700, 700, 11); n2 = noise(w, h, 90, 60, 12); g = cv2.GaussianBlur(np.random.default_rng(5).normal(0, 1, (h, w)).astype(np.float32), (0, 0), 1.3); o = np.float32([98, 116, 122]) * (.62 + .42 * n + .16 * (n2 - .5) + .05 * g)[:, :, None]
     m = (noise(w, h, 420, 300, 13) > .66).astype(np.float32); m = cv2.GaussianBlur(m, (0, 0), 2); br = np.zeros((h, w, 3), np.float32); br[:] = (62, 68, 74)   # plaster gone, brick shows
@@ -89,7 +91,7 @@ def enc(name): return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'ra
 def render(name):
     d, a, b = (SC.get(name) or WS.get(name) or (3.6, C0, C0)); n = int(d * FPS); ps = None if STILL else enc(name); wl = wall() if name in WS else None
     for f in ([int(n * .45), n - 2] if STILL else range(n)):
-        t = f / FPS; u = E(t / (d * .5)) if name[:2] == 'to' else E((t - .3) / (d * .45)) if name == 'end' else t / d if name in ('row',) or wl is not None or name[:2] == 'st' else E(t / d); c = [a[j] + (b[j] - a[j]) * u for j in range(3)]
+        t = f / FPS; u = E(t / (d * .5)) if name[:2] == 'to' else E((t - .3) / (d * .45)) if name == 'end' else t / d if name[:3] == 'row' or wl is not None or name[:2] == 'st' else E(t / d); c = [a[j] + (b[j] - a[j]) * u for j in range(3)]
         if name in ('choice', 'chosen'): o = phone(t, name)
         elif wl is not None:
             h, w = wl.shape[:2]; cw = w / c[2]; ch = cw * H / W; x, y = min(max(c[0] - cw / 2, 0), w - cw), min(max(c[1] - ch / 2, 0), max(0, h - ch)); k = W / cw; o = cv2.warpAffine(wl, np.float32([[k, 0, -x * k], [0, k, -y * k]]), (W, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
@@ -98,7 +100,12 @@ def render(name):
             C = cam(*c); i = int(name[2]) - 1 if name[2:].isdigit() else None; jx = 0
             if name[:2] == 'to': o = board(C, set(range(i)), set(range(i)), i, E((t - 1.35) / .5) if t < 1.85 else 1.0) if t < 1.85 else board(C, set(range(i + 1)), set(range(i)))
             elif name[:2] == 'st': ht = t - .55; o = board(C, set(range(i + 1)), set(range(i)), hit=i, ht=ht); jx = 9 * math.exp(-ht * 11) * math.sin(ht * 70) if ht > .1 else 0
-            elif name == 'intro': o = board(C, set(), set())
+            elif name[0] == 'k':
+                kk = ('kca', 'khi', 'kns').index(name); ht = t - .55; z = 1 + .035 * t; o = cv2.resize(BASE, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32); blit(o, BLANK, W / 2, H / 2 + 20, (-4, 3, -2)[kk], .72 * z, sh=40)
+                if ht >= 0: blit(o, STP[kk], W / 2, H / 2 + 130, 8, 1.0 * z * (1 + 1.6 * (1 - E(ht / .13))), sh=0)
+                jx = 9 * math.exp(-ht * 11) * math.sin(ht * 70) if ht > .1 else 0
+            elif name in ('intro', 'rowd'): o = board(C, set(), set())
+            elif name == 'rowq': o = board(C, {0, 1, 2}, {0, 1, 2})
             else: o = board(C, set(range(7)), set(range(7)))
             if jx: o = np.roll(o, (int(jx), int(jx * .6)), (0, 1))
         o = np.clip(o * VIG + np.random.default_rng(f % 6).normal(0, 1.3, (H, W, 1)), 0, 255).astype(np.uint8)

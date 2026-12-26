@@ -164,6 +164,7 @@ def base(sh_, t, d, w, h, slot=0):
     if sh_.get('blur'): q = cv2.resize(o, (w // 6, h // 6), interpolation=cv2.INTER_AREA); o = cv2.resize(cv2.GaussianBlur(q, (0, 0), max(.8, sh_['blur'] * U / 18)), (w, h))
     br, ga = sh_.get('bright', 1.0), sh_.get('gamma', 1.0)
     if ga != 1.0: o = cv2.LUT(o, (np.power(np.arange(256) / 255.0, 1 / ga) * 255).astype(np.uint8))
+    if sh_.get('lv'): a, b, q = sh_['lv']; x = np.clip((o.astype(np.float32) / 255 - a) / (b - a), 0, 1); l = x.mean(2, keepdims=True); o = (np.clip(l + (x - l) * q, 0, 1) * 255).astype(np.uint8)   # levels: black point, white point, colour
     if br != 1.0: o = cv2.convertScaleAbs(o, alpha=br)
     return o, m
 _card = {}
