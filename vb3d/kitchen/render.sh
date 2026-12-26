@@ -10,4 +10,4 @@ bash px/drive.sh; bash drive2/setup.sh; wait
 cp vb3d/kitchen/src/*.py vb3d/kitchen/fonts/bc8.ttf w/; A=$(( O+P*F/N )); B=$(( O+(P+1)*F/N-1 )); cd w; echo "frames $A-$B"
 timeout 3300 python3 rk.py out $Q $SPP $A-$B 2>&1 | grep -E '^F|Err|line' | tail -3 || true
 cd out; n=$(ls *.png | wc -l); [ $n = $((B-A+1)) ] || echo "missing frames: $n"
-tar cf ../$PRE$(printf %03d $P).tar *.png; cd ..; rclone copy $PRE$(printf %03d $P).tar "vb2drive:BUILDS/PX_build/$JOB/frames/" --ignore-times -q && echo SAVED $n
+tar cf ../$PRE$(printf %03d $P).tar *.png; cd ..; rclone copy $PRE$(printf %03d $P).tar "vbsafe:BUILDS/PX_build/$JOB/frames/" --ignore-times -q && echo SAVED $n

@@ -12,9 +12,9 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q
-          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gd:PX_build/$JOB/marks_${F%.*}.json" -q
+          bash px/drive.sh; rclone copyto "gdsafe:PX_build/$JOB/$F" v.mp4 -q
+          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gdsafe:PX_build/$JOB/marks_${F%.*}.json" -q
