@@ -375,7 +375,8 @@ def audio(L, R, total):
         wr(f'{WORK}/bed.wav', bed); mu = f'{WORK}/bed.wav'
     if os.path.exists(mu):
         args += ['-stream_loop', '-1', '-ss', S.get('music_ss', 0), '-i', mu]
-        fc = f'[0]asplit[v][k];[2]loudnorm=I=-16,volume={g + 6}dB,afade=t=in:d=0.4[m0];[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
+        LP = f'[2]loudnorm=I=-16,volume={g + 6}dB,' + (f'aresample={SR},asplit[mA][mB];[mA]afade=t=in:d=0.4[mC];[mB]atrim=start={total:.4f}:end={total + .4:.4f},asetpts=PTS-STARTPTS,afade=t=out:d=0.4[mD];[mC][mD]amix=2:normalize=0:duration=first[m0];' if S.get('loop') else 'afade=t=in:d=0.4[m0];')   # loop: what the music would play after the end runs on under the start
+        fc = f'[0]asplit[v][k];{LP}[m0][k]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=350[m];[v][1][m]amix=3:normalize=0:duration=first[x]'
     else: fc = '[0][1]amix=2:normalize=0:duration=first[x]'
     sh('ffmpeg', '-v', 'error', '-y', *args, '-filter_complex', fc + ';[x]' + ('volume=-6dB,aresample=48000[o]' if S.get('linear') else 'loudnorm=I=-12.6:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[o]'), '-map', '[o]', '-ac', 2, '-t', f'{total:.3f}', *(['-c:a', 'pcm_f32le', f'{WORK}/mix0.wav'] if S.get('linear') else [f'{OUT}/mix.wav']))
     if S.get('linear'): level(f'{WORK}/mix0.wav', f'{OUT}/mix.wav', S.get('mix_lufs', -14), 2)
