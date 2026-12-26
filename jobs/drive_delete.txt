@@ -1,2 +1,17 @@
-# List 4 last item (user yes 13:41Z; coordinator 13:51Z: RDR2 vs GTA 6 Short final, needs nothing from parts). Only .mp4 backup clips, none changed today; other files stay.
-parts|<1300|*|-|*.mp4
+# List 5 (user yes 02:22:58Z Dec 26, relay). 2026-12-25_S/vo kept: vb_voice_calib.yml reads it as a voice sample.
+PX_clips/hk_presskit|1228|290|-
+PX_build/2026-12-25_L|1277|261|PX_FINAL_2026-12-25/long_final
+PX_build/2026-12-25_LIG|8|19|PX_FINAL_2026-12-25/ig_parts
+PX_build/2026-12-25_LIG1|175|15|PX_FINAL_2026-12-25/ig_parts
+PX_build/2026-12-25_LIG2|168|20|PX_FINAL_2026-12-25/ig_parts
+PX_build/2026-12-25_LIG3|178|14|PX_FINAL_2026-12-25/ig_parts
+PX_build/2026-12-25_S/src|77|25|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/reads|63|120|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/out|28|16|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/preview1|21|2|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/var|11|8|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/tight|6|5|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_S/refs|<2|1|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_SA|19|10|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_SB|15|9|PX_FINAL_2026-12-25/hit_list_final
+PX_build/2026-12-25_SC|15|11|PX_FINAL_2026-12-25/hit_list_final
