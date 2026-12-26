@@ -18,4 +18,4 @@ jobs:
         run: |
           (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
           python vb3d/statues/get.py "$Q" 2>&1 | grep -vE "INFO|Saved:|^Info"
-          rm -f out/*.glb out/s_*.png; ls out | wc -l; rclone copy out "gdsafe:PX_build/2026-12-30_KRATOS/st" -q
+          rm -f out/*.glb out/s_*.png; ls out | wc -l; rclone copy out "gdsafe:PX_build/2026-12-30_KRATOS/st_$(basename "$Q" .txt)" -q

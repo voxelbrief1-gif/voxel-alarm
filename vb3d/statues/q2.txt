@@ -1,0 +1,9 @@
+demeter=demeter goddess statue
+goddess=greek goddess bust
+empress=roman empress bust
+woman=woman marble bust scan
+queen=queen bust marble
+draped=roman woman statue scan
+caryatid=caryatid statue
+lady=lady bust sculpture
+minerva=minerva bust
