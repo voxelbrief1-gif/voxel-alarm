@@ -24,4 +24,4 @@ jobs:
           rclone copyto "gdsafe:PX_build/$JOB/$F" job.json -q; mkdir -p refs; rclone copy "gdsafe:PX_build/$JOB/refs" refs -q || true
           python -W ignore "voice/$S" job.json out ${{ matrix.p }}
           [ "$S" = qwen_reads.py ] && rclone copy out "gdsafe:PX_build/$JOB/reads" -q || true
-          [ "$S" = qwen_ref.py ] && tar -cf reads_${{ matrix.p }}.tar -C out . && rclone copyto reads_${{ matrix.p }}.tar "vbsafe:BUILDS/VB_build/$JOB/packs/reads_${{ matrix.p }}.tar" -q || true
+          [ "$S" != qwen_reads.py ] && tar -cf reads_${{ matrix.p }}.tar -C out . && rclone copyto reads_${{ matrix.p }}.tar "vbsafe:BUILDS/VB_build/$JOB/packs/reads_${{ matrix.p }}.tar" -q || true
