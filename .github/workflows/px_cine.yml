@@ -9,7 +9,7 @@ on:
       n: { required: false, default: '4' }
       spec: { required: false, default: 'spec.json' }   # versioned spec file in the job folder
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPEC: "${{ inputs.spec }}" }
+env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", SPEC: "${{ inputs.spec }}" }
 jobs:
   voice:
     if: contains(inputs.steps, 'voice')
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
+      - run: bash px/drive.sh && mkdir -p work && rclone copy "gdsafe:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q || true) && ls work
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null
           if grep -q '"voice": "orpheus_' work/spec.json; then
@@ -29,9 +29,9 @@ jobs:
           else
             pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
           fi
-          R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gd:$R" work/ref.wav -q
+          R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gdsafe:$R" work/ref.wav -q
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
-          rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+          rclone copy work/vo "gdsafe:PX_build/$JOB/vo" -q
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render'))
@@ -43,21 +43,21 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
-          mkdir -p work/src && rclone copyto "gd:PX_build/$JOB/$SPEC" work/spec.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          mkdir -p work/src && rclone copyto "gdsafe:PX_build/$JOB/$SPEC" work/spec.json -q; rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q || true
           python - <<'PY'
           import json, subprocess, os
           s = json.load(open('work/spec.json'))
-          for name, path in s['files'].items(): subprocess.run(['rclone', 'copyto', 'gd:' + path, 'work/src/' + name, '-q'], check=True)
+          for name, path in s['files'].items(): subprocess.run(['rclone', 'copyto', 'gdsafe:' + path, 'work/src/' + name, '-q'], check=True)
           m = s.get('music')
           if m: subprocess.run(['curl', '-sfL', '-A', 'Mozilla/5.0', '-o', 'work/music.mp3', 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + m.replace(' ', '%20') + '.mp3'], check=True)
           PY
           ls -la work work/src work/vo | cut -c1-110
       - if: contains(inputs.steps, 'board')
-        run: python px/cine.py board work && rclone copy work/out "gd:PX_build/$JOB/out" --include "board_*.jpg" --include timing.json -q
+        run: python px/cine.py board work && rclone copy work/out "gdsafe:PX_build/$JOB/out" --include "board_*.jpg" --include timing.json -q
       - if: contains(inputs.steps, 'render')
         run: |
           python px/cine.py render work
-          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
+          rclone copy work/out "gdsafe:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
           f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
           ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|LRA|Peak):" || true
           python - "$f" <<'PY'
@@ -65,9 +65,9 @@ jobs:
           r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
-          rclone copy work/out "gd:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "qc/**" -q && echo uploaded
+          rclone copy work/out "gdsafe:PX_build/$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "qc/**" -q && echo uploaded
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
           python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
-          rclone copy work/out/qc_transcript.txt "gd:PX_build/$JOB/out" -q
+          rclone copy work/out/qc_transcript.txt "gdsafe:PX_build/$JOB/out" -q

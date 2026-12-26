@@ -12,10 +12,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", JOB: "${{ inputs.job }}", SPECS: "${{ inputs.specs }}" }
+      - env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", JOB: "${{ inputs.job }}", SPECS: "${{ inputs.specs }}" }
         run: |
           bash px/drive.sh; mkdir -p work/vo
-          rclone copy "gd:PX_build/$JOB" work --include "w_*.json" --include "spec*.json" --max-depth 1 -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q
+          rclone copy "gdsafe:PX_build/$JOB" work --include "w_*.json" --include "spec*.json" --max-depth 1 -q; rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & pip -q install numpy soundfile librosa; wait
           python3 px/vjudge.py work $SPECS
-          rclone copy work/out "gd:PX_build/$JOB/out" -q
+          rclone copy work/out "gdsafe:PX_build/$JOB/out" -q
