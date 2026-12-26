@@ -1,0 +1,25 @@
+name: px-worker
+# One warm runner for a build: does jobs/heroes/NN.sh of this branch in order, as they are pushed. Log of each -> gd:PX_build/<job>/w/NN.log. Leaves after `idle` minutes without a new job.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }
+      idle: { required: false, default: '40' }
+      first: { required: false, default: '1' }
+permissions: { contents: read, models: read }
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", JOB: "${{ inputs.job }}", IDLE: "${{ inputs.idle }}", FIRST: "${{ inputs.first }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & (pip -q install "numpy<2.3" opencv-python-headless pillow soundfile faster-whisper) & bash px/drive.sh; bash drive2/setup.sh; wait
+          n=$FIRST; t=$(date +%s); mkdir -p ../w; echo ready > ../w/ready.log; rclone copy ../w/ready.log "gd:PX_build/$JOB/w" -q
+          while [ $(( $(date +%s) - t )) -lt $((IDLE * 60)) ]; do
+            git fetch -q origin "$GITHUB_REF_NAME" --depth 1 && git reset -q --hard FETCH_HEAD; f=$(printf 'jobs/heroes/%02d.sh' $n)
+            if [ -f "$f" ]; then echo "$(date -u +%T) job $n"; bash "$f" > ../w/$(printf %02d $n).log 2>&1; echo "exit $? $(date -u +%T)" >> ../w/$(printf %02d $n).log; rclone copy ../w/$(printf %02d $n).log "gd:PX_build/$JOB/w" -q; n=$((n+1)); t=$(date +%s); else sleep 15; fi
+          done
