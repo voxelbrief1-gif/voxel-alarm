@@ -6,15 +6,16 @@ on:
       job: { required: true }
       file: { required: true }
       rounds: { required: false, default: '3' }
+      words: { required: false, default: '' }   # spoken words: set = frame sheets + free vision models instead of Gemini
       refs: { required: false, default: '' }   # public YouTube ids to compare with, comma separated
-permissions: { contents: read }
+permissions: { contents: read, models: read }
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", WORDS: "${{ inputs.words }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
           F=$(jq -r '.inputs.file' "$GITHUB_EVENT_PATH"); case "$F" in http*) echo "::add-mask::$F"; curl -sS -g -o v.mp4 "$F"; F=$JOB.mp4; bash px/drive.sh;; *) bash px/drive.sh; rclone copyto "gdsafe:PX_build/$JOB/$F" v.mp4 -q;; esac; ls -l v.mp4
-          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "vb2drive:BUILDS/VB_build/checks/marks_${F%.*}.json" -q
+          if [ -n "$WORDS" ]; then sudo apt-get -qq install -y ffmpeg >/dev/null; python3 voice/frames_judge.py v.mp4 "$WORDS" marks.json; else python3 voice/view_judge.py v.mp4 "$R" marks.json; fi; rclone copyto marks.json "vb2drive:BUILDS/VB_build/checks/marks_${F%.*}.json" -q
