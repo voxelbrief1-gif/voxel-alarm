@@ -76,12 +76,22 @@ def wall():
     spray('R.I.P.', 1500, 300, 400, (232, 232, 226), 2, drips=9, seed=1); spray('CLAUDE', 760, 740, 250, (60, 150, 236), 5, drips=6, seed=2); spray('CARL', 2230, 720, 270, (40, 170, 84), -4, drips=6, seed=4); spray('REMEMBER TOMMY', 1500, 1080, 230, (238, 92, 160), 2, drips=9, seed=6); spray('U R STILL MY HERO', 1540, 1320, 170, (244, 214, 70), 1, drips=4, seed=8)
     yy, xx = np.mgrid[0:h, 0:w]; o *= (.38 + .85 * np.exp(-(((xx / w - .5) / .46) ** 2 + ((yy / h - .5) / .5) ** 2)))[:, :, None].astype(np.float32); return o
 WS = {'wall': (3.6, (1500, 760, 1.02), (1500, 740, 1.14)), 'wclaude': (2.2, (820, 745, 2.2), (760, 745, 2.4)), 'wcarl': (2.2, (2180, 720, 2.2), (2230, 720, 2.4)), 'wtommy': (4.2, (1250, 1120, 1.5), (1600, 1180, 1.62)), 'wdark': (5.0, (1500, 700, 1.12), (1500, 620, 1.5))}
+PHB = cv2.GaussianBlur(cork(960, 540), (0, 0), 14)
+def phone(t, name):   # our own phone screen with the three choices
+    o = cv2.resize(PHB, (W, H)) * np.float32([1.5, .85, .5]) * 1.1; hi = min(2, int(t / .95)) if name == 'choice' else 2; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x0, x1, y0, y1 = 560, 1360, 60, 1020
+    d.rounded_rectangle([x0, y0, x1, y1], 70, fill=(14, 15, 19, 255), outline=(66, 70, 80, 255), width=6); d.rounded_rectangle([x0 + 34, y0 + 60, x1 - 34, y1 - 60], 26, fill=(30, 34, 44, 255)); d.rectangle([x0 + 34, y0 + 120, x1 - 34, y0 + 240], fill=(36, 116, 66, 255)); d.text(((x0 + x1) / 2, y0 + 182), 'WHO DIES?', font=font(BB, 96), fill=(240, 246, 240), anchor='mm')
+    for i, q in enumerate(('KILL TREVOR', 'KILL MICHAEL', 'SAVE THEM BOTH')):
+        y = y0 + 290 + i * 190; on = i == hi; z = 1 - math.exp(-(t - i * .95) * 9) if name == 'choice' and on else 1; g = int(8 * z) if on else 0; d.rounded_rectangle([x0 + 64 - g, y - g, x1 - 64 + g, y + 150 + g], 22, fill=((224, 60, 52, 255) if i < 2 else (52, 168, 84, 255)) if on else (54, 60, 74, 255)); d.text(((x0 + x1) / 2, y + 78), q, font=font(AN, 84), fill=(255, 255, 255) if on or name == 'choice' else (150, 154, 164), anchor='mm')
+        if name == 'chosen' and i < 2:
+            k = min(1, max(0, (t - .25 - i * .25) / .16)); d.line([x0 + 90, y + 80, x0 + 90 + (x1 - x0 - 180) * k, y + 80], fill=(232, 40, 40, 255), width=16) if k else 0
+    c = 1 + .035 * t / 3; blit(o, bgr(im), W / 2, H / 2, 0, c, sh=24); return o
 def enc(name): return subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', f'{OUT}/fb_{name}.mp4'], stdin=subprocess.PIPE)
 def render(name):
-    d, a, b = (SC.get(name) or WS.get(name)); n = int(d * FPS); ps = None if STILL else enc(name); wl = wall() if name in WS else None
+    d, a, b = (SC.get(name) or WS.get(name) or (3.6, C0, C0)); n = int(d * FPS); ps = None if STILL else enc(name); wl = wall() if name in WS else None
     for f in ([int(n * .45), n - 2] if STILL else range(n)):
         t = f / FPS; u = E(t / (d * .5)) if name[:2] == 'to' else E((t - .3) / (d * .45)) if name == 'end' else t / d if name in ('row',) or wl is not None or name[:2] == 'st' else E(t / d); c = [a[j] + (b[j] - a[j]) * u for j in range(3)]
-        if wl is not None:
+        if name in ('choice', 'chosen'): o = phone(t, name)
+        elif wl is not None:
             h, w = wl.shape[:2]; cw = w / c[2]; ch = cw * H / W; x, y = min(max(c[0] - cw / 2, 0), w - cw), min(max(c[1] - ch / 2, 0), max(0, h - ch)); k = W / cw; o = cv2.warpAffine(wl, np.float32([[k, 0, -x * k], [0, k, -y * k]]), (W, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
             if name == 'wdark': o = o * (1 - .45 * E(t / 2.5))
         else:
@@ -96,5 +106,5 @@ def render(name):
     if ps: ps.stdin.close(); ps.wait()
 if __name__ == '__main__':
     from multiprocessing import Pool
-    J = ONLY[0].split(',') if ONLY else list(SC) + list(WS)
+    J = ONLY[0].split(',') if ONLY else list(SC) + list(WS) + ['choice', 'chosen']
     with Pool(4) as p: p.map(render, J, chunksize=1)
