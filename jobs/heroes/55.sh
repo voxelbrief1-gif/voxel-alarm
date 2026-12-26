@@ -1,2 +1,3 @@
 cd ../s; python3 $GITHUB_WORKSPACE/px/draw/files.py fb photos kca,khi,kns,rowd,rowq; cp fb/*.mp4 c/; rclone copy fb "vb2drive:BUILDS/PX_$JOB/fb" -q; ls fb | wc -l; cd $GITHUB_WORKSPACE
-bash px/wr.sh long_v2.json; cd ../s; python3 $GITHUB_WORKSPACE/px/cutparts.py w_long_v2 PX_HEROES_long.mp4; cd $GITHUB_WORKSPACE; bash px/vc.sh long_v2 "vo mix"
+bash px/wr.sh long_v2.json; cd ../s; python3 $GITHUB_WORKSPACE/px/cutparts.py w_long_v2 PX_HEROES_long.mp4; rclone copy w_long_v2/out "vb3drive:BUILDS/PX_$JOB/out" --include "PX_Part*.mp4" -q
+for k in 1 2 3; do ffmpeg -nostdin -v error -y -sseof -2.6 -i w_long_v2/out/PX_Part$k.mp4 -vf "fps=2.5,scale=480:-2,tile=6x1" -frames:v 1 pe$k.jpg; done; rclone copy . "vb2drive:BUILDS/PX_$JOB/look_long_v2" --include "pe?.jpg" --max-depth 1 -q; cd $GITHUB_WORKSPACE; bash px/vc.sh long_v2 "vo mix"
