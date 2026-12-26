@@ -2,13 +2,18 @@
 Nothing is cut out; each part gets 2 s more: its last picture goes dark, the line comes up, music only (from bed.wav, same track running on)."""
 import sys, json, os, subprocess as sp, wave, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-W, LONG = sys.argv[1], sys.argv[2]; S = json.load(open(W + '/spec.json')); T = json.load(open(W + '/out/timing.json')); OUT = W + '/out'; FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts/')
+W, LONG = sys.argv[1], sys.argv[2]; ONLY = int(sys.argv[3]) if len(sys.argv) > 3 else 0; g = 1.0; S = json.load(open(W + '/spec.json')); T = json.load(open(W + '/out/timing.json')); OUT = W + '/out'; FD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts/')
 st = [0.0] + [min(a for a, b, i in T['shots'] if i == k) for k in S['part_starts']] + [T['total']]; E = 2.0
 def rd(p): w = wave.open(p); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, w.getnchannels()).mean(1); return x, w.getframerate()
 mix, sr = rd(OUT + '/mix.wav'); bed, sb = rd(W + '/bed.wav'); rms = lambda x: float(np.sqrt(np.mean(x ** 2) + 1))
 ff = lambda *a: sp.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *map(str, a)], check=True)
 for k, q in enumerate(S['part_ends']):
-    a, b = st[k], st[k + 1]; n = f'PX_Part{k + 1}'; ff('-ss', f'{b - .12:.3f}', '-i', LONG, '-frames:v', 1, f'{W}/l{k}.png'); im = Image.open(f'{W}/l{k}.png').convert('RGB'); w, h = im.size
+    a, b = st[k], st[k + 1]; n = f'PX_Part{k + 1}'
+    if ONLY and k + 1 != ONLY: continue
+    for back in (.12, .3, .6, 1.):   # the picture track can end a few frames before the sound
+        ff('-ss', f'{b - back:.3f}', '-i', LONG, '-frames:v', 1, f'{W}/l{k}.png')
+        if os.path.exists(f'{W}/l{k}.png'): break
+    im = Image.open(f'{W}/l{k}.png').convert('RGB'); w, h = im.size
     base = im.filter(ImageFilter.GaussianBlur(16)); s, t = q.split('|'); L = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     f1 = ImageFont.truetype(FD + 'Anton-Regular.ttf', 104); z = 210
     while ImageFont.truetype(FD + 'Anton-Regular.ttf', z).getlength(t) > w * .86: z -= 6
