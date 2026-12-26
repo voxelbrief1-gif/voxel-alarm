@@ -1,6 +1,7 @@
 """Elden Ring Short: pill (boss bar + deaths) and the big line. global frames 0..359"""
 import os,math
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
+from folw import tab
 R=os.path.dirname(os.path.abspath(__file__)); N=360; S=3; F7=lambda s: ImageFont.truetype(R+'/bc8.ttf',int(s))
 def FC(s): f=ImageFont.truetype(R+'/cinzel.ttf',int(s)); f.set_variation_by_axes([700]); return f
 HIT=((52,.70),(59.5,.36),(67,.045)); Z0=150; TICK=236; T0,T1=200,232
@@ -28,9 +29,11 @@ def hud(f):
     if q<1:
         im=pill(f)
         if q>0: im.putalpha(im.getchannel('A').point(lambda v:int(v*(1-q))))
+        tb=tab(f,3,'FORTNITE IS NEXT','FOLLOW TO SEE IT',262,350,(226,168,62,255),(12,10,16,200))
+        if q>0: tb.putalpha(tb.getchannel('A').point(lambda v:int(v*(1-q))))
         sh=0
         for h in [x for x,_ in HIT]+[TICK]: g=f-h; sh+=int(9*math.sin(g*2.4)*math.exp(-g/4)) if 0<=g<16 else 0
-        O.alpha_composite(im,(160+sh,150))
+        O.alpha_composite(im,(160+sh,150)); O.alpha_composite(tb,(160+sh,334))
     return O
 if __name__=='__main__':
     os.makedirs('o/hud',exist_ok=True)

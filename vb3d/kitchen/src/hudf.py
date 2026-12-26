@@ -2,6 +2,7 @@
 import os,math
 from PIL import Image,ImageDraw,ImageFont
 from fo_t import FL
+from folw import tab
 R=os.path.dirname(os.path.abspath(__file__)); N=360; S=3; F7=lambda s: ImageFont.truetype(R+'/bc8.ttf',int(s)); IM=5; CR=244; SP=304
 def floors(f):
     if f<30: return 0
@@ -21,7 +22,7 @@ def pill(f):
 def hud(f):
     O=Image.new('RGBA',(1080,1920),(0,0,0,0)); sh=0
     for h in (IM,CR,SP): g=f-h; sh+=int(10*math.sin(g*2.4)*math.exp(-g/4)) if 0<=g<16 else 0
-    O.alpha_composite(pill(f),(160+sh,150)); return O
+    O.alpha_composite(pill(f),(160+sh,150)); O.alpha_composite(tab(f,4,'COMMENT THE NEXT GAME','FOLLOW TO SEE IT',310,353,(255,206,40,255),(16,10,40,204)),(160+sh,334)); return O
 if __name__=='__main__':
     os.makedirs('o/hud',exist_ok=True)
     for f in range(N): hud(f).save(f'o/hud/{f:04d}.png',compress_level=1)
