@@ -7,13 +7,14 @@ on:
       file: { required: true }
       rounds: { required: false, default: '3' }
       refs: { required: false, default: '' }   # public YouTube ids to compare with, comma separated
+      who: { required: false, default: '' }   # viewer, e.g. who owns an Xbox
       mode: { required: false, default: '' }   # long = questions for a long video
 permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", MODE: "${{ inputs.mode }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", WHO: "${{ inputs.who }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", MODE: "${{ inputs.mode }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
