@@ -74,17 +74,17 @@ jobs:
       - if: inputs.words != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.words }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p h; rclone copy vb2drive:BUILDS/PX_clips/px_goback_1226 h -q --transfers 8 $(echo "$Q" | tr ',' '\n' | sed 's/@.*//' | sort -u | sed "s/.*/--include &*.mp4/"); python3 px/hear_words.py h "$Q"
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p h; rclone copy vb2drive:BUILDS/PX_clips/px_heroes_1227 h -q --transfers 8 $(echo "$Q" | tr ',' '\n' | sed 's/@.*//' | sort -u | sed "s/.*/--include &*.mp4/"); python3 px/hear_words.py h "$Q"
       - if: inputs.frames != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.frames }}" }
         run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p st
           python3 - <<'PY'
           import os, subprocess as sp
-          R = 'vb2drive:BUILDS/PX_clips/px_goback_1226'; N = sp.run(['rclone', 'lsf', R], capture_output=True, text=True).stdout.split(); got = set()
+          R = 'vb2drive:BUILDS/PX_clips/px_heroes_1227'; N = sp.run(['rclone', 'lsf', R], capture_output=True, text=True).stdout.split(); got = set()
           for q in os.environ['Q'].split(','):
               n, t = q.split('@'); t = float(t); f = max((x for x in N if x.startswith(n) and int(x[:-4].rsplit('_', 1)[1]) <= t), key=lambda x: int(x[:-4].rsplit('_', 1)[1])); s = int(f[:-4].rsplit('_', 1)[1])
               if f not in got: sp.run(['rclone', 'copy', f'{R}/{f}', 'cl', '-q'], check=True); got.add(f)
               sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - s), '-i', f'cl/{f}', '-frames:v', '1', '-q:v', '2', f'st/{n[:4]}_{t:.2f}.jpg'], check=True)
           PY
-          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; mkdir sp; split -b 9000000 -d -a 1 stills.zip sp/$(date -u +%H%M)_stills_; for x in sp/*; do mv $x $x.bin; done; rclone copy sp "gd:PX_build/2026-12-26_GB/stills" -q && ls -l sp && echo stills up
+          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; mkdir sp; split -b 9000000 -d -a 1 stills.zip sp/$(date -u +%H%M)_stills_; for x in sp/*; do mv $x $x.bin; done; rclone copy sp "gd:PX_build/2026-12-27_HERO/stills" -q && ls -l sp && echo stills up
