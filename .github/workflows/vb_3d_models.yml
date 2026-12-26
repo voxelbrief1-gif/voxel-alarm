@@ -1,22 +1,21 @@
 name: vb-3d-models
-# Find openly licensed (CC BY / CC0) 3D models for our own renders, check sheet as artifact.
+# Find openly licensed (CC BY / CC0) 3D models for our own renders (this branch: statue scans, thinned, saved on the private Drive).
 on:
   workflow_dispatch:
     inputs:
       queries: { required: true }
 permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   find:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - env: { Q: "${{ inputs.queries }}" }
         run: |
-          sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
-          pip -q install bpy==5.3.1 pillow
-          python vb3d/find_models.py "$Q" out; python vb3d/sheet_models.py out
-      - uses: actions/upload-artifact@v4
-        with: { name: models, path: out/SHEET.jpg, retention-days: 3 }
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
+          python vb3d/statues/get.py "$Q" 2>&1 | grep -vE "INFO|Saved:|^Info"
+          rm -f out/*.glb out/s_*.png; ls out | wc -l; rclone copy out "gdsafe:PX_build/2026-12-30_KRATOS/st" -q
