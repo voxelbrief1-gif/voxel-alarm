@@ -19,6 +19,10 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           set -e
+          if [ "$N" = fetch ]; then   # bring small pieces where the Drive connector sees them; include = list of folders under my build folder
+            bash px/drive.sh; bash drive2/setup.sh; B=BUILDS/VB_build/vb_pad_1228
+            for d in $I; do for k in $(seq 40); do n=$(rclone lsf "vbsafe:$B/$d" --include "*.json" 2>/dev/null | wc -l); [ "$n" -gt 0 ] && break; sleep 30; done; mkdir -p "g/$d"; rclone copy "vbsafe:$B/$d" "g/$d" -q; rclone copy "g/$d" "vb2drive:$B/got_$d" -q; ls -l "g/$d"; done; exit 0
+          fi
           U=$(jq -r '.inputs.path' "$GITHUB_EVENT_PATH"); echo "::add-mask::$U"; curl -fsS -o v.mp4 "$U"; ls -l v.mp4
           (sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg) >/dev/null 2>&1; bash px/drive.sh; bash drive2/setup.sh
           D="vb2drive:BUILDS/VB_build/vb_pad_1228/check"
