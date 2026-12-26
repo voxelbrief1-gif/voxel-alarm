@@ -1,0 +1,2 @@
+3D models (CC BY 4.0, changed): Zeus by LZCreation, bearded god by 3dhdscan, Hermes by Allard Pierson, Athena by Digitage, Zeus Statue by Mariano Oliva, Jupiter bust by andrea.notarstefano, Stylized statue by vfrckkkf after Geoffrey Marchal's scan "Aphrodite called Hera Borghese", Apollo by cachgilliu, Venus De Milo by urbandave.
+Land shape: Mapzen terrain tiles; EU-DEM produced using Copernicus data and information funded by the European Union; ETOPO1 (NOAA); SRTM and GMTED2010 courtesy of the U.S. Geological Survey.
