@@ -27,7 +27,7 @@ on:
         description: "comment, cover: video id"
         default: ""
       cover_blob:
-        description: "cover: git blob sha of the jpg (made by channel_setup/tools/set_cover.sh, never committed)"
+        description: "cover: git blob sha of the jpg (made by set_cover.sh)"
         default: ""
       text:
         description: "comment: text"
