@@ -97,7 +97,7 @@ def g(k=0):
     shoot(lambda f:(lambda u:((.070-.02*u,-.500+.060*u,.100-.012*u),(.012+.018*u,0,.086-.014*u),(.05,-.06,.04)))(sm((f-10)/20)),-1,N,40,7)
 # h: gravity
 def h(k=0):
-    N=34; world_(1.15); day((0,0,0),.9); AT=(0,.10); F,sg,(te,lo)=tower(NT,AT,7); tlights(NT,AT); B_=Egg(True); r=random.Random(9); lo.hide_render=True; [setattr(q,'hide_render',True) for q in lo.children_recursive]
+    N=34; world_(1.15); day((0,0,0),.9); AT=(0,.10); F,sg,(te,lo)=tower(NT,AT,7); tlights(NT,AT); B_=Egg(True); r=random.Random(9); lo.hide_render=True; [setattr(q,'hide_render',True) for q in lo.children_recursive]; w0=F[0][1][4]; w0.hide_render=True; [setattr(q,'hide_render',True) for q in w0.children_recursive]  # the cracker he ate in g stays gone
     for i,(e,L) in enumerate(F):
         t0=5+i*.42; lay=r.uniform(-1,1)
         for q_,o in enumerate(L):
