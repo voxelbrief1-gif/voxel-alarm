@@ -10,6 +10,8 @@ for n, p in s['files'].items():
         if not os.path.exists(f'{C}/{n}'): get(p, f'{C}/{n}')
         os.symlink(f'{C}/{n}', f'{W}/src/{n}')
     else: get(p, f'{W}/src/{n}')
+for n in os.listdir(C):
+    if n.startswith('fb_'): os.symlink(f'{C}/{n}', f'{W}/src/{n}')   # own drawn scenes
 for z in s.get('zips', []): get(z, W + '/z.zip'); zipfile.ZipFile(W + '/z.zip').extractall(W + '/src')
 def mus(m, to):
     g = 'gd:PX_build/music/' + m + '.mp3'
