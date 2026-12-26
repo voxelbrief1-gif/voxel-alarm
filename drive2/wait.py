@@ -67,8 +67,11 @@ def space():
 def main():
     space()
     tok, keys = keep.auth(); fid = the_doc(tok)
-    if not find_code(read(tok, fid), set()): write(tok, fid, ASK)      # never wipe a code that is already there
+    till = time.strftime("%I:%M %p", time.gmtime(time.time() + 60 * int(os.environ.get("WAIT_MIN") or 190) - 600 + 19800)).lstrip("0")
+    if not find_code(read(tok, fid), set()): write(tok, fid, f"SIGN-IN KHULA HAI, {till} tak (India time).\n\n" + ASK)      # never wipe a code that is already there
     print("VB: READY, waiting for the code", flush=True)
+    here = os.path.dirname(os.path.abspath(__file__))
+    subprocess.Popen(["bash", here + "/pooltest.sh"])      # one real test of pool.sh, result in BUILDS/_space/pool.txt
     end = time.time() + 60 * int(os.environ.get("WAIT_MIN") or 190); used, done, renew, sp = set(), 0, time.time() + 1800, time.time() + 900
     while time.time() < end:
         time.sleep(5)

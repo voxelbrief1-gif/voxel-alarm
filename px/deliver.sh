@@ -1,7 +1,7 @@
 #!/bin/bash
 # deliver.sh "NAME>AS>cover.jpg>small_mb;..." : finished renders on vb2drive -> delivery folder; the small copy (Instagram, under size_mb) ends on 2 frames of its own cover
 set -e
-SRC="vb3drive:BUILDS/PX_$JOB/out"; DST="vb2drive:BUILDS/PX_FINAL_${JOB%%_*}"; mkdir -p c out; Z=covers_final.zip; A0="$1"; case "$A0" in zip=*) Z="${A0%%;*}"; Z="${Z#zip=}"; A0="${A0#*;}";; esac; rclone copyto "gd:PX_build/$JOB/$Z" c.zip -q; unzip -qoj c.zip -d c
+SRC="vbpool:BUILDS/PX_$JOB/out"; DST="vbsafe:BUILDS/PX_FINAL_${JOB%%_*}"; mkdir -p c out; Z=covers_final.zip; A0="$1"; case "$A0" in zip=*) Z="${A0%%;*}"; Z="${Z#zip=}"; A0="${A0#*;}";; esac; rclone copyto "gdsafe:PX_build/$JOB/$Z" c.zip -q; unzip -qoj c.zip -d c
 IFS=';' read -ra A <<< "$A0"
 for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
   rclone copyto "$SRC/$N.mp4" "out/$AS.mp4" -q; rclone copyto "$SRC/$N.srt" "out/$AS.srt" -q 2>/dev/null || true
@@ -15,4 +15,4 @@ for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
     echo "SMALL ${AS}_small $(ffprobe -v error -show_entries format=duration -of csv=p=0 "out/${AS}_small.mp4") s $(stat -c %s "out/${AS}_small.mp4") bytes ${VB}k"
   fi
 done
-rclone copy out "$DST" -q; ls -l out; mkdir -p t; for f in out/*_small.mp4; do [ -f "$f" ] && ffmpeg -nostdin -v error -y -sseof -0.05 -i "$f" -frames:v 1 -vf scale=360:-2 -pix_fmt yuvj420p "t/$(basename "$f" .mp4)_last.jpg" || true; done; rclone copy t "vb2drive:BUILDS/PX_$JOB/last" -q || true; echo DELIVERED
+rclone copy out "$DST" -q; ls -l out; mkdir -p t; for f in out/*_small.mp4; do [ -f "$f" ] && ffmpeg -nostdin -v error -y -sseof -0.05 -i "$f" -frames:v 1 -vf scale=360:-2 -pix_fmt yuvj420p "t/$(basename "$f" .mp4)_last.jpg" || true; done; rclone copy t "vbsafe:BUILDS/PX_$JOB/last" -q || true; echo DELIVERED

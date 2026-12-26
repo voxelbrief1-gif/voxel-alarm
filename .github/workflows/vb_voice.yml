@@ -8,7 +8,7 @@ on:
       n: { required: false, default: '8' }
       only_pack: { required: false, default: '' }
 permissions: { contents: read }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
+env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}" }
 jobs:
   voice:
     if: inputs.only_pack == ''
@@ -20,13 +20,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - run: |
-          bash px/drive.sh; mkdir -p work/vo; rclone copyto "gd:PX_build/$JOB/spec_orph.json" work/spec_orph.json -q; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          bash px/drive.sh; mkdir -p work/vo; rclone copyto "gdsafe:PX_build/$JOB/spec_orph.json" work/spec_orph.json -q; rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q || true
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip -q install snac soundfile huggingface_hub "numpy<2.3" faster-whisper llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore voice/cpu/orpheus_lines.py work
       - if: always()
-        run: rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+        run: rclone copy work/vo "gdsafe:PX_build/$JOB/vo" -q
   pack:
     needs: voice
     if: always()
@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; mkdir -p vo fl; rclone copy "gd:PX_build/$JOB/vo" vo -q
+          bash px/drive.sh; sudo apt-get -qq install -y ffmpeg zip >/dev/null; mkdir -p vo fl; rclone copy "gdsafe:PX_build/$JOB/vo" vo -q
           for f in vo/*.wav; do ffmpeg -v error -y -i "$f" "fl/$(basename "${f%.wav}").flac"; done; cp vo/*.json fl/; ls vo/*.wav | wc -l
           cd fl; i=0; n=0; for f in *; do s=$(stat -c %s "$f"); n=$((n+s)); if [ $n -gt 8500000 ]; then i=$((i+1)); n=$s; fi; echo "$f" >> ../l$i.txt; done
-          for l in ../l*.txt; do zip -q -0 "../vo_pack_$(basename ${l%.txt}).zip" -@ < $l; done; cd ..; ls -la vo_pack_*; rclone copy . "gd:PX_build/$JOB" --include "vo_pack_*.zip" -q
+          for l in ../l*.txt; do zip -q -0 "../vo_pack_$(basename ${l%.txt}).zip" -@ < $l; done; cd ..; ls -la vo_pack_*; rclone copy . "gdsafe:PX_build/$JOB" --include "vo_pack_*.zip" -q

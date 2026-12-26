@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
-      - run: bash px/drive.sh && mkdir -p work && rclone copy "gd:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true) && ls work
+      - run: bash px/drive.sh && mkdir -p work && rclone copy "gdsafe:PX_build/$JOB" work --include "$SPEC" --include ref.wav -q && { [ "$SPEC" = spec.json ] || mv "work/$SPEC" work/spec.json; } && (rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q || true) && ls work
       - run: |
           sudo apt-get -qq install -y ffmpeg >/dev/null
           if grep -q '"voice": "orpheus_' work/spec.json; then
@@ -29,25 +29,25 @@ jobs:
           else
             pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper opencv-python-headless pillow --extra-index-url https://download.pytorch.org/whl/cpu
           fi
-          R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gd:$R" work/ref.wav -q
+          R=$(python -c "import json;print(json.load(open('work/spec.json')).get('ref',''))"); [ -z "$R" ] || rclone copyto "gdsafe:$R" work/ref.wav -q
           PART="${{ matrix.p }}/${{ inputs.n }}" python -W ignore px/cine.py voice work
-          rclone copy work/vo "gd:PX_build/$JOB/vo" -q
+          rclone copy work/vo "gdsafe:PX_build/$JOB/vo" -q
   fetch:   # official press kits: spec = "hk:FOLDERID,ss:FOLDERID" -> Drive PX_clips/<job>
     if: contains(inputs.steps, 'fetch')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install pillow; mkdir -p out/sheets; python3 px/presskit.py "$SPEC" out; python3 px/sheet.py 'out/*/*.mp4' out/sheets 1.5 8; rclone copy out "gd:PX_clips/$JOB" -q --transfers 8 && echo uploaded
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install pillow; mkdir -p out/sheets; python3 px/presskit.py "$SPEC" out; python3 px/sheet.py 'out/*/*.mp4' out/sheets 1.5 8; rclone copy out "gdsafe:PX_clips/$JOB" -q --transfers 8 && echo uploaded
   judge:   # blind ranking of whole-script reads in Drive PX_build/<job>/<spec without .json>
     if: contains(inputs.steps, 'judge')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; F="${SPEC#*#}"; [ "$F" = "$SPEC" ] && F='*'; SPEC="${SPEC%%#*}"; rclone copy "gd:PX_build/$JOB/${SPEC%.json}" r -q --include "$F"; ls r | wc -l
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p r; F="${SPEC#*#}"; [ "$F" = "$SPEC" ] && F='*'; SPEC="${SPEC%%#*}"; rclone copy "gdsafe:PX_build/$JOB/${SPEC%.json}" r -q --include "$F"; ls r | wc -l
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
-        run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gd:PX_build/$JOB/${SPEC%%#*}_judge.json" -q
+        run: python3 px/read_judge.py r judge.json "${{ inputs.n }}"; rclone copyto judge.json "gdsafe:PX_build/$JOB/${SPEC%%#*}_judge.json" -q
   deliver:   # spec = "NAME>AS>cover.jpg>small_mb;..." finished renders -> delivery folder on vb2drive
     if: contains(inputs.steps, 'deliver')
     runs-on: ubuntu-latest
@@ -64,7 +64,7 @@ jobs:
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null
-          rclone copyto "vb3drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; WINDOWS="${SPEC##*@}"; [[ "$SPEC" == *@* ]] && export WINDOWS && SPEC="${SPEC%@*}" || unset WINDOWS; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vb2drive:BUILDS/PX_$JOB/side_long.json" -q && echo ok
+          rclone copyto "vbpool:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; WINDOWS="${SPEC##*@}"; [[ "$SPEC" == *@* ]] && export WINDOWS && SPEC="${SPEC%@*}" || unset WINDOWS; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vbsafe:BUILDS/PX_$JOB/side_long.json" -q && echo ok
   look:   # spec = "RENDERNAME>folder;..." : 480p look copy of a finished render, in pieces the connector can read
     if: contains(inputs.steps, 'look')
     runs-on: ubuntu-latest
@@ -73,9 +73,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; IFS=';' read -ra A <<< "$SPEC"
-          for q in "${A[@]}"; do N="${q%%>*}"; F="${q#*>}"; rm -rf pv; mkdir pv; rclone copyto "vb3drive:BUILDS/PX_$JOB/out/$N.mp4" f.mp4 -q
-          ffmpeg -nostdin -v error -y -i f.mp4 -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; rclone copy pv "vb2drive:BUILDS/PX_$JOB/$F" -q && echo "look $F"; done
-  nametakes:   # spec = job json in gd:PX_build/$JOB
+          for q in "${A[@]}"; do N="${q%%>*}"; F="${q#*>}"; rm -rf pv; mkdir pv; rclone copyto "vbpool:BUILDS/PX_$JOB/out/$N.mp4" f.mp4 -q
+          ffmpeg -nostdin -v error -y -i f.mp4 -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; rclone copy pv "vbsafe:BUILDS/PX_$JOB/$F" -q && echo "look $F"; done
+  nametakes:   # spec = job json in gdsafe:PX_build/$JOB
     if: contains(inputs.steps, 'retake')
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -87,7 +87,7 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y ffmpeg sox libsox-dev >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait
           pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip -q install qwen-tts soundfile transformers faster-whisper librosa
-          rclone copyto "gd:PX_build/$JOB/$SPEC" job.json -q; mkdir -p refs; rclone copy "gd:PX_build/$JOB/refs" refs -q; python -W ignore px/name_takes.py job.json out ${{ matrix.p }}
+          rclone copyto "gdsafe:PX_build/$JOB/$SPEC" job.json -q; mkdir -p refs; rclone copy "gdsafe:PX_build/$JOB/refs" refs -q; python -W ignore px/name_takes.py job.json out ${{ matrix.p }}
           rm -rf w; cp -r out w; python -W ignore px/name_check.py n.json || true
   relu:   # long read again with other takes: spec = "p16:2,p19:1,p03:9|p03_w1_0|X2_w1_0" (picks | new take that becomes p03 take 9 | new X2) -> vb2drive
     if: contains(inputs.steps, 'relu')
@@ -99,7 +99,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; pip -q install faster-whisper numpy soundfile librosa
-          V="vb2drive:BUILDS/PX_$JOB"; IFS='|' read -r PK A X <<< "$SPEC"; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "M__p*"; ls r/*.wav | wc -l
+          V="vbsafe:BUILDS/PX_$JOB"; IFS='|' read -r PK A X <<< "$SPEC"; rclone copy "gdsafe:PX_build/$JOB/reads" r -q --transfers 12 --include "M__p*"; ls r/*.wav | wc -l
           rclone copyto "$V/reads_lu/$A.wav" r/M__p03_9.wav -q; rclone copyto "$V/reads_lu/$X.wav" X2.wav -q; ffmpeg -v error -y -i r/M__p03_9.wav -c:a pcm_s16le t.wav && mv t.wav r/M__p03_9.wav; ffmpeg -v error -y -i X2.wav -c:a pcm_s16le t.wav && mv t.wav X2.wav
           python3 - <<'P'
           import json, librosa; from faster_whisper import WhisperModel
@@ -114,11 +114,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set -u; umask 077; bash px/drive.sh; bash drive2/setup.sh; mkdir -p up; cd up; rclone copyto "gd:PX_build/$JOB/$SPEC" list.txt -q || { echo "STOP list missing"; exit 1; }
-          one() { IFS='|' read -r K FN SZ UE <<< "$1"; rclone copyto "vb2drive:BUILDS/PX_FINAL_${JOB%%_*}/$FN" "$FN" -q; A=$(wc -c < "$FN"); [ "$A" = "$SZ" ] || { echo "$FN size $A want $SZ, skipped"; return; }; U=$(printf '%b' "$UE")
+          set -u; umask 077; bash px/drive.sh; bash drive2/setup.sh; mkdir -p up; cd up; rclone copyto "gdsafe:PX_build/$JOB/$SPEC" list.txt -q || { echo "STOP list missing"; exit 1; }
+          one() { IFS='|' read -r K FN SZ UE <<< "$1"; rclone copyto "vbsafe:BUILDS/PX_FINAL_${JOB%%_*}/$FN" "$FN" -q; A=$(wc -c < "$FN"); [ "$A" = "$SZ" ] || { echo "$FN size $A want $SZ, skipped"; return; }; U=$(printf '%b' "$UE")
             if [ "$K" = v ]; then X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" < /dev/null 2>/dev/null | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//'); [ -n "$X" ] || { echo "$FN link refused"; return; }; W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T "$FN" "$X" < /dev/null 2>/dev/null)
             else W=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT --data-binary "@$FN" "$U" < /dev/null 2>/dev/null); fi; echo "$FN $A put $W"; }
-          while read -r L; do [ -n "$L" ] && one "$L" & done < list.txt; wait; rclone deletefile "gd:PX_build/$JOB/$SPEC" -q && echo "list removed"
+          while read -r L; do [ -n "$L" ] && one "$L" & done < list.txt; wait; rclone deletefile "gdsafe:PX_build/$JOB/$SPEC" -q && echo "list removed"
   human:   # human-voice check of finished voice tracks on vb2drive; spec = "preview_x/vo.mp3 ..."
     if: contains(inputs.steps, 'human')
     runs-on: ubuntu-latest
@@ -129,8 +129,8 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait
-          for q in $SPEC; do rclone copyto "vb2drive:BUILDS/PX_$JOB/$q" t.mp3 -q; ffmpeg -v error -y -i t.mp3 -ac 1 track.wav; echo "=== $q"; python -W ignore voice/voice_check.py track.wav --out rep.json --top 4; done
-  names:   # spec = "folder:pattern folder:pattern" on gd:PX_build/$JOB : how the name is said in each take
+          for q in $SPEC; do rclone copyto "vbsafe:BUILDS/PX_$JOB/$q" t.mp3 -q; ffmpeg -v error -y -i t.mp3 -ac 1 track.wav; echo "=== $q"; python -W ignore voice/voice_check.py track.wav --out rep.json --top 4; done
+  names:   # spec = "folder:pattern folder:pattern" on gdsafe:PX_build/$JOB : how the name is said in each take
     if: contains(inputs.steps, 'names')
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -140,15 +140,15 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; pip -q install torch --index-url https://download.pytorch.org/whl/cpu; pip -q install transformers faster-whisper librosa soundfile
-          mkdir -p w; k=0; set -f; for q in $SPEC; do k=$((k+1)); case "$q" in @*) q="${q#@}"; rclone copyto "vb2drive:BUILDS/PX_$JOB/$q" "w/${q//\//_}" -q;; *) rclone copy "gd:PX_build/$JOB/${q%%:*}" "w/$k" --include "${q#*:}" -q;; esac; done; ls -R w | wc -l
-          python -W ignore px/name_check.py names.json; rclone copyto names.json "vb2drive:BUILDS/PX_$JOB/names.json" -q && echo ok
+          mkdir -p w; k=0; set -f; for q in $SPEC; do k=$((k+1)); case "$q" in @*) q="${q#@}"; rclone copyto "vbsafe:BUILDS/PX_$JOB/$q" "w/${q//\//_}" -q;; *) rclone copy "gdsafe:PX_build/$JOB/${q%%:*}" "w/$k" --include "${q#*:}" -q;; esac; done; ls -R w | wc -l
+          python -W ignore px/name_check.py names.json; rclone copyto names.json "vbsafe:BUILDS/PX_$JOB/names.json" -q && echo ok
   covers:   # blind look at the covers in PX_build/<job>/covers.zip at phone size
     if: contains(inputs.steps, 'covers')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; rclone copyto "gd:PX_build/$JOB/$SPEC" c.zip -q; mkdir -p c; unzip -qoj c.zip -d c; ls c
+      - run: (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; rclone copyto "gdsafe:PX_build/$JOB/$SPEC" c.zip -q; mkdir -p c; unzip -qoj c.zip -d c; ls c
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
         run: pip -q install pillow; python3 px/cover_rank.py c wAotciHLkS8,BUZC2O6Oyiw,grUw8Kwvgto rank.json
   prep:   # spec = track names split by |, job = clip folder: score tracks to Drive + exact cut times of the trailers
@@ -160,8 +160,8 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; mkdir -p m v
           IFS='|' read -ra T <<< "$SPEC"
-          for n in "${T[@]}"; do rclone copyto "gd:PX_build/music/$n.mp3" "m/$n.mp3" -q 2>/dev/null || curl -sfL -m 90 --retry 2 -A 'Mozilla/5.0' -o "m/$n.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${n// /%20}.mp3" || true; [ -s "m/$n.mp3" ] && { rclone copyto "m/$n.mp3" "gd:PX_build/music/$n.mp3" -q; echo "TRACK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "m/$n.mp3") $(ffmpeg -hide_banner -i "m/$n.mp3" -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; } || echo "NO TRACK $n"; done
-          rclone copy "gd:PX_clips/$JOB" v -q --include '*trailer*.mp4' --include '*beneath*.mp4' --include '*foes*.mp4'
+          for n in "${T[@]}"; do rclone copyto "gdsafe:PX_build/music/$n.mp3" "m/$n.mp3" -q 2>/dev/null || curl -sfL -m 90 --retry 2 -A 'Mozilla/5.0' -o "m/$n.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${n// /%20}.mp3" || true; [ -s "m/$n.mp3" ] && { rclone copyto "m/$n.mp3" "gdsafe:PX_build/music/$n.mp3" -q; echo "TRACK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "m/$n.mp3") $(ffmpeg -hide_banner -i "m/$n.mp3" -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; } || echo "NO TRACK $n"; done
+          rclone copy "gdsafe:PX_clips/$JOB" v -q --include '*trailer*.mp4' --include '*beneath*.mp4' --include '*foes*.mp4'
           find v -name '*.mp4' | while read f; do echo "CUTS $(basename "$f") $(ffmpeg -nostdin -hide_banner -i "$f" -vf "scale=320:-2,select='gt(scene,0.22)',showinfo" -an -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | tr '\n' ' ')"; done
   asm:   # paragraph takes -> one read; spec = "p03:1,p07:0" (own picks) or "-", n = target words per second x 100
     if: contains(inputs.steps, 'asm')
@@ -169,7 +169,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "${RP:-M}__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
+      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gdsafe:PX_build/$JOB/reads" r -q --transfers 12 --include "${RP:-M}__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gdsafe:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gdsafe:PX_build/$JOB/read_L.json" -q; echo uploaded
   scenes:   # own drawn scenes (px/draw/scenes.py); spec = groups run side by side: "a,b c,d"
     if: contains(inputs.steps, 'scenes')
     runs-on: ubuntu-latest
@@ -179,7 +179,7 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; pip -q install "numpy<2.3" opencv-python-headless pillow; mkdir -p s
           for g in $SPEC; do python3 px/draw/scenes.py "$g" s & done; wait; ls -la s
-          rclone copy s "gd:PX_build/$JOB/scenes" -q --transfers 8 && echo uploaded
+          rclone copy s "gdsafe:PX_build/$JOB/scenes" -q --transfers 8 && echo uploaded
   space:   # how full is Drive; spec "trim" first deletes, by exact path, the unused press-kit copies this build made itself tonight (px/unused_presskit.txt)
     if: contains(inputs.steps, 'space')
     runs-on: ubuntu-latest
@@ -189,8 +189,8 @@ jobs:
       - run: |
           bash px/drive.sh; rclone about gd:
           if [ "$SPEC" = clean ]; then python3 px/drive_clean.py; exit 0; fi
-          if [ "$SPEC" = look ]; then python3 px/drive_look.py; rclone copyto look.json gd:PX_build/drive_look_2026-12-24.json && echo uploaded; exit 0; fi
-          python3 px/drive_sizes.py; rclone copyto sizes.json gd:PX_build/drive_sizes_2026-12-24.json && echo uploaded
+          if [ "$SPEC" = look ]; then python3 px/drive_look.py; rclone copyto look.json gdsafe:PX_build/drive_look_2026-12-24.json && echo uploaded; exit 0; fi
+          python3 px/drive_sizes.py; rclone copyto sizes.json gdsafe:PX_build/drive_sizes_2026-12-24.json && echo uploaded
   render:
     needs: voice
     if: always() && (contains(inputs.steps, 'board') || contains(inputs.steps, 'render') || contains(inputs.steps, 'score'))
@@ -202,33 +202,33 @@ jobs:
         with: { python-version: '3.11' }
       - run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2.3" opencv-python-headless pillow
-          mkdir -p work/src && rclone copyto "gd:PX_build/$JOB/$SPEC" work/spec.json -q; echo spec; rclone copy "gd:PX_build/$JOB/vo" work/vo -q || true
+          mkdir -p work/src && rclone copyto "gdsafe:PX_build/$JOB/$SPEC" work/spec.json -q; echo spec; rclone copy "gdsafe:PX_build/$JOB/vo" work/vo -q || true
           python - <<'PY'
           import json, subprocess, os
           s = json.load(open('work/spec.json'))
-          for name, path in s['files'].items(): print('get', name, flush=True); subprocess.run(['rclone', 'copyto', ('vb2drive:BUILDS/' + path[3:]) if path.startswith('vb:') else ('vb3drive:BUILDS/' + path[4:]) if path.startswith('vb3:') else 'gd:' + path, 'work/src/' + name, '-q', '--timeout', '60s', '--contimeout', '20s'], check=True, timeout=300)
+          for name, path in s['files'].items(): print('get', name, flush=True); subprocess.run(['rclone', 'copyto', ('vbsafe:BUILDS/' + path[3:]) if path.startswith('vb:') else ('vbsafe:BUILDS/' + path[4:]) if path.startswith('vb3:') else 'gdsafe:' + path, 'work/src/' + name, '-q', '--timeout', '60s', '--contimeout', '20s'], check=True, timeout=300)
           import zipfile
           for z in s.get('zips', []):   # own drawn scenes, packed
-              subprocess.run(['rclone', 'copyto', 'gd:' + z, 'work/z.zip', '-q'], check=True); zipfile.ZipFile('work/z.zip').extractall('work/src'); print('zip ok', flush=True)
+              subprocess.run(['rclone', 'copyto', 'gdsafe:' + z, 'work/z.zip', '-q'], check=True); zipfile.ZipFile('work/z.zip').extractall('work/src'); print('zip ok', flush=True)
           if s.get('draw'):   # own drawn scenes: from Drive, else drawn here once
-              j = 'gd:PX_build/' + os.environ['JOB'] + '/keys'; subprocess.run(['rclone', 'copy', j, 'work/src', '-q'])
+              j = 'gdsafe:PX_build/' + os.environ['JOB'] + '/keys'; subprocess.run(['rclone', 'copy', j, 'work/src', '-q'])
               if not os.path.exists('work/src/rack_end.mp4'): subprocess.run(['python', 'px/draw/' + s['draw'], 'work/draw'], check=True); subprocess.run('cp work/draw/* work/src/; rclone copy work/draw ' + j + ' -q', shell=True)
               print('drawn', len(os.listdir('work/src')), flush=True)
-          for k, q in enumerate(s.get('music_parts', [])): subprocess.run(['rclone', 'copyto', 'gd:PX_build/music/' + q['name'] + '.mp3', f'work/music_{k}.mp3', '-q'], check=True)
+          for k, q in enumerate(s.get('music_parts', [])): subprocess.run(['rclone', 'copyto', 'gdsafe:PX_build/music/' + q['name'] + '.mp3', f'work/music_{k}.mp3', '-q'], check=True)
           m = s.get('music')
           if m:   # own copy on Drive first, the site only when the copy is missing (it can hang)
-              g = 'gd:PX_build/music/' + m + '.mp3'; print('music', flush=True)
+              g = 'gdsafe:PX_build/music/' + m + '.mp3'; print('music', flush=True)
               if subprocess.run(['rclone', 'copyto', g, 'work/music.mp3', '-q']).returncode or not os.path.exists('work/music.mp3'):
                   subprocess.run(['curl', '-sfL', '-m', '90', '--retry', '3', '-A', 'Mozilla/5.0', '-o', 'work/music.mp3', 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/' + m.replace(' ', '%20') + '.mp3'], check=True)
                   subprocess.run(['rclone', 'copyto', 'work/music.mp3', g, '-q'])
           PY
           ls -la work work/src work/vo | cut -c1-110
       - if: contains(inputs.steps, 'board')
-        run: python px/cine.py board work && rclone copy work/out "vb2drive:BUILDS/PX_$JOB/out" --include "board_*.jpg" --include timing.json -q
+        run: python px/cine.py board work && rclone copy work/out "vbsafe:BUILDS/PX_$JOB/out" --include "board_*.jpg" --include timing.json -q
       - if: contains(inputs.steps, 'render')
         run: |
           python px/cine.py render work
-          rclone copy work/out "vb3drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
+          rclone copy work/out "vbpool:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
           f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
           ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|LRA|Peak):" || true
           python - "$f" <<'PY'
@@ -236,18 +236,18 @@ jobs:
           r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
-          rclone copy work/out "vb3drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
-          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null || true; ffmpeg -v error -y -i work/out/vo.wav -ac 1 -b:a 128k pv/vo.mp3 || true; rclone copy pv "vb2drive:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q && echo preview
+          rclone copy work/out "vbpool:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
+          rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null || true; ffmpeg -v error -y -i work/out/vo.wav -ac 1 -b:a 128k pv/vo.mp3 || true; rclone copy pv "vbsafe:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q && echo preview
       - if: contains(inputs.steps, 'render')
         run: |
           pip -q install faster-whisper
           python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
-          rclone copy work/out/qc_transcript.txt "vb2drive:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q
+          rclone copy work/out/qc_transcript.txt "vbsafe:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q
       - if: contains(inputs.steps, 'score')   # cold viewer: free Gemini sees only the video, its title and cover
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           mkdir -p work/out sc; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); T=$(python -c "import json;print(json.load(open('work/spec.json')).get('title',''))"); export REFS=$(python -c "import json;print(json.load(open('work/spec.json')).get('refs',''))")
-          [ -f "work/out/$N.mp4" ] || rclone copyto "vb3drive:BUILDS/PX_$JOB/out/$N.mp4" "work/out/$N.mp4" -q
-          rclone copyto "gd:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
+          [ -f "work/out/$N.mp4" ] || rclone copyto "vbpool:BUILDS/PX_$JOB/out/$N.mp4" "work/out/$N.mp4" -q
+          rclone copyto "gdsafe:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
           python px/viewer_score.py "work/out/$N.mp4" "$T" sc/cover.jpg work/out/viewer.json
-          rclone copyto work/out/viewer.json "vb2drive:BUILDS/PX_$JOB/viewer_${SPEC}" -q && echo scored
+          rclone copyto work/out/viewer.json "vbsafe:BUILDS/PX_$JOB/viewer_${SPEC}" -q && echo scored

@@ -1,7 +1,7 @@
 """Read-only size report of the Drive -> sizes.json (kept on Drive, names never printed in the public log)."""
 import json, subprocess, collections
 r = lambda *a: subprocess.run(['rclone', *a], capture_output=True, text=True).stdout
-ab = json.loads(r('about', 'gd:', '--json')); L = json.loads(r('lsjson', '-R', '--files-only', '--no-mimetype', '--fast-list', 'gd:') or '[]')
+ab = json.loads(r('about', 'gdsafe:', '--json')); L = json.loads(r('lsjson', '-R', '--files-only', '--no-mimetype', '--fast-list', 'gdsafe:') or '[]')
 T = collections.defaultdict(lambda: [0, 0, '']); ext = collections.defaultdict(lambda: collections.Counter())
 for f in L:
     p = f['Path'].split('/')

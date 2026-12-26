@@ -6,4 +6,4 @@ m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-Base", device_map="c
 for k in range(J['n']):
     for w in ways:
         wi = J['ways'].index(w); torch.manual_seed(700 + 10 * k + wi); t = time.time(); x, sr = m.generate_voice_clone(text=text.replace('Lucia', w), language="English", voice_clone_prompt=pr, temperature=J['temp'], max_new_tokens=500); x = np.asarray(x[0], 'f4'); sf.write(f'{out}/{pid}_w{wi}_{k}.wav', x, sr); print(pid, wi, k, '%.1fs' % (len(x) / sr), '%.0fs' % (time.time() - t), flush=True)
-        subprocess.run(['rclone', 'copy', out, f"vb2drive:BUILDS/PX_{os.environ['JOB']}/reads_lu", '-q'])
+        subprocess.run(['rclone', 'copy', out, f"vbsafe:BUILDS/PX_{os.environ['JOB']}/reads_lu", '-q'])

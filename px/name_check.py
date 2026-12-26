@@ -1,4 +1,4 @@
-"""name_check.py OUT : how the name in NAME sounds in every take (open phoneme model). Reads gd:PX_build/$JOB/<folder>/ wavs that match INC. Log: file, time, score per way (higher = closer), heard phones. No script text."""
+"""name_check.py OUT : how the name in NAME sounds in every take (open phoneme model). Reads gdsafe:PX_build/$JOB/<folder>/ wavs that match INC. Log: file, time, score per way (higher = closer), heard phones. No script text."""
 import sys, os, json, re, subprocess, glob, torch, numpy as np, librosa, soundfile as sf
 from huggingface_hub import hf_hub_download
 from transformers import Wav2Vec2ForCTC

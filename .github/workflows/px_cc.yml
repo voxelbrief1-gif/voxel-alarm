@@ -11,7 +11,7 @@ on:
       cp: { required: false, default: '' }   # Drive copies: src>dst;src>dst  (own job files)
       ls: { required: false, default: '' }   # Drive folder: names and sizes
       hear: { required: false, default: '' }   # Drive folder of own clips: what is said, with times
-      tovb: { required: false, default: '' }   # 'src on gd>dst under vb2drive:BUILDS;...' copy + size check + does every clip open
+      tovb: { required: false, default: '' }   # 'src on gd>dst under vbsafe:BUILDS;...' copy + size check + does every clip open
       waitn: { required: false, default: '1' }   # look for the folder this many times, 45 s apart
       sheets: { required: false, default: '' }   # Drive folder>out folder>step seconds: contact sheets of own clips
       proxy: { required: false, default: '' }   # 'clip folder>out folder#name pattern': small copies (own times kept), parts under 9 MB, to choose shots from
@@ -35,56 +35,56 @@ jobs:
         if: inputs.handles != ''
         run: python3 px/motel_ch.py
       - if: inputs.council != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", C: "${{ inputs.council }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", C: "${{ inputs.council }}" }
         run: |
-          bash px/drive.sh; rclone copyto "gd:$C" /tmp/prompt.txt -q
+          bash px/drive.sh; rclone copyto "gdsafe:$C" /tmp/prompt.txt -q
           python3 vb_router.py all /tmp/prompt.txt /tmp/out.md > /dev/null 2>&1 || true
-          ls -l /tmp/out.md; rclone copyto /tmp/out.md "gd:${C%.txt}_answers.md" -q && echo saved
+          ls -l /tmp/out.md; rclone copyto /tmp/out.md "gdsafe:${C%.txt}_answers.md" -q && echo saved
       - if: inputs.cp != '' || inputs.ls != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", CP: "${{ inputs.cp }}", LS: "${{ inputs.ls }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", CP: "${{ inputs.cp }}", LS: "${{ inputs.ls }}" }
         run: |
           bash px/drive.sh
-          IFS=';'; for q in $CP; do rclone copyto "gd:${q%%>*}" "gd:${q##*>}" -q && echo copied; done; unset IFS
-          if [ -n "$LS" ]; then rclone lsl "gd:$LS" | awk '{print $1/1e6" MB",$4}' | sort -k3; rclone about gd: | grep -i free; fi
+          IFS=';'; for q in $CP; do rclone copyto "gdsafe:${q%%>*}" "gdsafe:${q##*>}" -q && echo copied; done; unset IFS
+          if [ -n "$LS" ]; then rclone lsl "gdsafe:$LS" | awk '{print $1/1e6" MB",$4}' | sort -k3; rclone about gd: | grep -i free; fi
       - if: inputs.sheets != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.sheets }}", WAITN: "${{ inputs.waitn }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.sheets }}", WAITN: "${{ inputs.waitn }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & bash px/drive.sh; wait; IFS='>' read -r a b st <<< "$Q"; mkdir -p c l; o=-1; for k in $(seq 1 ${WAITN:-1}); do n=$(rclone lsf "gd:$a" --include '*.mp4' 2>/dev/null | wc -l); [ "$WAITN" = 1 ] || echo "$(date -u +%H:%M) $n files"; [ $n -gt 0 ] && [ $n = $o ] && break; o=$n; [ "$WAITN" = 1 ] || sleep 45; done; rclone lsf "gd:$b" 2>/dev/null | sed -n 's/_1\.jpg$/.mp4/p' > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt | grep -E "$F" > want.txt || true; rclone copy "gd:$a" c -q --transfers 6 --files-from want.txt
-          python3 px/gb_sheets.py c l "$st"; (cd l; i=1; z=0; for f in *.jpg; do n=$(stat -c %s "$f"); [ $((z+n)) -gt 9000000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../look_$i.zip" "$f"; done); for z in look_*.zip; do rclone copyto $z "gd:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z; done; rclone about gd: | grep -i free
+          (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & bash px/drive.sh; wait; IFS='>' read -r a b st <<< "$Q"; mkdir -p c l; o=-1; for k in $(seq 1 ${WAITN:-1}); do n=$(rclone lsf "gdsafe:$a" --include '*.mp4' 2>/dev/null | wc -l); [ "$WAITN" = 1 ] || echo "$(date -u +%H:%M) $n files"; [ $n -gt 0 ] && [ $n = $o ] && break; o=$n; [ "$WAITN" = 1 ] || sleep 45; done; rclone lsf "gdsafe:$b" 2>/dev/null | sed -n 's/_1\.jpg$/.mp4/p' > have.txt || true; rclone lsf "gdsafe:$a" --include '*.mp4' | grep -vxF -f have.txt | grep -E "$F" > want.txt || true; rclone copy "gdsafe:$a" c -q --transfers 6 --files-from want.txt
+          python3 px/gb_sheets.py c l "$st"; (cd l; i=1; z=0; for f in *.jpg; do n=$(stat -c %s "$f"); [ $((z+n)) -gt 9000000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../look_$i.zip" "$f"; done); for z in look_*.zip; do rclone copyto $z "gdsafe:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z; done; rclone about gd: | grep -i free
       - if: inputs.hear != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.hear }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.hear }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; wait; mkdir -p h; rclone copy "gd:$Q" h -q --transfers 8 --include '*.mp4'; python3 px/hear.py h
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; wait; mkdir -p h; rclone copy "gdsafe:$Q" h -q --transfers 8 --include '*.mp4'; python3 px/hear.py h
       - if: inputs.tovb != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.tovb }}" }
         run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; IFS=';'
-          for q in $Q; do a="gd:${q%%>*}"; b="vb2drive:BUILDS/${q##*>}"; rclone copy "$a" "$b" -q --transfers 6; echo "CHECK $(rclone size "$a" | tr '\n' ' ') | $(rclone size "$b" | tr '\n' ' ')"; rclone check "$a" "$b" 2>&1 | tail -3
+          for q in $Q; do a="gdsafe:${q%%>*}"; b="vbpool:BUILDS/${q##*>}"; rclone copy "$a" "$b" -q --transfers 6; echo "CHECK $(rclone size "$a" | tr '\n' ' ') | $(rclone size "$b" | tr '\n' ' ')"; rclone check "$a" "$b" 2>&1 | tail -3
           rm -rf v; mkdir v; rclone copy "$b" v -q --transfers 6 --include '*.mp4'; for f in v/*.mp4; do [ -e "$f" ] || continue; e=$(ffmpeg -v error -i "$f" -an -vf scale=160:-2 -f null - 2>&1 | wc -l); echo "$(basename "$f") $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f") s, read errors $e"; done; done; rclone about vb2drive: | grep -i free
       - if: inputs.proxy != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.proxy }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.proxy }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; F="${Q##*#}"; Q="${Q%%#*}"; a="${Q%%>*}"; b="${Q##*>}"; [ "$F" = "$Q" ] && F=.; mkdir -p c p; rclone lsf "gd:$b" 2>/dev/null > have.txt || true; rclone lsf "gd:$a" --include '*.mp4' | grep -vxF -f have.txt | grep -E "$F" > want.txt || true; rclone copy "gd:$a" c -q --transfers 8 --files-from want.txt
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; F="${Q##*#}"; Q="${Q%%#*}"; a="${Q%%>*}"; b="${Q##*>}"; [ "$F" = "$Q" ] && F=.; mkdir -p c p; rclone lsf "gdsafe:$b" 2>/dev/null > have.txt || true; rclone lsf "gdsafe:$a" --include '*.mp4' | grep -vxF -f have.txt | grep -E "$F" > want.txt || true; rclone copy "gdsafe:$a" c -q --transfers 8 --files-from want.txt
           ls c | xargs -P 4 -I{} ffmpeg -v error -y -i c/{} -vf "scale=-2:432,fps=30" -c:v libx264 -preset veryfast -crf 31 -g 15 -c:a aac -b:a 56k -ac 1 -ar 24000 p/{}
-          cd p; ls -l | awk '{print $5,$9}'; i=1; z=0; for f in *.mp4; do n=$(stat -c %s "$f"); [ $z -gt 0 ] && [ $((z+n)) -gt 9300000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../px_$i.zip" "$f"; done; cd ..; for z in px_*.zip; do rclone copyto $z "gd:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z $(stat -c %s $z); done
+          cd p; ls -l | awk '{print $5,$9}'; i=1; z=0; for f in *.mp4; do n=$(stat -c %s "$f"); [ $z -gt 0 ] && [ $((z+n)) -gt 9300000 ] && { i=$((i+1)); z=0; }; z=$((z+n)); zip -q -0 "../px_$i.zip" "$f"; done; cd ..; for z in px_*.zip; do rclone copyto $z "gdsafe:$b/$(date -u +%H%M)_$z" -q && echo uploaded $z $(stat -c %s $z); done
       - if: inputs.cut9 != ''
-        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.cut9 }}" }
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", Q: "${{ inputs.cut9 }}" }
         run: |
-          bash px/drive.sh; mkdir -p z q; rclone copy "gd:$Q" z -q --transfers 6 --min-size 9500k --include '*.zip'; for f in z/*.zip; do split -b 9000000 -d -a 1 "$f" "q/$(basename "$f" .zip).part"; done; for f in q/*; do mv "$f" "$f.bin"; done; rclone copy q "gd:$Q" -q --transfers 8 && ls -l q | awk '{print $5,$9}'
+          bash px/drive.sh; mkdir -p z q; rclone copy "gdsafe:$Q" z -q --transfers 6 --min-size 9500k --include '*.zip'; for f in z/*.zip; do split -b 9000000 -d -a 1 "$f" "q/$(basename "$f" .zip).part"; done; for f in q/*; do mv "$f" "$f.bin"; done; rclone copy q "gdsafe:$Q" -q --transfers 8 && ls -l q | awk '{print $5,$9}'
       - if: inputs.words != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.words }}" }
         run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p h; rclone copy vb2drive:BUILDS/PX_clips/px_goback_1226 h -q --transfers 8 $(echo "$Q" | tr ',' '\n' | sed 's/@.*//' | sort -u | sed "s/.*/--include &*.mp4/"); python3 px/hear_words.py h "$Q"
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install faster-whisper soundfile) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p h; rclone copy vbsafe:BUILDS/PX_clips/px_goback_1226 h -q --transfers 8 $(echo "$Q" | tr ',' '\n' | sed 's/@.*//' | sort -u | sed "s/.*/--include &*.mp4/"); python3 px/hear_words.py h "$Q"
       - if: inputs.frames != ''
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", Q: "${{ inputs.frames }}" }
         run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; bash drive2/setup.sh; wait; mkdir -p st
           python3 - <<'PY'
           import os, subprocess as sp
-          R = 'vb2drive:BUILDS/PX_clips/px_goback_1226'; N = sp.run(['rclone', 'lsf', R], capture_output=True, text=True).stdout.split(); got = set()
+          R = 'vbsafe:BUILDS/PX_clips/px_goback_1226'; N = sp.run(['rclone', 'lsf', R], capture_output=True, text=True).stdout.split(); got = set()
           for q in os.environ['Q'].split(','):
               n, t = q.split('@'); t = float(t); f = max((x for x in N if x.startswith(n) and int(x[:-4].rsplit('_', 1)[1]) <= t), key=lambda x: int(x[:-4].rsplit('_', 1)[1])); s = int(f[:-4].rsplit('_', 1)[1])
               if f not in got: sp.run(['rclone', 'copy', f'{R}/{f}', 'cl', '-q'], check=True); got.add(f)
               sp.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - s), '-i', f'cl/{f}', '-frames:v', '1', '-q:v', '2', f'st/{n[:4]}_{t:.2f}.jpg'], check=True)
           PY
-          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; mkdir sp; split -b 9000000 -d -a 1 stills.zip sp/$(date -u +%H%M)_stills_; for x in sp/*; do mv $x $x.bin; done; rclone copy sp "gd:PX_build/2026-12-26_GB/stills" -q && ls -l sp && echo stills up
+          (cd st; zip -q -0 ../stills.zip *.jpg); ls -l stills.zip; mkdir sp; split -b 9000000 -d -a 1 stills.zip sp/$(date -u +%H%M)_stills_; for x in sp/*; do mv $x $x.bin; done; rclone copy sp "gdsafe:PX_build/2026-12-26_GB/stills" -q && ls -l sp && echo stills up
