@@ -26,11 +26,8 @@ on:
       video_id:
         description: "comment, cover: video id"
         default: ""
-      cover_blob:
-        description: "cover: git blob sha of the jpg (made by set_cover.sh)"
-        default: ""
-      text:
-        description: "comment: text"
+      cover_file:
+        description: "cover: jpg name in the private Drive folder VB_covers, <video id>_<first 12 of sha256>.jpg"
         default: ""
 permissions:
   contents: read
@@ -116,9 +113,9 @@ jobs:
       - name: Cover of one own video (jpg under 2 MB)
         if: env.MODE == 'cover'
         working-directory: ytapi
-        env: { VID: "${{ github.event.inputs.video_id }}", BLOB: "${{ github.event.inputs.cover_blob }}", GH_TOKEN: "${{ github.token }}" }
+        env: { VID: "${{ github.event.inputs.video_id }}", F: "${{ github.event.inputs.cover_file }}" }
         run: |
-          [[ "$BLOB" =~ ^[0-9a-f]{40}$ ]] || { echo "VB STOP: cover_blob is not a sha"; exit 1; }
-          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$BLOB" -H "Accept: application/vnd.github.raw+json" > cover.jpg
-          [ "$(git hash-object cover.jpg)" = "$BLOB" ] || { echo "VB STOP: cover did not arrive whole"; exit 1; }
+          [[ "$F" =~ ^[A-Za-z0-9_-]{11}_[0-9a-f]{12}\.jpg$ && "${F:0:11}" = "$VID" ]] || { echo "VB STOP: cover file name does not fit the video id"; exit 1; }
+          rclone copyto "vbdrive:VB_covers/$F" cover.jpg -q || { echo "VB STOP: cover not found in Drive VB_covers"; exit 1; }
+          [ "$(sha256sum cover.jpg | cut -c1-12)" = "${F:12:12}" ] || { echo "VB STOP: cover did not arrive whole"; exit 1; }
           python yt_cover.py "$VID" cover.jpg
