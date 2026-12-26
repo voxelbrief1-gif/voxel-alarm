@@ -10,4 +10,4 @@ for f in F:
     z = os.path.getsize(f)
     if s + z > 8e6: t.close(); k += 1; s = 0; t = tarfile.open(f"pk/reads_{k}.tar", "w")
     t.add(f, os.path.basename(f)); s += z
-t.close(); subprocess.run(["rclone", "copy", "pk", R + J["dest"], "-q"], check=True); print("packs", k + 1)
+t.close(); subprocess.run(["rclone", "copy", "pk", "vb2drive:BUILDS/VB_build/" + os.environ["JOB"] + "/" + J["dest"], "-q"], check=True); print("packs", k + 1)
