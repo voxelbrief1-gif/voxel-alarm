@@ -1,0 +1,3 @@
+# retakes in the same voice (text on the private Drive)
+H=PX_build/$JOB; cd ../s; sudo apt-get -qq install -y sox libsox-dev >/dev/null 2>&1; python3 -m venv q; q/bin/pip -q install torch torchaudio --index-url https://download.pytorch.org/whl/cpu; q/bin/pip -q install qwen-tts faster-whisper soundfile
+rclone copyto "gd:$H/retake.json" job.json -q; mkdir -p refs; rclone copy "gd:$H/design" refs --include "ref_*.wav" -q; q/bin/python -W ignore $GITHUB_WORKSPACE/voice/qwen_reads.py job.json rt 0 2>&1 | grep -v Warn | tail -20; mkdir -p rr; cp rt/L__r* rr/; python3 $GITHUB_WORKSPACE/px/assemble.py rr read_r 0.7 - 2.7 0.55; ffmpeg -v error -y -i read_r.wav -b:a 96k read_r.mp3; rclone copy . "gd:$H" --include "read_r.*" --max-depth 1 -q; rclone copy rt "gd:$H/reads" -q
