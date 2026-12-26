@@ -56,13 +56,23 @@ def one(code, tok, keys):
     return f"JUD GAYA. Naye Drive me {free:.1f} GB khali hai.\n\nEk aur account jodna ho to sign-in link dobara kholo aur naya code yahan paste karo:\n\n"
 
 
+def space():
+    """free space of every Drive -> vb2drive BUILDS/_space/free.txt (numbers only), readable while this job still runs"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    t = time.strftime("%F %T UTC\n", time.gmtime()) + subprocess.run(["bash", here + "/free.sh"], capture_output=True, text=True).stdout
+    open("/tmp/free.txt", "w").write(t)
+    subprocess.run(["rclone", "copyto", "/tmp/free.txt", "vb2drive:BUILDS/_space/free.txt", "-q"], capture_output=True)
+
+
 def main():
+    space()
     tok, keys = keep.auth(); fid = the_doc(tok)
     if not find_code(read(tok, fid), set()): write(tok, fid, ASK)      # never wipe a code that is already there
     print("VB: READY, waiting for the code", flush=True)
-    end = time.time() + 60 * int(os.environ.get("WAIT_MIN") or 190); used, done, renew = set(), 0, time.time() + 1800
+    end = time.time() + 60 * int(os.environ.get("WAIT_MIN") or 190); used, done, renew, sp = set(), 0, time.time() + 1800, time.time() + 900
     while time.time() < end:
         time.sleep(5)
+        if time.time() > sp: space(); sp = time.time() + 900
         try:
             if time.time() > renew: tok, keys = keep.auth(); renew = time.time() + 1800
             code = find_code(read(tok, fid), used)
