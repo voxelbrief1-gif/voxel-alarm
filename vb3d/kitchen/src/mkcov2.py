@@ -10,6 +10,6 @@ def txt(s,cy,width,fill,st=11):
         if f.getlength(s)<=width: break
         size-=4
     L=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(L); d.text((W/2+6,cy+12),s,font=f,fill=(0,0,0,190),anchor='mm',stroke_width=st+5,stroke_fill=(0,0,0,190)); L=L.filter(ImageFilter.GaussianBlur(10)); d=ImageDraw.Draw(L); d.text((W/2,cy),s,font=f,fill=fill,anchor='mm',stroke_width=st,stroke_fill=(16,8,14)); im.paste(L,(0,0),L)
-if w=='er': txt('ELDEN RING',500,900,(255,255,255)); txt('NEVER FORK THIS BOSS',700,860,(255,190,64),8)
+if w=='er': txt('ELDEN RING',500,900,(255,255,255)); txt('99 DEATHS TO A TOASTER',700,860,(255,190,64),8)
 else: txt('FORTNITE',500,900,(255,255,255)); txt('SHOT ONCE. BUILT THIS.',715,860,(255,214,60),8)
 im.save(out,quality=95)

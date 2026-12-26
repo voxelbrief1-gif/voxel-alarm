@@ -1,7 +1,7 @@
 #!/bin/bash
 # finish2.sh <er|fo> <hud module> <audio module> <final name> <final folder in BUILDS> <crf> [judge rounds]: frames of this job + counter + sound + cover -> YouTube file, Instagram/Facebook file (cover = last 2 frames), cover, on private Drive
 set -eo pipefail
-M=$1; HU=$2; AU=$3; NAME=$4; FD=$5; CRF=${6:-14}; RD=${7:-0}; X="vb2drive:BUILDS/PX_build/$JOB"; mkdir -p w/f w/o t
+export SAT=1.12; [ "$1" = fo ] && export SAT=1.22; M=$1; HU=$2; AU=$3; NAME=$4; FD=$5; CRF=${6:-14}; RD=${7:-0}; X="vb2drive:BUILDS/PX_build/$JOB"; mkdir -p w/f w/o t
 (sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1) >/dev/null 2>&1 &
 (python3 -m pip -q install bpy==5.3.1 pillow numpy 2>&1 | tail -1) &
 (git clone -q --depth 1 -b px-fleas-assets "https://github.com/${GITHUB_REPOSITORY}" w/a) &

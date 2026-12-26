@@ -47,7 +47,7 @@ class Egg:
         """look = pupils (x,z) -1..1; wide = eyes grow; brow: + = worried/up, - = angry; mouth = (width,height)"""
         key(s.e,f,p,(0,0,yaw),(sc,)*3); key(s.b,f,(0,0,.013+max(0,0)),(0,0,0)); key(s.t,f,(0,0,.0035),(pitch,roll,tw),(1-.45*q,1-.45*q,1+q)); key(s.al[0],f,None,R_); key(s.al[1],f,None,L_); key(s.lg[0],f,None,(legs[0],0,0)); key(s.lg[1],f,None,(legs[1],0,0))
         for sx,(e,pu),b in zip((-1,1),s.eyes,s.br):
-            key(e,f,None,None,((1+.45*wide),1,(1+.55*wide)*lid)); key(pu,f,(.0030*look[0],-.0032,.0034*look[1]),None,(1-.42*wide,1,1-.42*wide)); q0=esurf(sx*.40,.0450)*1.05; key(b,f,(q0.x,q0.y,q0.z+.0034*max(0,brow)+.0040*wide-.0020*max(0,-brow)),(0,sx*(.42*brow),sx*.38))
+            key(e,f,None,None,((1+.45*wide),1,(1+.55*wide)*lid)); key(pu,f,(.0030*look[0],-.0032,.0034*look[1]),None,(1-.42*wide,1,1-.42*wide)); q0=esurf(sx*.40,.0450)*1.05; key(b,f,(q0.x,q0.y,q0.z+.0034*max(0,brow)+.0014*wide-.0020*max(0,-brow)),(0,sx*(.42*brow),sx*.38))
         key(s.mo,f,None,None,(mouth[0],1,max(.10,mouth[1])))
     def walk(s,f,p,yaw=0,ph=None,amp=1,**k):
         a=(f if ph is None else ph)*TAU/8.5; d=dict(legs=(.85*S(a)*amp,-.85*S(a)*amp),roll=.13*S(a)*amp,q=.05*S(2*a)*amp,R_=(-.7*S(a)*amp,0,-.35),L_=(.7*S(a)*amp,0,.35)); d.update(k); s.place(f,(p[0],p[1],abs(S(a))*.0035*amp+(p[2] if len(p)>2 else 0)),yaw,**d)

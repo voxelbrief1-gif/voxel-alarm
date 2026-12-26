@@ -32,7 +32,7 @@ def b(k=0):
         pop_(fl,0,f,(0,Y,0),(0,0,0),.0); [pop_(W[i][0],t0,f,W[i][1],W[i][2],.07) for i,t0 in ORD]; pop_(w2,21,f,(0,Y,PH),(0,0,0),.0); [pop_(L2[i][0],t0,f,L2[i][1],L2[i][2],.07) for i,t0 in((3,24),(1,26),(2,28),(0,30))]
         j=(f-17)/6; h=.0065+(PH+.0)*sm(j*1.1)+.045*(4*j*(1-j) if 0<j<1 else 0); side=[(0,0),(-1.2,0),(1.2,0),(3.1,0),(0,0)][sum(f>=t for _,t in ORD)][0] if f<17 else 0; p,y,d=panic(f,(0,Y,h),0); d['tw']=.35*S(side)*(f<17); d['look']=(S(side),.2); d['q']=.05*S(f*2.5)+(.18 if 17<f<20 else 0); A_.place(f,p,y,**d); A_.vis(A_.ck,f,True)
     for i,t0 in ORD: x=W[i][1]; dust(7,t0+2,(x[0],x[1],.01),i,N+1)
-    shoot(lambda f:(lambda u:((.10-.02*u,-.500-.05*u+kshake(f,[(t+2,.0045) for t in(3,7,11,15,21,24,26,28,30)]),.150+.050*u),(0,Y+.02,.070+.040*u),(0,Y-.03,.05)))(sm((f-10)/20)),-1,N,40,8)
+    shoot(lambda f:(lambda u:((.09-.02*u,-.455-.055*u+kshake(f,[(t+2,.0045) for t in(3,7,11,15,21,24,26,28,30)]),.150+.050*u),(0,Y+.02,.070+.040*u),(0,Y-.03,.05)))(sm((f-10)/20)),-1,N,40,8)
 # c: up
 def cT():
     T=[]; t=0.; st=[4.2,3.8,3.2,2.8,2.4,2.0,1.8,1.6,1.4,1.2,1.1,1.0]
@@ -94,7 +94,7 @@ def g(k=0):
         hd=Vector((GX-.004,GY-.029,.012)); p=cr0.lerp(hd,pl)+Vector((0,-.030*S(E_*pl),.006*S(E_*pl))); nb=sum(f>=b for b in bt); key(cr,f,p+Vector((0,0,.004*ch)),(.12*pl,0,-.15*pl),(lerp(1,.62,pl),1,lerp(1,.62,pl)*(1-.24*nb)))
         wb=.0016*S(f*2.1)*sm((f-26)/8); [key(e,f,(wb*i*i*.35,.06,i*PH-(0)),(0,wb*i*2.2,0)) for i,(e,_) in enumerate(F)]
     for b in (30,34.5,39): burst(9,b,(GX-.002,GY-.034,.036),CM(),(.08,.35),(.05,.5),(.0007,.0020),int(b),flat=False,fb=N+1)
-    shoot(lambda f:(lambda u:((.075-.02*u,-.560+.075*u,.105-.012*u),(.012+.018*u,0,.086-.014*u),(.05,-.06,.04)))(sm((f-10)/20)),-1,N,40,7)
+    shoot(lambda f:(lambda u:((.070-.02*u,-.500+.060*u,.100-.012*u),(.012+.018*u,0,.086-.014*u),(.05,-.06,.04)))(sm((f-10)/20)),-1,N,40,7)
 # h: gravity
 def h(k=0):
     N=34; world_(1.15); day((0,0,0),.9); AT=(0,.10); F,sg,(te,lo)=tower(NT,AT,7); tlights(NT,AT); B_=Egg(True); r=random.Random(9); lo.hide_render=True; [setattr(q,'hide_render',True) for q in lo.children_recursive]
