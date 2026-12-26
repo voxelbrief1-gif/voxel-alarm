@@ -169,7 +169,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12 --include "${RP:-M}__p*"; python3 px/assemble.py r read_L 0.7 "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; rclone copyto read_L.wav "gd:PX_build/$JOB/read_L.wav" -q; rclone copyto read_L.json "gd:PX_build/$JOB/read_L.json" -q; echo uploaded
+      - run: |
+          bash px/drive.sh; pip -q install numpy; rclone copy "gd:PX_build/$JOB/reads" r -q --transfers 12
+          for k in p s; do mkdir -p r$k; cp r/L__$k* r$k/; python3 px/assemble.py r$k read_$k $([ $k = p ] && echo 0.7 || echo 0.45) "$SPEC" "$(python3 -c "print(${{ inputs.n }}/100)")" 0.55; for e in wav json; do rclone copyto read_$k.$e "gd:PX_build/$JOB/read_$k.$e" -q; done; done
+          ffmpeg -v error -y -i read_p.wav -b:a 64k read_p.mp3 2>/dev/null || (sudo apt-get -qq install -y ffmpeg >/dev/null; ffmpeg -v error -y -i read_p.wav -b:a 64k read_p.mp3); rclone copyto read_p.mp3 "gd:PX_build/$JOB/read_p.mp3" -q; echo uploaded
   scenes:   # own drawn scenes (px/draw/scenes.py); spec = groups run side by side: "a,b c,d"
     if: contains(inputs.steps, 'scenes')
     runs-on: ubuntu-latest
