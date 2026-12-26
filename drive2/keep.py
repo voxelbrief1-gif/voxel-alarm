@@ -1,6 +1,6 @@
 """Keeps the VoxelBrief Drive refresh token in the private properties of an empty folder VB_keys/vb_drive_token on the
 old Drive. A folder takes no space, so this works while that Drive is full. appProperties are visible only to our own
-Google app. Usage: keep.py put <file> | get | probe. Needs rclone + old remote. `get` prints the token: pipe it only."""
+Google app. Usage: keep.py put <file> [n] | get [n] | probe. n = 2 (VoxelBrief, default) or 3 to 9 (extra accounts). Needs rclone + old remote. `get` prints the token: pipe it only."""
 import json, re, subprocess, sys, urllib.parse, urllib.request
 API = "https://www.googleapis.com/drive/v3/files"
 NAME = "vb_drive_token"
@@ -47,15 +47,23 @@ def put(tok, parent, name, secret):
     return f["id"]
 
 
+def slot(n): return NAME if str(n) == "2" else f"{NAME}_{int(n)}"
+
+
 def main():
     mode = sys.argv[1]; tok, keys = auth()
+    n = (sys.argv[3:4] if mode == "put" else sys.argv[2:3]) or ["2"]
     if mode == "probe":
         i = put(tok, keys, "_probe_drive2", "probe-" + "x" * 110); call(tok, "DELETE", f"{API}/{i}")
         print("VB: token can be stored")
     elif mode == "put":
-        put(tok, keys, NAME, json.load(open(sys.argv[2]))["refresh_token"]); print("VB: token stored")
+        put(tok, keys, slot(n[0]), json.load(open(sys.argv[2]))["refresh_token"]); print("VB: token stored")
+    elif mode == "slots":     # numbers of the extra accounts already connected
+        q = f"'{keys}' in parents and trashed=false and name contains '{NAME}_' and mimeType='application/vnd.google-apps.folder'"
+        fs = call(tok, "GET", API + "?" + urllib.parse.urlencode({"q": q, "fields": "files(name)", "pageSize": 100}))["files"]
+        print(" ".join(sorted({f["name"][len(NAME) + 1:] for f in fs if re.fullmatch(NAME + r"_[3-9]", f["name"])})))
     elif mode == "get":
-        fs = find(tok, keys, NAME)
+        fs = find(tok, keys, slot(n[0]))
         if fs: sys.stdout.write(join(fs[-1].get("appProperties", {})))   # newest one
 
 

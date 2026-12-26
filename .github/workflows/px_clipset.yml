@@ -32,7 +32,10 @@ jobs:
             for i in "${!FS[@]}"; do rclone copyto "vb2drive:BUILDS/${FS[$i]}" "in/$i.mp4" -q; IFS=',' read -ra T <<< "${TS[$i]}"; for t in "${T[@]}"; do ffmpeg -nostdin -v error -y -ss "$t" -i "in/$i.mp4" -frames:v 1 -q:v 2 "out/f${i}_$t.jpg" & done; wait; done
             ls out | wc -l; rclone copy out "vb2drive:BUILDS/$DEST" -q --transfers 8 && echo uploaded; exit 0
           fi
-          rclone copy "vb2drive:BUILDS/$SRC" in --include "*.mp4" -q --transfers 6
+          if [[ "$SRC" == gd:* ]]; then   # clips the laptop put on the first Drive -> checked copy on the third one (BUILDS/PX_clips/<folder>); the originals stay
+            C="vb3drive:BUILDS/PX_clips/$(basename "${SRC#gd:}")"; rclone copy "$SRC" in --include "*.mp4" -q --transfers 6; rclone copy in "$C" -q --transfers 6; rclone check in "$C" --one-way 2>&1 | tail -3
+          elif [[ "$SRC" == vb3:* ]]; then rclone copy "vb3drive:BUILDS/${SRC#vb3:}" in --include "*.mp4" -q --transfers 6
+          else rclone copy "vb2drive:BUILDS/$SRC" in --include "*.mp4" -q --transfers 6; fi
           find in -name '*.mp4' | sort | while read f; do
             b=$(basename "$f" .mp4)
             ffmpeg -nostdin -v error -y -i "$f" -vf "scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2,fps=30" -c:v libx264 -preset fast -crf "$CRF" -g 30 -c:a aac -ac 1 -b:a 48k -f segment -segment_time "$PIECE" -reset_timestamps 1 "out/${b}_p%02d.mp4"
