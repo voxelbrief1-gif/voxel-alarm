@@ -18,7 +18,7 @@ for k, q in enumerate(S['part_ends']):
     for i in range(int(E * 30)):
         u = min(1, i / 7); o = A * (1 - u) + B * u; v = min(1, max(0, (i - 4) / 5)); o = o * (1 - al * v) + Z[:, :, :3] * al * v; p.stdin.write(np.clip(o, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait()
-    i1 = int(b * sb); g = rms(mix[int((b - .5) * sr):int((b - .05) * sr)]) / max(30, rms(bed[int((b - .5) * sb):int((b - .05) * sb)])) if k < len(S['part_ends']) - 1 else 0.0
+    last = k == len(S['part_ends']) - 1; i1 = int((b - (8 if last else 0)) * sb); g = rms(mix[int((b - .5) * sr):int((b - .05) * sr)]) / max(30, rms(bed[int((b - .5) * sb):int((b - .05) * sb)])) if not last else g
     y = bed[i1:i1 + int(E * sb)] * min(g, 1.0); y = np.concatenate([y, np.zeros(int(E * sb) - len(y))]); m = int(.9 * sb); y[-m:] *= np.linspace(1, 0, m); o = wave.open(f'{W}/e{k}.wav', 'wb'); o.setnchannels(1); o.setsampwidth(2); o.setframerate(sb); o.writeframes(np.clip(y, -32000, 32000).astype(np.int16).tobytes()); o.close()
     ff('-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', LONG, '-i', f'{W}/e{k}.mp4', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', OUT + '/mix.wav', '-i', f'{W}/e{k}.wav', '-filter_complex', '[0:v]setsar=1,fps=30,format=yuv420p,setpts=PTS-STARTPTS[a];[1:v]setsar=1,fps=30,format=yuv420p[b];[a][b]concat=n=2:v=1[v];[2:a]aresample=48000,aformat=channel_layouts=stereo[c];[3:a]aresample=48000,aformat=channel_layouts=stereo[d];[c][d]concat=n=2:v=0:a=1[s]', '-map', '[v]', '-map', '[s]', '-c:v', 'libx264', '-preset', 'fast', '-crf', 18, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', f'{OUT}/{n}.mp4')
     print(n, round(a, 2), round(b, 2), 'len', round(b - a + E, 1), 'MB', os.path.getsize(f'{OUT}/{n}.mp4') // 1000000, 'bed gain', round(g, 2))
