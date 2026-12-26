@@ -17,9 +17,17 @@ P=f'''You are a US gamer in your 20s who owns a PS5. You judge a finished {kind}
 Spoken words with times:{S}
 Return only JSON: {{"hook":n,"clarity":n,"visual_quality":n,"usefulness":n,"ending":n,"overall":n,"what_it_said":"one sentence","confusing":[".."],"looks_wrong":["time, what"],"text_problems":[".."],"top_fixes":["3 changes"]}}'''
 C=[{'type':'text','text':P}]+[{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(open(p,'rb').read()).decode()}} for p in sorted(glob.glob('jf/s*.jpg'))]
-R=[]
-for m in ids:
+R=[]; G=os.environ.get('GROQ_API_KEY','').strip(); OR='https://openrouter.ai/api/v1/chat/completions'; pool=[]
+def post(u,k,b): return json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(b).encode(),headers={'Authorization':'Bearer '+k,'Content-Type':'application/json','User-Agent':'python-requests/2.32'}),timeout=240))
+if G:
+    try: q=json.load(urllib.request.urlopen(urllib.request.Request('https://api.groq.com/openai/v1/models',headers={'Authorization':'Bearer '+G,'User-Agent':'python-requests/2.32'}),timeout=60))['data']; q=[m['id'] for m in q if re.search('llama-4|vision|vl|qwen3.[5-9]|gemma-[34]',m['id'])]; print('groq vision',q); pool+=[('https://api.groq.com/openai/v1/chat/completions',G,m) for m in q]
+    except Exception as e: print('groq list',getattr(e,'code',type(e).__name__))
+pool+=[(OR,K,m) for m in ids]; done=set()
+for r in range(6):
+    for u,k,m in pool:
+        if len(R)>=want or m in done: continue
+        try: t=(post(u,k,{'model':m,'messages':[{'role':'user','content':C}],'temperature':.4,'max_tokens':4000})['choices'][0]['message'].get('content') or ''); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; R.append(j); done.add(m); print(m,{a:x for a,x in j.items() if isinstance(x,(int,float))},flush=True)
+        except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__),flush=True); time.sleep(5)
     if len(R)>=want: break
-    try: t=req('https://openrouter.ai/api/v1/chat/completions',{'model':m,'messages':[{'role':'user','content':C}],'temperature':.4,'max_tokens':3000})['choices'][0]['message']['content']; j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; R.append(j); print(m,{a:x for a,x in j.items() if isinstance(x,(int,float))},flush=True)
-    except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__),flush=True); time.sleep(3)
+    time.sleep(45)
 json.dump(R,open(o,'w'),indent=1)
