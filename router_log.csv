@@ -10,3 +10,4 @@ utc,job,provider:model,ok,secs,chars_in,chars_out,note
 2026-12-23 02:27:19,brief,groq:openai/gpt-oss-120b,1,1.2,1453,2265,
 2026-12-24 02:27:40,brief,groq:openai/gpt-oss-120b,1,1.8,1486,1824,
 2026-12-25 02:28:01,brief,groq:openai/gpt-oss-120b,1,1.2,1458,2026,
+2026-12-26 02:53:46,brief,groq:openai/gpt-oss-120b,1,1.7,1430,2110,

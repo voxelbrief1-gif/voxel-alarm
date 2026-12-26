@@ -1,26 +1,28 @@
-# VoxelBrief daily brief (2026-12-25 07:58 IST)
+# VoxelBrief daily brief (2026-12-26 08:23 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 73 | Game of the Year: Best PS5 Open World Game of 2026 | best PS5 open world 2026 | 10 | 2781 | LEAK |
-| 2 | 54 | 'We're Not Five Years Off Anymore': Saber CEO Shares Update on Jurassic Park: Su | Jurassic Park Survival update | 17 | 1909 | - |
-| 3 | 54 | Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com | Modern Warfare 4 sales claim | 4 | 24 | SALE |
-| 4 | 52 | On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass | Path of Exile 2 Karui weapon | 10 | 600 | - |
-| 5 | 48 | Final Fantasy VII MAI settings: planned player controls - NeoTeo | Final Fantasy VII MAI controls fix | 0 | 0 | PROBLEM->FIX |
-| 6 | 48 | Fable lets you marry everyone but “punishingly expensive” divorce can bankrupt y | Fable marriage divorce cost | 3 | 26 | - |
-| 7 | 48 | Alienware’s 16 Aurora Gaming Laptop With an RTX 5060 Drops to $1,499.99 - FullCl | Alienware Aurora RTX 5060 price | 1 | 0 | - |
-| 8 | 43 | Fable devs know some players "just want to break s***" so they built the RPG "wa | Fable break things gameplay | 0 | 0 | - |
-| 9 | 33 | The Simpsons Hit & Run Remake Revealed for Summer 2027 - GamerBraves | Simpsons Hit & Run remake 2027 | 25 | 342 | - |
+| 1 | 62 | The 15 best games of the year 2026 - GameSpew | best 2026 games | 25 | 45861 | LEAK |
+| 2 | 53 | Forza Horizon 6's Japan map makes it one of the best virtual tourism games | Forza Horizon 6 Japan map | ? | ? | PROBLEM->FIX,SALE |
+| 3 | 44 | Boxing Day PC gaming deals 2026 | Boxing Day PC deals 2026 | ? | ? | SALE |
+| 4 | 44 | Animal Crossing Meets Pokémon in New Cozy Game You Can Try for Free - Comic Book | free cozy game animal crossing pokemon | ? | ? | REWARD |
+| 5 | 43 | Both Farming Simulator Games Got Free Content Updates For Christmas - Bleeding C | Farming Simulator Christmas update free | ? | ? | REWARD |
+| 6 | 42 | We've been testing Switch 2 accessories since the handheld's launch, these are t | Switch 2 accessories review | ? | ? | LAUNCH |
+| 7 | 40 | Talking Point: What Are You Playing This Weekend? - Issue 664 | what to play this weekend | ? | ? | - |
+| 8 | 39 | Eat 1 Million Cookies codes (December 2026) | Eat 1 Million Cookies code | ? | ? | - |
+| 9 | 38 | Genuine question: does anyone really care about DLSS 5 now? | DLSS 5 worth it | ? | ? | - |
+| 10 | 37 | Paralives is the first life sim I've loved in a long time, and feels like a spar | Paralives review hope genre | ? | ? | - |
+| 11 | 35 | Lego Racers Receives Brand New Tracks Nearly 30 Years After Release | Lego Racers new tracks | ? | ? | - |
 
 ## Top 3 angles
-- **Game of the Year: Best PS5 Open World Game of 2026** (73): which open‑world title to focus on for PS5 this year | top rival now: TOP 2026 | I MIGLIORI VIDEOGIOCHI DELL'ANNO SECONDO PLAYERINSIDE
-- **'We're Not Five Years Off Anymore': Saber CEO Shares Update on Jurassic Park: Survival** (54): latest development timeline for the upcoming game | top rival now: FINALLY! SOME NEWS ABOUT JURASSIC PARK SURVIVAL'S RELEASE!
-- **Modern Warfare 4 Growth Claimed Without Sales Data - GodisaGeek.com** (54): what the reported growth means for buying the game now | top rival now: Call of Duty Modern Warfare 4: Activision Claims Growth After Report
+- **The 15 best games of the year 2026 - GameSpew** (62): A quick rundown of the top‑rated games released so far this year. | top rival now: Ranking Best Christmas Games Moments #usa
+- **Forza Horizon 6's Japan map makes it one of the best virtual tourism games** (53): Shows why the new Japan map feels like real tourism and how to explore it fully.
+- **Boxing Day PC gaming deals 2026** (44): List of the biggest PC game discounts you can grab right now.
 
 ## Free right now (from digest)
-- Epic Free Now: Sea of Stars: Sunset Edition
+- Epic Free Now: DEATHLOOP
 
 Competitors: see competitors.md. Sources per story: digest.md.
