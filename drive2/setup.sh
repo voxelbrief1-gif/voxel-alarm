@@ -22,3 +22,4 @@ add() {   # slot number -> remote vb<n>drive
 }
 add 2 || { echo "VB STOP: VoxelBrief Drive not connected yet"; exit 1; }
 for n in $(python3 "$HERE/keep.py" slots 2>/dev/null || true); do add "$n" || echo "VB: slot $n has no usable token, skipped"; done
+bash "$HERE/pool.sh" || echo "VB: pool not ready, vbpool vbsafe gdsafe are missing"
