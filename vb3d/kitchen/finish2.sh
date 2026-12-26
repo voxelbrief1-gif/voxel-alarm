@@ -6,7 +6,7 @@ M=$1; HU=$2; AU=$3; NAME=$4; FD=$5; CRF=${6:-14}; RD=${7:-0}; X="vb2drive:BUILDS
 (python3 -m pip -q install bpy==5.3.1 pillow numpy 2>&1 | tail -1) &
 (git clone -q --depth 1 -b px-fleas-assets "https://github.com/${GITHUB_REPOSITORY}" w/a) &
 bash px/drive.sh; bash drive2/setup.sh; wait
-for d in kc/main_*; do cp $d/*.png w/f/; done; for d in kc/fix_*; do [ -d $d ] && cp $d/*.png w/f/; done; n=$(ls w/f | wc -l); echo "frames $n"; [ $n = 360 ] || exit 1
+for d in kc/main_*; do cp $d/*.png w/f/; done; for d in kc/fix_*; do if [ -d $d ]; then cp $d/*.png w/f/; fi; done; n=$(ls w/f | wc -l); echo "frames $n"; [ $n = 360 ] || exit 1
 cp vb3d/kitchen/src/* vb3d/kitchen/fonts/*.ttf w/; FN=$PWD/px/fonts/Anton-Regular.ttf; J=$PWD/vb3d/kitchen/judge.py; cd w
 rclone copyto "$X/cov.png" cov.png -q 2>/dev/null || (python3 cov2.py $M 1.0 64 cov.png 2>&1 | tail -1; rclone copyto cov.png "$X/cov.png" -q); python3 mkcov2.py $M cov.png ${NAME}_cover.jpg $FN
 python3 $HU.py; python3 $AU.py; bash cut.sh f $NAME.mp4 $CRF
