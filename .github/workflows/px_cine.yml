@@ -163,6 +163,22 @@ jobs:
           for n in "${T[@]}"; do rclone copyto "gd:PX_build/music/$n.mp3" "m/$n.mp3" -q 2>/dev/null || curl -sfL -m 90 --retry 2 -A 'Mozilla/5.0' -o "m/$n.mp3" "https://incompetech.com/music/royalty-free/mp3-royaltyfree/${n// /%20}.mp3" || true; [ -s "m/$n.mp3" ] && { rclone copyto "m/$n.mp3" "gd:PX_build/music/$n.mp3" -q; echo "TRACK $n $(ffprobe -v error -show_entries format=duration -of csv=p=0 "m/$n.mp3") $(ffmpeg -hide_banner -i "m/$n.mp3" -af ebur128 -f null - 2>&1 | grep -E 'I:|LRA:' | tail -2 | tr -s ' ' | tr '\n' ' ')"; } || echo "NO TRACK $n"; done
           rclone copy "gd:PX_clips/$JOB" v -q --include '*trailer*.mp4' --include '*beneath*.mp4' --include '*foes*.mp4'
           find v -name '*.mp4' | while read f; do echo "CUTS $(basename "$f") $(ffmpeg -nostdin -hide_banner -i "$f" -vf "scale=320:-2,select='gt(scene,0.22)',showinfo" -an -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | tr '\n' ' ')"; done
+  worker:   # one warm runner: does jobs/heroes/NN.sh of this branch in order; log -> gd:PX_build/<job>/w/NN.log; n = minutes without a new job before it leaves, spec = first number
+    if: inputs.steps == 'worker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", JOB: "${{ inputs.job }}", IDLE: "${{ inputs.n }}", FIRST: "${{ inputs.spec }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null) & (pip -q install "numpy<2.3" opencv-python-headless pillow soundfile faster-whisper) & bash px/drive.sh; bash drive2/setup.sh; wait
+          n=$FIRST; t=$(date +%s); mkdir -p ../w; echo ready > ../w/ready.log; rclone copy ../w/ready.log "gd:PX_build/$JOB/w" -q
+          while [ $(( $(date +%s) - t )) -lt $((IDLE * 60)) ]; do
+            git fetch -q origin "$GITHUB_REF_NAME" --depth 1 && git reset -q --hard FETCH_HEAD; f=$(printf 'jobs/heroes/%02d.sh' $n)
+            if [ -f "$f" ]; then echo "$(date -u +%T) job $n"; bash "$f" > ../w/$(printf %02d $n).log 2>&1; echo "exit $? $(date -u +%T)" >> ../w/$(printf %02d $n).log; rclone copy ../w/$(printf %02d $n).log "gd:PX_build/$JOB/w" -q; n=$((n+1)); t=$(date +%s); else sleep 15; fi
+          done
   asm:   # paragraph takes -> one read; spec = "p03:1,p07:0" (own picks) or "-", n = target words per second x 100
     if: contains(inputs.steps, 'asm')
     runs-on: ubuntu-latest
