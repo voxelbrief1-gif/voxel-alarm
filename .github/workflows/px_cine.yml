@@ -266,6 +266,10 @@ jobs:
           pip -q install faster-whisper
           python px/qc_speech.py work "$(ls work/out/*.mp4 | head -1)"
           rclone copy work/out/qc_transcript.txt "gdsafe:PX_build/$JOB/preview_${SPEC%.json}" -q
+      - if: contains(inputs.steps, 'ship')   # render and hand over in one go: parts = "covers.zip;cover.jpg;small_mb"
+        env: { SHIP: "${{ inputs.parts }}" }
+        run: |
+          IFS=';' read -r Z C MB <<< "$SHIP"; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); mkdir d && cd d && cp -r ../px . && bash px/deliver.sh "zip=$Z;$N>$N>$C>$MB"
       - if: contains(inputs.steps, 'score')   # cold viewer: free Gemini sees only the video, its title and cover
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
