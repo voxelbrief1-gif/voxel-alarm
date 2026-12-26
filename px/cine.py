@@ -217,6 +217,12 @@ def text_im(txt, size, col, stroke=None, fp=ANTON, box=None):
         for j, p in enumerate(parts): dr.text((im.width / 2, pad + hh * (j + .5)), p, font=f, fill=col if not (len(parts) > 1 and j == 0) else WHT, anchor='mm', stroke_width=st, stroke_fill=(0, 0, 0))
         _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
     return _tx[k]
+def cap_im(txt, size):   # house caption: dark see-through box, thin cyan bar on the left, white bold caps
+    k = ('cap', txt, int(size))
+    if k not in _tx:
+        f = font(ANTON, size); d = ImageDraw.Draw(Image.new('L', (4, 4))); w = int(d.textlength(txt, font=f)); px, py = int(size * .28), int(size * .14); hh = int(size * 1.22); im = Image.new('RGBA', (w + 2 * px + int(size * .1), hh + 2 * py), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+        dr.rectangle([0, 0, im.width - 1, im.height - 1], fill=(8, 10, 16, 178)); dr.rectangle([0, 0, max(4, int(size * .07)), im.height - 1], fill=(90, 220, 255, 255)); dr.text((im.width / 2 + size * .05, py + hh / 2), txt, font=f, fill=WHT, anchor='mm'); _tx[k] = cv2.cvtColor(np.array(im), cv2.COLOR_RGBA2BGRA)
+    return _tx[k]
 def pop(t, d=.16): return 1 if t >= d else (.6 + .55 * ease(t / d)) if t < d * .8 else 1.05
 def overlays(o, sh_, m, t, d):
     for v in sh_.get('ov', []):
@@ -321,7 +327,7 @@ def draw(T, R, C, idx=None):
     if S.get('captions') and not s.get('nocap'):
         for c in C:
             if c[0] <= T < c[1] and c[2]:
-                im = text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * (.46 if VERT else .5), H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
+                im = cap_im(c[2], S.get('cap_size', 118) * U) if S.get('cap_box') else text_im(c[2], S.get('cap_size', 118) * U, YEL if c[3] else WHT); o = paste(o, im, W * (.46 if VERT else .5), H * (c[4] or S.get('cap_y', .66)), min(1, W * .80 / im.shape[1]) * pop(T - c[0], .1), 0, False); break
     return o
 
 # ---------- sound ----------
