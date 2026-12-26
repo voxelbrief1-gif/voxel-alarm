@@ -2,7 +2,7 @@
 import os,math
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 R=os.path.dirname(os.path.abspath(__file__)); N=360; S=3; F7=lambda s: ImageFont.truetype(R+'/bc8.ttf',int(s))
-def FC(s): f=ImageFont.truetype(R+'/cinzel.ttf',int(s)); f.set_variation_by_axes([600]); return f
+def FC(s): f=ImageFont.truetype(R+'/cinzel.ttf',int(s)); f.set_variation_by_axes([700]); return f
 HIT=((52,.70),(59.5,.36),(67,.045)); Z0=150; TICK=236; T0,T1=200,232
 def hp(f):
     v=1.
@@ -22,7 +22,7 @@ def big(f):
     a=min(1,max(0,(f-T0)/8))*min(1,max(0,(T1-f)/4)); O=Image.new('RGBA',(1080,1920),(0,0,0,0))
     if a<=0: return O
     y,h=300,120; b=Image.new('L',(1,1920),0); [b.putpixel((0,k),int(205*a*max(0,1-(abs(k-y)/(h*1.25))**4))) for k in range(y-160,y+160)]; O.paste((4,2,4,255),(0,0),b.resize((1080,1920)))
-    k=1+.05*(f-T0)/32; L=Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(L); t='YOU ARE TOAST'; ft=FC(104*k); d.text((540,y),t,font=ft,fill=(190,26,24,int(255*a)),anchor='mm'); g=L.filter(ImageFilter.GaussianBlur(16)); O.alpha_composite(g); O.alpha_composite(L); return O
+    k=1+.05*(f-T0)/32; L=Image.new('RGBA',(1080,1920),(0,0,0,0)); d=ImageDraw.Draw(L); t='YOU ARE TOAST'; ft=FC(104*k); d.text((540,y),t,font=ft,fill=(224,36,28,int(255*a)),anchor='mm'); g=L.filter(ImageFilter.GaussianBlur(16)); O.alpha_composite(g); O.alpha_composite(L); return O
 def hud(f):
     q=min(1,max(0,(f-T0+3)/3)) if f<T1 else max(0,1-(f-T1)/3); O=big(f)
     if q<1:
