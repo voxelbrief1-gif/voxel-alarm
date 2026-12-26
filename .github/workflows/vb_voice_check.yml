@@ -22,7 +22,7 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait; bash drive2/setup.sh
           run() { rm -rf t track.wav lines.json; X=""; R=gd:; [[ "$2" == BUILDS/* ]] && R=vb2drive:
-            case "$2" in *.wav|*.mp3|*.flac) rclone copyto "$R$2" track.wav -q; T=track.wav;; *) rclone copy "$R$2" t --include "$3.wav" --include "$3.json" -q; T=t;; esac
+            case "$2" in *.wav|*.mp3|*.flac) rclone copyto "$R$2" track.wav -q; T=track.wav;; *) rclone copy "$R$2" t --include "$3.wav" --include "$3.json" -q; find t -mindepth 2 -type f -exec mv {} t/ \;; T=t;; esac
             if [ -n "$4" ]; then rclone copyto "gd:$4" lines.json -q; X="--lines lines.json"; fi
             echo "=== $1"; python -W ignore voice/voice_check.py $T $X --out rep.json --top 12 && rclone copyto rep.json "gdsafe:PX_build/voice_check/$1.json" -q; }
           if [ -n "$N" ]; then run "$N" "$P" "${I:-*}" "$L"; else grep -v '^#' jobs/voice_check.txt | while read -r n p i l; do run "$n" "$p" "${i:-*}" "$l" < /dev/null || true; done; fi
