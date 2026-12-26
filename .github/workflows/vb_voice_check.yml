@@ -14,7 +14,7 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
+    env: { OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,4 +25,4 @@ jobs:
             case "$2" in *.wav|*.mp3|*.flac) rclone copyto "gd:$2" track.wav -q; T=track.wav;; *) rclone copy "gd:$2" t --include "$3.wav" --include "$3.json" -q; T=t;; esac
             if [ -n "$4" ]; then rclone copyto "gd:$4" lines.json -q; X="--lines lines.json"; fi
             echo "=== $1"; python -W ignore voice/voice_check.py $T $X --out rep.json --top 12 && rclone copyto rep.json "gdsafe:PX_build/voice_check/$1.json" -q; }
-          if [ "$N" = all ]; then bash voice/check_all.sh "$P"; elif [ "$N" = takes ]; then bash voice/takes_check.sh "$P"; elif [ "$N" = finals ]; then bash voice/finals_check.sh "$P" "$L"; elif [ -n "$N" ]; then run "$N" "$P" "${I:-*}" "$L"; else grep -v '^#' jobs/voice_check.txt | while read -r n p i l; do run "$n" "$p" "${i:-*}" "$l" < /dev/null || true; done; fi
+          if [ "$N" = all ]; then bash voice/check_all.sh "$P"; elif [ "$N" = takes ]; then bash voice/takes_check.sh "$P"; elif [ "$N" = judge2 ]; then bash voice/judge2.sh "$P" "$L"; elif [ "$N" = finals ]; then bash voice/finals_check.sh "$P" "$L"; elif [ -n "$N" ]; then run "$N" "$P" "${I:-*}" "$L"; else grep -v '^#' jobs/voice_check.txt | while read -r n p i l; do run "$n" "$p" "${i:-*}" "$l" < /dev/null || true; done; fi
