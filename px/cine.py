@@ -348,6 +348,7 @@ def sfx(kind, rng=np.random.default_rng(3)):
     def bp(x, lo, hi): F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); F[(f < lo) | (f > hi)] = 0; return np.fft.irfft(F, len(x))
     if kind == 'whoosh': n = int(.42 * SR); e = np.sin(np.linspace(0, math.pi, n)) ** 3; return bp(rng.normal(size=n), 300, 3800) * e * .55
     if kind == 'boom': n = int(1.9 * SR); t = np.arange(n) / SR; r = rng.normal(size=n); x = bp(r, 28, 420) * np.exp(-t * 2.6) * 2.6 + bp(r[::-1], 420, 5200) * np.exp(-t * 7) * .8 + .8 * np.sin(2 * math.pi * (34 * t + 9 * (1 - np.exp(-t * 7)))) * np.exp(-t * 2.4); return np.tanh(x * 1.3) * .8
+    if kind == 'shot': n = int(1.6 * SR); t = np.arange(n) / SR; r = rng.normal(size=n); return np.tanh(bp(r, 700, 9000) * np.exp(-t * 60) * 3.2 + bp(r[::-1], 90, 1400) * np.exp(-t * 11) * 1.5 + bp(r, 40, 260) * np.exp(-t * 5) * 1.1 + bp(np.roll(r, 900), 200, 2600) * np.exp(-np.abs(t - .16) * 9) * .22) * .9   # one gunshot, own sound
     if kind == 'hit': n = int(1.3 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * (46 * t + 22 * (1 - np.exp(-t * 14)) / 14 * 6)) * np.exp(-t * 3.6) * .95 + bp(rng.normal(size=n), 60, 1800) * np.exp(-t * 22) * .5
     if kind == 'rise': n = int(1.1 * SR); t = np.linspace(0, 1, n); return bp(rng.normal(size=n), 500, 6000) * t ** 3 * .35 + np.sin(2 * math.pi * np.cumsum(180 + 520 * t ** 2) / SR) * t ** 3 * .14
     if kind == 'tick': n = int(.09 * SR); t = np.arange(n) / SR; return np.sin(2 * math.pi * 1700 * t) * np.exp(-t * 70) * .4
