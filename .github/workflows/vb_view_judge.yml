@@ -17,6 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; S="gd:PX_build/$JOB/$F"; case "$F" in vb2:*) bash drive2/setup.sh; S="vb2drive:BUILDS/VB_build/${F#vb2:}";; esac
+          bash px/drive.sh; S="gdsafe:PX_build/$JOB/$F"; case "$F" in vb2:*) bash drive2/setup.sh; S="vbsafe:BUILDS/VB_build/${F#vb2:}";; esac
           rclone copyto "$S" v.mp4 -q
-          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gd:PX_build/$JOB/marks_$(basename ${F%.*})_$(basename $(dirname $F)).json" -q
+          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gdsafe:PX_build/$JOB/marks_$(basename ${F%.*})_$(basename $(dirname $F)).json" -q

@@ -1,6 +1,6 @@
 # contact sheets / cuts of licensed gameplay clips on the private Drive. log = names and sizes only
 import subprocess as sp,sys,os,json,glob
-R="vb2drive:BUILDS/"; D=R+"VB_build/2026-12-27_series_s"; mode=sys.argv[1]
+R="vbsafe:BUILDS/"; D=R+"VB_build/2026-12-27_series_s"; mode=sys.argv[1]
 def sh(*a): return sp.run(a,capture_output=True,text=True)
 if mode=='find':
     print(sh('rclone','lsf','-R','--files-only','--include','*goback_1226/*.mp4',R).stdout[:6000])

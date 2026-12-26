@@ -22,6 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          if [ "$S" = clips ]; then sudo apt-get -qq install -y ffmpeg fonts-dejavu-core zip >/dev/null; bash px/drive.sh; bash drive2/setup.sh; mkdir -p w; [ "$K" != none ] && rclone copyto "gd:PX_build/$JOB/$K" w/cuts.json -q; python vs/clips.py $ARGS; exit 0; fi
+          if [ "$S" = clips ]; then sudo apt-get -qq install -y ffmpeg fonts-dejavu-core zip >/dev/null; bash px/drive.sh; bash drive2/setup.sh; mkdir -p w; [ "$K" != none ] && rclone copyto "gdsafe:PX_build/$JOB/$K" w/cuts.json -q; python vs/clips.py $ARGS; exit 0; fi
           (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg zip >/dev/null) & (pip -q install bpy==5.3.1 pillow numpy) & bash px/drive.sh; wait; bash drive2/setup.sh
-          mkdir -p w; rclone copyto "gd:PX_build/$JOB/$K" kit.tgz -q; tar -xzf kit.tgz -C w; cd w; SHARD=${{ matrix.p }} NSHARDS=$N DEST="vb2drive:BUILDS/VB_build/2026-12-27_series_s" python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"
+          mkdir -p w; rclone copyto "gdsafe:PX_build/$JOB/$K" kit.tgz -q; tar -xzf kit.tgz -C w; cd w; SHARD=${{ matrix.p }} NSHARDS=$N DEST="vbpool:BUILDS/VB_build/2026-12-27_series_s" python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"
