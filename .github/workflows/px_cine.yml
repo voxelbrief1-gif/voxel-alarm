@@ -75,7 +75,7 @@ jobs:
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; IFS=';' read -ra A <<< "$SPEC"
           for q in "${A[@]}"; do N="${q%%>*}"; F="${q#*>}"; rm -rf pv; mkdir pv; rclone copyto "vbpool:BUILDS/PX_$JOB/out/$N.mp4" f.mp4 -q
           ffmpeg -nostdin -v error -y -i f.mp4 -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; rclone copy pv "gdsafe:PX_build/$JOB/$F" -q && echo "look $F"; done
-  putvid:   # spec = private list file in gdsafe:PX_build/$JOB (file in PX_FINAL|size|signed link, one a line): finished videos -> vidIQ upload storage, link never in the log
+  putvid:   # spec = private list file in gdsafe:PX_build/$JOB (file in PX_FINAL|size|signed link or started upload, one a line): finished videos -> vidIQ upload storage, link never in the log
     if: contains(inputs.steps, 'putvid')
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -84,7 +84,7 @@ jobs:
       - run: |
           bash px/drive.sh; bash drive2/setup.sh; umask 077; rclone copyto "gdsafe:PX_build/$JOB/$SPEC" l.txt -q
           while IFS='|' read -r F SZ U; do [ -n "$F" ] || continue; rclone copyto "vbsafe:BUILDS/PX_FINAL_${JOB%%_*}/$F" v.mp4 -q < /dev/null; A=$(stat -c %s v.mp4); echo "$F $A bytes (want $SZ)"; [ "$A" = "$SZ" ] || continue
-          X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" < /dev/null | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//')
+          case "$U" in *upload_id=*) X="$U";; *) X=$(curl -sS -D - -o /dev/null -X POST -H "x-goog-resumable: start" -H "x-upload-content-type: video/mp4" -H "x-upload-content-length: $SZ" -H "Content-Length: 0" "$U" < /dev/null | tr -d '\r' | grep -i '^location:' | tail -1 | sed 's/^[^:]*: *//');; esac
           if [ -n "$X" ]; then echo "$F http $(curl -sS -o /dev/null -w '%{http_code}' -X PUT -T v.mp4 "$X" < /dev/null)"; else echo "$F link refused"; fi; done < l.txt
   nametakes:   # spec = job json in gdsafe:PX_build/$JOB
     if: contains(inputs.steps, 'retake')
