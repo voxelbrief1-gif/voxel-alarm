@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-26 21:13 UTC)
+# VoxelBrief digest (2026-12-26 21:50 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [3] Spike Chunsoft Threatens Danganronpa 2×2 Leakers With The Book - PSX Extreme | Google News, Kotaku, PC Gamer | LEAK,REWARD
@@ -10,6 +10,7 @@
 - [2] 38,000 Doctors want Rockstar to ban violence in GTA 6 hospitals | Dexerto, Google News | -
 - [2] Clive Barker's Hellraiser: Revival has revived my love of horror | GamesRadar, Google News | -
 - [2] 6 must-have party board games for New Year's Eve to ring in 2027 with style | GamesRadar, Google News | -
+- [2] Feature: Going Platinum: I Don't Really Know Why I Bothered with Sonic Frontiers | Google News, Push Square | -
 - [2] Game of the Year: Jenny's Top 5 PS5 Games of 2026 | Google News, Push Square | -
 - [2] Feature: What Are You Playing This Weekend? (December 26-27) | Nintendo Life, Pure Xbox | -
 - [1] What to Expect From Nintendo in 2027 | IGN | -
@@ -45,7 +46,6 @@
 - [1] Influencer dies riding without a helmet after telling followers it wasn’t his last day | Dexerto | -
 - [1] Dentist accepts Pokemon cards as payment for dental treatments | Dexerto | -
 - [1] GTA 6 patch finally adds vignette setting but it’s hidden from players | Dexerto | PROBLEM->FIX
-- [1] VTuber forced to post flu test to prove she isn’t faking sick for a Christmas date | Dexerto | -
 
 ## Google Trends US (game related)
 
