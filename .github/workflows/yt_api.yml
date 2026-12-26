@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check | list | analytics | upload | comment | edit | px_exchange"
+        description: "check | list | analytics | upload | comment | edit | cover | px_exchange"
         default: analytics
       channel:
         description: "voxelbrief | playnox"
@@ -24,7 +24,10 @@ on:
         description: "edit: repo path of edit job JSON (from ytapi/)"
         default: ""
       video_id:
-        description: "comment: video id"
+        description: "comment, cover: video id"
+        default: ""
+      cover_blob:
+        description: "cover: git blob sha of the jpg (made by channel_setup/tools/set_cover.sh, never committed)"
         default: ""
       text:
         description: "comment: text"
@@ -32,7 +35,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: yt_api
+  group: yt_api${{ github.event.inputs.mode == 'cover' && format('_cover_{0}', github.event.inputs.video_id) || '' }}   # covers of different videos may run side by side
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -110,3 +113,12 @@ jobs:
         working-directory: ytapi
         env: { JOB: "${{ github.event.inputs.job }}" }
         run: python yt_edit.py "$JOB"
+      - name: Cover of one own video (jpg under 2 MB)
+        if: env.MODE == 'cover'
+        working-directory: ytapi
+        env: { VID: "${{ github.event.inputs.video_id }}", BLOB: "${{ github.event.inputs.cover_blob }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [[ "$BLOB" =~ ^[0-9a-f]{40}$ ]] || { echo "VB STOP: cover_blob is not a sha"; exit 1; }
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$BLOB" -H "Accept: application/vnd.github.raw+json" > cover.jpg
+          [ "$(git hash-object cover.jpg)" = "$BLOB" ] || { echo "VB STOP: cover did not arrive whole"; exit 1; }
+          python yt_cover.py "$VID" cover.jpg
