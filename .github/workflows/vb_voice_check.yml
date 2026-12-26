@@ -19,6 +19,12 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           set -e
+          if [ "$N" = listmine ] || [ "$N" = trashmine ]; then   # only my own build folder; trash = Drive bin, recoverable
+            bash px/drive.sh; bash drive2/setup.sh >/dev/null; B=BUILDS/VB_build/vb_pad_1228
+            for r in vb2drive vb3drive vb4drive gd; do rclone listremotes | grep -qx "$r:" || continue; echo "== $r"; rclone lsf -R --files-only --format sp "$r:$B" 2>/dev/null | awk -F';' '{split($2,q,"/"); n[q[1]]++; s[q[1]]+=$1} END{for(k in n) printf "%s files=%d MB=%.1f\n",k,n[k],s[k]/1e6}' | sort
+              if [ "$N" = trashmine ]; then IFS=, ; for d in $I; do case "$d" in reads_full|reads_[0-9]*|packs|out_k[12]_*|got_out_k2_*) rclone lsf "$r:$B/$d" >/dev/null 2>&1 && rclone purge --drive-use-trash=true "$r:$B/$d" && echo "binned $r $d";; *) echo "skipped $d";; esac; done; unset IFS; fi
+            done; exit 0
+          fi
           if [ "$N" = fetch ]; then   # bring small pieces where the Drive connector sees them; include = list of folders under my build folder
             bash px/drive.sh; bash drive2/setup.sh; B=BUILDS/VB_build/vb_pad_1228
             for d in $I; do for k in $(seq 40); do n=$(rclone lsf "vbsafe:$B/$d" --include "*.json" 2>/dev/null | wc -l); [ "$n" -gt 0 ] && break; sleep 30; done; mkdir -p "g/$d"; rclone copy "vbsafe:$B/$d" "g/$d" -q; rclone copy "g/$d" "vb2drive:$B/got_$d" -q; ls -l "g/$d"; done; exit 0
