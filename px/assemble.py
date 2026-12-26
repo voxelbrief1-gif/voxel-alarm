@@ -2,7 +2,7 @@
 import sys, glob, json, wave, re, numpy as np
 D, OUT, GAP, PICK, WPS = sys.argv[1], sys.argv[2], float(sys.argv[3]), dict(x.split(':') for x in sys.argv[4].split(',') if ':' in x), float(sys.argv[5])
 def rd(p): w = wave.open(p); sr = w.getframerate(); return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32), sr
-ids = sorted({re.search(r'([ps]\d\d)_\d', f)[1] for f in glob.glob(D + '/*.wav')}); X, WO, T, sr0 = [], [], 0.0, None
+ids = sorted({re.search(r'([psr]\d\d)_\d', f)[1] for f in glob.glob(D + '/*.wav')}); X, WO, T, sr0 = [], [], 0.0, None
 for i in ids:
     C = []
     for f in sorted(glob.glob(f'{D}/*{i}_*.wav')):
