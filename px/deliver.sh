@@ -1,7 +1,7 @@
 #!/bin/bash
 # deliver.sh "NAME>AS>cover.jpg>small_mb;..." : finished renders on vb2drive -> delivery folder; the small copy (Instagram, under size_mb) ends on 2 frames of its own cover
 set -e
-SRC="vb2drive:BUILDS/PX_$JOB/out"; DST="vb2drive:BUILDS/PX_FINAL_${JOB%%_*}"; mkdir -p c out; Z=covers_final.zip; A0="$1"; case "$A0" in zip=*) Z="${A0%%;*}"; Z="${Z#zip=}"; A0="${A0#*;}";; esac; rclone copyto "gd:PX_build/$JOB/$Z" c.zip -q; unzip -qoj c.zip -d c
+SRC="vb3drive:BUILDS/PX_$JOB/out"; DST="vb2drive:BUILDS/PX_FINAL_${JOB%%_*}"; mkdir -p c out; Z=covers_final.zip; A0="$1"; case "$A0" in zip=*) Z="${A0%%;*}"; Z="${Z#zip=}"; A0="${A0#*;}";; esac; rclone copyto "gd:PX_build/$JOB/$Z" c.zip -q; unzip -qoj c.zip -d c
 IFS=';' read -ra A <<< "$A0"
 for q in "${A[@]}"; do IFS='>' read -r N AS CV MB <<< "$q"
   rclone copyto "$SRC/$N.mp4" "out/$AS.mp4" -q; rclone copyto "$SRC/$N.srt" "out/$AS.srt" -q 2>/dev/null || true

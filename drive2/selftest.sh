@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Saves one small file on vb2drive, reads it back, deletes only that file (and its folder, only if empty).
 set -euo pipefail
-N="drive_test_${GITHUB_RUN_ID:-local}.txt"; P="vb2drive:VB_drive_test"
+N="drive_test_${GITHUB_RUN_ID:-local}.txt"; P="${1:-vb2drive}:VB_drive_test"
 S="VoxelBrief drive test ${GITHUB_RUN_ID:-local}"
 printf '%s' "$S" > "/tmp/$N"
 rclone copyto "/tmp/$N" "$P/$N" -q && echo "VB: test file saved"

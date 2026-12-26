@@ -64,7 +64,7 @@ jobs:
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null
-          rclone copyto "vb2drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; WINDOWS="${SPEC##*@}"; [[ "$SPEC" == *@* ]] && export WINDOWS && SPEC="${SPEC%@*}" || unset WINDOWS; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vb2drive:BUILDS/PX_$JOB/side_long.json" -q && echo ok
+          rclone copyto "vb3drive:BUILDS/PX_$JOB/out/${SPEC%%>*}.mp4" ours.mp4 -q; WINDOWS="${SPEC##*@}"; [[ "$SPEC" == *@* ]] && export WINDOWS && SPEC="${SPEC%@*}" || unset WINDOWS; python3 px/side_long.py ours.mp4 "${SPEC#*>}" side.json; rclone copyto side.json "vb2drive:BUILDS/PX_$JOB/side_long.json" -q && echo ok
   look:   # spec = "RENDERNAME>folder;..." : 480p look copy of a finished render, in pieces the connector can read
     if: contains(inputs.steps, 'look')
     runs-on: ubuntu-latest
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bash px/drive.sh; bash drive2/setup.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; IFS=';' read -ra A <<< "$SPEC"
-          for q in "${A[@]}"; do N="${q%%>*}"; F="${q#*>}"; rm -rf pv; mkdir pv; rclone copyto "vb2drive:BUILDS/PX_$JOB/out/$N.mp4" f.mp4 -q
+          for q in "${A[@]}"; do N="${q%%>*}"; F="${q#*>}"; rm -rf pv; mkdir pv; rclone copyto "vb3drive:BUILDS/PX_$JOB/out/$N.mp4" f.mp4 -q
           ffmpeg -nostdin -v error -y -i f.mp4 -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; rclone copy pv "vb2drive:BUILDS/PX_$JOB/$F" -q && echo "look $F"; done
   nametakes:   # spec = job json in gd:PX_build/$JOB
     if: contains(inputs.steps, 'retake')
@@ -247,7 +247,7 @@ jobs:
       - if: contains(inputs.steps, 'render')
         run: |
           python px/cine.py render work
-          rclone copy work/out "vb2drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
+          rclone copy work/out "vb3drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include timing.json -q && echo uploaded_first
           f=$(ls work/out/*.mp4 | head -1); python px/sheet.py "$f" work/out/qc "$(python -c "import json;t=json.load(open('work/out/timing.json'))['total'];print(max(0.5,round(t/70,2)))")" 10
           ffmpeg -hide_banner -i "$f" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I|LRA|Peak):" || true
           python - "$f" <<'PY'
@@ -255,7 +255,7 @@ jobs:
           r = subprocess.run(['ffmpeg', '-i', sys.argv[1], '-vf', 'blackdetect=d=0.15:pix_th=0.06,freezedetect=n=0.001:d=1.6', '-an', '-f', 'null', '-'], capture_output=True, text=True).stderr
           print('\n'.join(l for l in r.splitlines() if 'black_start' in l or 'freeze_' in l)[:3000] or 'no black, no freeze')
           PY
-          rclone copy work/out "vb2drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
+          rclone copy work/out "vb3drive:BUILDS/PX_$JOB/out" --include "*.mp4" --include "*.srt" --include "timing.json" --include "mix.wav" --include "vo.wav" --include "fx.wav" --include "qc/**" -q && echo uploaded
           rm -rf pv; mkdir pv; ffmpeg -v error -y -i "$f" -vf "scale=-2:480" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 64k -ac 1 pv/pv.mp4; split -b 9000000 -d -a 1 pv/pv.mp4 pv/pv_; rm pv/pv.mp4; for x in pv/pv_*; do mv "$x" "$x.bin"; done; ls -l pv | awk '{print $5,$9}'; cp work/out/timing.json work/out/*.srt pv/ 2>/dev/null || true; ffmpeg -v error -y -i work/out/vo.wav -ac 1 -b:a 128k pv/vo.mp3 || true; rclone copy pv "vb2drive:BUILDS/PX_$JOB/preview_${SPEC%.json}" -q && echo preview
       - if: contains(inputs.steps, 'render')
         run: |
@@ -266,7 +266,7 @@ jobs:
         env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           mkdir -p work/out sc; N=$(python -c "import json;print(json.load(open('work/spec.json'))['name'])"); T=$(python -c "import json;print(json.load(open('work/spec.json')).get('title',''))"); export REFS=$(python -c "import json;print(json.load(open('work/spec.json')).get('refs',''))")
-          [ -f "work/out/$N.mp4" ] || rclone copyto "vb2drive:BUILDS/PX_$JOB/out/$N.mp4" "work/out/$N.mp4" -q
+          [ -f "work/out/$N.mp4" ] || rclone copyto "vb3drive:BUILDS/PX_$JOB/out/$N.mp4" "work/out/$N.mp4" -q
           rclone copyto "gd:PX_build/$JOB/cover.jpg" sc/cover.jpg -q || true
           python px/viewer_score.py "work/out/$N.mp4" "$T" sc/cover.jpg work/out/viewer.json
           rclone copyto work/out/viewer.json "vb2drive:BUILDS/PX_$JOB/viewer_${SPEC}" -q && echo scored
