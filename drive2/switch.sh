@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # switch.sh [vb3drive]  -> run in the repo root of a build's branch: NEW pieces of this build go to that Drive from the next run on.
-# Changes only the build's own working folders (BUILDS/PX_$JOB, BUILDS/VB_build). Finished videos (PX_FINAL_...) stay on vb2drive.
+# Moves only the heavy pieces: rendered videos (BUILDS/PX_$JOB/out) and 3D render output (BUILDS/VB_build in vb_3d.yml).
+# Finished videos (PX_FINAL_...), previews, boards and voice reads stay on vb2drive, where the Google Drive connector can see them.
 # Only for a build that has no pieces on vb2drive yet. Edits files, commits nothing, touches no Drive.
 set -euo pipefail
 TO="${1:-vb3drive}"; [[ "$TO" =~ ^vb[3-9]drive$ ]] || { echo "STOP: vb3drive..vb9drive expected"; exit 1; }
-RE='vb2drive:BUILDS/(PX_\$JOB|PX_\{os|VB_build)'
-mapfile -t F < <(git grep -lE "$RE" -- .github px vb3d voice vs vbdaily 2>/dev/null || true)
+F=(); for f in $(git ls-files .github/workflows/px_cine.yml .github/workflows/vb_3d.yml px/deliver.sh); do
+  case "$f" in *vb_3d.yml) RE='vb2drive:BUILDS/(VB_build)';; *) RE='vb2drive:BUILDS/(PX_\$JOB/out)';; esac
+  grep -vE 'board_\*' "$f" | grep -qE "$RE" || continue
+  sed -i -E "/board_\*/! s#$RE#$TO:BUILDS/\1#g" "$f"; F+=("$f")
+done
 [ "${#F[@]}" -gt 0 ] || { echo "nothing to switch"; exit 0; }
-sed -i -E "s#$RE#$TO:BUILDS/\1#g" "${F[@]}"
 printf 'switched to %s: %s\n' "$TO" "${F[*]}"
