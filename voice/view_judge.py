@@ -7,11 +7,16 @@ bad=('omni','image','tts','live','audio','robot','embed','lite'); fl=sorted([n f
 P='''You are scrolling Shorts on your phone late at night. You are a US gamer in your 20s who owns a PS5. This vertical video comes up with sound on. You know nothing about it. Watch and LISTEN to all of it. Be a harsh, honest viewer: most Shorts deserve 4-6, only videos that would clearly beat what is in the feed get 8+.
 Return only JSON: {"frame0":n,"first2s":n,"clarity":n,"pace":n,"visual_quality":n,"voice":n,"music_sfx":n,"ending":n,"wish_to_share":n,"overall":n,
 "swipe_at":"second where you would most likely swipe away, or none","what_it_said":"two sentences: what did the video tell you","confusing":[".."],"looks_cheap_or_wrong":["mm:ss what"],"voice_notes":"does it sound like a real man or a robot, which words sound odd","text_problems":["caption cut, covered, misspelled, late"],"top_fixes":["the 3 changes that would keep more people watching, most important first"],"best_moment":".."} All n are 0-10, one decimal allowed.'''
+FPS=4
+if 'long' in os.environ.get('F',''):
+    FPS=1; P='''You are a US gamer in your 20s watching YouTube on your phone. You click this 6 minute horizontal video. You know nothing about it. Watch and LISTEN to all of it. Be a harsh, honest viewer: most videos deserve 4-6, only ones that would clearly beat what is on your home page get 8+.
+Return only JSON: {"first5s":n,"first30s":n,"clarity":n,"story":n,"pace":n,"visual_quality":n,"voice":n,"music_sfx":n,"ending":n,"wish_to_share":n,"overall":n,
+"leave_at":"mm:ss where you would most likely leave, or none","what_it_said":"three sentences: what did the video tell you","confusing":["mm:ss what"],"looks_cheap_or_wrong":["mm:ss what"],"too_dark":["mm:ss"],"repeated_pictures":["mm:ss and mm:ss"],"voice_notes":"real man or robot, which words sound odd","text_problems":["label cut, covered, misspelled"],"top_fixes":["the 3 changes that would keep more people watching, most important first"],"best_moment":".."} All n are 0-10, one decimal allowed.'''
 f=sys.argv[1]; rounds=int(sys.argv[2]) if len(sys.argv)>2 else 3; v=base64.b64encode(open(f,'rb').read()).decode(); res=[]; pool=(pro[:2]+fl[:5]); print('models',pool)
 for r in range(rounds):
     for m in pool[r%len(pool):]+pool[:r%len(pool)]:
         try:
-            d=req(B+m+':generateContent',{'contents':[{'parts':[{'inline_data':{'mime_type':'video/mp4','data':v},'video_metadata':{'fps':4}},{'text':P}]}],'generationConfig':{'temperature':.6,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; res.append(j); print(m,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); break
+            d=req(B+m+':generateContent',{'contents':[{'parts':[{'inline_data':{'mime_type':'video/mp4','data':v},'video_metadata':{'fps':FPS}},{'text':P}]}],'generationConfig':{'temperature':.6,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; res.append(j); print(m,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); break
         except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(4)
     time.sleep(6)
 # the same marks for public reference Shorts (YouTube ids), then a blind head to head with ours
