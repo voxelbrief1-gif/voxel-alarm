@@ -1,0 +1,1 @@
+bash px/wr.sh short_v5.json; rm -rf ../s/dl_s5; mkdir -p ../s/dl_s5; cp px/deliver.sh ../s/dl_s5/; cd ../s/dl_s5; LOCAL=../w_short_v5/out bash deliver.sh "PX_Short_BOAT>PX_Short_GTA6_Boat>short.jpg>95"
