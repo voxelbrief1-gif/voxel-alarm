@@ -35,5 +35,5 @@ jobs:
               ffmpeg -v error -y -i v.mp4 -vf scale=640:360,fps=15 -c:v libx264 -crf 27 -preset veryfast -c:a aac -b:a 64k s.mp4; mv s.mp4 v.mp4; ls -l v.mp4
               sed -i "s/You are scrolling Shorts on your phone late at night. You are a US gamer in your 20s who owns a PS5. This vertical video comes up with sound on./You are a US gamer in your 20s who owns a PS5. This 6 minute YouTube video plays with sound on./; s/most Shorts deserve/most videos deserve/; s/'fps':4/'fps':1/" voice/view_judge.py
             else ffmpeg -v error -y -i v.mp4 -vf scale=540:-2 -c:v libx264 -crf 25 -preset veryfast -c:a aac -b:a 96k s.mp4; mv s.mp4 v.mp4; fi
-            python3 voice/view_judge.py v.mp4 2 marks.json; rclone copyto marks.json "$D/marks_$I.json" -q
+            python3 voice/view_judge.py v.mp4 3 marks.json; rclone copyto marks.json "$D/marks_$I.json" -q
           fi
