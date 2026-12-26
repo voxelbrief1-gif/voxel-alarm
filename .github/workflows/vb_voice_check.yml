@@ -14,13 +14,15 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", P: "${{ inputs.path }}", L: "${{ inputs.lines }}", I: "${{ inputs.include }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", N: "${{ inputs.name }}", I: "${{ inputs.include }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install "transformers<5" praat-parselmouth soundfile) & bash px/drive.sh; wait
+          P=$(jq -r '.inputs.path // ""' "$GITHUB_EVENT_PATH"); L=$(jq -r '.inputs.lines // ""' "$GITHUB_EVENT_PATH")
+          case "$P" in http*) echo "::add-mask::$P"; curl -sS -g -o v.mp4 "$P"; ffmpeg -v error -y -i v.mp4 -vn track.wav; printf '%s' "$L" > lines.json; python -W ignore voice/voice_check.py track.wav --lines lines.json --out rep.json --top 30; rclone copyto rep.json "vb2drive:BUILDS/VB_build/checks/voice_$N.json" -q; exit 0;; esac
           run() { rm -rf t track.wav lines.json; X=""
             case "$2" in *.wav|*.mp3|*.flac) rclone copyto "gd:$2" track.wav -q; T=track.wav;; *) rclone copy "gd:$2" t --include "$3.wav" --include "$3.json" -q; T=t;; esac
             if [ -n "$4" ]; then rclone copyto "gd:$4" lines.json -q; X="--lines lines.json"; fi
