@@ -307,6 +307,9 @@ def shots(L):
         fx = sum(s.get('dur', 0) for s in ss); fw = sum(s.get('w', 1) for s in ss if 'dur' not in s) or 1
         for s in ss: d = s['dur'] if 'dur' in s and fx < span else s.get('w', 1) / fw * (span - fx) if 'dur' not in s else span / len(ss); R.append((st, st + d, s, ln)); st += d
         R[-1] = (R[-1][0], ln['end'], R[-1][2], ln)
+    for a, b, s, ln in R:   # 'to': the shot ends exactly at this second of its clip
+        for q in s.get('split', [s]):
+            if q.get('to') is not None: q['speed'] = max(.02, (q['to'] - q['ss']) / (b - a))
     CU = S.get('cuts', {}); bad = []   # never run over a cut inside the source clip: slow the shot down instead
     for k, (a, b, s, ln) in enumerate(R):
         q = s.get('bg') if 'art' in s else {} if 'wipe' in s or 'split' in s else s; cu = CU.get((q or {}).get('src', ''))
