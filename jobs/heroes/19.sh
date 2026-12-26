@@ -1,3 +1,4 @@
+R=$PWD; bash px/wr.sh long_v8.json 2>&1 | grep -vE "read line|frame="; cd $R
 R=$PWD; cd ../s; ls -l w_long_v8/out | awk '{print $5,$9}'
 f=w_long_v8/out/PX_HEROES_long.mp4; [ -f $f ] || f=$(ls PX_HEROES_long.mp4); for s in v a; do ffprobe -v error -select_streams $s -show_entries stream=duration,nb_frames -of csv=p=0 $f; done
 rm -f w_long_v8/l2.png; python3 $R/px/cutparts.py w_long_v8 PX_HEROES_long.mp4 3
