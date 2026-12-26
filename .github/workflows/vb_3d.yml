@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.13' }
       - run: |
-          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait; bash drive2/setup.sh
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow opencv-python-headless) & bash px/drive.sh; wait; bash drive2/setup.sh
           mkdir -p w/out w/models; if [ -f "kits/$K" ]; then cp "kits/$K" kit.tgz; else rclone copyto "gdsafe:PX_build/$JOB/$K" kit.tgz -q; fi; tar -xzf kit.tgz -C w
           python vb3d/get_models.py w/models.txt w/models
           cd w; SHARD=${{ matrix.p }} NSHARDS=$N python "$S" $ARGS 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:"; ls out | head; case "$JOB" in *GTAWALLS*) rclone copy out "gdsafe:PX_build/$JOB/out_${K%%.*}_${{ matrix.p }}" -q --transfers 6 ;; *) bash "$GITHUB_WORKSPACE/drive2/save.sh" out "BUILDS/VB_build/$JOB/out_${K%%.*}_${{ matrix.p }}" ;; esac
