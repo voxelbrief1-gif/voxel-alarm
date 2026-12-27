@@ -1,23 +1,20 @@
-# VoxelBrief digest (2026-12-27 00:24 UTC)
+# VoxelBrief digest (2026-12-27 01:16 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [3] Spike Chunsoft Breaks Silence On Danganronpa 2×2 Leaks: ‘We Will Pursue Further Legal Action’ | Google News, Kotaku, PC Gamer | LEAK,REWARD
 - [2] The Best Deals Today: Metroid Ravenous, Dragon Quest XI S, The Art of Splatoon 3, and More | Google News, IGN | SALE
-- [2] Roblox Settles Texas Child Safety Lawsuit For $75 Million - GameRant | Google News, Kotaku | CONTROVERSY
+- [2] Early Design Docs Reveal The GoldenEye That Could Have Been - Kotaku | Google News, Kotaku | -
 - [2] Final Fantasy 7 Revelation's ending resolves "one mystery" the original JRPG left hanging | GamesRadar, Kotaku | -
 - [2] Every Easter Egg In GTA 6—Locations & How To Find Them | Google News, Insider Gaming | -
-- [2] Every Snapmatic Animal Location In GTA 6—Hunting Legendary Animals | Google News, Insider Gaming | LEAK
 - [2] GTA 6 100% Completion Walkthrough—A Long Road Trophy & Achievement Guide | Google News, Insider Gaming | -
 - [2] All GTA 6 Cheats—Best Grand Theft Auto 6 Cheat Codes | Google News, Insider Gaming | -
-- [2] 38,000 Doctors want Rockstar to ban violence in GTA 6 hospitals | Dexerto, Google News | -
-- [2] 6 must-have party board games for New Year's Eve to ring in 2027 with style | GamesRadar, Google News | -
 - [2] Guide: Xbox Game Pass: All Games Coming Soon In January 2027 | Google News, Pure Xbox | -
 - [1] What to Expect From Nintendo in 2027 | IGN | -
 - [1] The New Jason Movie Can’t Use Crystal Lake, But Can It Still Deliver the Friday the 13th Goods? | IGN | -
 - [1] Dentist Allows Patients To Trade Pokémon Cards For Root Canals | Kotaku | -
-- [1] Newly Uncovered Design Documents Reveal That GoldenEye 007’s Original Pitch Was A Virtua Cop Knock Off | Kotaku | -
 - [1] Hideshi Hino, Illustrious Horror Mangaka Who Charlie Sheen Called The FBI Over, Dies At 80 | Kotaku | -
 - [1] Avengers: Doomsday Hate Train Continues After Joe Russo Acknowledges Fans Only Caught A ‘Glimpse’ Of Scarlet Witch Fight | Kotaku | -
+- [1] Roblox Pays $75 Million To Settle ‘Pixel Predator’ Lawsuit As The Backlash Over Child Safety Intensifies | Kotaku | CONTROVERSY
 - [1] The criminally overlooked Jak & Daxter racing game has joined the original trio on PC with an unofficial port | PC Gamer | -
 - [1] Insect brains playing Doom, binocular overlap and dancing Amazon speakers were just some of our hardware highlights of 2026 | PC Gamer | -
 - [1] Thief: The Tarnished Mirror is the best official addition to Thief in 26 years, but we owe it all to the fan missions | PC Gamer | -
@@ -32,6 +29,7 @@
 - [1] Virtua Fighter Crossroads looks like the fighting game to watch in 2027 | VGC | -
 - [1] After years of delays, will Playground’s Fable deliver the same magic as Lionhead’s classics? | VGC | CONTROVERSY
 - [1] The 50 best games of 2026, ranked: 50-41 | Eurogamer | -
+- [1] Every Snapmatic Animal Location In GTA 6—Hunting Legendary Animals | Insider Gaming | -
 - [1] All Illegal Operations Locations & Key Valuables In GTA 6 | Insider Gaming | -
 - [1] Every Chapter & Story Mission In GTA 6—Game Length, Explained | Insider Gaming | -
 - [1] Top 10 Fastest Motorcycles In GTA 6—All Locations & How To Get Them | Insider Gaming | -
@@ -45,7 +43,9 @@
 - [1] Dentist accepts Pokemon cards as payment for dental treatments | Dexerto | -
 - [1] GTA 6 patch finally adds vignette setting but it’s hidden from players | Dexerto | PROBLEM->FIX
 - [1] MrBeast reveals how much money he made from 1 billion views on a single video | Dexerto | -
+- [1] 38,000 Doctors want Rockstar to ban violence in GTA 6 hospitals | Dexerto | -
 - [1] VTuber forced to post flu test to prove she isn’t faking sick for a Christmas date | Dexerto | -
+- [1] Mizkif says he’ll never return to Twitch as he confirms Emiru lawsuit is going to trial | Dexerto | CONTROVERSY,STREAMER
 
 ## Google Trends US (game related)
 
