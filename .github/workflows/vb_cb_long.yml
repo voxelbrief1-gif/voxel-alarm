@@ -4,7 +4,7 @@ name: vb-cb-long
 on:
   push: { paths: ["jobs/vb_cb_long.txt"] }
 permissions: { contents: write }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -16,16 +16,16 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           bash px/drive.sh; JF=$(sed -n 1p jobs/vb_cb_long.txt); K=$(sed -n 2p jobs/vb_cb_long.txt); OF=$(sed -n 3p jobs/vb_cb_long.txt)
-          rclone copyto "gd:$JF" job.json -q; D="$(dirname "$K")"; mkdir -p kitdl; rclone copy "gd:$D" kitdl --include "$(basename "$K")*" -q
+          rclone copyto "gdsafe:$JF" job.json -q; D="$(dirname "$K")"; mkdir -p kitdl; rclone copy "gdsafe:$D" kitdl --include "$(basename "$K")*" -q
           if [ -f "kitdl/$(basename "$K")" ]; then mv "kitdl/$(basename "$K")" kit.tar; else cat $(ls kitdl/$(basename "$K").part* | sort) > kit.tar; fi
           tar -xf kit.tar --wildcards --no-anchored 'voxelbrief_host_ref.wav'; cp "$(find . -name voxelbrief_host_ref.wav -not -path './ref/*' | head -1)" ref.wav; rm -f kit.tar
           sudo apt-get -qq install -y ffmpeg >/dev/null
           pip -q install "chatterbox-tts==0.1.7" "torch==2.6.0" "torchaudio==2.6.0" "transformers==5.2.0" "numpy<2" "setuptools<81" librosa soundfile faster-whisper --extra-index-url https://download.pytorch.org/whl/cpu
-          mkdir -p vo; rclone copy "gd:$OF/vo" vo -q || true
+          mkdir -p vo; rclone copy "gdsafe:$OF/vo" vo -q || true
           ONLY="$(sed -n 4p jobs/vb_cb_long.txt | tr -d '\r ' | grep -E '^g[0-9]' || true)"; NS=12; P=${{ matrix.p }}
           if [ -n "$ONLY" ]; then NS=1; [ "$P" != 0 ] && exit 0; P=0; fi
           ONLY="$ONLY" python -W ignore voice/cb_groups.py job.json ref.wav vo $P $NS
-          rclone copy vo "gd:$OF/vo" -q
+          rclone copy vo "gdsafe:$OF/vo" -q
   pack:
     needs: voice
     if: always()
@@ -34,11 +34,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; OF=$(sed -n 3p jobs/vb_cb_long.txt); sudo apt-get -qq install -y ffmpeg zip >/dev/null; mkdir -p vo fl; rclone copy "gd:$OF/vo" vo -q
+          bash px/drive.sh; OF=$(sed -n 3p jobs/vb_cb_long.txt); sudo apt-get -qq install -y ffmpeg zip >/dev/null; mkdir -p vo fl; rclone copy "gdsafe:$OF/vo" vo -q
           echo "groups: $(ls vo/*.wav | wc -l)"
           for f in vo/*.wav; do ffmpeg -v error -y -i "$f" "fl/$(basename "${f%.wav}").flac"; done; cp vo/*.json fl/
           cd fl; i=0; n=0; for f in *; do s=$(stat -c %s "$f"); n=$((n+s)); if [ $n -gt 8500000 ]; then i=$((i+1)); n=$s; fi; echo "$f" >> ../l$i.txt; done
-          for l in ../l*.txt; do zip -q -0 "../vo_pack_$(basename ${l%.txt}).zip" -@ < $l; done; cd ..; ls -la vo_pack_*; rclone copy . "gd:$OF" --include "vo_pack_*.zip" -q
+          for l in ../l*.txt; do zip -q -0 "../vo_pack_$(basename ${l%.txt}).zip" -@ < $l; done; cd ..; ls -la vo_pack_*; rclone copy . "gdsafe:$OF" --include "vo_pack_*.zip" -q
           printf '%s groups=%s\n' "$(date -u +%FT%TZ)" "$(ls vo/*.wav | wc -l)" > jobs/vb_cb_long.status.txt
           git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
           git add jobs/vb_cb_long.status.txt; git commit -qm "cb long status" && git pull -q --rebase && git push -q || true
