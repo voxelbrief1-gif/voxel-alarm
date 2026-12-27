@@ -22,7 +22,7 @@ if M!='join':
 run(f'rclone copy {PO}/comp {B} -q --transfers 8')
 open(B+'/l.txt','w').write(''.join(f"file 'out_p{i:03d}.mp4'\n" for i in range(K))); run(f'rclone copy {J} {B}/mx -q --include "mix.flac.*" && cat {B}/mx/mix.flac.? > {B}/mix.flac')
 F=B+'/PX_Long_Game_Cheated.mp4'; run(f'cd {B} && ffmpeg -v error -y -f concat -safe 0 -i l.txt -i mix.flac -map 0:v -map 1:a -c:v libx264 -preset medium -crf 19.5 -maxrate 9M -bufsize 18M -g 60 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -movflags +faststart -t {T} {F}')
-print('final',os.path.getsize(F)/1e6,'MB',n(F),'frames, wanted',NF,flush=True); os.makedirs('fo',exist_ok=True)
+print('final',os.path.getsize(F)/1e6,'MB',n(F),'frames, wanted',NF,flush=True); os.makedirs('fo',exist_ok=True); run(f'mkdir -p fo/pc && cp {F} fo/ && rclone copy {F} {FI} -q'); q=open(B+'/parts_l.py').read(); import re; open(B+'/parts_l.py','w').write(re.sub(r':d=\.(\d)',r':d=0.\1',q))
 with P(3) as p: list(p.map(lambda i:run(f'cd {B} && python3 parts_l.py {i}'),(1,2,3)))
 run(f'cd {B} && for i in 0 1 2 3 4 5 6 7; do ffmpeg -v error -y -ss $((i*48)) -t 48 -i {F} -vf "fps=1,scale=384:216,tile=6x8" -frames:v 1 -q:v 3 sh_$i.jpg; done')
 run(f'ffmpeg -v error -i {F} -vf "blackdetect=d=0.06:pix_th=0.06,freezedetect=n=0.0008:d=0.7" -an -f null - 2> {B}/x.txt; ffmpeg -i {F} -vf "blackdetect=d=0.06:pix_th=0.06,freezedetect=n=0.0008:d=0.7" -af ebur128=peak=true -f null - 2>&1 | grep -E "black_start|freeze_|I:|Peak:" > {B}/checks.txt; true')
