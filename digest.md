@@ -1,19 +1,21 @@
-# VoxelBrief digest (2026-12-27 21:04 UTC)
+# VoxelBrief digest (2026-12-27 21:44 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [4] 10 Best Forgotten Games of 2026 | Google News, Insider Gaming, PC Gamer, Push Square | LEAK
+- [5] 10 Best Forgotten Games of 2026 | Google News, Insider Gaming, PC Gamer, Pure Xbox, Push Square | LEAK
 - [3] Rumour: Naughty Dog's Intergalactic PS5 Release Date Narrowed Down | GamesRadar, Google News, Push Square | LAUNCH,LEAK,PROBLEM->FIX
-- [2] The Best Deals Today: Metroid Ravenous, Konosuba Season 3 Blu-ray, Control Resonant, and More | Google News, IGN | SALE
 - [2] What to Expect From Xbox in 2027 | IGN, Insider Gaming | -
 - [2] Doja Cat has spoken: 'Square Enix your website is so garbage' | Kotaku, PC Gamer | -
+- [2] Silent Hill: Townfall Nails The Atmosphere, But Its Horrors Are Excruciatingly Slow - Yahoo Tech | Google News, PC Gamer | -
 - [2] Do We Really Need PS6 or XBOX Project Helix in 2027? | Google News, Insider Gaming | LEAK
+- [2] GTA 6 Train Stations: What All 25 Reveal About Vice City - jeu.video | Dexerto, Google News | -
 - [2] Marbles on Stream review-bombed as streamers quit over AI disclosure | Dexerto, Google News | STREAMER
-- [2] GTA 6 actor says playing video games is “the definition of wasted time” | Dexerto, Google News | -
+- [2] Canadian mall shut down after 200+ people involved in Boxing Day brawl | Dexerto, Google News | PROBLEM->FIX
 - [2] Height RNG codes (December 2026) | Dexerto, Google News | REWARD
 - [2] Beast of Reincarnation is a "reflection of the very philosophy that lies at the core of the studio" | GamesRadar, Google News | -
-- [2] Final Fantasy 6 Gets Unofficial Remake - GameRant | GamesRadar, Google News | LEAK
-- [2] Game of the Year: Robert's Top 5 PS5 Games of 2026 | Pure Xbox, Push Square | -
+- [2] Final Fantasy 7 Remake lead can't pick a favorite character because they're like "family" | GamesRadar, Google News | LEAK
 - [2] Poll: Which Nintendo 2026 Box Art Is The Best? | Google News, Nintendo Life | -
+- [1] Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man in Weekend 2 at the Box Office | IGN | -
+- [1] The Best Deals Today: Metroid Ravenous, Konosuba Season 3 Blu-ray, Control Resonant, and More | IGN | SALE
 - [1] Robert Downey Jr. Posts Doctor Doom's Christmas List, and Now Fans Think They Know Avengers: Secret Wars' Cast | IGN | PROBLEM->FIX
 - [1] How the Heck Did Bad Lieutenant Become a 34-Year-Old Franchise and Why Am I So Excited for the New One? | IGN | -
 - [1] Yuji Naka Responds To Alleged Sonic The Hedgehog Source Code Leak: ‘So Embarrassing’ | Kotaku | LEAK
@@ -22,9 +24,8 @@
 - [1] VRChat hits a new all-time concurrent player count peak on Steam for the holidays, nearly a decade after release | PC Gamer | -
 - [1] I have a crush on Nivalis Nights and all the saucy, sarcastic, fascinating folks who live there | PC Gamer | -
 - [1] PC Gamer crafting menace Andrea Shearon's top 10 games of 2026 | PC Gamer | -
-- [1] It may not be the most powerful gaming handheld I used this year, but the Asus ROG Ally X20 is the prettiest and the best feeling | PC Gamer | -
 - [1] Games are better when they don't worry whether you'll see everything | PC Gamer | -
-- [1] Silent Hill: Townfall was robbed of its rightful place in the limelight this awards season—I blame myself | PC Gamer | -
+- [1] It may not be the most powerful gaming handheld I used this year, but the Asus ROG Ally X20 is the prettiest and the best feeling | PC Gamer | -
 - [1] There were some positives about PC hardware in 2026 | PC Gamer | -
 - [1] Will Resident Evil Veronica finally give the Dreamcast classic the mainstream recognition it deserves? | VGC | -
 - [1] Kirby and the World Beyond looks set to fulfil the 3D Kirby promise that Forgotten Land started | VGC | -
@@ -35,8 +36,9 @@
 - [1] How to Build Yanfei After Genshin Impact 7.4 Changes—Liyue Character Buffs Guide | Insider Gaming | -
 - [1] How to Build Keqing After Genshin Impact 7.4 Liyue Character Buffs—Best Artifacts, Teams, & More | Insider Gaming | -
 - [1] How to Build Zhongli After Genshin Impact 7.4 Changes—Liyue Character Buffs Guide | Insider Gaming | -
-- [1] GTA 6 mod replaces Vice City with GTA 5’s Los Santos and upgraded graphics | Dexerto | -
-- [1] Canadian mall shut down after 200+ people involved in Boxing Day brawl | Dexerto | PROBLEM->FIX
+- [1] YouTube under fire as suggestive Minecraft channels rack up millions of views | Dexerto | -
+- [1] xQc sparks debate after revealing he uses his phone in the shower | Dexerto | -
+- [1] GTA 6 actor says playing video games is “the definition of wasted time” | Dexerto | -
 - [1] SypherPK defends Fortnite’s AI use but admits it could cost him his career | Dexerto | -
 - [1] Hat Toss King tells rival SlimOD “lil bro sit down” in bizarre Instagram feud | Dexerto | PROBLEM->FIX
 - [1] Anime is bigger than ever, so why did 2026 feel like such an uneventful year? | GamesRadar | -
@@ -44,8 +46,6 @@
 - [1] Sony's latest PS5 headset has a feature I've never seen in a sub-$100 device before, but it's about time it got cheaper | GamesRadar | -
 - [1] Ex-PlayStation boss wants Xbox to get "its mojo back" because the competition will be good for Sony | GamesRadar | -
 - [1] Back buttons aren't a gimmick, here's why adding them to my Switch 2 handheld setup is a priority in 2027 | GamesRadar | -
-- [1] Devil May Cry and Dragon's Dogma director Hideaki Itsuno hopes to announce his new game in 2027 | GamesRadar | -
-- [1] The best games like GTA 6 that you can play right now | GamesRadar | -
 
 ## Google Trends US (game related)
 
