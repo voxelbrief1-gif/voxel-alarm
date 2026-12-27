@@ -3,16 +3,23 @@ import subprocess,os,sys,json,glob
 from concurrent.futures import ThreadPoolExecutor as P
 run=lambda c:subprocess.run(c,shell=True,check=True); B='/home/user/work/long'; J=f"gdsafe:PX_build/{os.environ['JOB']}"; PO=f"vbpool:BUILDS/PX_build/{os.environ['JOB']}"; FI='vbsafe:BUILDS/PX_FINAL_2026-12-31_game_cheated'
 run('sudo mkdir -p /home/user/work && sudo chown -R $USER /home/user && cp -r long /home/user/work/ && pip -q install numpy opencv-python-headless pillow'); os.makedirs(B+'/r',exist_ok=True)
-for k in sys.argv[1].split(','): run(f'rclone copy {PO}/out_{k} {B}/r -q --transfers 16 --ignore-times')
+for k in ([] if sys.argv[2:3]==['join'] else sys.argv[1].split(',')): run(f'rclone copy {PO}/out_{k} {B}/r -q --transfers 16 --ignore-times')
 S=json.load(open(B+'/shots.json')); bad=[]
-def n(p): return int(subprocess.run(f'ffprobe -v error -count_packets -show_entries stream=nb_read_packets -of csv=p=0 {p}',shell=True,capture_output=True,text=True).stdout.strip() or 0)
+def n(p): return int(subprocess.run(f'ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 {p}',shell=True,capture_output=True,text=True).stdout.strip() or 0)
 for s in S:
     p=f'{B}/r/{s[0]}.mp4'; w=round(s[2]*30)-round(s[1]*30); g=n(p) if os.path.exists(p) else 0
     if g<w: bad.append((s[0],g,w))
 print('shots',len(S),'short or missing',bad,flush=True)
-if [b for b in bad if b[2]-b[1]>2]: sys.exit('missing shots')
+if sys.argv[2:3]!=['join'] and [b for b in bad if b[2]-b[1]>2]: sys.exit('missing shots')
 T=json.load(open(B+'/tl.json'))['T']; NF=round(T*30); K=8; e=[round(NF*i/K) for i in range(K+1)]
-with P(4) as p: list(p.map(lambda i:run(f'cd {B} && python3 comp_l.py part {i} {e[i]} {e[i+1]}'),range(K)))
+K=16; e=[round(NF*i/K) for i in range(K+1)]; M=sys.argv[2] if len(sys.argv)>2 else 'all'
+if M!='join':
+    me,NS=int(os.environ['SHARD']),int(os.environ['NSHARDS']); mine=[i for i in range(K) if i%NS==me]
+    if len(sys.argv)>3: mine=[i for i in map(int,sys.argv[3].split(',')) if i%NS==me]
+    with P(4) as p: list(p.map(lambda i:run(f'cd {B} && python3 comp_l.py part {i} {e[i]} {e[i+1]}'),mine))
+    for i in mine: assert n(f'{B}/out_p{i:03d}.mp4')==e[i+1]-e[i],i
+    run(f'mkdir -p co && cp {B}/out_p*.mp4 co/ && rclone copy co {PO}/comp --ignore-times --transfers 4 -q'); print('parts',mine,'saved'); sys.exit()
+run(f'rclone copy {PO}/comp {B} -q --transfers 8')
 open(B+'/l.txt','w').write(''.join(f"file 'out_p{i:03d}.mp4'\n" for i in range(K))); run(f'rclone copy {J} {B}/mx -q --include "mix.flac.*" && cat {B}/mx/mix.flac.? > {B}/mix.flac')
 F=B+'/PX_Long_Game_Cheated.mp4'; run(f'cd {B} && ffmpeg -v error -y -f concat -safe 0 -i l.txt -i mix.flac -map 0:v -map 1:a -c:v libx264 -preset medium -crf 19.5 -maxrate 9M -bufsize 18M -g 60 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 320k -movflags +faststart -t {T} {F}')
 print('final',os.path.getsize(F)/1e6,'MB',n(F),'frames, wanted',NF,flush=True); os.makedirs('fo',exist_ok=True)
