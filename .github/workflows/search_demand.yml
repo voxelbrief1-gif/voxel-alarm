@@ -1,0 +1,12 @@
+name: search-demand
+on:
+  push: { branches: [search-demand], paths: [tooltests/queries.txt] }
+permissions: { contents: read }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: mapfile -t Q < <(grep -v '^#' tooltests/queries.txt | grep .); python3 tooltests/demand.py --trending "${Q[@]}"

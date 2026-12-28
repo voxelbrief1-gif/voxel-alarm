@@ -122,7 +122,7 @@ def main():
         top, err = yt_top(q)
         t = {"suggestions": sug, "top": top, "error": err}
         print("\n== %s" % q)
-        print("  suggestions (%d): %s" % (len(sug), "; ".join(sug[:8])))
+        print("  suggestions (%d): %s" % (len(sug), "; ".join(sug[:10])))
         for r in top[:5]:
             print("  %7d/day  %s  [%s, %.0fd]" % (r["views_per_day"], r["title"][:70], r["channel"][:20], r["days"]))
         if err:
