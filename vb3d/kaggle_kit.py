@@ -3,6 +3,9 @@ import os,json,subprocess,time
 U=os.environ['KAGGLE_USERNAME'].strip().lower(); G=os.environ['G']; DS=U+'/'+G+'-input'; KN=U+'/'+G+'-run'
 def k(*a):
     r=subprocess.run(['kaggle',*a],capture_output=True,text=True); o=(r.stdout+r.stderr).replace(U,'***'); print(a[0],a[1],'->',o.strip().splitlines()[-1][:160] if o.strip() else r.returncode,flush=True); return o
+if os.environ['S']=='peek':
+    for g in ('vb-human','vb-motion'): print(g,k('kernels','status',U+'/'+g+'-run')[-400:]); print(k('kernels','logs',U+'/'+g+'-run')[-2500:])
+    raise SystemExit
 json.dump({'title':G+'-input','id':DS,'licenses':[{'name':'other'}]},open('up/dataset-metadata.json','w'))
 s=k('datasets','status',DS)
 if 'ready' in s.lower(): k('datasets','version','-p','up','-m',time.strftime('%d %H:%M'),'-q')
