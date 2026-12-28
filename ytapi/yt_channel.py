@@ -110,6 +110,16 @@ if mode == "channel_sections":
     def rows(): return sorted(call(D + "channelSections", {"part": "snippet,contentDetails", "mine": "true"})["items"], key=lambda x: x["snippet"]["position"])
     def show(l, r):
         for x in r: print("VB:", l, x["snippet"]["position"], x["snippet"]["type"], x["id"].split(".")[-1], [T.get(q, q) for q in x.get("contentDetails", {}).get("playlists", [])])
+    if job.get("group"):
+        # one row that shows several lists side by side; "replace" = id of a row this tool added earlier (YouTube allows 10 rows), only if it holds just the list named in "holds"
+        g = job["group"]; r0 = rows(); show("before", r0); old = next((x for x in r0 if x["id"].endswith("." + g["replace"])), None)
+        if not old or old["snippet"]["type"].lower() != "singleplaylist" or old["contentDetails"]["playlists"] != [g["holds"]]: print("VB STOP: the row to replace is not the one expected"); sys.exit(1)
+        body = {"snippet": {"type": "multiplePlaylists", "position": job.get("at", 0), "title": g["title"]}, "contentDetails": {"playlists": job["playlists"]}}
+        try: call(D + "channelSections", {"part": "snippet,contentDetails"}, method="PUT", body={"id": old["id"], **body})
+        except RuntimeError as e:
+            print("VB: change in place refused, row is made new:", str(e)[:200].replace("\n", " "))
+            call(D + "channelSections", {"id": old["id"]}, method="DELETE"); call(D + "channelSections", {"part": "snippet,contentDetails"}, method="POST", body=body)
+        time.sleep(6); show("after", rows()); sys.exit()
     r0 = rows(); show("before", r0); have = [q for x in r0 for q in x.get("contentDetails", {}).get("playlists", [])]
     for n, q in enumerate(job["playlists"]):
         if q in have: continue
