@@ -3,25 +3,19 @@ on:
   push: { branches: [tool-tests] }
 permissions: { contents: read }
 jobs:
-  render:
-    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-11-arm, macos-15] } }
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  winarm:
+    runs-on: windows-11-arm
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
-      - name: tbb (linux)
-        if: matrix.os == 'ubuntu-latest'
-        run: sudo apt-get install -y -q libtbb12 libegl1 libgl1 libxi6 libxkbcommon0 >/dev/null
-      - run: pip install -q bpy
-      - run: python tooltests/rbench.py CPU
-      - if: matrix.os == 'macos-15'
-        run: python tooltests/rbench.py METAL
-  demand:
+      - shell: bash
+        run: |
+          curl -sSfL -o b.zip https://download.blender.org/release/Blender5.3/blender-5.3.1-windows-arm64.zip && tar -xf b.zip
+          "$(ls -d blender-*/)"blender.exe -b -P tooltests/rbench.py -- CPU
+  reddit:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v4
-      - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
-        run: python3 tooltests/demand.py --trending "ps5 overheating" "ps5 controller stick drift" "xbox series s"
+      - run: |
+          curl -s -o r.xml -w "RESULT reddit %{http_code} %{size_download}\n" -A "voxelbrief-research/1.0" "https://www.reddit.com/r/PS5/search.rss?q=overheating&restrict_sr=1&sort=top&t=month"
+          grep -o "<title>[^<]*" r.xml | head -12 || true

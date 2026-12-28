@@ -1,7 +1,7 @@
 # generic Cycles speed test: same scene on every free runner type (own scene, no kit files)
 import os,sys,time,math,random
 import bpy
-dev=sys.argv[1] if len(sys.argv)>1 else 'CPU'
+dev=sys.argv[-1] if sys.argv[-1] in('CPU','METAL') else 'CPU'
 bpy.ops.wm.read_factory_settings(use_empty=True); s=bpy.context.scene; random.seed(1)
 def mat(c,r,m=0):
     x=bpy.data.materials.new('m'); x.use_nodes=True; b=x.node_tree.nodes['Principled BSDF'].inputs; b['Base Color'].default_value=(*c,1); b['Roughness'].default_value=r; b['Metallic'].default_value=m
