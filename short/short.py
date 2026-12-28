@@ -72,7 +72,7 @@ def lost(f):
 def mix():
     base={(s,w,t) for s,w,t in lost('vo_only.wav')}; dk={}; log=[]
     for r in range(4):
-        json.dump(dk,open('duck.json','w')); run(*PY,H+'/loopmix.py',os.getcwd(),'mix','mix.wav',env=dict(os.environ,PYTHONPATH=H)); L=[q for q in lost('mix.wav') if q not in base]; print('MIX round',r,'hidden words',L or 'none')
+        json.dump(dk,open('duck.json','w')); run(*PY,H+'/loopmix.py',os.getcwd(),'mix','mix.wav',env=dict(os.environ,PYTHONPATH=H)); L=[q for q in lost('mix.wav') if q not in base]; print('MIX round',r,'hidden words',len(L))
         if not L or r==3: break
         from anchors import at
         for s,w,t in L:

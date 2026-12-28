@@ -13,4 +13,4 @@ You write the day file and the 3D scenes. The free runners do the rest: Cole's v
 - Sounds: our own (glow beep whoosh whooshlow slide click clack thud pop down goo ratch ...; beds fan vac air) or any id of the CC0 kit (`channel_setup/tools/sfx/sfx_mix.py find ...`).
 - Cards: `quote` (a source's exact sentence), `comment` (a viewer's exact words, handle, no photo), `steps` (the picture to save).
 - Never put scripts, texts or videos in this public repo; only the example of a Short that is already public belongs here.
-- Playnox Drive full: results go by themselves to the VoxelBrief Drive, `BUILDS/_gd/PX_build/<job>/<name>/`.
+- Playnox Drive full: results go by themselves to the VoxelBrief Drive, `BUILDS/_gd/PX_build/<job>/<name>/` (the Drive connector finds them by name). The connector can then still save small day files, but no kit or music: the film at `raw_url` may carry the music as its sound track.
