@@ -102,6 +102,21 @@ def pl_items(pid):
         if t: q["pageToken"] = t
         r = call(D + "playlistItems", q); o += [{"item": i["id"], "video": i["contentDetails"]["videoId"], "pos": i["snippet"]["position"]} for i in r["items"]]; t = r.get("nextPageToken")
         if not t: return o
+if mode == "channel_sections":
+    # JOB: {"channel":..., "at": first position, "playlists":[ids in order]} ; adds one home page row per playlist that has none yet, deletes nothing
+    job = json.load(open("../" + os.environ["JOB"]))
+    if job.get("channel") != name: print("VB STOP: job is for another channel"); sys.exit(1)
+    T = {p["id"]: p["snippet"]["title"] for p in out["playlists"]}
+    def rows(): return sorted(call(D + "channelSections", {"part": "snippet,contentDetails", "mine": "true"})["items"], key=lambda x: x["snippet"]["position"])
+    def show(l, r):
+        for x in r: print("VB:", l, x["snippet"]["position"], x["snippet"]["type"], x["id"].split(".")[-1], [T.get(q, q) for q in x.get("contentDetails", {}).get("playlists", [])])
+    r0 = rows(); show("before", r0); have = [q for x in r0 for q in x.get("contentDetails", {}).get("playlists", [])]
+    for n, q in enumerate(job["playlists"]):
+        if q in have: continue
+        try: call(D + "channelSections", {"part": "snippet,contentDetails"}, method="POST", body={"snippet": {"type": "singlePlaylist", "position": job.get("at", 0) + n}, "contentDetails": {"playlists": [q]}})
+        except RuntimeError as e: print("VB STOP at", T.get(q), str(e)[:400].replace("\n", " ")); break
+        time.sleep(1)
+    time.sleep(6); show("after", rows()); sys.exit()
 if mode == "channel_brief":
     b = ch["brandingSettings"]["channel"]; print("VB: keywords", b.get("keywords")); print("VB: trailer", b.get("unsubscribedTrailer")); print("VB: about", (b.get("description") or "")[:110].replace("\n", " "))
     for p in out["playlists"]: print("VB: list", p["id"], p["snippet"]["title"], "|", " ".join(i["video"] for i in sorted(pl_items(p["id"]), key=lambda i: i["pos"])))
