@@ -1,0 +1,40 @@
+name: short
+# ONE BUILD TEMPLATE for a Short: one day file -> voice (Cole), captions, sound, joined render, cover, sizes, checks. How-to: short/HOWTO.md
+# Texts and videos stay on the private Drives (PX_build/<job>/<name>/); the log shows numbers only.
+on:
+  workflow_dispatch:
+    inputs:
+      job: { required: true }        # Drive folder under PX_build
+      name: { required: true }       # name of the Short; its day file is <job>/<name>.day.json
+      steps: { required: true, default: 'voice' }   # voice | render | finish | voice+render+finish
+      shards: { required: false, default: '[0,1,2,3]' }   # render parts (at most 4 run at once)
+      n: { required: false, default: '4' }
+      judge: { required: false, default: '3' }      # rounds of the free outside viewer, 0 = off
+      raw_url: { required: false, default: '' }     # signed address of a finished render instead of raw/ (masked)
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", JOB: "${{ inputs.job }}", NAME: "${{ inputs.name }}", N: "${{ inputs.n }}", JUDGE: "${{ inputs.judge }}" }
+jobs:
+  reads:
+    if: contains(inputs.steps, 'voice')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { matrix: { p: [0, 1, 2] } }
+    steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.12' } }, { run: "bash short/run.sh reads ${{ matrix.p }}" } ]
+  pick:
+    needs: reads
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.11' } }, { run: bash short/run.sh pick } ]
+  render:
+    needs: pick
+    if: always() && contains(inputs.steps, 'render') && (needs.pick.result == 'success' || needs.pick.result == 'skipped' && !contains(inputs.steps, 'voice'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
+    steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.13' } }, { run: "bash short/run.sh render ${{ matrix.p }}" } ]
+  finish:
+    needs: [pick, render]
+    if: always() && contains(inputs.steps, 'finish') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.11' } }, { run: bash short/run.sh finish } ]

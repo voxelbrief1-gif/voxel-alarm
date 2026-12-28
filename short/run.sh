@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# one step of short.yml on a free runner: run.sh reads SHARD | pick | render SHARD | finish. Private Drive only; the log has numbers, no texts.
+set -euo pipefail
+S="$PWD/short"; W="$PWD/w"; mkdir -p "$W"; STEP=$1; I=${2:-0}
+bash px/drive.sh; bash drive2/setup.sh; SRC="gdsafe:PX_build/$JOB"; export DEST="$SRC/$NAME"
+rclone copyto "$DEST/day.json" "$W/day.json" -q 2>/dev/null || rclone copyto "$SRC/$NAME.day.json" "$W/day.json" -q
+P="python -W ignore"; PIP="pip -q install"; get() { rclone copy "$DEST" "$W" --include "$1" -q; }
+case $STEP in
+reads) $PIP torch torchaudio --index-url https://download.pytorch.org/whl/cpu; $PIP qwen-tts faster-whisper soundfile librosa; sudo apt-get -qq install -y sox libsox-dev >/dev/null
+  cd "$W"; $P "$S/short.py" job; mkdir -p refs; rclone copy "gdsafe:PX_build/${VOICE_FROM:-vb_pro_1228}/refs" refs --include 'cole.wav' -q; $P "$S/reads.py" job.json reads "$I";;
+pick) $PIP torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; $PIP "transformers<5" praat-parselmouth soundfile librosa scipy; get "reads/**"
+  $P voice/voice_check.py "$W/reads" --out "$W/rep.json" --top 3 | grep -E "^LINES|^FILE"; cd "$W"; $P "$S/short.py" pick | grep -E "PICK|WARN|^T "; mkdir -p up; cp -L tl_use.json plan.json lines.json rep.json vo.npz vo_only.wav up/; ffmpeg -v error -y -i vo_only.wav -b:a 160k up/voice.mp3; rclone copy up "$DEST" -q;;
+render) KIT=$(jq -r .render.kit "$W/day.json"); CMD=$(jq -r .render.command "$W/day.json"); sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null; $PIP bpy==5.3.1 pillow numpy scipy opencv-python-headless
+  mkdir -p k/models k/out; rclone copyto "$SRC/$KIT" kit.tgz -q; tar -xzf kit.tgz -C k; rclone copyto "$DEST/tl_use.json" k/tl_use.json -q; [ -f k/models.txt ] && python vb3d/get_models.py k/models.txt k/models; cd k; SHARD=$I NSHARDS=$N PUSH="$DEST/raw" python $CMD 2>&1 | grep -vE "INFO: (Blender create|Data are)|Saved:" || true; rclone copy out "$DEST/raw" -q;;
+finish) (sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg) >/dev/null; $PIP torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu; $PIP "transformers<5" praat-parselmouth faster-whisper soundfile librosa scipy opencv-python-headless pillow
+  for f in tl_use.json vo.npz vo_only.wav lines.json; do rclone copyto "$DEST/$f" "$W/$f" -q; done; rclone copyto "gdsafe:PX_build/$(jq -r .music "$W/day.json")" "$W/music.mp3" -q
+  U=$(jq -r '.inputs.raw_url // ""' "$GITHUB_EVENT_PATH"); if [ -n "$U" ]; then echo "::add-mask::$U"; curl -fsS -o "$W/raw.mp4" "$U"; else get "raw/**"; fi
+  $P voice/voice_check.py "$W/vo_only.wav" --lines "$W/lines.json" --out "$W/rep_final.json" --top 1 | grep ^LINES; cd "$W"; $P "$S/short.py" frames mix cut cover sizes
+  [ "${JUDGE:-0}" = 0 ] || $P "$S/../voice/view_judge.py" JUDGE.mp4 "$JUDGE" marks.json | grep -E "^models/" || true
+  R=0; $P "$S/short.py" check || R=$?; mkdir -p up; cp FINAL.part* FINAL.md5 SHEET.jpg COVER.jpg JUDGE.mp4 REPORT.md report.json hear.json mix.wav up/; cp marks.json upload.json up/ 2>/dev/null || true; rclone copy up "$DEST/out" -q; rclone copyto FINAL.mp4 "$DEST/out/FINAL.mp4" -q; [ $R = 0 ] || echo "::warning::a check did not pass, read REPORT.md";;
+esac
