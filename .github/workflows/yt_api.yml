@@ -98,8 +98,11 @@ jobs:
         env: { FOLDER: "${{ github.event.inputs.drive_folder }}" }
         run: |
           [ -f ~/.config/rclone/rclone.conf ] || { echo "VB STOP: Drive token needed for upload"; exit 1; }
+          set -o pipefail
           mkdir -p job && rclone copy "vbdrive:$FOLDER" job -q
-          cd job && python ../yt_upload.py job.json | sed -E 's/https?:[^ ]*//g'
+          SRC="$(python3 -c 'import json;print(json.load(open("job/job.json")).get("video_from",""))')"
+          if [ -n "$SRC" ]; then bash ../drive2/setup.sh; rclone copyto "$SRC" "job/$(python3 -c 'import json;print(json.load(open("job/job.json"))["file"])')" -q; fi
+          cd job && ls -l | awk '{print "VB:",$5,$9}'; python ../yt_upload.py job.json 2>&1 | sed -E 's/https?:[^ ]*//g'
       - name: Comment
         if: env.MODE == 'comment'
         working-directory: ytapi
