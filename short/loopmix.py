@@ -30,7 +30,7 @@ seg=m[O:O+N].copy(); xf=int(1.2*SR); u=np.linspace(0,1,xf)[:,None]; lead=m[O-xf:
 r=np.sqrt((seg**2).mean()); mu=seg*(10**(-23/20)/r); print(name,'music from %.2f s, likeness %.2f, wave match %.2f'%(O/SR,s_,(tot-s_)/.8))
 on=lambda w:(lambda z:box(np.tile(z,3),int(w*SR))[N:2*N])((np.abs(V)>.012).astype('f8')); dk=10**(-6.5*np.clip(on(.22)*1.6,0,1)/20); dx=10**(-7.0*np.clip(on(.10)*1.6,0,1)/20)
 Y=V[:,None]+mu*dk[:,None]+(X*dx)[:,None]; Y/=max(1,np.abs(Y).max()); Z=np.tile(Y,(3,1)); p='/tmp/lm_%s.wav'%name; sf.write(p,Z,SR,subtype='FLOAT')
-j=json.loads(subprocess.run(['ffmpeg','-i',p,'-af','loudnorm=I=-14:TP=-1.6:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr.split('[Parsed_loudnorm')[-1].split(']',1)[1])
+j=json.JSONDecoder().raw_decode(subprocess.run(['ffmpeg','-i',p,'-af','loudnorm=I=-14:TP=-1.6:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr.split('[Parsed_loudnorm')[-1].split(']',1)[1].lstrip())[0]
 g=10**((-14-float(j['input_i']))/20); lim=10**(-float(os.environ.get('LIM','1.7'))/20)
 subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-af',f'volume={g},aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_f32le',p+'.2.wav'],check=True); q,_=sf.read(p+'.2.wav'); q=q[N:2*N]; g2=1
 for _ in range(3):
