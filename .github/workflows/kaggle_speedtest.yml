@@ -1,87 +1,29 @@
 name: kaggle-speedtest
-# Runs kaggle_test/vb_speedtest.py on a free Kaggle GPU (background run, no browser tab) and brings back the timings.
-# Needs repo secrets KAGGLE_USERNAME + KAGGLE_API_TOKEN (new-style token from Kaggle > Settings > API). Old KAGGLE_KEY also works.
+# This branch: run one of our own scripts from a private Drive kit on a free Kaggle GPU (private dataset + private kernel), results back to the same Drive folder.
 on:
   workflow_dispatch:
     inputs:
-      script:
-        description: "test script in kaggle_test/"
-        required: false
-        default: "vb_speedtest.py"
-      accelerator:
-        description: "Kaggle accelerator id"
-        required: false
-        default: "NvidiaTeslaT4"
-permissions:
-  contents: read
+      job: { required: true }
+      kit: { required: true }
+      script: { required: true }
+      slug: { required: false, default: "vb-human" }
+      accelerator: { required: false, default: "NvidiaTeslaT4" }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", K: "${{ inputs.kit }}", S: "${{ inputs.script }}", G: "${{ inputs.slug }}", ACC: "${{ inputs.accelerator }}" }
 jobs:
-  run:
+  r:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: kaggle cli + credentials
-        env:
-          KU: ${{ secrets.KAGGLE_USERNAME }}
-          KT: ${{ secrets.KAGGLE_API_TOKEN }}
-          KK: ${{ secrets.KAGGLE_KEY }}
+      - name: run
+        env: { KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}" }
         run: |
-          pip -q install -U kaggle six
-          if [ -z "$KU" ]; then echo "STOP: secret KAGGLE_USERNAME missing"; exit 1; fi
-          # the secret may hold a whole pasted line (e.g. "export KAGGLE_API_TOKEN=KGAT_..."): keep only the token itself
-          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"
-          if [ -n "$T2" ]; then KT="$T2"; echo "token found inside the secret (len ${#KT})"; fi
-          echo "::add-mask::$KT"
-          echo "KAGGLE_USERNAME=$KU" >> "$GITHUB_ENV"
-          if [ -n "$KT" ] && echo "$KT" | grep -Eq '^[0-9a-f]{32}$'; then echo "KAGGLE_KEY=$KT" >> "$GITHUB_ENV"   # an old-style key pasted into the token secret
-          elif [ -n "$KT" ]; then echo "KAGGLE_API_TOKEN=$KT" >> "$GITHUB_ENV"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
-          elif [ -n "$KK" ]; then case "$KK" in KGAT_*) echo "KAGGLE_API_TOKEN=$KK" >> "$GITHUB_ENV" ;; *) echo "KAGGLE_KEY=$KK" >> "$GITHUB_ENV" ;; esac
-          else echo "STOP: secret KAGGLE_API_TOKEN missing"; exit 1; fi
-          pip show kaggle | grep -i '^version'
-          python - <<'EOF2'
-          import os, re
-          for n in ("KT", "KU"):
-              v = os.environ.get(n, "")
-              print(n, "len", len(v), "starts", re.sub(r"[A-Za-z0-9]", "x", v[:5]) if n == "KT" else "", "has space/quote/=/newline:",
-                    any(c in v for c in " '\"=\n\r"), "prefix KGAT_:", v.startswith("KGAT_"))
-          EOF2
-          kaggle kernels list --mine --page-size 1 2>&1 | tail -3 || true
-      - name: push + run on Kaggle
-        env:
-          SCRIPT: ${{ inputs.script }}
-        run: |
-          python - <<'EOF'
-          import json, os
-          u = os.environ['KAGGLE_USERNAME'].strip().lower()
-          sc = os.environ["SCRIPT"]; slug = sc[:-3].replace("_", "-")
-          json.dump({"id": u + "/" + slug, "title": slug, "code_file": sc, "language": "python",
-                     "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-                     "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []},
-                    open("kaggle_test/kernel-metadata.json", "w"), indent=1)
-          EOF
-          kaggle kernels push -p kaggle_test --accelerator "${{ inputs.accelerator }}" || kaggle kernels push -p kaggle_test
-      - name: wait for the run (max ~130 min)
-        run: |
-          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/$(echo "${{ inputs.script }}" | sed 's/\.py$//; s/_/-/g')"
-          for i in $(seq 1 130); do
-            s="$(kaggle kernels status "$K" 2>&1 | tail -1)"; echo "$(date -u +%H:%M) $s"
-            case "$s" in *COMPLETE*|*complete*) exit 0 ;; *ERROR*|*error*|*CANCEL*|*cancel*) exit 0 ;; esac
-            sleep 60
-          done
-      - name: results
-        if: always()
-        run: |
-          K="$(echo "$KAGGLE_USERNAME" | tr 'A-Z' 'a-z')/$(echo "${{ inputs.script }}" | sed 's/\.py$//; s/_/-/g')"
-          mkdir -p out && kaggle kernels output "$K" -p out || true
-          ls -la out; echo "======"; cat out/summary.txt 2>/dev/null || (echo "no summary, log tail:"; tail -c 6000 out/*.log 2>/dev/null)
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: speedtest
-          path: |
-            out/*.txt
-            out/*.json
-            out/*.jpg
-            out/*.log
+          pip -q install -U kaggle six & bash px/drive.sh; wait
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"
+          mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"
+          mkdir -p up kk res; rclone copyto "gd:PX_build/$JOB/$K" up/kit.tar -q
+          python vb3d/kaggle_kit.py; rclone copy res "gd:PX_build/$JOB/out_${K%%.*}" -q --max-size 200M; ls -la res | head -40
