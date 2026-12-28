@@ -118,6 +118,8 @@ jobs:
           [[ "$F" =~ ^[A-Za-z0-9_-]{11}_[0-9a-f]{12}\.jpg$ && "${F:0:11}" = "$VID" ]] || { echo "VB STOP: cover file name does not fit the video id"; exit 1; }
           SRC="VB_covers/$F"; [ -z "$FOLDER" ] || SRC="$FOLDER/COVER.jpg"
           R="vbdrive:"; if [[ "$FOLDER" == vb2drive:* ]]; then bash ../drive2/setup.sh; R=""; fi   # Dec 28: also from the VoxelBrief Drive (e.g. where short.yml puts COVER.jpg)
-          rclone copyto "$R$SRC" cover.jpg -q || { echo "VB STOP: cover not found in Drive VB_covers"; exit 1; }
+          if [ -n "$FOLDER" ] && rclone copyto "$R$FOLDER/cover_from.json" cf.json -q 2>/dev/null; then   # Dec 28: Drive full? {"url": signed address, "range": "first-last byte"}
+            curl -sfL --retry 3 -r "$(jq -r .range cf.json)" -o cover.jpg "$(jq -r .url cf.json)" || { echo "VB STOP: cover address did not open"; exit 1; }
+          else rclone copyto "$R$SRC" cover.jpg -q || { echo "VB STOP: cover not found in Drive"; exit 1; }; fi
           [ "$(sha256sum cover.jpg | cut -c1-12)" = "${F:12:12}" ] || { echo "VB STOP: cover did not arrive whole"; exit 1; }
           python yt_cover.py "$VID" cover.jpg
