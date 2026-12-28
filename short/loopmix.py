@@ -1,6 +1,6 @@
 # loopmix.py cutdir name out.wav [shift] : same sounds as mk_audio.py, but mixed on a circle, so the end runs into the start (LOOP_RULE.md)
-import os,sys; d,name,out=sys.argv[1:4]; SHIFT=float(sys.argv[4]) if len(sys.argv)>4 else .12; os.chdir(d); sys.path.insert(0,d)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mk_audio.py')).read().split('OFF=')[0]); import snd
+import os,sys,json; d,name,out=sys.argv[1:4]; SHIFT=float(sys.argv[4]) if len(sys.argv)>4 else .12; os.chdir(d); sys.path.insert(0,d)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mk_audio.py')).read().split('OFF=')[0]); import snd; D_=json.load(open('day.json'))
 N=int(round(T*SR)); C=lambda:np.zeros(N)
 def put(B_,t,x): B_[(int(round(t*SR))+np.arange(len(x)))%N]+=x if len(x)<=N else x[:N]
 VO=[[L[k]['s'],v[k]] for k in L]
@@ -24,7 +24,10 @@ for o in range(W_+4,int(len(mono)/hop-P_-W_-2)):
 best.sort(reverse=True); import scipy.signal as ss
 def fine(o):
     O=o*hop; ref=mono[O-SR:O]; q=480; c=mono[O+N-SR-q:O+N+q]; cc=ss.correlate(c,ref,'valid',method='fft')/np.sqrt((ref**2).sum()*(c**2).sum()+1e-9); return float(cc.max())
-cand=[(s_+.8*fine(o),s_,o) for s_,o in best[:400]]; cand.sort(reverse=True); tot,s_,o=cand[0]; O=o*hop; k_=0
+cand=[(s_+.8*fine(o),s_,o) for s_,o in best[:400]]
+if D_.get('hits'):                                       # day file "hits": moments that should land on a beat of the music
+    from anchors import at; HT=[at(q) for q in D_['hits']]; oe=librosa.onset.onset_strength(y=mono,sr=SR,hop_length=480); oe=oe/oe.mean(); bt=lambda o:float(np.mean([oe[max(0,int((o*hop/SR+h)*100)-4):int((o*hop/SR+h)*100)+5].max() for h in HT])); Bt={o:bt(o) for _,_,o in cand}; m0,s0=np.mean(list(Bt.values())),np.std(list(Bt.values()))+1e-6; cand=[(q+.10*(Bt[o]-m0)/s0,w,o) for q,w,o in cand]; print('beats under the hits: best %.2f, usual %.2f'%(Bt[max(cand)[2]],m0))
+cand.sort(reverse=True); tot,s_,o=cand[0]; O=o*hop; k_=0
 # bar grid: no hole right before the join (quietest 100 ms of the last second against the stretch)
 seg=m[O:O+N].copy(); xf=int(1.2*SR); u=np.linspace(0,1,xf)[:,None]; lead=m[O-xf:O]; seg[-xf:]=m[O+N-xf:O+N]*np.cos(u*np.pi/2)+lead*np.sin(u*np.pi/2)
 r=np.sqrt((seg**2).mean()); mu=seg*(10**(-23/20)/r); print(name,'music from %.2f s, likeness %.2f, wave match %.2f'%(O/SR,s_,(tot-s_)/.8))
