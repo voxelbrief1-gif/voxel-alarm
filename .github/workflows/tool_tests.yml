@@ -1,0 +1,27 @@
+name: tool-tests
+on:
+  push: { branches: [tool-tests] }
+permissions: { contents: read }
+jobs:
+  render:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, windows-11-arm, macos-15] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: tbb (linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get install -y -q libtbb12 libegl1 libgl1 libxi6 libxkbcommon0 >/dev/null
+      - run: pip install -q bpy
+      - run: python tooltests/rbench.py CPU
+      - if: matrix.os == 'macos-15'
+        run: python tooltests/rbench.py METAL
+  demand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env: { YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}" }
+        run: python3 tooltests/demand.py --trending "ps5 overheating" "ps5 controller stick drift" "xbox series s"
