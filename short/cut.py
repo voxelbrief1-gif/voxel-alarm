@@ -3,14 +3,14 @@ import sys,os,json,math,subprocess,glob; import numpy as np, cv2
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 W,H,FPS=1080,1920,30; from anchors import D as DAY,at,cl; TL=json.load(open('tl_use.json')); T=TL['T']; NF=int(round(T*FPS)); L=TL['lines']; SH={s[0]:s for s in TL['shots']}
 FD=os.environ.get('FONTS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts')); FT=lambda n,s:ImageFont.truetype(f'{FD}/{n}'+('' if n.endswith('otf') else '.ttf'),s)
-CY=(38,214,255)
+CY=(38,214,255); AM=(255,178,44); SAYS=[[t,at(a),at(b)] for t,a,b in DAY.get("says",[])]   # words a game character says: same box, amber bar
 _c={}
 def cap(tx):
     "locked caption style: dark see-through box, thin cyan bar on the left, white condensed caps"
     if tx in _c: return _c[tx]
     k=2; sz=128 if len(tx)<=8 else 112; f=FT('Anton-Regular',sz*k); l,t,r,b=f.getbbox(tx); w=(r-l)+92*k; h=int(sz*1.34)*k; im=Image.new('RGBA',(w+40*k,h+40*k),(0,0,0,0)); d=ImageDraw.Draw(im); x0=20*k; y0=20*k
     sh=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(sh).rounded_rectangle((x0,y0+5*k,x0+w,y0+h+5*k),16*k,fill=(0,0,0,110)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(8*k)))
-    d.rounded_rectangle((x0,y0,x0+w,y0+h),16*k,fill=(9,12,20,190)); d.rounded_rectangle((x0,y0,x0+11*k,y0+h),5*k,fill=CY+(255,)); d.text((x0+w/2+5*k,y0+h/2),tx,font=f,fill=(255,255,255,255),anchor='mm'); im=im.resize((im.width//k,im.height//k),Image.LANCZOS); a=np.asarray(im,'f4'); _c[tx]=(a[...,:3]*a[...,3:]/255,a[...,3:]/255); return _c[tx]
+    d.rounded_rectangle((x0,y0,x0+w,y0+h),16*k,fill=(9,12,20,190)); d.rounded_rectangle((x0,y0,x0+11*k,y0+h),5*k,fill=(AM if any(tx==q[0] for q in SAYS) else CY)+(255,)); d.text((x0+w/2+5*k,y0+h/2),tx,font=f,fill=(255,255,255,255),anchor='mm'); im=im.resize((im.width//k,im.height//k),Image.LANCZOS); a=np.asarray(im,'f4'); _c[tx]=(a[...,:3]*a[...,3:]/255,a[...,3:]/255); return _c[tx]
 def cross(s=300):
     if 'x' in _c: return _c['x']
     k=3; im=Image.new('RGBA',(s*k,s*k),(0,0,0,0)); d=ImageDraw.Draw(im); m=62*k; 
@@ -45,6 +45,7 @@ def caps():
     return out
 CAPS=caps(); STAMPS=[]; CTAT=None; from cards import make
 Y,CARDS,CAPS=make(globals())
+CAPS=[[t,a,b,shotkey] for t,a,b in SAYS for shotkey in ['l1']]+[[c[0],c[1],min([c[2]]+[a for _,a,b in SAYS if c[1]<a<c[2]]),c[3]] for c in CAPS]
 yy,xx=np.mgrid[0:H,0:W].astype('f4'); VG=(1-.20*np.clip(np.hypot((xx-W/2)/(W/1.35),(yy-H/2)/(H/1.55))-.5,0,1))[...,None]
 def grade(f):
     f=f.astype('f4')/255; g=f.mean(2,keepdims=True); f=g+(f-g)*1.20; f=np.clip(f,0,1); f=f+.55*(f-.45)*f*(1-f)*1.6; return np.clip(f,0,1)*255*VG
@@ -87,7 +88,15 @@ def render(D,wav,out,procs=4):
     def w(k):
         p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','8','-pix_fmt','yuv444p',f'/tmp/pro_part{k}.mp4'],stdin=subprocess.PIPE); [p.stdin.write(frame(i,D).tobytes()) for i in range(q[k],q[k+1])]; p.stdin.close(); p.wait()
     P=[mp.get_context('fork').Process(target=w,args=(k,)) for k in range(procs)]; [p.start() for p in P]; [p.join() for p in P]; open('/tmp/pro_parts.txt','w').write(''.join(f"file '/tmp/pro_part{k}.mp4'\n" for k in range(procs)))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/pro_parts.txt','-i',wav,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','16','-maxrate','20M','-bufsize','30M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-t',f'{NF/FPS:.4f}','-movflags','+faststart',out],check=True)
+    # ffmpeg's own AAC sometimes adds a spike of several dB on a hard first beat, and which setting does it is luck: try a few, keep the first quiet one
+    aac='/tmp/pro_snd.m4a'; best=None
+    for k,o in enumerate((['-b:a','256k'],['-b:a','320k'],['-b:a','224k'],['-b:a','256k','-aac_coder','fast'],['-b:a','256k','-af','volume=-0.15dB'],['-b:a','288k','-af','volume=-0.3dB'],['-b:a','256k','-cutoff','18000'])):
+        q='/tmp/pro_snd%d.m4a'%k; subprocess.run(['ffmpeg','-v','error','-y','-i',wav,'-c:a','aac',*o,'-t',f'{NF/FPS:.4f}',q],check=True)
+        pk=float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',q,'-af','ebur128=peak=true:framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr.split('Peak:')[-1].split()[0]); print('aac',' '.join(o),'peak',pk,flush=True)
+        if best is None or pk<best[0]: best=(pk,q)
+        if pk<=-1.5: break
+    aac=best[1]
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/pro_parts.txt','-i',aac,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','16','-maxrate','20M','-bufsize','30M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-t',f'{NF/FPS:.4f}','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     if sys.argv[1]=='board': board(sys.argv[2],sys.argv[3],int(sys.argv[4]) if len(sys.argv)>4 else 10)
     elif sys.argv[1]=='one': cv2.imwrite(sys.argv[4],frame(int(sys.argv[3]),sys.argv[2])[:,:,::-1])
