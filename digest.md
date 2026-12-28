@@ -1,17 +1,16 @@
-# VoxelBrief digest (2026-12-28 00:15 UTC)
+# VoxelBrief digest (2026-12-28 01:45 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [4] Doja Cat has spoken: 'Square Enix your website is so garbage' | Google News, IGN, Kotaku, PC Gamer | -
+- [3] Doja Cat has spoken: 'Square Enix your website is so garbage' | IGN, Kotaku, PC Gamer | -
 - [3] Rumour: Naughty Dog's Intergalactic PS5 Release Date Narrowed Down | GamesRadar, Google News, Push Square | LAUNCH,LEAK,PROBLEM->FIX
 - [2] Emergency Doctors Say They Want Violent Hospital Missions Removed From GTA 6 in Letter to Rockstar | Google News, IGN | -
 - [2] What to Expect From Xbox in 2027 | IGN, Insider Gaming | -
 - [2] YouTuber Plays GTA 6 Off Of A Clearblue Pregnancy Test: ‘I Don’t Think My Dad Knows I Do This’ | Google News, Kotaku | STREAMER
 - [2] Fable Lets You Marry Many NPCs, But Divorce Costs Half Your Gold - GameFragger.com | Google News, Kotaku | -
 - [2] 10 Best Forgotten Games of 2026 | Insider Gaming, Push Square | LEAK
-- [2] GTA 6 Car Washes Have an Unlikely Rival in Vice City - jeu.video | Dexerto, Google News | -
 - [2] Spear and Hatch Codes (December 2026) - GameRant | Dexerto, Google News | -
 - [2] Devil May Cry Director Gives Update on His New Game - GameRant | GamesRadar, Google News | -
-- [2] Game of the Year: Robert's Top 5 PS5 Games of 2026 | Pure Xbox, Push Square | -
+- [2] Atlus To Celebrate 35 Years Of Shin Megami Tensei In 2027 | Google News, Nintendo Life | -
 - [2] Rune Factory Dev Says Fans Will Have To Wait "Just A Little Longer" For Rune Factory 6 | Google News, Nintendo Life | -
 - [1] Avengers: Doomsday Keeps Top Spot in Theaters at $1.5 Billion Total but Falls Behind Spider-Man in Weekend 2 at the Box Office | IGN | -
 - [1] The Best Deals Today: Metroid Ravenous, Konosuba Season 3 Blu-ray, Control Resonant, and More | IGN | SALE
@@ -23,11 +22,11 @@
 - [1] VRChat hits a new all-time concurrent player count peak on Steam for the holidays, nearly a decade after release | PC Gamer | -
 - [1] I have a crush on Nivalis Nights and all the saucy, sarcastic, fascinating folks who live there | PC Gamer | -
 - [1] PC Gamer crafting menace Andrea Shearon's top 10 games of 2026 | PC Gamer | -
-- [1] It may not be the most powerful gaming handheld I used this year, but the Asus ROG Ally X20 is the prettiest and the best feeling | PC Gamer | -
 - [1] Games are better when they don't worry whether you'll see everything | PC Gamer | -
+- [1] It may not be the most powerful gaming handheld I used this year, but the Asus ROG Ally X20 is the prettiest and the best feeling | PC Gamer | -
 - [1] Silent Hill: Townfall was robbed of its rightful place in the limelight this awards season—I blame myself | PC Gamer | -
-- [1] There were some positives about PC hardware in 2026 | PC Gamer | -
 - [1] PC Gamer Hardware Awards: The best gaming headset of 2026 is... the PowerA LucidSound LS500 | PC Gamer | -
+- [1] There were some positives about PC hardware in 2026 | PC Gamer | -
 - [1] PC Gamer Hardware Awards: The best gaming keyboard of 2026 is... the Wooting 60HE v2 | PC Gamer | -
 - [1] Will Resident Evil Veronica finally give the Dreamcast classic the mainstream recognition it deserves? | VGC | -
 - [1] Kirby and the World Beyond looks set to fulfil the 3D Kirby promise that Forgotten Land started | VGC | -
@@ -40,6 +39,7 @@
 - [1] How to Build Zhongli After Genshin Impact 7.4 Changes—Liyue Character Buffs Guide | Insider Gaming | -
 - [1] YouTube under fire as suggestive Minecraft channels rack up millions of views | Dexerto | -
 - [1] xQc sparks debate after revealing he uses his phone in the shower | Dexerto | -
+- [1] GTA 6 mod replaces Vice City with GTA 5’s Los Santos and upgraded graphics | Dexerto | -
 - [1] Marbles on Stream review-bombed as streamers quit over AI disclosure | Dexerto | STREAMER
 - [1] Canadian mall shut down after 200+ people involved in Boxing Day brawl | Dexerto | PROBLEM->FIX
 - [1] GTA 6 actor says playing video games is “the definition of wasted time” | Dexerto | -
