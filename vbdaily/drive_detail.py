@@ -17,6 +17,13 @@ for line in open('jobs/drive_detail.txt'):
     line = line.strip()
     if not line or line.startswith('#'): continue
     kind, _, p = line.partition('|')
+    if kind == 'about':
+        for r in rc('listremotes').split():
+            try:
+                j = json.loads(subprocess.run(['rclone', 'about', r, '--json'], capture_output=True, text=True).stdout)
+                print('=== ABOUT %s free %.2f GiB used %.2f GiB trash %.2f GiB of %.0f' % (r, j.get('free', 0) / 2**30, j.get('used', 0) / 2**30, j.get('trashed', 0) / 2**30, j.get('total', 0) / 2**30))
+            except Exception as e: print('=== ABOUT %s failed' % r)
+        continue
     if kind == 'all':
         print('=== ALL top-level folders with subfolders')
         tops = sorted(lsj('', '--max-depth', '1', '--dirs-only'), key=lambda d: d['Name'])

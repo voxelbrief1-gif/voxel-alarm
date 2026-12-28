@@ -34,6 +34,7 @@ jobs:
           R=report.txt; : > $R
           if [ "$MODE" = detail ]; then
             echo "DETAIL LIST $(date -u +%FT%TZ)" >> $R; rclone about gd: >> $R 2>&1
+            YT_CLIENT_ID="$YTC" YT_CLIENT_SECRET="$YTS" bash drive2/setup.sh >/dev/null 2>&1 && echo "vb drives ready" >> $R || echo "vb drives not set" >> $R
             sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
             python3 vbdaily/drive_detail.py >> $R 2>&1
             echo "--- trash:" >> $R; rclone lsjson gd: -R --files-only --drive-trashed-only 2>/dev/null | python3 -c 'import json,sys;[print("   %.1f MB  %s  %s"%(d["Size"]/1e6,d["ModTime"][:10],d["Path"])) for d in sorted(json.load(sys.stdin),key=lambda d:-d["Size"])[:40]]' >> $R
