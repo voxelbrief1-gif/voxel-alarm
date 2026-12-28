@@ -1,0 +1,20 @@
+{
+ "name": "short_example", "job": "vb_pro_1228",
+ "script": [
+  ["A", [["A1", "Your lamp is on, and it's still dark!"], ["A2", "Maybe that's... the switch."]]],
+  ["B", [["B1", "So now you know what to do, when"], ["-", "your lamp is on, and it's still dark!"]]]
+ ],
+ "voice": {"tempo": {"B1": 1.0}, "gap": {"A1": 0.12, "B1": 0.06}},
+ "join": ["THE SWITCH"],
+ "caption_y": {"*": 1470, "A2": 1300},
+ "cards": [
+  {"kind": "quote", "from": "A2:maybe", "to": "A2:end-.02", "y": 1440, "text": "“Exact words of the source.”", "mark": "exact words", "src": "WHO SAID IT"},
+  {"kind": "steps", "from": "B1:start+.06", "to": "T-.42", "y": 1400, "title": "STILL DARK?", "steps": ["PLUG IN", "SWITCH ON"]}
+ ],
+ "sounds": [["whoosh", "A2:start-.1", 0.5], ["click", "A2:switch", 1.0]],
+ "beds": [["air", "A1:start", "A1:end", 0.4]],
+ "music": "vb_pro_1228/music_ps5_pro.mp3",
+ "cover": {"frame": "A1:start+.4", "name": "LAMP", "problem": "ON. STILL DARK?", "y": 300},
+ "render": {"kit": "kitx.tgz", "command": "scene.py farm 864 1536 12"},
+ "youtube": {"title": "", "publishAt": "2027-01-01T18:30:00Z", "description": "", "tags": []}
+}
