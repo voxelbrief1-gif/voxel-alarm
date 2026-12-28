@@ -8,7 +8,7 @@ You write the day file and the 3D scenes. The free runners do the rest: Cole's v
 5. **Look at three files** in `<name>/out/`: `REPORT.md`, `SHEET.jpg`, `COVER.jpg`. `FINAL.part00..` joined with `cat` = `FINAL.mp4` (check with FINAL.md5). `upload.json` + `FINAL.mp4` + `COVER.jpg` = a folder for yt_api.yml mode=upload.
 
 - Checks: file, black/frozen/silent, loudness, one-frame flashes, loop picture + sound, transcript of the finished sound, voice check (0.40), outside viewer (6 of 10). One FAIL = don't schedule. By hand stay: facts, rights, 3D details, listening.
-- Another take: `"voice": {"take": {"B": "B_12"}}`, then run the `pick` job again. Word heard at a wrong time: `"voice": {"times": {"G1:when": -0.41}}`.
+- Another take: `"voice": {"take": {"B": "B_12"}}`, then `steps=pick` (new timeline, so render after it). Reads of an older run: `"voice": {"reads_from": "<job>/<folder>"}` + `steps=pick`. Word heard at a wrong time: `"voice": {"times": {"G1:when": -0.41}}`.
 - An effect that hides a word is turned down by itself (up to 3 rounds), the list is in `hear.json`.
 - Sounds: our own (glow beep whoosh whooshlow slide click clack thud pop down goo ratch ...; beds fan vac air) or any id of the CC0 kit (`channel_setup/tools/sfx/sfx_mix.py find ...`).
 - Cards: `quote` (a source's exact sentence), `comment` (a viewer's exact words, handle, no photo), `steps` (the picture to save).

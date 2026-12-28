@@ -6,7 +6,7 @@ on:
     inputs:
       job: { required: true }        # Drive folder under PX_build
       name: { required: true }       # name of the Short; its day file is <job>/<name>.day.json
-      steps: { required: true, default: 'voice' }   # voice | render | finish | voice+render+finish
+      steps: { required: true, default: 'voice' }   # voice | pick | render | finish, joined with +
       shards: { required: false, default: '[0,1,2,3]' }   # render parts (at most 4 run at once)
       n: { required: false, default: '4' }
       judge: { required: false, default: '3' }      # rounds of the free outside viewer, 0 = off
@@ -22,6 +22,7 @@ jobs:
     steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.12' } }, { run: "bash short/run.sh reads ${{ matrix.p }}" } ]
   pick:
     needs: reads
+    if: always() && (contains(inputs.steps, 'pick') || needs.reads.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.11' } }, { run: bash short/run.sh pick } ]
