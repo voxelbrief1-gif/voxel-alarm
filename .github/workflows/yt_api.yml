@@ -101,7 +101,9 @@ jobs:
           set -o pipefail
           mkdir -p job && rclone copy "vbdrive:$FOLDER" job -q
           SRC="$(python3 -c 'import json;print(json.load(open("job/job.json")).get("video_from",""))')"
-          if [ -n "$SRC" ]; then bash ../drive2/setup.sh; rclone copyto "$SRC" "job/$(python3 -c 'import json;print(json.load(open("job/job.json"))["file"])')" -q; fi
+          F="job/$(python3 -c 'import json;print(json.load(open("job/job.json"))["file"])')"
+          if [[ "$SRC" == https://* ]]; then curl -sSfL --retry 3 -o "$F" "$SRC" 2>/dev/null || { echo "VB STOP: video address did not open"; exit 1; }   # Dec 28: a signed address, for files too big for a full Drive (keep sha256 in job.json)
+          elif [ -n "$SRC" ]; then bash ../drive2/setup.sh; rclone copyto "$SRC" "job/$(python3 -c 'import json;print(json.load(open("job/job.json"))["file"])')" -q; fi
           cd job && ls -l | awk '{print "VB:",$5,$9}'; python ../yt_upload.py job.json 2>&1 | sed -E 's/https?:[^ ]*//g'
       - name: Comment
         if: env.MODE == 'comment'
