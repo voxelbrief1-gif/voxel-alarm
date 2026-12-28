@@ -116,6 +116,8 @@ jobs:
         env: { VID: "${{ github.event.inputs.video_id }}", F: "${{ github.event.inputs.cover_file }}" }
         run: |
           [[ "$F" =~ ^[A-Za-z0-9_-]{11}_[0-9a-f]{12}\.jpg$ && "${F:0:11}" = "$VID" ]] || { echo "VB STOP: cover file name does not fit the video id"; exit 1; }
-          rclone copyto "vbdrive:VB_covers/$F" cover.jpg -q || { echo "VB STOP: cover not found in Drive VB_covers"; exit 1; }
+          U="$(jq -r '.inputs.code // empty' "$GITHUB_EVENT_PATH")"   # when Drive is full: the jpg's address in "code", never printed
+          if [ -n "$U" ]; then echo "::add-mask::$U"; [[ "$U" == https://* ]] && curl -fsSL -m 60 -o cover.jpg "$U" 2>/dev/null || { echo "VB STOP: cover address did not open"; exit 1; }
+          else rclone copyto "vbdrive:VB_covers/$F" cover.jpg -q || { echo "VB STOP: cover not found in Drive VB_covers"; exit 1; }; fi
           [ "$(sha256sum cover.jpg | cut -c1-12)" = "${F:12:12}" ] || { echo "VB STOP: cover did not arrive whole"; exit 1; }
           python yt_cover.py "$VID" cover.jpg
