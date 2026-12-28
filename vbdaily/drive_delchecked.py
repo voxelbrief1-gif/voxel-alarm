@@ -2,7 +2,7 @@
 """Checked permanent delete. jobs/drive_delete.txt lines: path|expected_MB|expected_files|final_path[|include1,include2]
 expected_MB: number (must be within 5% or 3 MB) or <N (must be below N MB). expected_files: number or * (any).
 final_path: folder that must hold an .mp4 over 5 MB (the kept final), or - when the item has no video final.
-optional 7th field: ids=a,b (matched files must have exactly these ids) ; idsha=<16 hex> (sha256 of the sorted ids must match) ; copy=remote:path (every file must exist there with same size). optional 6th field today_ok: files made today are expected (user named them). include list: delete only files matching these patterns (folder stays), size check counts only them.
+optional 7th field: ids=a,b (matched files must have exactly these ids) ; idsha=<16 hex> (sha256 of the sorted ids must match) ; dirsha=<16 hex> (same, over the whole folder before includes) ; copy=remote:path (every file must exist there with same size). optional 6th field today_ok: files made today are expected (user named them). include list: delete only files matching these patterns (folder stays), size check counts only them.
 Always: no matching file changed today (UTC). Otherwise SKIP with the reason."""
 import json, subprocess, datetime as dt, fnmatch
 today = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
@@ -18,6 +18,10 @@ for line in open('jobs/drive_delete.txt'):
     c, out, err = rc('lsjson', 'gd:' + p, '-R', '--files-only')
     if c: print('SKIP %s: not found (%s)' % (p, err.strip()[-120:])); continue
     fs = json.loads(out or '[]')
+    if 'dirsha' in extra:
+        import hashlib
+        if hashlib.sha256(','.join(sorted(f.get('ID', '') for f in fs)).encode()).hexdigest()[:16] != extra['dirsha']:
+            print('SKIP %s: folder ids differ from the ones checked' % p); continue
     if inc: fs = [f for f in fs if any(fnmatch.fnmatch(f['Name'], pat) for pat in inc)]
     size = sum(f['Size'] for f in fs) / 1e6; newest = max([f['ModTime'][:10] for f in fs] or ['-'])
     if not fs: print('SKIP %s: nothing matches' % p); continue
