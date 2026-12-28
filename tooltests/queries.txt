@@ -1,7 +1,6 @@
-# 1798448425
-ps4 turns off by itself
-ps4 won't turn on
-ps4 disc won't come out
-ps4 controller won't connect
-ps4 beeping
-ps4 blue light
+# 1798448497
+ps4 disc stuck
+ps4 manual eject
+ps4 secret screw
+ps4 eject disc not working
+ps4 beeping and ejecting disc
