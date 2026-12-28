@@ -87,7 +87,15 @@ def render(D,wav,out,procs=4):
     def w(k):
         p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','veryfast','-crf','8','-pix_fmt','yuv444p',f'/tmp/pro_part{k}.mp4'],stdin=subprocess.PIPE); [p.stdin.write(frame(i,D).tobytes()) for i in range(q[k],q[k+1])]; p.stdin.close(); p.wait()
     P=[mp.get_context('fork').Process(target=w,args=(k,)) for k in range(procs)]; [p.start() for p in P]; [p.join() for p in P]; open('/tmp/pro_parts.txt','w').write(''.join(f"file '/tmp/pro_part{k}.mp4'\n" for k in range(procs)))
-    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/pro_parts.txt','-i',wav,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','16','-maxrate','20M','-bufsize','30M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','256k','-t',f'{NF/FPS:.4f}','-movflags','+faststart',out],check=True)
+    # ffmpeg's own AAC sometimes adds a spike of several dB on a hard first beat, and which setting does it is luck: try a few, keep the first quiet one
+    aac='/tmp/pro_snd.m4a'; best=None
+    for k,o in enumerate((['-b:a','256k'],['-b:a','320k'],['-b:a','224k'],['-b:a','256k','-aac_coder','fast'],['-b:a','256k','-af','volume=-0.15dB'],['-b:a','288k','-af','volume=-0.3dB'],['-b:a','256k','-cutoff','18000'])):
+        q='/tmp/pro_snd%d.m4a'%k; subprocess.run(['ffmpeg','-v','error','-y','-i',wav,'-c:a','aac',*o,'-t',f'{NF/FPS:.4f}',q],check=True)
+        pk=float(subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',q,'-af','ebur128=peak=true:framelog=quiet','-f','null','-'],capture_output=True,text=True).stderr.split('Peak:')[-1].split()[0]); print('aac',' '.join(o),'peak',pk,flush=True)
+        if best is None or pk<best[0]: best=(pk,q)
+        if pk<=-1.5: break
+    aac=best[1]
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/pro_parts.txt','-i',aac,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','slow','-crf','16','-maxrate','20M','-bufsize','30M','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-t',f'{NF/FPS:.4f}','-movflags','+faststart',out],check=True)
 if __name__=='__main__':
     if sys.argv[1]=='board': board(sys.argv[2],sys.argv[3],int(sys.argv[4]) if len(sys.argv)>4 else 10)
     elif sys.argv[1]=='one': cv2.imwrite(sys.argv[4],frame(int(sys.argv[3]),sys.argv[2])[:,:,::-1])

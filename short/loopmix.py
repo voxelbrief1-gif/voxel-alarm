@@ -34,7 +34,7 @@ r=np.sqrt((seg**2).mean()); mu=seg*(10**(-23/20)/r); print(name,'music from %.2f
 on=lambda w:(lambda z:box(np.tile(z,3),int(w*SR))[N:2*N])((np.abs(V)>.012).astype('f8')); dk=10**(-6.5*np.clip(on(.22)*1.6,0,1)/20); dx=10**(-7.0*np.clip(on(.10)*1.6,0,1)/20)
 Y=V[:,None]+mu*dk[:,None]+(X*dx)[:,None]; Y/=max(1,np.abs(Y).max()); Z=np.tile(Y,(3,1)); p='/tmp/lm_%s.wav'%name; sf.write(p,Z,SR,subtype='FLOAT')
 j=json.JSONDecoder().raw_decode(subprocess.run(['ffmpeg','-i',p,'-af','loudnorm=I=-14:TP=-1.6:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr.split('[Parsed_loudnorm')[-1].split(']',1)[1].lstrip())[0]
-g=10**((-14-float(j['input_i']))/20); lim=10**(-float(os.environ.get('LIM','3.4'))/20)
+g=10**((-14-float(j['input_i']))/20); lim=10**(-float(os.environ.get('LIM','2.2'))/20)
 subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-af',f'volume={g},aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_f32le',p+'.2.wav'],check=True); q,_=sf.read(p+'.2.wav'); q=q[N:2*N]; g2=1
 for _ in range(3):
     l=float(subprocess.run(['ffmpeg','-i','pipe:0','-af','ebur128','-f','null','-'],input=(lambda b:(sf.write(b,np.tile(q,(2,1)),SR,format='WAV',subtype='FLOAT'),b.getvalue())[1])(__import__('io').BytesIO()),capture_output=True).stderr.decode().split('I:')[-1].split()[0]); g2*=10**((-14-l)/20)
