@@ -48,4 +48,4 @@ if MODE == 'sheets':
             t += du
         print(k, f'{t:.0f} s', collections.Counter(rows).most_common(3), 'unreadable', bad or '-', flush=True)
         subprocess.run(f"ffmpeg -v error -y -pattern_type glob -i '{fr}/*.jpg' -vf tile={E.get('GRID') or '6x7'} -q:v 4 look/{k}_%d.jpg", shell=True)
-    subprocess.run(['ls', '-la', 'look']); subprocess.run(['rclone', 'copy', 'look', 'gd:PX_clips/' + E['DEST'], '-q']); print('sheets uploaded')
+    subprocess.run(['ls', '-la', 'look']); subprocess.run(['rclone', 'copy', 'look', 'gdsafe:PX_clips/' + E['DEST'], '-q']); print('sheets uploaded')

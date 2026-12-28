@@ -4,7 +4,7 @@ import sys, json, os, re, subprocess, difflib, time, torch, numpy as np, soundfi
 J = json.load(open(sys.argv[1])); out = sys.argv[2]; sh = int(sys.argv[3]); os.makedirs(out, exist_ok=True); torch.set_num_threads(os.cpu_count())
 from qwen_tts import Qwen3TTSModel
 from faster_whisper import WhisperModel
-def push(): subprocess.run(["rclone", "copy", out, "gd:PX_build/" + os.environ["JOB"] + "/" + J.get("dest", "reads"), "-q"])
+def push(): subprocess.run(["rclone", "copy", out, "gdsafe:PX_build/" + os.environ["JOB"] + "/" + J.get("dest", "reads"), "-q"])
 def pitch(x, sr):
     y = librosa.resample(x, orig_sr=sr, target_sr=16000); f, _, _ = librosa.pyin(y, fmin=60, fmax=350, sr=16000, frame_length=1024); f = f[~np.isnan(f)]; return float(np.median(f)), float((12 * np.log2(f / np.median(f))).std())
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("ps5", "p s 5").replace("five", "5")).split()

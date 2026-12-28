@@ -12,10 +12,10 @@ jobs:
   join:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", N: "${{ inputs.name }}", SHA: "${{ inputs.sha }}", DEST: "${{ inputs.dest }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", N: "${{ inputs.name }}", SHA: "${{ inputs.sha }}", DEST: "${{ inputs.dest }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; mkdir -p p; rclone copy "gd:PX_build/$JOB" p --include "$N.part*" -q; ls p | wc -l
+          bash px/drive.sh; mkdir -p p; rclone copy "gdsafe:PX_build/$JOB" p --include "$N.part*" -q; ls p | wc -l
           cat p/"$N".part* > whole; ls -l whole; echo "$SHA  whole" | sha256sum -c -
-          rclone copyto whole "gd:$DEST" -q && echo uploaded
+          rclone copyto whole "gdsafe:$DEST" -q && echo uploaded

@@ -12,10 +12,10 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", R: "${{ inputs.rounds }}", M: "${{ inputs.match }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", R: "${{ inputs.rounds }}", M: "${{ inputs.match }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          (sudo apt-get -qq install -y ffmpeg zip >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t -q; wait
-          python3 voice/read_judge.py t "$R" "$M"; rclone copyto read_judge.json "gd:PX_build/$JOB/read_judge.json" -q
-          cd t; for f in *.wav; do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done; for v in $(ls *.json | sed 's/__.*//' | sort -u); do zip -q -0 "../reads_$v.zip" ${v}__*; done; cd ..; rclone copy . "gd:PX_build/$JOB" --include "reads_*.zip" -q
+          (sudo apt-get -qq install -y ffmpeg zip >/dev/null) & bash px/drive.sh; rclone copy "gdsafe:PX_build/$JOB/$DIR" t -q; wait
+          python3 voice/read_judge.py t "$R" "$M"; rclone copyto read_judge.json "gdsafe:PX_build/$JOB/read_judge.json" -q
+          cd t; for f in *.wav; do ffmpeg -v error -y -i "$f" "${f%.wav}.flac" && rm "$f"; done; for v in $(ls *.json | sed 's/__.*//' | sort -u); do zip -q -0 "../reads_$v.zip" ${v}__*; done; cd ..; rclone copy . "gdsafe:PX_build/$JOB" --include "reads_*.zip" -q
