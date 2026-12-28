@@ -2,7 +2,7 @@
 """Checked permanent delete. jobs/drive_delete.txt lines: path|expected_MB|expected_files|final_path[|include1,include2]
 expected_MB: number (must be within 5% or 3 MB) or <N (must be below N MB). expected_files: number or * (any).
 final_path: folder that must hold an .mp4 over 5 MB (the kept final), or - when the item has no video final.
-optional 7th field: ids=a,b (matched files must have exactly these ids) ; copy=remote:path (every file must exist there with same size). optional 6th field today_ok: files made today are expected (user named them). include list: delete only files matching these patterns (folder stays), size check counts only them.
+optional 7th field: ids=a,b (matched files must have exactly these ids) ; idsha=<16 hex> (sha256 of the sorted ids must match) ; copy=remote:path (every file must exist there with same size). optional 6th field today_ok: files made today are expected (user named them). include list: delete only files matching these patterns (folder stays), size check counts only them.
 Always: no matching file changed today (UTC). Otherwise SKIP with the reason."""
 import json, subprocess, datetime as dt, fnmatch
 today = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
@@ -28,6 +28,10 @@ for line in open('jobs/drive_delete.txt'):
     if newest >= today and not today_ok: print('SKIP %s: a file changed today (%s), may be in use' % (p, newest)); continue
     if 'ids' in extra and set(f.get('ID', '') for f in fs) != set(extra['ids'].split(',')):
         print('SKIP %s: file ids differ from the ones named' % p); continue
+    if 'idsha' in extra:
+        import hashlib
+        if hashlib.sha256(','.join(sorted(f.get('ID', '') for f in fs)).encode()).hexdigest()[:16] != extra['idsha']:
+            print('SKIP %s: file ids differ from the ones checked' % p); continue
     if 'copy' in extra:
         c, out, err = rc('lsjson', extra['copy'], '-R', '--files-only')
         cm = {f['Path']: f['Size'] for f in json.loads(out or '[]')} if not c else {}

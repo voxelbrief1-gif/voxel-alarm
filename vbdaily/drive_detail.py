@@ -24,6 +24,17 @@ for line in open('jobs/drive_detail.txt'):
                 print('=== ABOUT %s free %.2f GiB used %.2f GiB trash %.2f GiB of %.0f' % (r, j.get('free', 0) / 2**30, j.get('used', 0) / 2**30, j.get('trashed', 0) / 2**30, j.get('total', 0) / 2**30))
             except Exception as e: print('=== ABOUT %s failed' % r)
         continue
+    if kind == 'ids':
+        import fnmatch
+        path, _, inc = p.partition('|'); inc = [x for x in inc.split(',') if x]
+        fs = lsj(path, '-R', '--files-only')
+        if inc: fs = [f for f in fs if any(fnmatch.fnmatch(f['Name'], pat) for pat in inc)]
+        h = hashlib.sha256(','.join(sorted(f.get('ID', '') for f in fs)).encode()).hexdigest()[:16]
+        print('=== IDS %s|%s  %.1f MB %d files idsha=%s newest %s' % (path, ','.join(inc), sum(f['Size'] for f in fs) / 1e6, len(fs), h, max([f['ModTime'][:16] for f in fs] or ['-'])))
+        exts = {}
+        for f in fs: e = os.path.splitext(f['Name'])[1].lower(); exts[e] = exts.get(e, 0) + 1
+        print('    kinds: ' + ' '.join('%s:%d' % kv for kv in sorted(exts.items(), key=lambda kv: -kv[1])))
+        continue
     if kind == 'all':
         print('=== ALL top-level folders with subfolders')
         tops = sorted(lsj('', '--max-depth', '1', '--dirs-only'), key=lambda d: d['Name'])
