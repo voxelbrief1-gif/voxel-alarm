@@ -6,15 +6,19 @@ on:
       job: { required: true }
       file: { required: true }
       rounds: { required: false, default: '3' }
+      url: { required: false, default: '' }   # signed file address instead of a Drive path; masked, never echoed
       refs: { required: false, default: '' }   # public YouTube ids to compare with, comma separated
 permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", R: "${{ inputs.rounds }}", REFS: "${{ inputs.refs }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
     steps:
       - uses: actions/checkout@v4
       - run: |
-          bash px/drive.sh; rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q
-          python3 voice/view_judge.py v.mp4 "$R" marks.json; rclone copyto marks.json "gd:PX_build/$JOB/marks_${F%.*}.json" -q
+          U=$(jq -r '.inputs.url // ""' "$GITHUB_EVENT_PATH"); [ -n "$U" ] && echo "::add-mask::$U"
+          bash px/drive.sh
+          if [ -n "$U" ]; then curl -fsS -o v.mp4 "$U"; else rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q; fi
+          python3 voice/view_judge.py v.mp4 "$R" marks.json
+          rclone copyto marks.json "gd:PX_build/$JOB/marks_${F%.*}.json" -q || { bash drive2/setup.sh >/dev/null; rclone copyto marks.json "vb2drive:BUILDS/_gd/PX_build/$JOB/marks_${F%.*}.json" -q; echo "marks on the VoxelBrief Drive"; }
