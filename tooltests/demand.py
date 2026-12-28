@@ -118,11 +118,12 @@ def main():
         games = [t for t in tr if GAME_WORDS.search(t[0])]
         print("US trending now (%d), gaming-looking: %s" % (len(tr), ", ".join("%s %s" % t for t in games[:10]) or "none"))
     for q in [a for a in args if not a.startswith("--")]:
+        only = q.startswith("S:"); q = q[2:] if only else q   # S: = suggestions only, no API quota
         sug = suggestions(q)
-        top, err = yt_top(q)
+        top, err = ([], "") if only else yt_top(q)
         t = {"suggestions": sug, "top": top, "error": err}
         print("\n== %s" % q)
-        print("  suggestions (%d): %s" % (len(sug), "; ".join(sug[:10])))
+        print("  suggestions (%d): %s" % (len(sug), "; ".join(sug[:14])))
         for r in top[:5]:
             print("  %7d/day  %s  [%s, %.0fd]" % (r["views_per_day"], r["title"][:70], r["channel"][:20], r["days"]))
         if err:
