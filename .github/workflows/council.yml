@@ -29,7 +29,10 @@ jobs:
           bash px/drive.sh
           rclone copyto "gd:PX_build/$F" /tmp/q.txt -q
           sed -i 's/max_tokens=2500/max_tokens=5000/' vb_router.py
+          sed -i 's/timeout=120/timeout=400/; s/"council":  \[.*/"council":  ["gemini:auto-flash", "gemini:auto-flash-lite", "groq:auto-reason", "groq:auto-big", "github:openai\/gpt-5-mini", "github:openai\/gpt-4.1", "openrouter:auto-free"],/' vb_router.py
+          sed -i 's/if prov == "groq" and "gpt-oss" in model/if "gpt-oss" in model or "gpt-5" in model/; s/gpt-oss|r1|qwen3|reason", model/gpt-oss|gpt-5|r1|qwen3|reason", model/' vb_router.py
+          grep -n '"council":' vb_router.py; python -m py_compile vb_router.py
           VB_ROUTER_LOG=/tmp/l.csv VB_ROUTER_STATE=/tmp/s.json python vb_router.py all /tmp/q.txt /tmp/a.md 2>/tmp/err.txt || true
           grep -o "council skip.*" /tmp/err.txt | cut -c1-160 || true
-          grep -c "^=====" /tmp/a.md
+          grep "^=====" /tmp/a.md
           rclone copyto /tmp/a.md "gd:PX_build/${F%.txt}_answers.md" -q
