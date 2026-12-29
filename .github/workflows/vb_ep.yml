@@ -18,7 +18,7 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    strategy: { fail-fast: false, max-parallel: 18, matrix: { p: "${{ fromJSON(needs.plan.outputs.m) }}" } }
+    strategy: { fail-fast: false, max-parallel: 16, matrix: { p: "${{ fromJSON(needs.plan.outputs.m) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
