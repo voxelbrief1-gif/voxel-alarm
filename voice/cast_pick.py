@@ -15,6 +15,7 @@ def one(l):
             m = json.load(open(f[:-4] + ".json")) if os.path.exists(f[:-4] + ".json") else {}
             c.append((f, m))
     n = max(1, len(l["text"].split())); ok = [x for x in c if l.get("free") or (x[1].get("match", 1) >= l.get("match", .86) and x[1].get("near", 1) >= J.get("near", .9) and .16 < x[1].get("dur", 1) / n < .95)] or sorted(c, key=lambda x: -(x[1].get("match", 0) + x[1].get("near", 0)))[:3]
+    if not ok: return l, c, ok, {}
     random.Random(5).shuffle(ok); ok = ok[:7]; pt = [{"text": P % (len(ok), l.get("who", "a man"), l["text"], l["feel"])}]
     for i, (f, m) in enumerate(ok):
         o = f"/tmp/{l['id']}_{i}.mp3"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "96k", o], check=True); pt += [{"text": f"Take {i + 1}:"}, {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(o, "rb").read()).decode()}}]
