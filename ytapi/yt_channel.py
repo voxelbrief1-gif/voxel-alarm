@@ -98,6 +98,10 @@ if mode == "channel_set":
     if job.get("channel") != name: print("VB STOP: job is for another channel"); sys.exit(1)
     for k, v in job["expect"].items():
         if (cur.get(k) or "") != v: print("VB STOP:", k, "changed since it was read, nothing written"); sys.exit(1)
+    if job["set"].get("unsubscribedTrailer"):   # the video for new visitors: ours and public, or nothing is written
+        v = (call(D + "videos", {"part": "snippet,status", "id": job["set"]["unsubscribedTrailer"]})["items"] or [None])[0]
+        if not v or v["snippet"]["channelId"] != ch["id"] or v["status"]["privacyStatus"] != "public": print("VB STOP: that video is not ours or not public, nothing written"); sys.exit(1)
+        print("VB: video is public:", v["snippet"]["title"])
     cur.update(job["set"])
     call(D + "channels", {"part": "brandingSettings"}, method="PUT", body={"id": ch["id"], "brandingSettings": {"channel": cur}})
     import time; time.sleep(20)

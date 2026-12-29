@@ -1,0 +1,9 @@
+{
+ "channel": "voxelbrief",
+ "expect": {
+  "unsubscribedTrailer": "zAX0xEKJ2H0"
+ },
+ "set": {
+  "unsubscribedTrailer": "BtUD2kGpwxM"
+ }
+}
