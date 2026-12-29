@@ -1,6 +1,6 @@
 # loopmix.py cutdir name out.wav [shift] : same sounds as mk_audio.py, but mixed on a circle, so the end runs into the start (LOOP_RULE.md)
-import os,sys; d,name,out=sys.argv[1:4]; SHIFT=float(sys.argv[4]) if len(sys.argv)>4 else .12; os.chdir(d); sys.path.insert(0,d)
-exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mk_audio.py')).read().split('OFF=')[0]); import snd
+import os,sys,json; d,name,out=sys.argv[1:4]; SHIFT=float(sys.argv[4]) if len(sys.argv)>4 else .12; os.chdir(d); sys.path.insert(0,d)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mk_audio.py')).read().split('OFF=')[0]); import snd; D_=json.load(open('day.json')); MX=dict(dict(music_db=-23,duck_db=6.5,lowpass=0,room=.5,fx=1),**D_.get('mix',{}))
 N=int(round(T*SR)); C=lambda:np.zeros(N)
 def put(B_,t,x): B_[(int(round(t*SR))+np.arange(len(x)))%N]+=x if len(x)<=N else x[:N]
 VO=[[L[k]['s'],v[k]] for k in L]
@@ -9,7 +9,7 @@ V=C(); [put(V,t,np.asarray(x,'f8')) for t,x in VO]
 t3=np.tile(V,3); V=t3[N:2*N]
 X=C(); [put(X,max(t,-.2),fx(k)*g) for k,t,g in F]
 for k,t,dd,g in B:
-    if k=='room': xx=loopbed('room',T+.16); f_=int(.16*SR); u=np.linspace(0,1,f_); raw=bp(nz(np.zeros(N+f_)),60,500)*.10; raw[:f_]*=np.sqrt(u); raw[-f_:]*=np.sqrt(1-u); y=raw[:N].copy(); y[:f_]+=raw[N:]; X+=y*g; continue
+    if k=='room': g=MX['room']; xx=loopbed('room',T+.16); f_=int(.16*SR); u=np.linspace(0,1,f_); raw=bp(nz(np.zeros(N+f_)),60,500)*.10; raw[:f_]*=np.sqrt(u); raw[-f_:]*=np.sqrt(1-u); y=raw[:N].copy(); y[:f_]+=raw[N:]; X+=y*g; continue
     if t+dd>T-.05:                                           # a bed that is on at the end fades away after the join, not before it
         ex=T-t+1.0; x=loopbed(k,ex+.2)[:int(ex*SR)]; q=int(.9*SR); x[-q:]*=np.linspace(1,0,q)**1.5; put(X,t,x*g); continue
     put(X,t,loopbed(k,dd)*g)
@@ -24,14 +24,19 @@ for o in range(W_+4,int(len(mono)/hop-P_-W_-2)):
 best.sort(reverse=True); import scipy.signal as ss
 def fine(o):
     O=o*hop; ref=mono[O-SR:O]; q=480; c=mono[O+N-SR-q:O+N+q]; cc=ss.correlate(c,ref,'valid',method='fft')/np.sqrt((ref**2).sum()*(c**2).sum()+1e-9); return float(cc.max())
-cand=[(s_+.8*fine(o),s_,o) for s_,o in best[:400]]; cand.sort(reverse=True); tot,s_,o=cand[0]; O=o*hop; k_=0
+cand=[(s_+.8*fine(o),s_,o) for s_,o in best[:400]]
+if D_.get('hits'):                                       # day file "hits": moments that should land on a beat of the music
+    from anchors import at; HT=[at(q) for q in D_['hits']]; oe=librosa.onset.onset_strength(y=mono,sr=SR,hop_length=480); oe=oe/oe.mean(); bt=lambda o:float(np.mean([oe[max(0,int((o*hop/SR+h)*100)-4):int((o*hop/SR+h)*100)+5].max() for h in HT])); Bt={o:bt(o) for _,_,o in cand}; m0,s0=np.mean(list(Bt.values())),np.std(list(Bt.values()))+1e-6; cand=[(q+.10*(Bt[o]-m0)/s0,w,o) for q,w,o in cand]; print('beats under the hits: best %.2f, usual %.2f'%(Bt[max(cand)[2]],m0))
+cand.sort(reverse=True); tot,s_,o=cand[0]; O=o*hop; k_=0
 # bar grid: no hole right before the join (quietest 100 ms of the last second against the stretch)
 seg=m[O:O+N].copy(); xf=int(1.2*SR); u=np.linspace(0,1,xf)[:,None]; lead=m[O-xf:O]; seg[-xf:]=m[O+N-xf:O+N]*np.cos(u*np.pi/2)+lead*np.sin(u*np.pi/2)
-r=np.sqrt((seg**2).mean()); mu=seg*(10**(-23/20)/r); print(name,'music from %.2f s, likeness %.2f, wave match %.2f'%(O/SR,s_,(tot-s_)/.8))
-on=lambda w:(lambda z:box(np.tile(z,3),int(w*SR))[N:2*N])((np.abs(V)>.012).astype('f8')); dk=10**(-6.5*np.clip(on(.22)*1.6,0,1)/20); dx=10**(-7.0*np.clip(on(.10)*1.6,0,1)/20)
+r=np.sqrt((seg**2).mean()); mu=seg*(10**(MX['music_db']/20)/r)
+if MX['lowpass']: from scipy.signal import butter,sosfilt; q3=np.tile(mu,(3,1)); mu=sosfilt(butter(4,MX['lowpass'],fs=SR,output='sos'),q3,axis=0)[N:2*N]*(np.sqrt((mu**2).mean())/np.sqrt((sosfilt(butter(4,MX['lowpass'],fs=SR,output='sos'),q3,axis=0)[N:2*N]**2).mean())); X*=1
+X=X*MX['fx']; print(name,'music from %.2f s, likeness %.2f, wave match %.2f'%(O/SR,s_,(tot-s_)/.8))
+on=lambda w:(lambda z:box(np.tile(z,3),int(w*SR))[N:2*N])((np.abs(V)>.012).astype('f8')); dk=10**(-MX['duck_db']*np.clip(on(.22)*1.6,0,1)/20); dx=10**(-7.0*np.clip(on(.10)*1.6,0,1)/20)
 Y=V[:,None]+mu*dk[:,None]+(X*dx)[:,None]; Y/=max(1,np.abs(Y).max()); Z=np.tile(Y,(3,1)); p='/tmp/lm_%s.wav'%name; sf.write(p,Z,SR,subtype='FLOAT')
 j=json.JSONDecoder().raw_decode(subprocess.run(['ffmpeg','-i',p,'-af','loudnorm=I=-14:TP=-1.6:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr.split('[Parsed_loudnorm')[-1].split(']',1)[1].lstrip())[0]
-g=10**((-14-float(j['input_i']))/20); lim=10**(-float(os.environ.get('LIM','1.7'))/20)
+g=10**((-14-float(j['input_i']))/20); lim=10**(-float(os.environ.get('LIM','2.2'))/20)
 subprocess.run(['ffmpeg','-v','error','-y','-i',p,'-af',f'volume={g},aresample=192000,alimiter=limit={lim}:attack=3:release=60:level=disabled,aresample=48000','-c:a','pcm_f32le',p+'.2.wav'],check=True); q,_=sf.read(p+'.2.wav'); q=q[N:2*N]; g2=1
 for _ in range(3):
     l=float(subprocess.run(['ffmpeg','-i','pipe:0','-af','ebur128','-f','null','-'],input=(lambda b:(sf.write(b,np.tile(q,(2,1)),SR,format='WAV',subtype='FLOAT'),b.getvalue())[1])(__import__('io').BytesIO()),capture_output=True).stderr.decode().split('I:')[-1].split()[0]); g2*=10**((-14-l)/20)

@@ -32,6 +32,15 @@ def fx(k):
     if k=='wipe':  t=tm(.34); return sweep(nz(t),1300,3000,.5)*np.sin(np.pi*t/.34)**1.2*.5
     if k=='crash': t=tm(.9); return (np.sin(2*np.pi*(58*t+7*(1-np.exp(-t*18))))*np.exp(-t*7)*.9+bp(nz(t),250,5200)*np.exp(-t*26)*.8+sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*q)*(t>.09) for f,a,q in((930,.10,16),(1710,.07,22),(2640,.05,26))))*.8
     if k=='plug':  t=tm(.22); return (bp(nz(t),600,6000)*np.exp(-t*95)+np.where(t>.06,bp(nz(t),250,2600)*np.exp(-np.maximum(0,t-.06)*70),0)*.9)*.7
+    if k=='flat':  t=tm(1.0); return np.sin(2*np.pi*880*t)*np.minimum(1,t/.01)*np.minimum(1,(1.0-t)/.25)*.22
+    if k=='frost': # ice racing over plastic: hundreds of tiny cracks getting denser, then a cold shimmer
+        t=tm(1.5); x=np.zeros(len(t)); r=np.random.default_rng(9)
+        for o in np.sort(r.random(230)**1.3*1.05): i=int(o*SR); q=tm(.03); y=np.sin(2*np.pi*r.uniform(1900,7800)*q)*np.exp(-q*r.uniform(160,420))*r.uniform(.05,.30)*np.sin(np.pi*min(1,o/1.05))**.4; x[i:i+len(q)]+=y
+        return x+sweep(nz(t),700,6500,.5)*np.sin(np.pi*np.minimum(1,t/1.0))**2*.32+sum(a*np.sin(2*np.pi*f*t)*np.exp(-np.maximum(0,t-.2)*q)*np.minimum(1,t/.3) for f,a,q in((2637,.03,3),(3951,.025,3.6),(5274,.015,4)))
+    if k=='ticks': # clock running faster and faster
+        t=tm(.75); x=np.zeros(len(t)); o=0; d=.10
+        while o<.70: i=int(o*SR); q=tm(.022); y=bp(nz(q),1500,7000)*np.exp(-q*230)+np.sin(2*np.pi*2100*q)*np.exp(-q*200)*.4; x[i:i+len(q)]+=y[:len(x)-i]; o+=d; d*=.90
+        return x*.7
     return kit(k)
 _K={}
 def kit(k):

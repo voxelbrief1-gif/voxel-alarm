@@ -42,7 +42,7 @@ for li,(k,r,a,n) in enumerate(P['lines']):
         i=min(range(len(w)),key=lambda i:abs(w[i][1]-B))
         if i and abs(w[i][1]-B)<.30: w[i][1]=B; w[i-1][2]=max(w[i-1][1]+.1,min(w[i-1][2],A)); w[i][2]=max(w[i][2],B+.12)
     tp=P['tempo'].get(k,P['tempo'].get('*',1))
-    if abs(tp-1)>.004: sf.write('/tmp/a.wav',s,SR,subtype='FLOAT'); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/a.wav','-af',f'atempo={tp}','-c:a','pcm_f32le','/tmp/b.wav'],check=True); s,_=sf.read('/tmp/b.wav'); w=[[z[0],z[1]/tp,z[2]/tp] for z in w]
+    if abs(tp-1)>.004: sf.write('_a.wav',s,SR,subtype='FLOAT'); subprocess.run(['ffmpeg','-v','error','-y','-i','_a.wav','-af',f'atempo={tp}','-c:a','pcm_f32le','_b.wav'],check=True); s,_=sf.read('_b.wav'); w=[[z[0],z[1]/tp,z[2]/tp] for z in w]
     m=int(.006*SR); s[:m]*=np.linspace(0,1,m); m=int(.03*SR); s[-m:]*=np.linspace(1,0,m); g=P['gain'].get(k,0); s=s*10**(g/20)
     if k in P.get('tail',{}): dB,sec=P['tail'][k]; n_=int(sec*SR); r_=np.ones(len(s)); q_=int(.06*SR); r_[-n_:]=10**(dB/20); r_[-n_-q_:-n_]=np.linspace(1,10**(dB/20),q_); s=s*r_
     LN[k]=dict(s=round(t,4),e=round(t+len(s)/SR,4),words=[[z[0],round(t+z[1],3),round(t+z[2],3)] for z in w]); V[k]=s; t0=t; t+=len(s)/SR+P['gap'][k]; SH.append([k,t0,t])

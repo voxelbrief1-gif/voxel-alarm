@@ -39,9 +39,12 @@ def steps(c,FT):
     w=940; n=len(c['steps']); im,d,o=base(w,(176+128*n)*K,30,(9,12,20,236),1); s=c.get('side','SAVE THIS'); fs=FT('Anton-Regular',60*K); d.text((o+(w-44)*K,o+68*K),s,font=fs,fill=(255,255,255,255),anchor='rm'); d.text((o+54*K,o+68*K),c['title'],font=fit(FT,'Anton-Regular',60,c['title'],w-140-fs.getlength(s)/K),fill=CY,anchor='lm'); d.line((o+50*K,o+126*K,o+(w-46)*K,o+126*K),fill=(255,255,255,70),width=3*K); sz=min(fit(FT,'Anton-Regular',56,t,w-206).size for t in c['steps'])
     for i,t in enumerate(c['steps']): y=o+(202+128*i)*K; d.ellipse((o+50*K,y-42*K,o+134*K,y+42*K),fill=CY); d.text((o+92*K,y),str(i+1),font=FT('Anton-Regular',58*K),fill=(9,12,20,255),anchor='mm'); d.text((o+164*K,y),t,font=FT('Anton-Regular',sz),fill=(255,255,255,255),anchor='lm')
     return done(im)
+def note(c,FT):
+    "one small line in the caption's own look (box, cyan bar); the captions rest while it is there"
+    f=fit(FT,'Anton-Regular',c.get('size',62),c['text'].upper(),760); t=c['text'].upper(); w=int(f.getlength(t)/K)+84; im,d,o=base(w,118*K,18,(9,12,20,205),1); d.text((o+(w/2+6)*K,o+59*K),t,font=f,fill=(255,255,255,255),anchor='mm'); return done(im)
 def make(G):
     FT,CAPS=G['FT'],G['CAPS']; y=D.get('caption_y',{'*':1470}); Y={s[3]:y.get(s[3],y['*']) for s in TL['shots']}
-    C=[(at(c['from']),at(c['to']),{'quote':quote,'comment':comment,'steps':steps}[c['kind']](c,FT),c.get('y',1440)) for c in D.get('cards',[])]
+    C=[(at(c['from']),at(c['to']),{'quote':quote,'comment':comment,'steps':steps,'note':note}[c['kind']](c,FT),c.get('y',1440)) for c in D.get('cards',[])]
     for a,b,p,cy in C:
         h,w=p[0].shape[:2]
         if cy-h/2<150 or cy+h/2>1830: print(f'WARN card at {a:.2f} s leaves the safe area ({cy-h/2:.0f} to {cy+h/2:.0f})')
