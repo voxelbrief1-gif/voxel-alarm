@@ -1,5 +1,5 @@
 PX_build/PS5_EP1/farm
-code1.txz
+code2.txz
 .35 10 12
 rough1
 18

@@ -25,8 +25,8 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
           D=$(sed -n 1p jobs/ep.txt); K=$(sed -n 2p jobs/ep.txt); A=$(sed -n 3p jobs/ep.txt); R=$(sed -n 4p jobs/ep.txt); SH=$(sed -n 6p jobs/ep.txt)
-          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" -q; cat k/kit1.part* > k1.txz; sudo mkdir -p /home/user /mnt/project-files; sudo chown -R $USER /home/user /mnt/project-files; tar xJf k1.txz -C /; tar xJf k/$K -C /
-          cd /home/user/lc; SHARD=${{ matrix.p }} NSHARDS=${{ needs.plan.outputs.n }} python -W ignore farm.py $A $SH 2>&1 | grep -E "^OK|^FAIL|^PART|Error"
+          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" -q; cat k/kit1.part* > k1.txz; sudo tar xJf k1.txz -C / ; sudo tar xJf k/$K -C / ; sudo chown -R $USER /home/user /mnt/project-files
+          cd /home/user/lc; SHARD=${{ matrix.p }} NSHARDS=${{ needs.plan.outputs.n }} python -W ignore farm.py $A $SH 2>&1 | grep -E "^OK|^FAIL|^PART|Error" || true
           ls out | head -40; tar cf p${{ matrix.p }}.tar out; rclone copy p${{ matrix.p }}.tar "gd:$D/$R" -q
   join:
     needs: [plan, r]
@@ -38,6 +38,6 @@ jobs:
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install pillow numpy) & bash px/drive.sh; wait
           D=$(sed -n 1p jobs/ep.txt); K=$(sed -n 2p jobs/ep.txt); A=$(sed -n 3p jobs/ep.txt); R=$(sed -n 4p jobs/ep.txt); J=$(sed -n 7p jobs/ep.txt); [ -z "$J" ] && exit 0
-          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" --include "$(echo $J | cut -d' ' -f1)" -q; cat k/kit1.part* > k1.txz; sudo mkdir -p /home/user /mnt/project-files; sudo chown -R $USER /home/user /mnt/project-files; tar xJf k1.txz -C /; tar xJf k/$K -C /
+          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" --include "$(echo $J | cut -d' ' -f1)" -q; cat k/kit1.part* > k1.txz; sudo tar xJf k1.txz -C / ; sudo tar xJf k/$K -C / ; sudo chown -R $USER /home/user /mnt/project-files
           mkdir fr; for d in $R $(sed -n 8p jobs/ep.txt); do rclone copy "gd:$D/$d" t --include "p*.tar" -q; for f in t/p*.tar; do tar xf $f -C fr; done; rm -rf t; done
           set -- $J; X=$PWD; cd /home/user/lc; python join.py $X/fr/out $X/k/$1 $X/film.mp4 $2 $3 $4 $5; ls -la $X/film.mp4; rclone copy $X/film.mp4 "gd:$D/$R" -q
