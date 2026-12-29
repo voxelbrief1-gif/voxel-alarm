@@ -1,0 +1,9 @@
+Watch this Short with sound. Report only what you really see and hear, no guesses; write "not clear" where unsure. Plain text, max 260 words:
+1. PICTURE AT 0.0 s: what is in frame, any text on screen (exact words).
+2. FIRST 5 SECONDS: exact spoken words with start times in tenths of a second, and what the picture does at each word group.
+3. OPENING TYPE: one single worry or problem, or a chain of several (list them with times), or a question, or no worry at all.
+4. FIRST REAL ANSWER: second and words.
+5. CHECK YOURSELF: does it tell viewers to look at or test their own thing? Exact words and second, or "no".
+6. SAVE / SEND / COMMENT / FOLLOW asks: exact words and second, spoken or on screen, or "none".
+7. LAST 4 SECONDS: exact words, picture, and whether it runs back into the start.
+8. CUTS: about how many, and length of the video. Set and style in one line.
