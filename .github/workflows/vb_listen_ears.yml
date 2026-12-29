@@ -18,6 +18,7 @@ jobs:
           T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"; echo "::add-mask::$KU"
           export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
           mkdir -p in; rclone copyto "gd:$D/job.json" in/job.json -q; rclone copyto "gd:$D/clips.tar" c.tar -q; tar xf c.tar -C in; ls in | wc -l
+          M=$(sed -n 2p jobs/listen_ears.txt); [ -z "$M" ] || python -c "import json,sys; J=json.load(open('in/job.json')); J['models']=sys.argv[1].split(); json.dump(J,open('in/job.json','w'))" "$M"   # line 2 of the job file = only these models
           python voice/listen/kg_go.py in out vb-listen; rclone copyto out/ears.json "gd:$D/ears.json" -q; rclone copy out "gd:$D/log" --include "*.log" -q
           python - <<'P'
           import json; R=json.load(open('out/ears.json'))

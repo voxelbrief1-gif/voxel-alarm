@@ -1,1 +1,2 @@
 PX_build/vb_listen_1230
+OpenMOSS-Team/MOSS-Audio-4B-Instruct OpenMOSS-Team/MOSS-Audio-8B-Instruct

@@ -1,9 +1,12 @@
 # Runs on a private Kaggle GPU: open models that hear voice + music together answer yes/no questions about short windows; score = probability of "yes" (0-1).
 # Models: OpenMOSS MOSS-Audio (Apache-2.0, code in moss_src, read before use), Qwen2.5-Omni-7B (Apache-2.0). Input: *.opus + job.json {"models":[..],"win":8,"hop":4,"describe":true}
-import os, sys, glob, json, subprocess, time, traceback
+import os, sys, glob, json, shutil, subprocess, time, traceback
 src = os.path.dirname((glob.glob('/kaggle/input/**/job.json', recursive=True) or ['./job.json'])[0]); O = '/kaggle/working'; J = json.load(open(src + '/job.json')); T0 = time.time()
 subprocess.run([sys.executable, '-m', 'pip', '-q', 'install', 'transformers==4.57.1', 'accelerate', 'einops', 'tiktoken'], check=False)
-subprocess.run('mkdir -p /tmp/m && tar xf %s/moss_src.tar -C /tmp/m || cp -r %s/moss_src /tmp/m/src' % (src, src), shell=True); os.path.isdir('/tmp/m/moss_src') and os.rename('/tmp/m/moss_src', '/tmp/m/src'); sys.path.insert(0, '/tmp/m')
+os.makedirs('/tmp/m', exist_ok=True); tars = glob.glob('/kaggle/input/**/moss_src.tar', recursive=True)
+if tars and os.path.isfile(tars[0]): subprocess.run(['tar', 'xf', tars[0], '-C', '/tmp/m'])
+ms = [f for f in glob.glob('/tmp/m/**/modeling_moss_audio.py', recursive=True) + glob.glob('/kaggle/input/**/modeling_moss_audio.py', recursive=True)]  # Kaggle may unpack the tar into a folder of its own
+shutil.copytree(os.path.dirname(ms[0]), '/tmp/m/src', dirs_exist_ok=True); sys.path.insert(0, '/tmp/m')
 import numpy as np, torch
 SR = 16000; say = lambda *a: print('[%4d]' % (time.time() - T0), *a, flush=True); say(torch.__version__, torch.cuda.device_count(), [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
 rd = lambda p: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, '<f4').copy()
