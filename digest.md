@@ -1,36 +1,35 @@
-# VoxelBrief digest (2026-12-29 21:24 UTC)
+# VoxelBrief digest (2026-12-29 22:06 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [6] GTA 6 actor sues Rockstar for using his likeness | Dexerto, Eurogamer, GamesRadar, Google News, IGN, Kotaku | CONTROVERSY
 - [4] Marbles on Stream Dev Defiant in the Face of AI Backlash | Eurogamer, Google News, IGN, Kotaku | CONTROVERSY,STREAMER
-- [4] Warhammer 40,000: Dark Heresy Delayed to February 25, 2027 - KeenGamer | Google News, IGN, Kotaku, Push Square | LAUNCH,CONTROVERSY
-- [3] Top Games of 2026 - GamingTrend | Google News, PC Gamer, Push Square | AWARDS
+- [4] Warhammer 40,000: Dark Heresy Release Date Delayed - KarloBag.eu | Google News, IGN, Kotaku, Push Square | LAUNCH,CONTROVERSY
+- [3] YouTuber Any Austin Responds To Criticism For Vibe-Coding App Used In GTA 6 Video | Google News, IGN, Kotaku | STREAMER
+- [3] Final Fantasy Tactics Update Coming In 2027, Square Enix Dev Confirms - ScreenRant | GamesRadar, Google News, Kotaku | -
 - [2] Marvel Is Encouraging Repeat Viewings of Avengers: Doomsday Thanks to New Director's Commentary | IGN, Kotaku | -
-- [2] Huge Game of Thrones Mod for Mount and Blade 2 Taken Down Amid Allegations of Bigotry and Copyright Infringement | Google News, IGN | PROBLEM->FIX
-- [2] 'Make the Fighting Like GTA 6 and Def Jam Vendetta' — Soulja Boy Is Vibe Coding His Own Official AI Video Game | Google News, IGN | -
+- [2] The HyperX OMEN AMD Ryzen 9 8940HX RTX 5070 Gaming Laptop Drops to $1,450 After a $940 Discount | Google News, IGN | SALE
 - [2] GTA 6 Is an Entirely Different World When You Explore It on Foot | Google News, IGN | -
+- [2] Kenneth Shepard’s Top 10 Games Of 2026 | Google News, Kotaku | -
 - [2] GameCube Emulator Devs Criticized For Suddenly Relying On AI To Code 23-Year-Old Software | Google News, Kotaku | -
 - [2] Microsoft CEO’s New Thoughts On AI Sound Like An Audio Log You Discover In A Video Game After Something Has Gone Terribly Wrong | Google News, Kotaku | -
-- [2] Final Fantasy Tactics lead "might have to kill god" in new RPG "if I eventually run out of ideas" | GamesRadar, Kotaku | -
 - [2] PlayStation announces policy change to train AI with your personal info | Dexerto, PC Gamer | -
-- [2] Intergalactic: The Heretic Prophet could mark Naughty Dog’s biggest creative risk in decades | Google News, VGC | -
-- [2] 10 Hidden Gem Games of 2026 | Google News, Insider Gaming | LEAK
-- [2] NYT Strands hints, answers for December 29, 2026 - Mashable | Google News, Insider Gaming | -
-- [2] Viral hero cat Tara who saved 4-year-old boy from dog attack dies at 18 | Dexerto, Google News | -
+- [2] MMORPG 2026 GOTY Awards - Best Remake - MMORPG.com | Google News, PC Gamer | AWARDS
+- [2] Konami wants "second and third waves" of Silent Hill games, with more Silent Hill 1 remake news to come | Eurogamer, Google News | -
+- [2] NYT Connections Hints Today (#1297)—Answers for Tuesday, December 29 | Google News, Insider Gaming | -
+- [2] Half Ragdoll codes (December 2026) | Dexerto, Google News | -
 - [2] Why Big Walk is called Big Walk: "It felt perfectly stupid" | GamesRadar, Google News | -
-- [2] No dev had a better year than Capcom, and it doesn't look like it's going to stop anytime soon | GamesRadar, Google News | -
-- [2] GTA San Andreas technical director: "We were just trying to stay ahead of the pack" | GamesRadar, Google News | -
-- [2] Demonschool developer hopes GTA VI will teach young men to respect women - iXBT.games | GamesRadar, Google News | -
+- [2] Clair Obscur shows the power of "a lower budget but with high creativity," says ex-PlayStation boss | GamesRadar, Google News | -
+- [2] Game of the Year: Best PS5 Action Game of 2026 | Google News, Push Square | -
 - [2] 99 Day One Games Have Launched On Xbox Game Pass In 2026 | Google News, Pure Xbox | LAUNCH,REWARD
 - [1] Zelda Ocarina of Time Remake Map and Guide Update: Have You Really Reached 100%? | IGN | -
 - [1] Save 56% Off the Massive 2026 98" TCL QM8L 4K TV With Super Quantum Dot Technology | IGN | -
 - [1] Score $100 Off the Apple Watch Series 12 Ahead of the New Year | IGN | -
-- [1] The HyperX OMEN AMD Ryzen 9 8940HX RTX 5070 Gaming Laptop Drops to $1,450 After a $940 Discount | IGN | SALE
 - [1] Lock in Fast Wireless Internet for Five Years With Xfinity’s Holiday Discounts | IGN | SALE
 - [1] Planning a Trip for 2027? Maya Mobile’s Helpful eSIM Plans Now Can Cater to Single-Destination Trips | IGN | -
 - [1] Kevin Feige Says Marvel Studios Is Working on New Tech Called the 'Canon Map' | IGN | -
 - [1] Sonic the Hedgehog 4 Toys Revealed: First Look at Amy, Metal Sonic, and Knuckles with a T-Rex | IGN | -
 - [1] Save 50% Off the ASUS ROG Pelta Wireless Gaming Headset With 50mm Drivers and Tri-Mode Connectivity | IGN | -
+- [1] Huge Game of Thrones Mod for Mount and Blade 2 Taken Down Amid Allegations of Bigotry and Copyright Infringement | IGN | PROBLEM->FIX
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Today’s Top Deals: Apple Watch Series 12, Thrustmaster T248 X Racing Wheel, and MTG x Marvel Collector’s Commander Decks | IGN | SALE
 - [1] The Biggest Anime Coming in 2027 | IGN | -
@@ -44,8 +43,9 @@
 - [1] I've loved a few painfully expensive laptops this year, but the utterly endearing Framework 13 Pro still has hold of my heart | PC Gamer | -
 - [1] 2026 was an all-timer year for classic games, including some that seemed totally dead | PC Gamer | -
 - [1] Having correctly predicted every beat of PC gaming in 2026* I am once more using my prophetic powers to manifest a banging 2027 | PC Gamer | -
+- [1] PC Gamer survival sicko Christopher Livingston's top 10 games of the year | PC Gamer | -
+- [1] Intergalactic: The Heretic Prophet could mark Naughty Dog’s biggest creative risk in decades | VGC | -
 - [1] Will third time be the charm for Tomb Raider: Legacy of Atlantis? | VGC | -
-- [1] Konami wants "second and third waves" of Silent Hill games, with more Silent Hill 1 remake news to come | Eurogamer | -
 
 ## Google Trends US (game related)
 
