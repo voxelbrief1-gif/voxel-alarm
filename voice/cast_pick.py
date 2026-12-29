@@ -21,7 +21,7 @@ def one(l):
     for i, (f, m) in enumerate(ok):
         o = f"/tmp/{l['id']}_{i}.mp3"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "96k", o], check=True); pt += [{"text": f"Take {i + 1}:"}, {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(o, "rb").read()).decode()}}]
     sc = {}
-    for a in range(6):
+    for a in range(0 if J.get('nojudge') else 6):
         mm = ml[(a + hash(l["id"])) % len(ml)]
         try:
             r = urllib.request.Request(f"{API}/{mm}:generateContent", data=json.dumps({"contents": [{"parts": pt}], "generationConfig": {"temperature": .2, "response_mime_type": "application/json"}}).encode(), headers=H); j = json.loads(json.load(urllib.request.urlopen(r, timeout=70))["candidates"][0]["content"]["parts"][0]["text"]); j = j if isinstance(j, dict) else {"takes": j}
@@ -33,6 +33,6 @@ def push(): json.dump(out, open("picked/pick.json", "w")); sh("tar", "cf", "pick
 with cf.ThreadPoolExecutor(3) as ex:
     for l, c, ok, sc in ex.map(one, J["lines"]):
         r = sorted(range(len(ok)), key=lambda i: -(sc[i][0] * 1.4 + sc[i][1] * 1.3 + sc[i][2] * .8 if i in sc else 9 + 5 * (ok[i][1].get('near', 0) or 0) + min(ok[i][1].get('melody', 0) or 0, 8) * .3)); out[l["id"]] = [dict(file=ok[i][0], score=sc.get(i), **{k: v for k, v in ok[i][1].items() if k != "id"}) for i in r]
-        for q, i in enumerate(r[:2]): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ok[i][0], "-c:a", "flac", f"picked/{l['id']}_{q}.flac"])
+        for q, i in enumerate(r[:J.get('keep', 2)]): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ok[i][0], "-c:a", "flac", f"picked/{l['id']}_{q}.flac"])
         b = out[l["id"]][0] if r else {}; print("%-8s takes %d passed %d best %s near %.2f pitch %s len %.1f" % (l["id"], len(c), len(ok), b.get("score"), b.get("near", 0) or 0, round(b.get("pitch", 0)), b.get("dur", 0)), os.path.basename(b.get("file", "-"))[:40], flush=True); n_ = len(out); (n_ % 12 == 0) and push()
 push(); print("size", os.path.getsize("picked.tar"), "errors", len(L_ERR), L_ERR[:5])
