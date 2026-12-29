@@ -19,6 +19,6 @@ jobs:
       - run: |
           U=$(jq -r '.inputs.url // ""' "$GITHUB_EVENT_PATH"); [ -n "$U" ] && echo "::add-mask::$U"
           bash px/drive.sh
-          if [ -n "$U" ]; then curl -fsS -o v.mp4 "$U"; else rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q; fi
-          python3 voice/view_judge.py v.mp4 "$R" marks.json
+          if [ -n "$U" ]; then curl -fsS -o v.mp4 "$U"; else rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q || { bash drive2/setup.sh >/dev/null; rclone copyto "vb2drive:BUILDS/_gd/PX_build/$JOB/$F" v.mp4 -q; }; fi
+          ALLFLASH=1 python3 voice/view_judge.py v.mp4 "$R" marks.json
           rclone copyto marks.json "gd:PX_build/$JOB/marks_${F%.*}.json" -q || { bash drive2/setup.sh >/dev/null; rclone copyto marks.json "vb2drive:BUILDS/_gd/PX_build/$JOB/marks_${F%.*}.json" -q; echo "marks on the VoxelBrief Drive"; }
