@@ -1,0 +1,47 @@
+name: vb-ep2
+# Repair run: renders single shots again and lays them beside the parts of the main run (px*.tar). Same job lines as vb_ep.
+# Renders a 3D episode in parts on the free runners. jobs/ep2.txt: 1 = Drive folder, 2 = code file, 3 = "scale samples fps", 4 = name of this run, 5 = number of parts, 6 = shots (empty = whole episode).
+# 7 = "audio width outfps srcfps [grain]" (empty = no film), 8 = more run folders to use, 9 = switches: FILL=1 (24 pictures a second out of 12), VERT=1 (tall Short).
+# Scenes, voices and pictures stay on the private Drive; the log holds shot numbers and times only.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/ep2.txt] }
+permissions: { contents: read }
+concurrency: { group: vb-ep2, cancel-in-progress: false }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.a.outputs.m }}", n: "${{ steps.a.outputs.n }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: N=$(sed -n 5p jobs/ep2.txt | tr -dc 0-9); echo "n=$N" >> $GITHUB_OUTPUT; echo "m=[$(seq -s, 0 $((N-1)))]" >> $GITHUB_OUTPUT
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { p: "${{ fromJSON(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 libvulkan1 libgomp1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow opencv-python-headless) & bash px/drive.sh; wait; bash drive2/setup.sh | tail -3
+          D=$(sed -n 1p jobs/ep2.txt); K=$(sed -n 2p jobs/ep2.txt); A=$(sed -n 3p jobs/ep2.txt); R=$(sed -n 4p jobs/ep2.txt); SH=$(sed -n 6p jobs/ep2.txt); X="$(sed -n 9p jobs/ep2.txt)"
+          rclone copy "gd:$D" k --include "kit1.part*" --include "rife*" --include "$K" -q; cat k/kit1.part* > k1.txz; sudo tar xJf k1.txz -C / ; sudo tar xJf k/$K -C / ; sudo chown -R $USER /home/user /mnt/project-files
+          mkdir -p /home/user/lc/rife; cat k/rife.part* > /home/user/lc/rife/rife_cpu.zip
+          cd /home/user/lc; [ -n "$X" ] && export $X; SHARD=${{ matrix.p }} NSHARDS=${{ needs.plan.outputs.n }} python -W ignore farm.py $A $SH 2>&1 | grep -E "^OK|^FAIL|^PART|^filled|STOP|Error" || true
+          ls out | head -40; tar cf px${{ matrix.p }}.tar out; B="BUILDS/${D#PX_build/}"; rclone copy px${{ matrix.p }}.tar "vbpool:$B/$R" -q
+  join:
+    needs: [plan, r]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (pip -q install pillow numpy imageio-ffmpeg) & bash px/drive.sh; wait; command -v ffmpeg >/dev/null || sudo ln -s $(python3 -c 'import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())') /usr/bin/ffmpeg; bash drive2/setup.sh | tail -3
+          D=$(sed -n 1p jobs/ep2.txt); K=$(sed -n 2p jobs/ep2.txt); A=$(sed -n 3p jobs/ep2.txt); R=$(sed -n 4p jobs/ep2.txt); J=$(sed -n 7p jobs/ep2.txt); [ -z "$J" ] && exit 0
+          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" --include "$(echo $J | cut -d' ' -f1)" -q; cat k/kit1.part* > k1.txz; sudo tar xJf k1.txz -C / ; sudo tar xJf k/$K -C / ; sudo chown -R $USER /home/user /mnt/project-files
+          mkdir fr; for d in $(sed -n 8p jobs/ep2.txt) $R; do rclone copy "vbpool:BUILDS/${D#PX_build/}/$d" t --include "p*.tar" -q; for f in t/p*.tar; do tar xf $f -C fr; rm $f; done; rm -rf t; done
+          set -- $J; X=$PWD; cd /home/user/lc; P=join.py; [ -n "$(sed -n 9p $X/jobs/ep2.txt | grep VERT)" ] && P=shortjoin.py; python $P $X/fr/out $X/k/$1 $X/film.mp4 $2 $3 $4 $5; ls -la $X/film.mp4; cd $X; rclone copy film.mp4 "vbpool:BUILDS/${D#PX_build/}/$R" -q; split -b 9000000 -d -a 3 film.mp4 part.; sha256sum film.mp4 | cut -c1-64 > part.sha; [ $(stat -c %s film.mp4) -lt 400000000 ] && rclone copy . "vb2drive:BUILDS/PS5_EP1/show/$R" --include "part.*" -q
