@@ -3,7 +3,7 @@ MODE=channel  : own channel (OAuth): branding, sections, playlists, trailer, las
 MODE=channel_refs : public settings of the channels behind VIDS (API key) -> log + pictures artifact
 MODE=channel_set  : JOB = repo path of a JSON {"expect": {...old values...}, "set": {...}} ; updates brandingSettings.channel, reads back"""
 import os, json, sys, re, datetime as dt, urllib.request, urllib.parse
-D = "https://www.googleapis.com/youtube/v3/"; ANA = "https://youtubeanalytics.googleapis.com/v2/reports"
+D = "https://www.googleapis.com/youtube/v3/"; UP = "https://www.googleapis.com/upload/youtube/v3/channelBanners/insert"; ANA = "https://youtubeanalytics.googleapis.com/v2/reports"
 mode = os.environ["MODE"]; name = os.environ.get("CHANNEL", "voxelbrief")
 def secs(d):
     m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or ""); return sum(int(x or 0) * f for x, f in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
@@ -76,6 +76,23 @@ def call(*a, **k):
 ch = call(D + "channels", {"part": "snippet,statistics,contentDetails,brandingSettings,status,localizations", "mine": "true"})["items"][0]
 want = {"voxelbrief": "UC-L887lbfM2DsW5RoH--Jew", "playnox": "UCavG0YJXc25KSWhZY2IG7vw"}[name]
 if ch["id"] != want: print("VB STOP: token is for another channel"); sys.exit(1)
+if mode == "channel_banner":
+    # text input = jpg name in the private Drive folder VB_covers, banner_<first 12 of sha256>.jpg ; keeps the old banner on Drive, sets the new one, touches no other setting
+    import subprocess, hashlib
+    f = os.environ["VIDS"].strip()
+    if not re.fullmatch(r"banner_[0-9a-f]{12}\.jpg", f): print("VB STOP: banner file name"); sys.exit(1)
+    subprocess.run(["rclone", "copyto", "vbdrive:VB_covers/" + f, "new.jpg", "-q"], check=True); raw = open("new.jpg", "rb").read()
+    if hashlib.sha256(raw).hexdigest()[:12] != f[7:19] or len(raw) > 6e6: print("VB STOP: banner did not arrive whole"); sys.exit(1)
+    bs = ch["brandingSettings"]; old = (bs.get("image") or {}).get("bannerExternalUrl")
+    if old:
+        open("old.jpg", "wb").write(urllib.request.urlopen(old + "=s0", timeout=60).read())
+        subprocess.run(["rclone", "copyto", "old.jpg", f"vbdrive:VB_analytics/banner_before_{dt.date.today()}_{name}.jpg", "-q"], check=True); print("VB: old banner kept on Drive")
+    url = call(UP, {"uploadType": "media"}, method="POST", raw=raw, headers={"Content-Type": "image/jpeg"})["url"]
+    call(D + "channels", {"part": "brandingSettings"}, method="PUT", body={"id": ch["id"], "brandingSettings": {"channel": bs["channel"], "image": {"bannerExternalUrl": url}}})
+    time.sleep(15)
+    n = call(D + "channels", {"part": "brandingSettings", "mine": "true"})["items"][0]["brandingSettings"]; now = (n.get("image") or {}).get("bannerExternalUrl")
+    print("VB: banner", "changed" if now and now != old else "NOT CHANGED"); print("VB: other settings", "same" if n["channel"] == bs["channel"] else "DIFFER in " + ",".join(k for k in set(n["channel"]) | set(bs["channel"]) if n["channel"].get(k) != bs["channel"].get(k)))
+    sys.exit()
 if mode == "channel_set":
     job = json.load(open("../" + os.environ["JOB"])); bs = ch["brandingSettings"]; cur = bs["channel"]
     if job.get("channel") != name: print("VB STOP: job is for another channel"); sys.exit(1)
