@@ -190,7 +190,7 @@ $('share').onclick=async e=>{const u=location.href.split('#')[0];try{await navig
 draw();
 /* vote: one per device, the number shows from 10 real Yes votes on */
 $('askb').href=V.ask;
-if(location.search=='?test')V.key+='-test'; /* our own test votes go to a separate counter */
+if(location.search=='?test'){V.key+='-test';V.from=1} /* our own test votes go to a separate counter */
 const live=location.hostname==V.site,api=(a,k)=>live?fetch(`${V.count}/${a}/${V.space}/${V.key}-${k}`,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
 const num=j=>{if(j&&j.value>=V.from){$('cy').textContent=j.value.toLocaleString('en-US');$('cnt').hidden=false}};
 let v=null;try{v=localStorage.getItem('vb-vote-'+V.key)}catch{}
