@@ -57,3 +57,10 @@ if allc and J.get('sort'):
         try: print(f'\n## SORTED {i}\n' + R.ask('score', p)[0][:2500])
         except Exception as e: print('router', str(e)[:200])
         time.sleep(5)
+for q in J.get('desc', []):
+    ids = [i['id']['videoId'] for i in g('search', part='id', q=q, type='video', maxResults=5, regionCode='US').get('items', [])]
+    for v in g('videos', part='snippet,statistics', id=','.join(ids)).get('items', []):
+        print(f"\n## DESC {v['id']} | {v['statistics'].get('viewCount')} | {v['snippet']['publishedAt'][:10]} | {v['snippet']['channelTitle']} | {v['snippet']['title']}\n" + v['snippet']['description'][:900])
+        for it in g('commentThreads', part='snippet', videoId=v['id'], order='relevance', maxResults=100, textFormat='plainText').get('items', []):
+            t = re.sub(r'\s+', ' ', it['snippet']['topLevelComment']['snippet']['textDisplay'])
+            if re.search(r'usb|back ?up|restore|external', t, re.I): print('  -', t[:260])
