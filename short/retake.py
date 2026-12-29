@@ -34,9 +34,10 @@ for k in K:
     L=look(vo[k]); sf.write(f'rt/cand/{k}__now.wav',vo[k],SR); C[k]['now']=dict(x=vo[k],w=None,tp=1,d=len(vo[k])/SR,**(L or dict(all=0,head=0,tail=0,mel=0,n=0,e=None)))
 subprocess.run([sys.executable,'-W','ignore',VC,'rt/cand','--out','rt/rep.json','--top','0'],check=True,stdout=subprocess.DEVNULL); real={v['from']:v['real'] for v in json.load(open('rt/rep.json'))['lines'].values()}
 ref=[np.mean([c['e'][m] for k in K for c in C[k].values() if c['e'] is not None and c['n']>90],0) for m in range(2)]; ref=[r/np.linalg.norm(r) for r in ref]
+def shift(k,c): return 0 if c['w'] is None else max(abs(q[1]-(z[1]-TL['lines'][k]['s'])) for q,z in zip(c['w'],TL['lines'][k]['words']))   # words against the picture
 def own(k,r,mid):
     c=C[k][r]; q=real.get(f'{k}__{r}'); same=np.mean([c['e'][m]@ref[m] for m in range(2)]) if c['e'] is not None else .6
-    return .16*max(0,abs(c['all']-mid)-1.5)**2*min(1.6,.5+c['n']/120)+(8*max(0,.45-q) if q is not None else .4)+8*max(0,.55-same)+6*max(0,abs(c['tp']-1)-.05)+.5*max(0,2.2-c['mel'])+(0 if r!='now' else -.05)
+    return .16*max(0,abs(c['all']-mid)-1.5)**2*min(1.6,.5+c['n']/120)+(8*max(0,.45-q)+25*max(0,.40-q) if q is not None else .4)+3*max(0,shift(k,c)-.2)+8*max(0,.55-same)+6*max(0,abs(c['tp']-1)-.05)+.5*max(0,2.2-c['mel'])+(0 if r!='now' else -.05)
 def step(p,c): j=.5*(c['all']-p['all'])+.5*(c['head']-p['tail']); return .22*max(0,abs(j)-2)**2
 best=None
 for mid in [O['mid']] if 'mid' in O else np.arange(-2.5,2.6,.5):   # 156 to 208 Hz
@@ -49,7 +50,8 @@ cost=lambda W,m:sum(own(k,r,m) for k,r in zip(K,W))+sum(step(C[a][p],C[b][q]) fo
 print('RETAKE cost %.1f -> %.1f, wander %.1f -> %.1f, middle %d Hz, takes per line %s'%(cost(now,best[2]),cost(W,best[2]),sd(now),sd(W),180*2**(best[2]/12),[len(C[k]) for k in K]))
 lv=np.median([lvl(vo[k]) for k in K])
 for i,(k,r) in enumerate(zip(K,W)):
-    c,o=C[k][r],C[k]['now']; j=.5*(c['all']-C[K[i-1]][W[i-1]]['all'])+.5*(c['head']-C[K[i-1]][W[i-1]]['tail']); print('TAKE %-5s %-6s pitch %3d (was %3d) jump %+5.1f real %.2f tempo %.2f length %.2f (was %.2f) shift %.2f'%(P['scene'][k],r,180*2**(c['all']/12),180*2**(o['all']/12),j,real.get(f'{k}__{r}',-1),c['tp'],c['d'],o['d'],0 if c['w'] is None else max(abs(q[1]-(z[1]-TL['lines'][k]['s'])) for q,z in zip(c['w'],TL['lines'][k]['words']))))
+    c,o=C[k][r],C[k]['now']; j=.5*(c['all']-C[K[i-1]][W[i-1]]['all'])+.5*(c['head']-C[K[i-1]][W[i-1]]['tail']); print('TAKE %-5s %-6s pitch %3d (was %3d) jump %+5.1f real %.2f tempo %.2f length %.2f (was %.2f) shift %.2f'%(P['scene'][k],r,180*2**(c['all']/12),180*2**(o['all']/12),j,real.get(f'{k}__{r}',-1),c['tp'],c['d'],o['d'],shift(k,c)))
+    if real.get(f'{k}__{r}',1)<.42: print('     other takes of it:',' '.join('%s %d Hz real %.2f tempo %.2f'%(z,180*2**(q['all']/12),real.get(f'{k}__{z}',-1),q['tp']) for z,q in sorted(C[k].items(),key=lambda t:-real.get(f'{k}__{t[0]}',-1))[:6]))
     x=c['x']*10**((lv-lvl(c['x']))/20); L=TL['lines'][k]; vo[k]=x
     if c['w'] is not None: s=L['s']; L['e']=round(s+len(x)/SR,4); L['words']=[[q[0],round(s+q[1],3),round(s+q[2],3)] for q in c['w']]
 if DRY: sys.exit(0)
