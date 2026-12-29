@@ -1,9 +1,9 @@
 PX_build/PS5_EP1/farm
 code13.txz
-1 16 24
-fixA
+1 16 12
+fixB
 3
-134 136
+16 75
 
 
-
+FILL=1
