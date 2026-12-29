@@ -1,0 +1,18 @@
+name: vb-ep-move
+# Playnox Drive is full: moves this episode's own render parts to the build Drives while they arrive.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/ep_move.txt] }
+permissions: { contents: read }
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; bash drive2/setup.sh | tail -5
+          S=$(sed -n 1p jobs/ep_move.txt); T=$(sed -n 2p jobs/ep_move.txt); M=$(sed -n 3p jobs/ep_move.txt); END=$((SECONDS+M*60))
+          bash drive2/free.sh || true
+          while [ $SECONDS -lt $END ]; do rclone move "gd:$S" "$T" --include "p*.tar" --min-age 5s --drive-use-trash=false -q || true; sleep 12; done
+          rclone lsf "$T" | sort | tr '\n' ' '
