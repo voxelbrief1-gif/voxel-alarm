@@ -1,9 +1,9 @@
 PX_build/PS5_EP1/farm
-code13.txz
+code14.txz
 1 16 12
 fixB
 3
-16 75
-
-
+16 75 11
+ep7.opus 1920 24 24 2
+full1 fixA
 FILL=1
