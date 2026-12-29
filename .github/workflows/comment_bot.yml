@@ -1,0 +1,55 @@
+name: comment_bot
+# Free comment bot for Voxelbrief's own YouTube videos. No Claude usage. Switch: comment_bot/SWITCH (OFF, DRY or LIVE).
+# PUBLIC repo: the log shows numbers only. State, list for us and dry runs live in our private Drive folder VB_comment_bot.
+on:
+  schedule:
+    - cron: "20 1,7,13,19 * * *"   # 6:50 AM, 12:50 PM, 6:50 PM, 12:50 AM IST
+  push:
+    branches: [comment-bot]
+    paths: ["comment_bot/**", ".github/workflows/comment_bot.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  models: read
+concurrency:
+  group: comment_bot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OUT: /tmp/cbot
+      LOOKBACK_H: ${{ github.event_name == 'push' && '240' || '48' }}
+      FORCE_DRY: ${{ github.event_name == 'push' && '1' || '' }}   # a push can never post
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Offline tests
+        run: python comment_bot/test_bot.py
+      - name: Private folder
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          [ -n "$TOK" ] || { echo "STOP: no Drive token"; exit 1; }
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone "$OUT"
+          printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          rclone mkdir vbdrive:VB_comment_bot -q
+          LIST="$(rclone lsf vbdrive:VB_comment_bot)" || { echo "STOP: folder not readable"; exit 1; }
+          if printf '%s\n' "$LIST" | grep -qx state.json; then rclone copyto vbdrive:VB_comment_bot/state.json "$OUT/state.json" -q; else echo "STATE_OK=new" >> "$GITHUB_ENV"; echo "no state yet"; fi
+      - name: Bot
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot -q
+        run: python comment_bot/bot.py
+      - name: Dry run to the private folder
+        if: always()
+        run: '[ -f "$OUT/dry_run.json" ] && rclone copyto "$OUT/dry_run.json" "vbdrive:VB_comment_bot/dry_run_$(date -u +%m%d_%H%M).json" -q && echo stored || true'
+      - name: Old dry runs out (comment data is kept 30 days at most)
+        if: always()
+        run: rclone delete vbdrive:VB_comment_bot --include "dry_run_*.json" --min-age 25d -q || true

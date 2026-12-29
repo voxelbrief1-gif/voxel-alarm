@@ -1,0 +1,400 @@
+{
+ "entries": [
+  {
+   "id": "slim_video",
+   "use": "asks for a PS5 Slim video, or whether the Slim has the dust holes too / where its dust goes",
+   "must": "\\bslim\\b",
+   "not": "\\bps ?4\\b",
+   "videos": [
+    {
+     "id": "FJQzsRcXDL0",
+     "label": "the PS5 Slim one"
+    },
+    {
+     "id": "EnXKA1fJBGs",
+     "label": "how to open a PS5 Slim"
+    }
+   ],
+   "out": [
+    "{label} is already up on our channel. The Slim has no dust holes like the first PS5, so we go to the fan under the small top cover.",
+    "We already made {label}, it's on the channel. No dust holes in the Slim, its fan sits right under the small top cover.",
+    "Yep, {label} is out on our channel. The Slim skips the dust holes, so you clean around the fan under the small top cover."
+   ],
+   "soon": [
+    "{label} is lined up on our channel. The Slim has no dust holes like the first PS5, its fan sits under the small top cover."
+   ]
+  },
+  {
+   "id": "slim_open",
+   "use": "asks how to open the PS5 Slim or how to take its cover off, or says the Slim cover is stuck",
+   "must": "\\bslim\\b",
+   "must2": "open|cover|panel|plate|off|remove|stuck|inside",
+   "not": "\\bps ?4\\b",
+   "videos": [
+    {
+     "id": "EnXKA1fJBGs",
+     "label": "the full Slim opening video"
+    }
+   ],
+   "fix": [
+    "On the Slim the clips are on the front edge. Unplug it, let it cool, then lift that front edge until it pops, the pop is normal.",
+    "Go for the front edge on the Slim, the back only sits on hooks. Unplug it, let it cool, then lift the front until the clips pop.",
+    "Slim covers lift from the front edge, and the loud pop is normal. Unplug it and let it cool first."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "slim_digital",
+   "use": "asks about the PS5 Slim digital edition / Slim without a disc drive",
+   "must": "\\bslim\\b",
+   "must2": "digital|disc|disk|drive",
+   "not": "\\bps ?4\\b",
+   "videos": [
+    {
+     "id": "FJQzsRcXDL0",
+     "label": "the Slim video"
+    }
+   ],
+   "fix": [
+    "Same spot on the digital Slim: the fan is under the small top cover, with or without a disc drive.",
+    "No disc drive changes nothing here, the Slim's fan still sits under the small top cover.",
+    "The digital Slim opens the same way, small top cover first, and the fan is right there."
+   ],
+   "tail_out": [
+    "{label} on our channel shows it."
+   ]
+  },
+  {
+   "id": "pro_video",
+   "use": "asks for a PS5 Pro video, or whether the Pro has the dust holes / a dust catcher",
+   "must": "\\bpro\\b",
+   "not": "\\bps ?4\\b|controller|dualsense",
+   "videos": [
+    {
+     "id": "ke17H6eOm3E",
+     "label": "the PS5 Pro one"
+    }
+   ],
+   "out": [
+    "{label} is already on our channel. The Pro does have a dust catcher, under the big cover on the logo side.",
+    "We already made {label}, it's up on the channel. Its dust catcher sits under the big cover on the logo side.",
+    "Yep, {label} is out on our channel. Look under the big cover on the logo side, that's where the Pro hides its dust catcher."
+   ]
+  },
+  {
+   "id": "pro_open",
+   "use": "asks how to open the PS5 Pro or how to take its cover off",
+   "must": "\\bpro\\b",
+   "must2": "open|cover|panel|plate|off|remove|stuck",
+   "not": "\\bps ?4\\b|controller|dualsense",
+   "videos": [
+    {
+     "id": "ke17H6eOm3E",
+     "label": "our PS5 Pro video"
+    }
+   ],
+   "fix": [
+    "On the Pro, unplug it, let it cool, lay it flat with the logo up and lift the front edge of the big cover. It pops loud, that's normal.",
+    "Lay the Pro flat with the logo up and lift the big cover by its front edge, the loud pop is normal. Unplug it and let it cool first."
+   ],
+   "tail_out": [
+    "{label} on the channel shows it."
+   ]
+  },
+  {
+   "id": "ps5_open",
+   "use": "asks how to open the ORIGINAL (first, 2020) PS5 or how to get its cover off, no Slim or Pro named",
+   "must": "open|cover|panel|plate|remove|take .*off",
+   "not": "\\bslim\\b|\\bpro\\b|\\bps ?4\\b|xbox|switch|controller",
+   "videos": [
+    {
+     "id": "yYK0EbSRt2A",
+     "label": "the full opening video"
+    }
+   ],
+   "fix": [
+    "For the first PS5: unplug it, let it cool, lay it down with the PlayStation logo up, lift that corner a little and slide the cover the long way, away from the logo.",
+    "On the original PS5 you don't pull, you slide. Unplug it, let it cool, logo side up, lift that corner a little, then slide the cover away from the logo."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ]
+  },
+  {
+   "id": "dust_holes_which",
+   "use": "asks which PS5 has the two dust holes, or where they are / whether theirs has them, no Slim or Pro named (NOT how to clean them)",
+   "must": "hole|dust",
+   "not": "\\bslim\\b|\\bpro\\b|\\bps ?4\\b|xbox|controller",
+   "videos": [
+    {
+     "id": "7wcDkJ484_E",
+     "label": "our dust holes video"
+    }
+   ],
+   "fix": [
+    "Those two dust holes are on the original PS5 from 2020, hidden under the cover. The Slim doesn't have them, and the Pro has its own dust catcher.",
+    "The original 2020 PS5 is the one with the two dust holes, under its cover. No such holes on the Slim, and the Pro has a dust catcher of its own."
+   ]
+  },
+  {
+   "id": "hold_fan",
+   "use": "asks how to hold the fan, why hold it, or whether it may spin while cleaning",
+   "must": "\\bfan\\b",
+   "not": "xbox|\\bps ?4\\b|switch",
+   "fix": [
+    "With the PS5 unplugged, rest one finger on a fan blade so it can't spin while you vacuum. Gentle is enough.",
+    "Just one finger on a blade, with the console unplugged. The point is that the fan doesn't spin while you clean it."
+   ]
+  },
+  {
+   "id": "vacuum_ok",
+   "use": "asks whether a vacuum is safe or allowed for cleaning a PS5",
+   "must": "vacuum|hoover",
+   "not": "xbox|switch",
+   "fix": [
+    "Sony's own safety guides say to vacuum the dust out. Unplug it first, stay on low power and hold the fan still.",
+    "Yes, vacuuming is in Sony's own safety guides. Console unplugged, low power, one finger on the fan so it doesn't spin."
+   ]
+  },
+  {
+   "id": "what_stand",
+   "use": "asks what stand, which stand is meant, or says they have no stand on their PS5",
+   "must": "stand",
+   "must2": "\\b(what|which|where|no|the|a) (\\w+ )?stand\\b",
+   "not": "xbox|switch|\\bps ?4\\b|bad|kill|upright|vertical",
+   "fix": [
+    "The stand is the round base that came in the box with the first PS5. For the Slim and the Pro the upright stand is sold separately.",
+    "That's the round base from the first PS5's box. On the Slim and the Pro the upright stand is sold separately, so yours may not have one."
+   ]
+  },
+  {
+   "id": "standing",
+   "use": "asks whether standing the PS5 upright is bad for it, or whether lying flat is better (NOT questions about the stand itself)",
+   "must": "upright|vertical|horizontal|stand(ing)? (it|them|up|my|your|the ps)|\\bstanding\\b|(lay|lie|lying|laying|put) .*(flat|down|side)",
+   "not": "xbox|switch|\\bps ?4\\b|\\b(a|the|this|what|which|no|without) stand\\b",
+   "videos": [
+    {
+     "id": "F8uT-ols32U",
+     "label": "a full video on standing or flat"
+    }
+   ],
+   "fix": [
+    "Sony says the cooling is the same standing or flat. Some repairers still prefer flat, but nobody has proven that standing kills it.",
+    "Nobody has proven that standing kills a PS5, and Sony says it cools the same both ways. Some repairers do prefer flat."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "overheat",
+   "use": "says or asks why the PS5 still overheats or gets hot, also after cleaning",
+   "must": "overheat|too hot|\\bhot\\b|heat",
+   "not": "xbox|switch|\\bps ?4\\b|controller|(doesn'?t|don'?t|never|not|isn'?t|no) (\\w+ )?(overheat|hot|heat)|how (do|can) (you|i) (know|tell)",
+   "videos": [
+    {
+     "id": "NFyAaW0n-y8",
+     "label": "a video on a PS5 that stays hot after cleaning"
+    }
+   ],
+   "fix": [
+    "Check the covers first. Sony says a PS5 can overheat when they aren't on right, so unplug it and push them until they click.",
+    "Start with two free checks: push the covers until they click, with the PS5 unplugged, and leave 4 inches of space on every side."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "stick_drift",
+   "use": "stick drift, controller moves by itself (PS5 controller)",
+   "must": "drift|by itself|on its own",
+   "not": "xbox|switch|joy|\\bps ?4\\b",
+   "videos": [
+    {
+     "id": "8gQJ-lIiqyo",
+     "label": "the full stick drift video"
+    },
+    {
+     "id": "EakIFBiVyw8",
+     "label": "our PS5 controller video"
+    }
+   ],
+   "fix": [
+    "Try the reset first: PS5 off, cable out, hold the tiny button by the Sony logo on the back of the controller for 5 seconds, plug the cable back in and press PS.",
+    "First free thing to try is the reset. PS5 off, cable out, press the tiny button by the Sony logo on the controller's back for 5 seconds, cable in, press PS."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "pad_connect",
+   "use": "PS5 controller won't connect, won't pair or won't sync",
+   "must": "connect|pair|sync",
+   "must2": "controller|dualsense|pad|remote",
+   "not": "xbox|switch|\\bps ?4\\b|wifi|wi-fi|internet",
+   "videos": [
+    {
+     "id": "vRulefIPBgY",
+     "label": "a full video on this"
+    }
+   ],
+   "fix": [
+    "Turn the PS5 off, pull the cable, hold the tiny button by the Sony logo on the controller's back for 5 seconds, then plug it in and press PS. Use a cable that carries data, not a charge-only one."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "ps4_loud",
+   "use": "PS4 (any) is loud, sounds like a jet, or how to clean a PS4",
+   "must": "\\bps ?4\\b",
+   "must2": "loud|jet|noise|noisy|fan|clean|dust|hot|heat",
+   "videos": [
+    {
+     "id": "Brnx-MduwPw",
+     "label": "our loud PS4 video"
+    }
+   ],
+   "fix": [
+    "PS4 off, wait until the light is out, pull the plug, then vacuum the side gap and the back vents on low power. That's in Sony's own guides.",
+    "Sony's guides for the PS4 say to vacuum the vents on low power. Turn it off, wait for the light to go out and unplug it first."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "ps4_blue",
+   "use": "PS4 blinks blue or won't start with a blue light",
+   "must": "\\bps ?4\\b",
+   "must2": "blue|blink",
+   "videos": [
+    {
+     "id": "DecYDbcdaPk",
+     "label": "a full PS4 blue light video"
+    }
+   ],
+   "fix": [
+    "Sony's first step for a blinking blue PS4: unplug it, wait 3 full minutes, plug it back in and turn it on."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "tail_soon": [
+    "{label} is coming on our channel, subscribe so you don't miss it.",
+    "{label} is coming on our channel."
+   ]
+  },
+  {
+   "id": "ps4_video",
+   "use": "asks for a PS4 video (PS4, PS4 Slim or PS4 Pro) without naming a problem",
+   "must": "\\bps ?4\\b",
+   "videos": [
+    {
+     "id": "Brnx-MduwPw",
+     "label": "a PS4 video"
+    },
+    {
+     "id": "DecYDbcdaPk",
+     "label": "a second PS4 video"
+    }
+   ],
+   "out": [
+    "{label} is already up on our channel, and it's about the fan that sounds like a jet.",
+    "We made {label}, it's on the channel now. That one is for a PS4 that sounds like a jet."
+   ],
+   "soon": [
+    "{label} is already scheduled on our channel, subscribe so you don't miss it.",
+    "{label} is lined up, it's coming on our channel."
+   ]
+  },
+  {
+   "id": "xbox_x",
+   "use": "asks for an Xbox or Xbox Series X video",
+   "must": "xbox|series x",
+   "not": "series s|one ?s|xbox one|\\b360\\b|\\b1s\\b|original",
+   "videos": [
+    {
+     "id": "nyHmOKw0A7o",
+     "label": "an Xbox Series X video"
+    },
+    {
+     "id": "BtUD2kGpwxM",
+     "label": "our console video"
+    }
+   ],
+   "out": [
+    "{label} is already on our channel, it's about one that keeps shutting off.",
+    "We already have {label} up on the channel, for a console that keeps shutting off."
+   ]
+  },
+  {
+   "id": "xbox_s",
+   "use": "asks for an Xbox Series S video",
+   "must": "series s",
+   "videos": [
+    {
+     "id": "lwTjRcvtCzE",
+     "label": "a full Xbox Series S video"
+    }
+   ],
+   "out": [
+    "{label} is up on our channel, it asks if the console can survive GTA 6."
+   ],
+   "soon": [
+    "{label} is coming on our channel, it asks if the console can survive GTA 6, subscribe so you don't miss it.",
+    "{label} is already lined up on our channel, about whether it survives GTA 6."
+   ]
+  },
+  {
+   "id": "saves",
+   "use": "asks how to save or back up PS5 save data, or whether saves get lost",
+   "must": "\\bsaves?\\b|save data|back ?up",
+   "not": "xbox|switch|\\bps ?4\\b",
+   "fix": [
+    "With PS Plus you can turn on auto-sync for your saves. Without it, back up the PS5 to a USB drive. Our free checklist is the first link on our channel page.",
+    "Two ways: auto-sync with PS Plus, or a PS5 backup on a USB drive without it. The free checklist is the first link on our channel page."
+   ]
+  },
+  {
+   "id": "request",
+   "use": "asks us to make a video on another console or handheld we have no video for (Switch, PS3, PS2, Xbox One, Xbox 360, Steam Deck, PS Portal and so on)",
+   "must": "switch|\\bps ?[123]\\b|vita|psp|\\b360\\b|xbox one|one ?s\\b|steam deck|rog ally|portal|\\bwii\\b|gamecube",
+   "log_topic": true,
+   "out_any": [
+    "That one is on our request list now, and the most asked consoles get picked first.",
+    "Noted, it goes on our request list. The most asked ones get made first.",
+    "Good call, that's on the request list now. We pick the most asked console first."
+   ]
+  }
+ ]
+}
