@@ -60,6 +60,21 @@ label.done:has(input:checked){border-color:var(--ok);background:#e7f7ee}
 .warn li b{display:block}
 .cta{display:block;width:100%;min-height:56px;border:0;border-radius:12px;background:var(--hot);color:#fff;font-size:23px;text-align:center;padding:16px;text-decoration:none;cursor:pointer;margin-top:12px}
 .cta.alt{background:#fff;color:var(--ink);border:2px solid var(--ink);padding:14px}
+nav{display:flex;gap:18px;flex:none;white-space:nowrap}
+nav a{text-decoration:underline!important;text-underline-offset:4px;padding:10px 0;margin:-10px 0}
+.vote{border:2px solid var(--ink);border-radius:14px;padding:22px 18px 20px;margin-top:10px}
+.vote .two{display:flex;gap:10px;margin-top:14px}
+.vote button{flex:1;min-height:56px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:600 18px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}
+.vote button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.vote #vn[aria-pressed=true]{background:var(--deep);border-color:var(--deep)}
+.vote ul{margin:12px 0 0;padding:0 0 0 20px}.vote li{margin:0 0 8px}
+.count{display:flex;align-items:baseline;gap:10px;margin:16px 0 0}.count b{font-family:Head,Arial,sans-serif;font-size:40px;line-height:1;color:var(--ok)}
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:16px -20px 0;padding:0 20px 10px}
+.shelf a{flex:0 0 142px;scroll-snap-align:start;scroll-margin-left:20px;text-decoration:none;font-weight:600;font-size:16px;line-height:1.25}
+.shelf img{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;margin-bottom:8px;background:var(--pale)}
+.say{margin:14px 0 0;padding:0;list-style:none}.say li{border-top:1px solid var(--line);padding:14px 0}.say q{display:block;font-size:18px}.say span{font-size:15px;color:var(--soft)}
+.ask{background:var(--pale);border-radius:14px;padding:24px 18px 20px;margin-top:30px}
+footer{margin-top:24px;border-top:1px solid var(--line)}
 footer{padding:26px 0 40px;font-size:15px;color:var(--soft)}
 footer p{margin:0 0 12px}
 [hidden]{display:none!important}
@@ -69,7 +84,7 @@ body:not([data-c=ps4]) .p4,body[data-c=ps4] .p5,body[data-c=ps4] .new,body[data-
 </style></head>
 <body data-c="ps5">
 <header>
-<div class="top"><span>Voxelbrief</span><span>Free console guide</span></div>
+<div class="top"><span>Voxelbrief</span><nav aria-label="Main"><a href="https://vid.site/voxelbrief">All guides</a><a href="#ask">Ask</a></nav></div>
 <img src="mike.jpg" alt="Mike, our 3D character in an orange hoodie, reading this guide on his phone" width="1200" height="840">
 <div class="in"><h1>If your <span id="hc">PS5</span> dies tonight, do your saves die too?</h1>
 <p>Three steps to check, and to make a second copy.</p></div>
@@ -127,16 +142,40 @@ body:not([data-c=ps4]) .p4,body[data-c=ps4] .p5,body[data-c=ps4] .new,body[data-
 </ul></div></div>
 
 <div class="in">
+<section id="worked"><div class="vote"><h2 class="pick" id="vq">Did this guide work for you?</h2>
+<div class="two" role="group" aria-labelledby="vq"><button id="vy" aria-pressed="false">Yes</button><button id="vn" aria-pressed="false">No</button></div>
+<div role="status"><p class="note" id="thx" hidden>Thanks. Send the guide to a friend who plays a lot.</p>
+<div id="no" hidden><p class="note">Sorry about that. Check these two first:</p>
+<ul><li><b>The drive isn't accepted.</b> It has to be FAT32 or exFAT.</li><li class="p5"><b>It's the drive you play PS5 games from.</b> That one can't hold a backup, use another.</li><li class="p4"><b>You're on another account.</b> Sign in with the one that made the saves.</li></ul><p class="note">Still stuck? <a href="#ask">Ask us below</a>.</p></div></div>
+<p class="count" id="cnt" hidden><b id="cy"></b><span>players said yes</span></p></div></section>
+<!-- Real comments only: checked, handle and platform, no photo. Stays hidden while the list is empty. -->
+<section id="players" hidden><h2 class="pick">Players say</h2><ul class="say"></ul></section>
+<section><h2 class="pick">What else is wrong?</h2>
+<p class="note">Pick the problem, watch the fix in 3D.</p>
+<div class="shelf">
+<a href="https://www.youtube.com/watch?v=7wcDkJ484_E"><img src="fix/dust.jpg" alt="" width="300" height="533" loading="lazy">PS5 full of dust</a>
+<a href="https://www.youtube.com/watch?v=yYK0EbSRt2A"><img src="fix/open.jpg" alt="" width="300" height="533" loading="lazy">Open a PS5 without breaking it</a>
+<a href="https://www.youtube.com/watch?v=FJQzsRcXDL0"><img src="fix/slim.jpg" alt="" width="300" height="533" loading="lazy">Dust inside a PS5 Slim</a>
+<a href="https://www.youtube.com/watch?v=nyHmOKw0A7o"><img src="fix/xbox.jpg" alt="" width="300" height="533" loading="lazy">Xbox shutting off</a>
+</div>
+<a class="cta alt" href="https://vid.site/voxelbrief">See all guides and fixes</a></section>
+<section id="ask"><div class="ask" style="margin-top:0"><h2 class="pick">Stuck? Ask the other players</h2>
+<p style="margin:8px 0 0">Write your question under our video. Other console owners read it too, and so do we.</p>
+<a class="cta" id="askb" href="https://www.youtube.com/watch?v=BtUD2kGpwxM">Ask in the comments</a>
+<p class="note">Opens YouTube. Please don't post your account name, email or serial number.</p></div></section>
 <section id="desk" hidden><h2 class="pick">Need a drive for this?</h2>
 <a class="cta alt" href="#">See what's on Mike's Desk</a>
 <p class="note">It opens our guides page. Some links there are affiliate links: if you buy, Voxelbrief may earn a commission, at no extra cost to you.</p></section>
 <section><h2 class="pick">Know someone with 200 hours in one game?</h2>
 <button class="cta" id="share">Copy this guide's link</button>
-<a class="cta alt" href="https://www.youtube.com/@voxelbrief">Watch the fixes in 3D</a></section>
-<footer><p><b>Where the steps come from:</b> Sony's support pages on <a href="https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/">PS5 backups</a>, <a href="https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/">cloud saves</a>, <a href="https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/">USB ports</a> and <a href="https://www.playstation.com/en-us/support/hardware/ps4-manage-storage-space/">PS4 storage</a>, and its <a href="https://www.playstation.com/en-us/legal/warranties/ps5/">US warranty</a>. We haven't tested a restore ourselves. A menu looks different? Tell us in a comment and we'll fix the guide.</p>
+</section>
+<footer><p><b>Where the steps come from:</b> Sony's support pages on <a href="https://www.playstation.com/en-us/support/hardware/back-up-ps5-data-USB/">PS5 backups</a>, <a href="https://www.playstation.com/en-us/support/subscriptions/ps5-ps-plus-cloud-storage/">cloud saves</a>, <a href="https://www.playstation.com/en-us/support/hardware/ps5-usb-ports-guide/">USB ports</a> and <a href="https://www.playstation.com/en-us/support/hardware/ps4-manage-storage-space/">PS4 storage</a>, and its <a href="https://www.playstation.com/en-us/legal/warranties/ps5/">US warranty</a>. We haven't tested a restore ourselves. A menu looks different? <a href="#ask">Tell us</a> and we'll fix the guide.</p>
+<p>Yes and No votes are only added up by a free outside counter. We ask for no name and no email.</p>
 <p>Written December 29, 2026. Mike is a 3D character we made. Voxelbrief is not affiliated with Sony.</p></footer>
 </div>
 <script>{
+/* Settings: change addresses here. ask = video whose comments take the questions (the guide's own Short once it is out). */
+const V={site:'voxelbrief1-gif.github.io',ask:'https://www.youtube.com/watch?v=BtUD2kGpwxM',count:'https://abacus.jasoncameron.dev',space:'voxelbrief-guides',key:'ps5-saves',from:10,say:[]};
 const d=document,$=i=>d.getElementById(i),B=[...d.querySelectorAll('.seg button')],T=[...d.querySelectorAll('input')];
 let S={};try{S=JSON.parse(localStorage.getItem('vb-ps5-saves')||'{}')}catch{}
 const draw=()=>{const c=d.body.dataset.c,p4=c=='ps4',two=$(p4?'t5':'t2').checked;
@@ -148,5 +187,17 @@ if(['ps5','slim','pro','ps4'].includes(S.c))d.body.dataset.c=S.c;
 (S.t||[]).forEach(i=>{if($(i))$(i).checked=true});
 B.forEach(b=>b.onclick=()=>{d.body.dataset.c=b.dataset.k;draw()});T.forEach(t=>t.onchange=draw);
 $('share').onclick=async e=>{const u=location.href.split('#')[0];try{await navigator.clipboard.writeText(u);e.target.textContent='Link copied'}catch{e.target.textContent=u}};
-draw()}</script>
+draw();
+/* vote: one per device, the number shows from 10 real Yes votes on */
+$('askb').href=V.ask;
+if(location.search=='?test')V.key+='-test'; /* our own test votes go to a separate counter */
+const live=location.hostname==V.site,api=(a,k)=>live?fetch(`${V.count}/${a}/${V.space}/${V.key}-${k}`,{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():null).catch(()=>null):Promise.resolve(null);
+const num=j=>{if(j&&j.value>=V.from){$('cy').textContent=j.value.toLocaleString('en-US');$('cnt').hidden=false}};
+let v=null;try{v=localStorage.getItem('vb-vote-'+V.key)}catch{}
+const show=()=>{$('vy').setAttribute('aria-pressed',v=='yes');$('vn').setAttribute('aria-pressed',v=='no');$('vy').disabled=$('vn').disabled=!!v;$('thx').hidden=v!='yes';$('no').hidden=v!='no'};
+const cast=k=>{if(v)return;v=k;try{localStorage.setItem('vb-vote-'+V.key,k)}catch{};show();api('hit',k).then(j=>{if(k=='yes')num(j)})};
+$('vy').onclick=()=>cast('yes');$('vn').onclick=()=>cast('no');show();api('get','yes').then(num);
+/* players say */
+if(V.say.length){V.say.forEach(([t,who,where])=>{const l=d.createElement('li'),q=d.createElement('q'),s=d.createElement('span');q.textContent=t;s.textContent=who+' on '+where;l.append(q,s);d.querySelector('.say').append(l)});$('players').hidden=false}
+}</script>
 </body></html>
