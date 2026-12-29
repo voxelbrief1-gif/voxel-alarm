@@ -1,0 +1,32 @@
+name: vb_breakdown
+# One-off read-only VoxelBrief breakdown (Dec 30 2026). Runs on push to its own branch. Public repo: logs show only status lines.
+on:
+  push:
+    branches: [vb-breakdown-1230]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: rclone
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+        run: |
+          [ -n "$TOK" ] || { echo "VB STOP: no Drive token"; exit 1; }
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+      - name: Breakdown
+        working-directory: ytapi
+        run: |
+          python vb_breakdown.py
+          rclone copyto vb_breakdown.json "vbdrive:VB_analytics/vb_breakdown_$(date +%F_%H%M).json" -q && echo "VB: on Drive VB_analytics" || echo "VB: Drive copy failed"
+          rm -f vb_breakdown.json
