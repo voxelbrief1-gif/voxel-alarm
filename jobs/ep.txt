@@ -1,0 +1,8 @@
+PX_build/PS5_EP1/farm
+code1.txz
+.35 10 12
+rough1
+18
+
+rough.mp3 960 12 12
+

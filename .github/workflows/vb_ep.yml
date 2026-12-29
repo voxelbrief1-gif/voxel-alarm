@@ -1,0 +1,43 @@
+name: vb-ep
+# Renders a 3D episode in parts on the free runners. jobs/ep.txt: 1 = Drive folder, 2 = code file, 3 = "scale samples fps", 4 = name of this run, 5 = number of parts, 6 = shots (empty = whole episode).
+# Scenes, voices and pictures stay on the private Drive; the log holds shot numbers and times only.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/ep.txt] }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { m: "${{ steps.a.outputs.m }}", n: "${{ steps.a.outputs.n }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: N=$(sed -n 5p jobs/ep.txt | tr -dc 0-9); echo "n=$N" >> $GITHUB_OUTPUT; echo "m=[$(seq -s, 0 $((N-1)))]" >> $GITHUB_OUTPUT
+  r:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { p: "${{ fromJSON(needs.plan.outputs.m) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: |
+          (sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 ffmpeg >/dev/null) & (pip -q install bpy==5.3.1 pillow) & bash px/drive.sh; wait
+          D=$(sed -n 1p jobs/ep.txt); K=$(sed -n 2p jobs/ep.txt); A=$(sed -n 3p jobs/ep.txt); R=$(sed -n 4p jobs/ep.txt); SH=$(sed -n 6p jobs/ep.txt)
+          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" -q; cat k/kit1.part* > k1.txz; sudo mkdir -p /home/user /mnt/project-files; sudo chown -R $USER /home/user /mnt/project-files; tar xJf k1.txz -C /; tar xJf k/$K -C /
+          cd /home/user/lc; SHARD=${{ matrix.p }} NSHARDS=${{ needs.plan.outputs.n }} python -W ignore farm.py $A $SH 2>&1 | grep -E "^OK|^FAIL|^PART|Error"
+          ls out | head -40; tar cf p${{ matrix.p }}.tar out; rclone copy p${{ matrix.p }}.tar "gd:$D/$R" -q
+  join:
+    needs: [plan, r]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install pillow numpy) & bash px/drive.sh; wait
+          D=$(sed -n 1p jobs/ep.txt); K=$(sed -n 2p jobs/ep.txt); A=$(sed -n 3p jobs/ep.txt); R=$(sed -n 4p jobs/ep.txt); J=$(sed -n 7p jobs/ep.txt); [ -z "$J" ] && exit 0
+          rclone copy "gd:$D" k --include "kit1.part*" --include "$K" --include "$(echo $J | cut -d' ' -f1)" -q; cat k/kit1.part* > k1.txz; sudo mkdir -p /home/user /mnt/project-files; sudo chown -R $USER /home/user /mnt/project-files; tar xJf k1.txz -C /; tar xJf k/$K -C /
+          mkdir fr; for d in $R $(sed -n 8p jobs/ep.txt); do rclone copy "gd:$D/$d" t --include "p*.tar" -q; for f in t/p*.tar; do tar xf $f -C fr; done; rm -rf t; done
+          set -- $J; X=$PWD; cd /home/user/lc; python join.py $X/fr/out $X/k/$1 $X/film.mp4 $2 $3 $4 $5; ls -la $X/film.mp4; rclone copy $X/film.mp4 "gd:$D/$R" -q
