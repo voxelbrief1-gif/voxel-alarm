@@ -36,3 +36,5 @@ with cf.ThreadPoolExecutor(3) as ex:
         for q, i in enumerate(r[:J.get('keep', 2)]): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ok[i][0], "-c:a", "flac", f"picked/{l['id']}_{q}.flac"])
         b = out[l["id"]][0] if r else {}; print("%-8s takes %d passed %d best %s near %.2f pitch %s len %.1f" % (l["id"], len(c), len(ok), b.get("score"), b.get("near", 0) or 0, round(b.get("pitch", 0)), b.get("dur", 0)), os.path.basename(b.get("file", "-"))[:40], flush=True); n_ = len(out); (n_ % 12 == 0) and push()
 push(); print("size", os.path.getsize("picked.tar"), "errors", len(L_ERR), L_ERR[:5])
+if os.path.getsize("picked.tar") > 9e6:
+    sh("split", "-b", "9000000", "-d", "picked.tar", f"{J['out']}.part"); [sh("rclone", "copyto", f, f"gd:PX_build/{JOB}/{f}", "-q") for f in sorted(glob.glob(f"{J['out']}.part*"))]; print("parts", len(glob.glob(f"{J['out']}.part*")))
