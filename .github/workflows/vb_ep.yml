@@ -5,6 +5,7 @@ name: vb-ep
 on:
   push: { branches: [ps5-ep1], paths: [jobs/ep.txt] }
 permissions: { contents: read }
+concurrency: { group: vb-ep, cancel-in-progress: false }
 env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
 jobs:
   plan:
