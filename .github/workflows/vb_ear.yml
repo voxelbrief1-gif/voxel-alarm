@@ -10,14 +10,16 @@ permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { p: [words, feeling, ears, natural, measured] } }
     env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", D: "${{ inputs.dir }}", SKIP: "${{ inputs.skip }}", HF_HUB_DISABLE_PROGRESS_BARS: "1" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install faster-whisper funasr soundfile; GIT_LFS_SKIP_SMUDGE=1 pip -q install "git+https://github.com/sarulab-speech/UTMOSv2.git") 2>&1 | tail -3 & bash px/drive.sh; wait
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install faster-whisper funasr soundfile; [ ${{ matrix.p }} = natural ] && GIT_LFS_SKIP_SMUDGE=1 pip -q install "git+https://github.com/sarulab-speech/UTMOSv2.git") 2>&1 | tail -3 & bash px/drive.sh; wait
           [ -n "$D" ] || { D=$(sed -n 1p jobs/ear.txt); export SKIP=$(sed -n 2p jobs/ear.txt); }
           rclone copy "gd:$D" in --exclude "out/**" -q; [ -f in/calib.tar ] && mkdir -p in/calib && tar xf in/calib.tar -C in/calib; ls in | head
-          python -W ignore voice/ear/ear.py in out 2>err.txt || tail -c 1500 err.txt; rclone copy out "gd:$D/out" -q
+          P=${{ matrix.p }}; A="measured,background,words,natural,feeling,ears,"; [ $P = measured ] && A="${A/measured,background,/}" || A="${A/$P,/}"
+          case ",$SKIP," in *",$P,"*) exit 0;; esac; mkdir -p out; SKIP="$A" timeout 45m python -W ignore voice/ear/ear.py in out 2>err.txt || tail -c 1500 err.txt; rclone copy out "gd:$D/out_$P" -q
