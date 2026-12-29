@@ -1,10 +1,9 @@
 PX_build/PS5_EP1/farm
 code11.txz
 1 16 12
-full1
-72
+shortA
+14
+301 2 3 153 3b 4 54 253 55 153b 56 57 58 159 59 63 67 70
+shortA.opus 1080 24 24
 
-ep6.opus 1920 24 24 2
-
-FILL=1
-# 2
+FILL=1 VERT=1
