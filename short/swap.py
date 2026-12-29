@@ -24,6 +24,7 @@ for sh in SW:
 subprocess.run([sys.executable,'-W','ignore',VC,'sw/cand','--out','sw/rep.json','--top','0'],check=True,stdout=subprocess.DEVNULL); R=json.load(open('sw/rep.json'))['lines']; real={v['from']:v['real'] for v in R.values()}
 for sh in SW:
     k=ID[sh]; L=TL['lines'][k]; c={n:v for n,v in real.items() if n.startswith(sh+'__')}; print('SWAP marks',sh,' '.join('%s %.2f'%(n.split('__')[1],v) for n,v in sorted(c.items(),key=lambda z:-z[1])))
+    if not c: print('SWAP',sh,'too short to mark, stays'); continue
     if c.get(sh+'__now',0)>=D.get('swap_below',2): print('SWAP',sh,'passes already'); continue
     b=max(c,key=c.get)
     if b.endswith('__now'): print('SWAP',sh,'stays'); continue
