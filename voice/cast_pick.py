@@ -11,7 +11,7 @@ P = ('You cast voice actors for an animated family film. Below are %d takes of O
 def one(l):
     c = []
     for g in l["ids"]:
-        for f in glob.glob(g + ".wav"):
+        for f in glob.glob(g + ".wav", recursive=True):
             m = json.load(open(f[:-4] + ".json")) if os.path.exists(f[:-4] + ".json") else {}
             c.append((f, m))
     n = max(1, len(l["text"].split())); ok = [x for x in c if l.get("free") or (x[1].get("match", 1) >= l.get("match", .86) and x[1].get("near", 1) >= J.get("near", .9) and .16 < x[1].get("dur", 1) / n < .95)] or sorted(c, key=lambda x: -(x[1].get("match", 0) + x[1].get("near", 0)))[:3]
