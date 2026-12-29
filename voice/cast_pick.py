@@ -8,6 +8,7 @@ ml = [x["name"].split("/")[-1] for x in json.load(urllib.request.urlopen(urllib.
 ver = lambda n: float((re.findall(r"gemini-(\d+(?:\.\d+)?)", n) or [0])[0]); ml = sorted([n for n in ml if n.startswith("gemini") and "flash" in n and not re.search("tts|image|embed|live|audio|exp|thinking|customtools|omni", n)], key=lambda n: ("lite" not in n, ver(n)), reverse=True)[:6]; print("MODELS", ml, flush=True)
 P = ('You cast voice actors for an animated family film. Below are %d takes of ONE line, spoken by %s. The line: "%s". How it should feel: %s. Judge like a picky viewer with headphones: a real person living this moment, natural breath, stress and melody? Punish robotic or sing-song melody, metallic buzz, slurred, cut or extra words, wrong emphasis, wrong mood. '
      'Use the whole 1-10 scale, no two takes the same total. Answer ONLY JSON: {"takes":[{"take":1,"human":1-10,"feel":1-10,"clean":1-10}]}')
+L_ERR = []
 def one(l):
     c = []
     for g in l["ids"]:
@@ -16,21 +17,22 @@ def one(l):
             c.append((f, m))
     n = max(1, len(l["text"].split())); ok = [x for x in c if l.get("free") or (x[1].get("match", 1) >= l.get("match", .86) and x[1].get("near", 1) >= J.get("near", .9) and .16 < x[1].get("dur", 1) / n < .95)] or sorted(c, key=lambda x: -(x[1].get("match", 0) + x[1].get("near", 0)))[:3]
     if not ok: return l, c, ok, {}
-    random.Random(5).shuffle(ok); ok = ok[:7]; pt = [{"text": P % (len(ok), l.get("who", "a man"), l["text"], l["feel"])}]
+    ok = sorted(ok, key=lambda x: -(x[1].get('match', 1) * 2 + x[1].get('near', 1) + min(x[1].get('melody', 4) or 0, 8) * .02))[:5]; random.Random(5).shuffle(ok); pt = [{"text": P % (len(ok), l.get("who", "a man"), l["text"], l["feel"])}]
     for i, (f, m) in enumerate(ok):
         o = f"/tmp/{l['id']}_{i}.mp3"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f, "-af", "loudnorm=I=-16:TP=-1.5", "-b:a", "96k", o], check=True); pt += [{"text": f"Take {i + 1}:"}, {"inline_data": {"mime_type": "audio/mp3", "data": base64.b64encode(open(o, "rb").read()).decode()}}]
     sc = {}
-    for a in range(8):
+    for a in range(6):
         mm = ml[(a + hash(l["id"])) % len(ml)]
         try:
-            r = urllib.request.Request(f"{API}/{mm}:generateContent", data=json.dumps({"contents": [{"parts": pt}], "generationConfig": {"temperature": .2, "response_mime_type": "application/json"}}).encode(), headers=H); j = json.loads(json.load(urllib.request.urlopen(r, timeout=150))["candidates"][0]["content"]["parts"][0]["text"]); j = j if isinstance(j, dict) else {"takes": j}
+            r = urllib.request.Request(f"{API}/{mm}:generateContent", data=json.dumps({"contents": [{"parts": pt}], "generationConfig": {"temperature": .2, "response_mime_type": "application/json"}}).encode(), headers=H); j = json.loads(json.load(urllib.request.urlopen(r, timeout=70))["candidates"][0]["content"]["parts"][0]["text"]); j = j if isinstance(j, dict) else {"takes": j}
             sc = {int(t["take"]) - 1: (t["human"], t["feel"], t["clean"]) for t in j["takes"]}; break
-        except Exception as e: time.sleep(7)
+        except Exception as e: L_ERR.append((mm, str(e)[:60])); time.sleep(4)
     return l, c, ok, sc
 os.makedirs("picked", exist_ok=True); out = {}
+def push(): json.dump(out, open("picked/pick.json", "w")); sh("tar", "cf", "picked.tar", "picked"); sh("rclone", "copyto", "picked.tar", f"gd:PX_build/{JOB}/{J['out']}.tar", "-q")
 with cf.ThreadPoolExecutor(3) as ex:
     for l, c, ok, sc in ex.map(one, J["lines"]):
-        r = sorted(range(len(ok)), key=lambda i: -(sc[i][0] * 1.4 + sc[i][1] * 1.3 + sc[i][2] * .8 if i in sc else 0)); out[l["id"]] = [dict(file=ok[i][0], score=sc.get(i), **{k: v for k, v in ok[i][1].items() if k != "id"}) for i in r]
+        r = sorted(range(len(ok)), key=lambda i: -(sc[i][0] * 1.4 + sc[i][1] * 1.3 + sc[i][2] * .8 if i in sc else 9 + 5 * (ok[i][1].get('near', 0) or 0) + min(ok[i][1].get('melody', 0) or 0, 8) * .3)); out[l["id"]] = [dict(file=ok[i][0], score=sc.get(i), **{k: v for k, v in ok[i][1].items() if k != "id"}) for i in r]
         for q, i in enumerate(r[:2]): subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ok[i][0], "-c:a", "flac", f"picked/{l['id']}_{q}.flac"])
-        b = out[l["id"]][0] if r else {}; print("%-8s takes %d passed %d best %s near %.2f pitch %s len %.1f" % (l["id"], len(c), len(ok), b.get("score"), b.get("near", 0) or 0, round(b.get("pitch", 0)), b.get("dur", 0)), os.path.basename(b.get("file", "-"))[:40], flush=True)
-json.dump(out, open("picked/pick.json", "w")); sh("tar", "cf", "picked.tar", "picked"); sh("rclone", "copyto", "picked.tar", f"gd:PX_build/{JOB}/{J['out']}.tar", "-q"); print("size", os.path.getsize("picked.tar"))
+        b = out[l["id"]][0] if r else {}; print("%-8s takes %d passed %d best %s near %.2f pitch %s len %.1f" % (l["id"], len(c), len(ok), b.get("score"), b.get("near", 0) or 0, round(b.get("pitch", 0)), b.get("dur", 0)), os.path.basename(b.get("file", "-"))[:40], flush=True); n_ = len(out); (n_ % 12 == 0) and push()
+push(); print("size", os.path.getsize("picked.tar"), "errors", len(L_ERR), L_ERR[:5])

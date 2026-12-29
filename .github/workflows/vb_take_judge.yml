@@ -10,7 +10,7 @@ permissions: { contents: read }
 jobs:
   j:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 100
     env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", JOB: "${{ inputs.job }}", DIR: "${{ inputs.dir }}", ONLY: "${{ inputs.only }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
