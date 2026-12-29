@@ -10,7 +10,7 @@ def wr(p, x, sr): subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", 
 def spot(i, kind, sev, why, src): REP[i].setdefault("spots", []).append(dict(kind=kind, sev=sev, why=why, src=src))
 db = lambda v: 20 * np.log10(max(1e-9, v)); rms = lambda x: float(np.sqrt(np.mean(x ** 2))) if len(x) else 0
 T0 = time.time(); say = lambda *a: print("[%4d s]" % (time.time() - T0), *a, flush=True)
-V = rd(I + "/voice.flac"); cut = lambda x, a, b, sr=SR: x[int(max(0, a) * sr):int(b * sr)]
+V = rd(I + "/voice.flac") if os.path.exists(I + "/voice.flac") else np.zeros(SR, "f4"); cut = lambda x, a, b, sr=SR: x[int(max(0, a) * sr):int(b * sr)]
 def measured():
     B = rd(I + "/bed.mp3") if os.path.exists(I + "/bed.mp3") else None; w = int(.02 * SR); prev = None
     for l in LN:
@@ -123,14 +123,24 @@ def ears():
         E_ = REP[l["id"]].get("ears", []); F = [[x for x in e["faults"] if x.get("sev", 1) >= 2] for e in E_]
         if len(F) > 1 and all(F): spot(l["id"], "ear:" + "+".join(sorted({x["kind"] for f in F for x in f})), 3, " | ".join("%.1f s %s: %s" % (x["t"], x["kind"], x.get("why", "")) for f in F for x in f)[:300], "both passes")
         elif any(F): spot(l["id"], "ear1:" + "+".join(sorted({x["kind"] for f in F for x in f})), 1, " | ".join("%.1f s %s: %s" % (x["t"], x["kind"], x.get("why", "")) for f in F for x in f)[:200], "one pass")
+def takes():
+    "other takes of weak lines (IN/takes.tar: ID_K.flac): words + naturalness side by side, so the better one is picked by number, not by feeling"
+    from faster_whisper import WhisperModel; import difflib, shutil, utmosv2
+    F = sorted(glob.glob(I + "/takes/*.flac")); shutil.rmtree("p16", ignore_errors=True); os.makedirs("p16"); m = WhisperModel("large-v3-turbo", compute_type="int8", cpu_threads=4); T = {}; TX = {l["id"]: l["text"] for l in LN}
+    for f in F:
+        n = os.path.basename(f)[:-5]; x = rd(f, 16000); wr("p16/L_%s.wav" % n, x / max(.05, np.abs(x).max()) * .7, 16000); seg, _ = m.transcribe(np.concatenate([np.zeros(4000, "f4"), x, np.zeros(4000, "f4")]).astype("f4"), language="en", beam_size=5, condition_on_previous_text=False); h = " ".join(q.text for q in seg)
+        a_, b_ = norm(TX[n.rsplit("_", 1)[0]]), norm(h); T[n] = dict(heard=h.strip(), wrong=sum(o[0] != "equal" and "".join(a_[o[1]:o[2]]) != "".join(b_[o[3]:o[4]]) for o in difflib.SequenceMatcher(None, a_, b_, autojunk=False).get_opcodes()), sec=round(len(x) / 16000, 2))
+    r = utmosv2.create_model(pretrained=True, device="cpu").predict(input_dir="p16", device="cpu", num_workers=2, batch_size=4, num_repetitions=1, remove_silent_section=True)
+    for x in r: T[os.path.basename(str(x["file_path"]))[2:-4]]["natural"] = round(float(x.get("predicted_mos", 0)), 2)
+    REP["_takes"] = T; [say("take %-7s natural %.2f, wrong words %d, %.1f s" % (n, q.get("natural", 0), q["wrong"], q["sec"])) for n, q in T.items()]
 def save():
     json.dump(REP, open(O + "/report.json", "w"), indent=1, default=float); L = []
     for l in LN:
         r = REP[l["id"]]; S = r.get("spots", []); n = sum(s["sev"] for s in S); src = {s["src"] for s in S}
         if S: L.append((n + 2 * (len(src) > 1), l, S))
     L.sort(key=lambda q: -q[0]); open(O + "/SPOTS.md", "w").write("# Weak spots, worst first (score: how many checks agree)\n" + "\n".join("- **%s** %d:%04.1f, score %d, \"%s\"\n%s" % (l["id"], l["t0"] // 60, l["t0"] % 60, n, l["text"][:60], "\n".join("  - %s (%s): %s" % (s["kind"], s["src"], s["why"]) for s in S)) for n, l, S in L)); return L
-pieces()
-for name, fn in dict(measured=measured, background=background, words=words, natural=natural, feeling=feeling, ears=ears).items():
+if os.path.exists(I + "/voice.flac"): pieces()
+for name, fn in dict(measured=measured, background=background, words=words, natural=natural, feeling=feeling, ears=ears, takes=takes).items():
     if name in SKIP: continue
     try: fn(); say(name, "done")
     except Exception: say(name, "FAILED", traceback.format_exc()[-600:])
