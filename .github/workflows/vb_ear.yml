@@ -5,6 +5,7 @@ on:
     inputs:
       dir: { required: true, description: "Drive folder with job.json, mix.mp3, voice.flac, bed.mp3, calib.tar" }
       skip: { required: false, default: '' }
+  push: { branches: [ps5-ep1, ear], paths: [jobs/ear.txt] }
 permissions: { contents: read }
 jobs:
   j:
@@ -17,5 +18,6 @@ jobs:
         with: { python-version: "3.11" }
       - run: |
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install torch==2.6.0 torchaudio==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu; pip -q install faster-whisper funasr soundfile; GIT_LFS_SKIP_SMUDGE=1 pip -q install "git+https://github.com/sarulab-speech/UTMOSv2.git") 2>&1 | tail -3 & bash px/drive.sh; wait
+          [ -n "$D" ] || { D=$(sed -n 1p jobs/ear.txt); export SKIP=$(sed -n 2p jobs/ear.txt); }
           rclone copy "gd:$D" in --exclude "out/**" -q; [ -f in/calib.tar ] && mkdir -p in/calib && tar xf in/calib.tar -C in/calib; ls in | head
           python -W ignore voice/ear/ear.py in out 2>err.txt || tail -c 1500 err.txt; rclone copy out "gd:$D/out" -q
