@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t --include "*.wav" -q; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q; wait
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; rclone copy "gd:PX_build/$JOB/$DIR" t --include "*.wav" -q || true; rclone copyto "gd:PX_build/$JOB/takes.json" job.json -q || true; wait
           if [ "$DIR" = cast ]; then rclone copyto "gd:PX_build/$JOB/${ONLY:-pick_job.json}" job.json -q; python3 voice/cast_pick.py job.json; exit; fi
           python3 voice/take_judge.py job.json t 2
