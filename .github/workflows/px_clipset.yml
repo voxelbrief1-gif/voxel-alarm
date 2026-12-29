@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-      - env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FOLDER: "${{ inputs.folder }}", MODE: "${{ inputs.mode }}", NAMES: "${{ inputs.names }}", WANT: "${{ inputs.want }}", UNTIL: "${{ inputs.until }}", STEP: "${{ inputs.step }}", GRID: "${{ inputs.grid }}", WIDTH: "${{ inputs.width }}", DEST: "${{ inputs.dest }}" }
+      - env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", FOLDER: "${{ inputs.folder }}", MODE: "${{ inputs.mode }}", NAMES: "${{ inputs.names }}", WANT: "${{ inputs.want }}", UNTIL: "${{ inputs.until }}", STEP: "${{ inputs.step }}", GRID: "${{ inputs.grid }}", WIDTH: "${{ inputs.width }}", DEST: "${{ inputs.dest }}" }
         run: |
           bash px/drive.sh
           [ "$MODE" = sheets ] && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core >/dev/null

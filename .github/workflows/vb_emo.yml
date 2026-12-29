@@ -4,7 +4,7 @@ name: vb-emo
 on:
   push: { paths: ["jobs/vb_emo.txt"] }
 permissions: { contents: write }
-env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
+env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -15,10 +15,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          bash px/drive.sh; JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gd:$JF" job.json -q
+          bash px/drive.sh; JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gdsafe:$JF" job.json -q
           pip -q install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
           pip -q install snac soundfile huggingface_hub "numpy<2" librosa faster-whisper imageio-ffmpeg llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-          python voice/emo_takes.py render job.json ${{ matrix.p }} takes && rclone copy takes "gd:$OF/takes" -q
+          python voice/emo_takes.py render job.json ${{ matrix.p }} takes && rclone copy takes "gdsafe:$OF/takes" -q
   judge:
     needs: render
     if: always()
@@ -29,8 +29,8 @@ jobs:
       - env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
         run: |
           bash px/drive.sh; sudo apt-get -qq install -y ffmpeg >/dev/null; pip -q install "numpy<2"
-          JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gd:$JF" job.json -q; rclone copy "gd:$OF/takes" takes -q
-          python3 voice/emo_takes.py judge job.json takes win | tee judge.txt; rclone copy win "gd:$OF/winners" -q
+          JF=$(sed -n 1p jobs/vb_emo.txt); OF=$(sed -n 2p jobs/vb_emo.txt); rclone copyto "gdsafe:$JF" job.json -q; rclone copy "gdsafe:$OF/takes" takes -q
+          python3 voice/emo_takes.py judge job.json takes win | tee judge.txt; rclone copy win "gdsafe:$OF/winners" -q
           mkdir -p voicetests/emo_1225; grep -E "^line|VARIANT" judge.txt > voicetests/emo_1225/result.txt
           git config user.name vb-daily; git config user.email vb-daily@users.noreply.github.com
           git add voicetests/emo_1225; git commit -qm "emo result (scores only)" && git pull -q --rebase && git push -q || true

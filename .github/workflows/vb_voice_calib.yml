@@ -7,13 +7,13 @@ jobs:
   j:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
-          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; B=gd:PX_build
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; B=gdsafe:PX_build
           mkdir -p o; rclone copy $B/vb_long_1225cb/vo o/cb_host --include "g0[0-3]*.wav" -q; rclone copy $B/vb_long_1226/cb/vo o/cb_zac --include "g0[0-4]*.wav" -q || true
           rclone copy $B/2026-12-25_S/vo o/cb_leo --include "*.wav" -q || true; rclone copy $B/vb_short_1226b/takes/host o/cb_host_short --include "*_[0-2].wav" -q || true
           for d in vb_short_1226 vb_short_1226b; do rclone copy $B/$d/reads o/qwen --include "*.wav" -q || true; done
@@ -24,4 +24,4 @@ jobs:
           pip -q install "transformers<5" praat-parselmouth soundfile remotezip librosa
       - run: python -W ignore voice/vc_calib.py o
       - if: always()
-        run: rclone copyto calib.json gd:PX_build/voice_check/calib2.json -q || true
+        run: rclone copyto calib.json gdsafe:PX_build/voice_check/calib2.json -q || true
