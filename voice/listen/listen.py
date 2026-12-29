@@ -76,7 +76,7 @@ for w in sorted({r['who'] for r in R}):
         for q,k,j in sorted(seen,reverse=True):
             if any(abs(L[k]['t0']-L[z]['t0'])<1.7 for z in kept): continue
             kept.append(k); p,r=L[k-1],L[k]; bad=r if abs(r['st'])>=abs(p['st']) else p
-            add(r['t0'],3 if q>=8 else 2 if q>=6 else 1,'voice jump',tag+'voice suddenly %s by %.0f semitones at "%s"'%('higher' if j>0 else 'lower',abs(j),r['text'][:40]),'another take of "%s"'%bad['text'][:40])
+            q-=2*(kind=='long'); add(r['t0'],3 if q>=8 else 2 if q>=6 else 1,'voice jump',tag+'voice suddenly %s by %.0f semitones at "%s"'%('higher' if j>0 else 'lower',abs(j),r['text'][:40]),'another take of "%s"'%bad['text'][:40])
         lm=np.median([r['lv'] for r in L])
         for r in L:
             q=r['lv']-lm
@@ -97,14 +97,15 @@ for w in sorted({r['who'] for r in R}):
         for miss,same,g in mi:
             miss-=off
             if miss>(.05 if a.voice else .16): add(g['t0'],1 if not a.voice else 3 if miss>.18 else 2 if miss>.1 else 1,'other voice',tag+'sounds like another person: "%s" (%.2f, expected %.2f)'%(g['text'][:40],same,exp(g['d'])),'another take, or no processing on this line')
+solo=bool(a.voice) and fit>.99   # a voice-only track was given as the mix: music and silence are not judged
 vl=np.median([r['lv'] for r in R]); lim=.7 if kind=='short' else 1.5
 ends=[(0,R[0]['t0'])]+[(p['t1'],q['t0']) for p,q in zip(R,R[1:])]+[(R[-1]['t1'],T)]
 for k,(s,e) in enumerate(ends):
     if e-s<=lim: continue
     b=db(em[int(s*100)+4:int(e*100)-4]); fill=float(np.percentile(b,50))-vl
     mid_=k>0 and k<len(ends)-1 and R[k-1]['text'][-1:] not in '.!?'
-    if fill<-4 or mid_ and e-s>1: add(s,3 if fill<-25 or mid_ and fill<-8 and e-s>1 else 2 if e-s>1.2 or fill<-12 or mid_ else 1,'empty pause','%.1f s without a word%s, only %.0f dB below the voice level there'%(e-s,' in the middle of a sentence' if mid_ else '',-fill),'close the gap, or put a sound or action there')
-q=db(em)<-46; i=0
+    if (fill<-4 or mid_ and e-s>1) and not (solo and not mid_): add(s,3 if fill<-25 or mid_ and fill<-8 and e-s>1 else 2 if e-s>1.2 or fill<-12 or mid_ else 1,'empty pause','%.1f s without a word%s, only %.0f dB below the voice level there'%(e-s,' in the middle of a sentence' if mid_ else '',-fill),'close the gap, or put a sound or action there')
+q=(db(em)<-46)&(not solo); i=0
 while i<n:
     if q[i]:
         j=i
@@ -133,8 +134,8 @@ if a.ears:
             for tg,z in C[a.id]['win'].items():
                 if tg!='all' and z[k]>=mark: add(float(tg),1,'ear: '+k,'%s (%s, %.2f)'%(what,m.split('/')[-1],z[k]),'look at the measured lines near it')
 for q in SP:   # a hidden word that is also heard wrong = a viewer misses it
-    if q['kind']=='sound over the words' and any(z['kind']=='word lost' and z['sev']>1 and -.3<z['t']-q['t']<2 for z in SP): q['sev']=3
-SP.sort(key=lambda s:(-s['sev'],s['t'])); bad=[s for s in SP if s['sev']>1]; fail=any(s['sev']==3 for s in SP) or len(bad)>3
+    if q['kind']=='sound over the words' and any(z['kind']=='word lost' and z['sev']>1 and -.3<z['t']-q['t']<2 for z in SP) and '(-' in q['what'] and int(re.search(r'\((-\d+) dB',q['what'])[1])<=-5: q['sev']=3
+SP.sort(key=lambda s:(-s['sev'],s['t'])); bad=[s for s in SP if s['sev']>1]; mn=max(1,T/40) if kind=='long' else 1; fail=sum(s['sev']==3 for s in SP)>=mn or len(bad)>3*mn   # a long may hold a few
 rep=dict(file=os.path.basename(a.mix),seconds=round(T,1),kind=kind,source=src,verdict='FIX' if fail else 'LOOK' if bad else 'OK',numbers=NUM,spots=SP,phrases=R); a.out and json.dump(rep,open(a.out,'w'),indent=1,default=float)
 print('%s  %s  %.1f s  %s  %s'%(rep['verdict'],os.path.basename(a.mix),T,src,json.dumps(NUM)))
 for s in SP: print('  %5.1f s  %s  %-20s %s -> %s'%(s['t'],'!'*s['sev'],s['kind'],s['what'],s['fix']))
