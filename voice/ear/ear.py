@@ -5,7 +5,7 @@ Checks: words (whisper on the MIX) | natural (UTMOSv2, MIT) | feeling (emotion2v
 OUT: report.json + SPOTS.md. The log holds ids and numbers only, never script words."""
 import sys, os, json, re, glob, subprocess, base64, time, urllib.request, collections, traceback, numpy as np
 I, O = sys.argv[1:3]; os.makedirs(O, exist_ok=True); J = json.load(open(I + "/job.json")); LN = J["lines"]; SR = 24000; REP = {l["id"]: dict(l) for l in LN}; SKIP = os.environ.get("SKIP", "").split(",")
-def rd(p, sr=SR): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(sr), "pipe:1"], capture_output=True, check=True).stdout, "<f4").copy()
+def rd(p, sr=SR): return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p] + (["-af", "pan=mono|c0=c0"] if "bed" in p or "mix" in p else []) + ["-f", "f32le", "-ac", "1", "-ar", str(sr), "pipe:1"], capture_output=True, check=True).stdout, "<f4").copy()
 def wr(p, x, sr): subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ac", "1", "-ar", str(sr), "-i", "pipe:0", p], input=x.astype("<f4").tobytes(), check=True)
 def spot(i, kind, sev, why, src): REP[i].setdefault("spots", []).append(dict(kind=kind, sev=sev, why=why, src=src))
 db = lambda v: 20 * np.log10(max(1e-9, v)); rms = lambda x: float(np.sqrt(np.mean(x ** 2))) if len(x) else 0
