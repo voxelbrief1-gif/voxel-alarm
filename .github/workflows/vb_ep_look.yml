@@ -1,0 +1,22 @@
+name: vb-ep-look
+# Looks at a joined episode on a free runner: small review copy, one picture a second on sheets, one-frame glitch check. jobs/ep_look.txt: 1 = run folder (vbpool BUILDS/PS5_EP1/farm/<run>/film.mp4), 2 = seconds between pictures, 3 = "columns rows width" of a sheet, 4 = exact seconds for full-size pictures. Out: vb2drive BUILDS/PS5_EP1/show, one tar + review pieces.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/ep_look.txt] }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & (pip -q install numpy) & bash px/drive.sh; wait; bash drive2/setup.sh | tail -3
+          R=$(sed -n 1p jobs/ep_look.txt); G=$(sed -n 2p jobs/ep_look.txt); set -- $(sed -n 3p jobs/ep_look.txt); T=$(sed -n 4p jobs/ep_look.txt); mkdir l
+          rclone copyto "vbpool:BUILDS/PS5_EP1/farm/$R/film.mp4" film.mp4 -q; ls -la film.mp4
+          [ -n "$G" ] && ffmpeg -y -v error -i film.mp4 -vf "fps=1/$G,scale=$3:-1,drawtext=text='%{pts\:hms}':fontsize=18:fontcolor=yellow:x=4:y=4,tile=$1x$2" -q:v 3 l/sheet_%02d.jpg
+          for t in $T; do ffmpeg -y -v error -ss $t -i film.mp4 -frames:v 1 -q:v 2 l/t_$t.jpg; done
+          python3 voice/ep_glitch.py film.mp4 24 > l/glitch.txt; ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_frames,bit_rate -of default=nw=1 film.mp4 > l/probe.txt
+          tar cf ${R}_look.tar -C l .; ls -la ${R}_look.tar
+          if [ -n "$G" ]; then ffmpeg -y -v error -i film.mp4 -vf scale=960:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 128k -movflags +faststart rv.mp4; split -b 8900000 -d -a 1 rv.mp4 ${R}_rv.; fi
+          split -b 8900000 -d -a 1 ${R}_look.tar ${R}_look.; for f in ${R}_look.? ${R}_rv.?; do [ -f $f ] && rclone copyto $f "vb2drive:BUILDS/PS5_EP1/show/$f" -q; done; ls -la ${R}_*
