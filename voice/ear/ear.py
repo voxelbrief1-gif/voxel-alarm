@@ -58,6 +58,15 @@ def words():
         REP[l["id"]]["heard"] = best[0].strip()
         if best[1]: bad += 1; spot(l["id"], "words", 2, "; ".join("%s: '%s' heard as '%s'" % x for x in best[1])[:200], "whisper")
     say("words: lines that differ", bad, "of", len(LN))
+def background():
+    "scene by scene: how calm is what lies under the voice (rule in BUILD_START_KIT.md, MUSIC UNDER THE VOICE)"
+    M = rd(I + "/mix.mp3", 32000); B = rd(I + "/bed.mp3", 32000) if os.path.exists(I + "/bed.mp3") else None; W = 2048; f = np.fft.rfftfreq(W, 1 / 32000); out = {}
+    for name, a, b in J.get("scenes", [["all", 0, len(M) / 32000]]):
+        x = cut(M, a, b, 32000); r = 20 * np.log10(np.sqrt((x[:len(x) // 3200 * 3200].reshape(-1, 3200) ** 2).mean(1)) + 1e-9); S = np.abs(np.fft.rfft(x[:len(x) // W * W].reshape(-1, W) * np.hanning(W))) ** 2; e = S.sum(1); Q = S[e <= np.percentile(e, 15)].mean(0); h = 10 * np.log10(Q[(f > 2000) & (f < 10000)].sum() / W / W + 1e-12); g = np.percentile(r, 90) - np.percentile(r, 10); q = dict(gap=round(float(g), 1), hiss=round(float(h), 1))
+        if B is not None:
+            y = cut(B, a, b, 32000); Z = np.abs(np.fft.rfft(y[:len(y) // W * W].reshape(-1, W) * np.hanning(W))) ** 2; z = Z.mean(0); q["shrill"] = round(float(10 * np.log10(z[(f > 2500) & (f < 8000)].sum() / (z[f > 60].sum() + 1e-12) + 1e-9)), 1)
+        q["ok"] = bool(g >= 10 and h <= -40); out[name] = q; say("background", name, q)
+    REP["_background"] = out
 def pieces(): 
     os.makedirs("p16", exist_ok=True); V16 = rd(I + "/voice.flac", 16000)
     for l in LN: x = cut(V16, l["t0"] - .02, l["t1"] + .05, 16000); wr("p16/L_%s.wav" % l["id"], x / max(.05, np.abs(x).max()) * .7, 16000)
@@ -115,13 +124,13 @@ def ears():
         if len(F) > 1 and all(F): spot(l["id"], "ear:" + "+".join(sorted({x["kind"] for f in F for x in f})), 3, " | ".join("%.1f s %s: %s" % (x["t"], x["kind"], x.get("why", "")) for f in F for x in f)[:300], "both passes")
         elif any(F): spot(l["id"], "ear1:" + "+".join(sorted({x["kind"] for f in F for x in f})), 1, " | ".join("%.1f s %s: %s" % (x["t"], x["kind"], x.get("why", "")) for f in F for x in f)[:200], "one pass")
 def save():
-    json.dump(REP, open(O + "/report.json", "w"), indent=1); L = []
+    json.dump(REP, open(O + "/report.json", "w"), indent=1, default=float); L = []
     for l in LN:
         r = REP[l["id"]]; S = r.get("spots", []); n = sum(s["sev"] for s in S); src = {s["src"] for s in S}
         if S: L.append((n + 2 * (len(src) > 1), l, S))
     L.sort(key=lambda q: -q[0]); open(O + "/SPOTS.md", "w").write("# Weak spots, worst first (score: how many checks agree)\n" + "\n".join("- **%s** %d:%04.1f, score %d, \"%s\"\n%s" % (l["id"], l["t0"] // 60, l["t0"] % 60, n, l["text"][:60], "\n".join("  - %s (%s): %s" % (s["kind"], s["src"], s["why"]) for s in S)) for n, l, S in L)); return L
 pieces()
-for name, fn in dict(measured=measured, words=words, natural=natural, feeling=feeling, ears=ears).items():
+for name, fn in dict(measured=measured, background=background, words=words, natural=natural, feeling=feeling, ears=ears).items():
     if name in SKIP: continue
     try: fn(); say(name, "done")
     except Exception: say(name, "FAILED", traceback.format_exc()[-600:])
