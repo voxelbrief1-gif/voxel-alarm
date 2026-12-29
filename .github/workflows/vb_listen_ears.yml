@@ -1,0 +1,28 @@
+name: vb-listen-ears
+# Open models that hear voice + music together (Kaggle GPU, private). Folder on the private Drive holds clips.tar (*.opus) + job.json; result ears.json goes back there. The log has clip ids and numbers only.
+on:
+  workflow_dispatch: { inputs: { dir: { required: true } } }
+  push: { branches: [listen], paths: [jobs/listen_ears.txt] }
+permissions: { contents: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", KU: "${{ secrets.KAGGLE_USERNAME }}", KT: "${{ secrets.KAGGLE_API_TOKEN }}", D: "${{ inputs.dir }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          pip -q install -U kaggle six & bash px/drive.sh; wait; [ -n "$D" ] || D=$(sed -n 1p jobs/listen_ears.txt)
+          T2="$(printf '%s' "$KT" | grep -oE 'KGAT_[A-Za-z0-9]+' | head -1 || true)"; [ -n "$T2" ] && KT="$T2"; echo "::add-mask::$KT"; echo "::add-mask::$KU"
+          export KAGGLE_USERNAME="$KU" KAGGLE_API_TOKEN="$KT"; mkdir -p ~/.kaggle; printf '%s' "$KT" > ~/.kaggle/access_token; chmod 600 ~/.kaggle/access_token
+          mkdir -p in; rclone copyto "gd:$D/job.json" in/job.json -q; rclone copyto "gd:$D/clips.tar" c.tar -q; tar xf c.tar -C in; ls in | wc -l
+          python voice/listen/kg_go.py in out vb-listen; rclone copyto out/ears.json "gd:$D/ears.json" -q; rclone copy out "gd:$D/log" --include "*.log" -q
+          python - <<'P'
+          import json; R=json.load(open('out/ears.json'))
+          for m,r in R.items():
+              if m[0]=='_': print(m,[(a,b[-300:]) for a,b in r.items()]); continue
+              print('##',m); ks=list(next(iter(r.values()))['win']['all'])
+              for c,v in r.items(): print('%-14s'%c,' '.join('%s %.2f/%.2f@%s'%(k,v['win']['all'][k],*max((w[k],t) for t,w in v['win'].items() if t!='all')) for k in ks))
+          P
