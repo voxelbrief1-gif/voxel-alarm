@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Council question (plain text)"
+        description: "PRIVATE: PX_build/<folder>/<file.txt> on the Drive; answers go back there, nothing is printed"
         required: true
 permissions:
   contents: read
@@ -21,10 +21,15 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROMPT: ${{ inputs.prompt }}
+          TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+          CID: ${{ secrets.RCLONE_CLIENT_ID }}
+          CSEC: ${{ secrets.RCLONE_CLIENT_SECRET }}
+          F: ${{ inputs.prompt }}
         run: |
-          printf '%s' "$PROMPT" > prompt.txt
-          python vb_router.py all prompt.txt council_out.md || true
-          cat council_out.md
-      - uses: actions/upload-artifact@v4
-        with: { name: council_out, path: council_out.md, retention-days: 3 }
+          bash px/drive.sh
+          rclone copyto "gd:PX_build/$F" /tmp/q.txt -q
+          sed -i 's/max_tokens=2500/max_tokens=5000/' vb_router.py
+          VB_ROUTER_LOG=/tmp/l.csv VB_ROUTER_STATE=/tmp/s.json python vb_router.py all /tmp/q.txt /tmp/a.md 2>/tmp/err.txt || true
+          grep -o "council skip.*" /tmp/err.txt | cut -c1-160 || true
+          grep -c "^=====" /tmp/a.md
+          rclone copyto /tmp/a.md "gd:PX_build/${F%.txt}_answers.md" -q
