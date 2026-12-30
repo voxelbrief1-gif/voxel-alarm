@@ -1,4 +1,4 @@
-# VoxelBrief digest (2026-12-30 22:51 UTC)
+# VoxelBrief digest (2026-12-30 23:29 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [5] First PlayStation Plus Games for 2027 Confirmed | GameSpot, Google News, IGN, Kotaku, Push Square | REWARD
@@ -12,7 +12,6 @@
 - [2] Game of the Year: Best PS5 Developer of 2026 | Insider Gaming, Push Square | LEAK
 - [2] Hobbyists Are Running Neural Networks Inside Super Mario Bros. - Yahoo Tech | Dexerto, Google News | -
 - [2] GTA 6 is "a smart game that assumes its players are smart," veteran dev says | GamesRadar, Google News | -
-- [2] Final Fantasy 7's Tetsuya Nomura Explains Why He Proposed Its Most Famous Death - OpenCritic | GamesRadar, Google News | -
 - [2] Game of the Year: #3 - Resident Evil Requiem Weds the Series' Greatest Pillars Under One Roof | Google News, Push Square | -
 - [2] STALKER 2 Team Teases Its 'Next Chapter' Coming In 2027 | Google News, Pure Xbox | -
 - [2] GTA 6 wins Digital Foundry’s 2026 graphics crown, 30fps target and all - Digg | Google News, Pure Xbox | -
@@ -31,6 +30,7 @@
 - [1] Resident Evil Has Ruled Horror Gaming for 30 Years by Always Being Ahead of the Curve | IGN | -
 - [1] Streamer Stableronaldo Is Subjecting Himself to 72 Hours of White Room Torture | IGN | STREAMER
 - [1] Hogwarts Legacy Map and Guide: Your Comprehensive Companion Tool | IGN | -
+- [1] That Jurassic Park Survival Horror Game Is Still Coming As CEO Admits He’s ‘A Little Frustrated’ By How Long It’s Taking | Kotaku | -
 - [1] Queen’s Domain 2 Isn’t Happening, Devs Say, But They Want To Make A Resident Evil-Like In The Same Universe | Kotaku | -
 - [1] Scientology ‘Speedrunner’ Charged With Hate Crime Over Social Media Stunt | Kotaku | -
 - [1] Games Of The Year 2026, According To Kotaku Readers | Kotaku | -
@@ -40,15 +40,14 @@
 - [1] GTA 6 Dataminers Claim To Have Discovered An Unused Setting That Addresses One Of The Game’s Most Debated Features | Kotaku | -
 - [1] Vibe-Coded Website Steals 6 Years Of Work From Beloved Game UI Database: ‘I Won’t Lie, This Felt Like A Knife In My Chest’ | Kotaku | -
 - [1] Sunsoft Had No Choice But To Sell A Million Copies Of A Terrible NES Game, Here’s How They Pulled It Off | Kotaku | -
+- [1] WoW: Forever Uber-style taxi mod caught giving advantages to real money supporters | PC Gamer | -
 - [1] My favorite game of 2026 looks like it comes from 1996 | PC Gamer | -
 - [1] The definition of a PC is changing, and I don't mind | PC Gamer | -
 - [1] PC Gamer chief cozy officer Lauren Morton's top 10 games of 2026 | PC Gamer | -
 - [1] PC Gamer Hardware Awards: The best PC case of 2026 is... the Corsair Air 5400 | PC Gamer | -
 - [1] PC Gamer's most-read news stories of 2026: Fallout, layoffs, crime, and more Fallout | PC Gamer | CONTROVERSY
-- [1] PC Gamer Hardware Awards: The best webcam of 2026 is... the Yololiv Yolocam S3 | PC Gamer | -
 
 ## Google Trends US (game related)
-- playstation plus january 2027 games
 
 ## Epic free now
 - Another Crab's Treasure
