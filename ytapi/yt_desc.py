@@ -46,6 +46,7 @@ def same(a, b, desc):
     for k in ("privacyStatus", "publishAt", "license", "embeddable", "madeForKids", "selfDeclaredMadeForKids", "containsSyntheticMedia"):
         if a["status"].get(k) != b["status"].get(k): bad.append("status." + k)
     return bad
+SHOP = json.load(open("shop_lines.json"))
 mode, what = sys.argv[1], sys.argv[2]
 vids = get(all_ids() if what == "ALL" else what.split(","))
 if mode == "plan": json.dump(vids, open("desc_before.json", "w"), ensure_ascii=False)
@@ -53,16 +54,18 @@ done = 0
 for v in vids:
     vid, st = v["id"], v["status"]; pub = st["privacyStatus"] == "public"; old = v["snippet"].get("description", "")
     if v["snippet"]["channelId"] != CH: print("VB STOP: other channel", vid); sys.exit(1)
+    # branch desc-shop: ONE affiliate block (shop_lines.json) under the guide line, nothing else changes
     short = secs(v["contentDetails"].get("duration")) <= 180
+    if vid not in SHOP or short: print("VB skip (no shop line, or a Short)", vid); continue
     if not pub and not st.get("publishAt"): print("VB skip (private, no time)", vid); continue
-    if short and len(OLD.findall(old)) == 1: new = OLD.sub(lambda m: line(vid, True), old)   # first wording -> second wording
-    elif "getvoxelbrief.com" in old.lower(): print("VB skip (has it)", vid); continue
-    else:
-        new, add = insert(old, line(vid, short))
-        assert new.replace(add, "", 1) == old
+    if "awin1.com" in old: print("VB skip (has it)", vid); continue
+    m = re.search(r"^Free step-by-step [^\n]*getvoxelbrief\.com[^\n]*$", old, re.M)
+    if not m: print("VB skip (no guide line)", vid); continue
+    add = "\n\n" + SHOP[vid]; new = old[:m.end()] + add + old[m.end():]
+    assert new.replace(add, "", 1) == old
     if len(new.encode()) > 5000: print("VB skip (too long)", vid, len(new.encode())); continue
     if mode == "plan":
-        print("VB plan", vid, "Short" if short else "long", "len", len(old), "hub" if "vid.site" in old else "-", "|", " // ".join(new.split("\n")[:4])[:330] if pub else "(not public yet)"); continue
+        print("VB plan", vid, "Short" if short else "long", "len", len(old), "hub" if "vid.site" in old else "-", "|", " // ".join(new.split("\n")[1:7])[:900] if pub else "(not public yet)"); continue
     f = get([vid])[0]
     if f["snippet"].get("description", "") != old: print("VB skip (text just changed)", vid); continue
     sn = {k: x for k, x in f["snippet"].items() if k not in RO}; sn["description"] = new
