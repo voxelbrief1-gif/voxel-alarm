@@ -1,9 +1,9 @@
 PX_build/PS5_EP1/farm
-code20.txz
-1 16 12
-shortAring2
-1
-153b
+code23.txz
+1 16 24
+shortAlive
+6
+3 3b 57 159 59 70
 shortA11.opus 1080 24 24
-shortA shortAfix shortAloop
-FILL=1 VERT=1
+shortA shortAfix shortAloop shortAring2
+VERT=1
