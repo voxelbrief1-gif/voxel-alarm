@@ -126,3 +126,9 @@ jobs:
           rclone copyto desc_before.json "vbdrive:VB_meta/desc_before_$(date -u +%Y%m%d_%H%M%S).json" -q && echo "VB: old texts saved on Drive VB_meta" || { echo "VB STOP: backup failed"; exit 1; }
           [ "$MODE" = desc_apply ] || exit 0
           python yt_desc.py apply "$WHAT"
+
+      - name: Our own comments from a job file
+        if: env.MODE == 'pins_look' || env.MODE == 'pins_apply'
+        working-directory: ytapi
+        env: { JOB: "${{ github.event.inputs.job }}" }
+        run: python yt_pins.py "${MODE#pins_}" "$JOB"
