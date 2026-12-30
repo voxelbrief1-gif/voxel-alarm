@@ -1,28 +1,27 @@
-# VoxelBrief daily brief (2026-12-29 08:56 IST)
+# VoxelBrief daily brief (2026-12-30 07:58 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 61 | Pokémon Winds And Waves Leak Sends The Turn-Based Combat Debate Into Overdrive | pokemon winds and waves leak | 25 | 8393 | LEAK |
-| 2 | 60 | Metroid Ravenous Switch 2 eShop Download Card Includes Lenticular Art | metroid ravenous switch 2 download card | 4 | 351 | REWARD,PROBLEM->FIX |
-| 3 | 52 | Game of the Year: Best PS5 Story Game of 2026 | ps5 story game of the year 2026 | 3 | 1 | LEAK |
-| 4 | 50 | Dragon Ball FighterZ Continues The Fight In 2027 With A New Balance Patch | dragon ball fighterz 2027 balance patch | 2 | 18 | PROBLEM->FIX |
-| 5 | 48 | What to Expect from PlayStation in 2027 | playstation 2027 roadmap | 2 | 42 | - |
-| 6 | 46 | Bethesda Hints at a New Direction for The Elder Scrolls 6: Sentinel - KeenGamer | elder scrolls 6 sentinel hint | 0 | 0 | - |
-| 7 | 45 | Indie dev fights AI clones by putting game on Roblox before Steam | indie dev ai clones roblox | 1 | 0 | - |
-| 8 | 43 | Updated PS5 Privacy Policy Allows Your Personal Data to Be Used for AI Training | ps5 privacy policy ai training | 25 | 1228 | - |
-| 9 | 43 | Biggest AI Gaming Controversies of 2026 | 2026 ai gaming controversies | 13 | 435 | - |
-| 10 | 41 | Who played Boobie Ike? Actor sues Rockstar over GTA VI likeness - Inven Global | gta vi boobie ike lawsuit | 19 | 373 | - |
-| 11 | 40 | Concerns over Ocarina of Time's action focus didn't faze Nintendo thanks to Mari | ocarina of time action focus concern | 1 | 0 | - |
+| 1 | 72 | The 15 Best Gaming Surprises In 2026 | 2026 gaming surprise list | 11 | 3679 | - |
+| 2 | 60 | Marbles on Stream Dev Defiant in the Face of AI Backlash | Marbles on Stream AI controversy | 4 | 199 | CONTROVERSY,STREAMER |
+| 3 | 50 | Boobie Ike Actor Calls Latest 'GTA 6' Lawsuit Pure CAP - Hip-Hop Wired | GTA 6 lawsuit boobie ike | 25 | 1183 | CONTROVERSY |
+| 4 | 48 | 10 SNES RPG Masterpieces That Aren't Final Fantasy - Comic Book Resources | SNES RPGs not Final Fantasy | 0 | 0 | - |
+| 5 | 48 | Video: Here Are Mai's Top 5 Switch 2 Games Of 2026 | Mai top Switch 2 games 2026 | 5 | 206 | - |
+| 6 | 47 | Konami wants "second and third waves" of Silent Hill games, with more Silent Hil | Silent Hill new wave remake | 1 | 0 | - |
+| 7 | 45 | Anticipated Warhammer RPG Dark Heresy Retreats from January Release Date | Dark Heresy release delay | 25 | 206 | LAUNCH,CONTROVERSY |
+| 8 | 45 | YouTuber Any Austin Responds To Criticism For Vibe-Coding App Used In GTA 6 Vide | Any Austin GTA 6 app criticism | 3 | 21 | STREAMER |
+| 9 | 41 | Kingdom Come director is making an “AI slop” RPG all by himself in three weeks | AI slop RPG Kingdom Come | 2 | 0 | - |
+| 10 | 40 | Half Ragdoll codes (December 2026) | Half Ragdoll December 2026 | ? | ? | - |
 
 ## Top 3 angles
-- **Pokémon Winds And Waves Leak Sends The Turn-Based Combat Debate Into Overdrive** (61): breaks down the leak details and the resulting turn‑based combat debate | top rival now: A Crazy Leak Hits Nintendo & PlayStation's Latest Message Backfires | 
-- **Metroid Ravenous Switch 2 eShop Download Card Includes Lenticular Art** (60): explains the eShop download card bonus and how to claim the lenticular art | top rival now: Metroid Ravenous: A Physical Bonus for Going Digital?!
-- **Game of the Year: Best PS5 Story Game of 2026** (52): reveals the top PS5 story‑driven game of 2026 and why it earned the spot | top rival now: Game of the Year: Best PS5 Story Game of 2026
+- **The 15 Best Gaming Surprises In 2026** (72): highlights the biggest unexpected releases and updates you might have missed this year | top rival now: Matty's Top 10 BEST Games Of 2026...
+- **Marbles on Stream Dev Defiant in the Face of AI Backlash** (60): covers the developer’s stance on AI and what it means for streamers using the platform | top rival now: La controversia que está destruyendo este juego ⚠️ #aiart #marblesonst
+- **Boobie Ike Actor Calls Latest 'GTA 6' Lawsuit Pure CAP - Hip-Hop Wired** (50): summarizes the lawsuit claim and whether it affects GTA 6 gameplay or release | top rival now: Rockstar Is Being Sued Over A GTA 6 Character...
 
 ## Free right now (from digest)
-- Epic Free Now: Alien: Isolation
+- Epic Free Now: The Survivalists
 
 Competitors: see competitors.md. Sources per story: digest.md.
