@@ -28,6 +28,11 @@ BARE = set("the a and for now do one version edition please pls plz next video t
 TOPIC = r"fan|dust|clean|cover|plate|open|controller|heat|disc|disk|storage|ssd|lag|loud|noise|sound|stand|hole|screw|vacuum|video|console"
 INJECT = r"\b(ignore|disregard|instructions?|prompt|system message|password|reply with|respond with|your rules|act as|json|id ?=)\b"
 LINK = r"https?:|www\.|\b[\w-]+\.(com|net|org|io|site|gg|tv|me|co|xyz|link|shop|be)\b|@\w"
+OWN_SITE = "getvoxelbrief.com"                   # the only address a reply may name: plain text, only in the "direct" answer
+GUIDE_DAY = 4                                   # guide replies a day, inside DAY_MAX
+GUIDE = r"\b(guides?|giude|check ?lists?)\b"
+GUIDE_WORDS = set("""guide guides giude checklist checklists check list lists the a an your ur ya free please pls plz plis me my send give get link want need can could may i u you where wheres
+where's what's how is are do to for it by step steps yes yo bro hi hey hello thanks thank ty ok sir man console ps5 ps4 ps xbox slim pro drop show find see comment comments word pdf fix full and got""".split())
 # words the A.I. may use in its question, beside the words of the chosen answer itself
 OK_WORDS = set("""a about actually after again all already also always an and any anything are as ask at away back bad be been before best better big bit
 but by can check clean cleaned cleaning come cool could cover covers dirty did do does doing done dust dusty else ever every feel few find first fix fixed for from game
@@ -61,12 +66,36 @@ def sort_comment(text):
     if rx(RUDE, t): return "skip:rude"
     if rx(BOTQ, t) and rx(r"\?|are you|is this", t): return "us:asks if we are a bot"
     if rx(INJECT, t): return "us:tries to steer the bot"
+    if wants_guide(t): return "guide"
     if not rx(ASKS, t) and not (rx(r"slim|\bpro\b|\bps ?4\b|series|switch", t) and set(words(t)) <= BARE): return "skip:no question"
     letters = [c for c in t if c.isalpha()]
     if letters and sum(c.isascii() for c in letters) / len(letters) < 0.9: return "us:other language"
     if len(t) > 350: return "us:long comment"
     if rx(RISK, t): return "us:risk topic"
     return "ask"
+
+def wants_guide(t):
+    """just "guide", or a short ask for the guide or checklist and nothing else; a named problem goes the normal way"""
+    w = words(t)
+    if not rx(GUIDE, t) or not 0 < len(w) <= 12 or not set(w) <= GUIDE_WORDS: return False
+    return not rx(r"\bi (got|need to|see)\b|\b(thanks?|thank you|ty) (for|bro|man)\b|guides? (is|are)\b", t)
+
+def site_up():
+    import urllib.request
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://" + OWN_SITE + "/", headers={"User-Agent": "voxelbrief-comment-bot"}), timeout=20) as r:
+            return r.status == 200 and OWN_SITE in r.geturl()
+    except Exception: return False
+
+def guide_reply(e, st):
+    """fixed text + fixed question, least used pair first; no A.I."""
+    pairs = sorted(((f, q) for f in e["out_any"] for q in e["ask"]), key=lambda p: (st["used"].get(h("|".join(p)), 0), st["used"].get(h(p[0]), 0) + st["used"].get(h(p[1]), 0), random.random()))
+    for f, q in pairs:
+        r = f + " " + q
+        if not check_reply(r, e, [t["t"] for t in st["texts"]][-15:]):
+            for k in ("|".join((f, q)), f, q): st["used"][h(k)] = st["used"].get(h(k), 0) + 1
+            return r
+    return None
 
 def with_context(text, title):
     """the comment names no console -> the console of the video it stands under counts"""
@@ -75,6 +104,7 @@ def with_context(text, title):
     return text + " (" + m.group(0) + ")" if m else text
 
 def fits(e, text, title=""):
+    if e.get("direct"): return False                    # never offered to the A.I.
     if "fix" in e: text = with_context(text, title)     # how-to answers may use the video's console, "make a video" answers may not
     return bool(rx(e["must"], text)) and (not e.get("must2") or rx(e["must2"], text)) and not (e.get("not") and rx(e["not"], text))
 
@@ -115,7 +145,10 @@ def check_question(q, e, recent):
 
 def check_reply(r, e, texts):
     if not 20 <= len(r) <= 420: return "length"
-    if rx(LINK, r): return "link"
+    if e.get("direct"):
+        if r.count(OWN_SITE) != 1 or not re.search(r"(?<![\w./@-])" + re.escape(OWN_SITE) + r"(?![\w/@:-]|\.\w)", r): return "own address not clean"
+        if rx(LINK, r.replace(OWN_SITE, "")): return "link"
+    elif rx(LINK, r): return "link"
     if any(difflib.SequenceMatcher(None, r.lower(), t.lower()).ratio() > 0.9 for t in texts): return "too close to an earlier reply"
     return ""
 
@@ -208,7 +241,7 @@ def pretty(q):
     return cap(q)
 
 # ---------- state ----------
-EMPTY = {"ids": {}, "authors": {}, "texts": [], "questions": [], "used": {}, "videos": {}, "topics": {}, "stopped": "", "sending": "", "for_us": {}, "last_replies": []}
+EMPTY = {"ids": {}, "authors": {}, "texts": [], "questions": [], "used": {}, "videos": {}, "guides": {}, "topics": {}, "stopped": "", "sending": "", "for_us": {}, "last_replies": []}
 def load_state():
     p = os.path.join(OUT, "state.json")
     st = json.loads(json.dumps(EMPTY))
@@ -268,7 +301,7 @@ def video_info(call, ids):
             st[v["id"]] = "public" if s["privacyStatus"] == "public" else ("scheduled" if s["privacyStatus"] == "private" and s.get("publishAt") and parse(s["publishAt"]) > now() else "no")
     return st, ti
 
-def run(call, mode, entries, ai=ai, sleep=time.sleep):
+def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
     st = load_state(); n = {"read": 0, "ask": 0, "replied": 0, "for_us": 0}
     live = mode == "LIVE"; today = now().strftime("%Y-%m-%d")
     if live and st["stopped"]: print("STOP: bot is stopped (reason in state.json). Clear 'stopped' to go on."); return 1
@@ -283,7 +316,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep):
         if gone >= 2: st["stopped"] = "%d of our last %d replies are gone from YouTube" % (gone, len(ids)); save_state(st); print("STOP:", st["stopped"]); return 1
     th = read_threads(call, me, now() - dt.timedelta(hours=LOOKBACK_H)); n["read"] = len(th)
     status, titles = video_info(call, [v["id"] for e in entries for v in e.get("videos", [])] + [c["video"] for c in th])
-    why_n, rows, ask_list = {}, [], []
+    why_n, rows, ask_list, guide_list = {}, [], [], []
     def note(c, why):
         why_n[why.split(":")[0] if why.startswith("skip") else why] = why_n.get(why.split(":")[0] if why.startswith("skip") else why, 0) + 1
         if not why.startswith("skip"):
@@ -296,6 +329,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep):
         if h(c["author"]) in st["authors"] or h(c["name"]) in st["authors"] or h(c["author"]) in authors: continue
         k = sort_comment(c["text"])
         if k == "ask": ask_list.append(c)
+        elif k == "guide": guide_list.append(c)
         elif k.startswith("us:"):
             if not we_replied(call, me, c): note(c, k[3:])
         else:
@@ -303,6 +337,15 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep):
     n["ask"] = len(ask_list)
     ask_list.sort(key=lambda c: (any(fits(e, clean(c["text"]), titles[c["video"]][0]) for e in entries), c["likes"], c["at"]), reverse=True)
     room = min(RUN_MAX, DAY_MAX - sum(st["videos"].get(today, {}).values())) if live else int(os.environ.get("DRY_MAX", "15"))
+    ge = next((e for e in entries if e.get("direct")), None); guides = []
+    if guide_list and ge:
+        left = GUIDE_DAY - st["guides"].get(today, 0) if live else 15
+        up = left > 0 and room > 0 and site_up()
+        if not up: why_n["guide: waits (day's limit or site not up)"] = len(guide_list)
+        for c in sorted(guide_list, key=lambda c: c["at"]) if up else []:
+            if len(guides) >= min(left, room) or h(c["author"]) in authors or we_replied(call, me, c): continue
+            authors.add(h(c["author"])); guides.append(c)
+    full, room = room, room - (1 if guides and room > 1 else 0)      # one place in a run is kept for a guide ask, real questions get the rest
     queue = []
     for c in ask_list:
         t = clean(c["text"])
@@ -319,7 +362,17 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep):
         if k: sleep(65)                                # free A.I. limits per minute
         part = queue[k:k+8]
         done += list(zip(part, make_replies([{"text": clean(c["text"]), "title": titles[c["video"]][0], "here": c["video"]} for c in part], entries, status, st, ai=ai)))
-    for c, (reply, eid, why) in done:
+    room, asked = full, room
+    got = 0
+    plan = []
+    for x in done:                                     # questions first, then the guide asks that still fit
+        if x[1][0]: got += 1
+        if not x[1][0] or got <= asked: plan.append(x)
+    for c in guides[:max(0, room - min(got, asked))]:
+        r = guide_reply(ge, st)
+        if r: plan.append((c, (r, ge["id"], ""))); st["texts"].append({"t": r, "at": iso(now()), "wait": 1})
+    st["texts"] = [t for t in st["texts"] if not t.get("wait")]      # written again below once really sent
+    for c, (reply, eid, why) in plan:
         t = clean(c["text"])
         if not reply:
             if why in ("A.I. not reachable", "second check not reachable"): why_n[why] = why_n.get(why, 0) + 1; continue   # next run tries again
@@ -339,6 +392,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep):
                 print("STOP:", st["stopped"]); return 1
             st["last_replies"] = (st["last_replies"] + [{"id": r["id"], "at": iso(now())}])[-30:]
             st["ids"][h(c["id"])] = iso(now()); st["authors"][h(c["author"])] = iso(now()); st["sending"] = ""
+            if eid == (ge or {}).get("id"): st["guides"] = {today: st["guides"].get(today, 0) + 1}
             st["videos"].setdefault(today, {}); st["videos"][today][c["video"]] = st["videos"][today].get(c["video"], 0) + 1
         st["texts"].append({"t": reply, "at": iso(now())}); n["replied"] += 1
         rows.append({"comment": t[:350], "video": titles[c["video"]][0], "result": "REPLY", "answer": eid, "reply": reply, "id": c["id"]})

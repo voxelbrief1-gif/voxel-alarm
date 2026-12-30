@@ -395,6 +395,26 @@
     "Noted, it goes on our request list. The most asked ones get made first.",
     "Good call, that's on the request list now. We pick the most asked console first."
    ]
+  },
+  {
+   "id": "guide",
+   "direct": true,
+   "use": "comment is just 'guide' or a short ask for the guide / checklist (matched in code, no A.I.)",
+   "out_any": [
+    "Here you go: our free guides are on getvoxelbrief.com, and the link is on our channel page too.",
+    "The free guides are all on getvoxelbrief.com. You can also open our channel page and tap the link there.",
+    "Sure, tap the link on our channel page, or type getvoxelbrief.com in your browser. The guides are free.",
+    "Got you. Our free guides live on getvoxelbrief.com, same link as on our channel page.",
+    "Yep, it's free: go to getvoxelbrief.com, or use the link on our channel page."
+   ],
+   "ask": [
+    "Which problem is yours having?",
+    "What do you want to fix first?",
+    "What is your console doing?",
+    "Is there a problem you want a guide for next?",
+    "Which console are you on?",
+    "What went wrong with yours?"
+   ]
   }
  ]
 }
