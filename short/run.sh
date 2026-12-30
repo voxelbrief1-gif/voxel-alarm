@@ -10,7 +10,7 @@ rclone copyto "$FROM/day.json" "$W/day.json" -q 2>/dev/null || rclone copyto "gd
 [ -z "$BASE" ] || { jq -s '.[0]*.[1]' "$W/day.json" "$W/over.json" > "$W/d2.json"; mv "$W/d2.json" "$W/day.json"; }
 P="python -W ignore"; PIP="pip -q install"; ids() { rclone lsjson "$1" --files-only | jq -r '.[]|"ID \(.ID) \(.Size) \(.Name)"'; }   # open these with the Drive connector
 get() { rclone copy "$FROM" "$W" --include "$1" -q; }
-reads() { F=$(jq -r '.voice.reads_from // ""' "$W/day.json"); [ -d "$W/reads" ] || if [ -n "$F" ]; then rclone copy "gdsafe:PX_build/$F" "$W/reads" -q; else get "reads/**"; fi; }
+reads() { F=$(jq -r '.voice.reads_from // ""' "$W/day.json"); [ -d "$W/reads" ] || if [ -n "$F" ]; then rclone copy "gdsafe:PX_build/$F" "$W/reads" -q; else get "reads/**"; fi; for q in $(jq -r '.voice.reads_add // [] | .[]' "$W/day.json"); do rclone copy "gdsafe:PX_build/$q" "$W/reads" -q; done; }   # voice.reads_add = more folders of reads, later ones win (new words for one line)
 plan() { [ -f "$W/plan.json" ] || for q in "gdsafe:PX_build/$(jq -r '.voice.plan_from // "none"' "$W/day.json")" "$FROM/plan.json" "gd:PX_build/${BASE:-none}/plan.json" "vb2drive:BUILDS/_gd/PX_build/${BASE:-none}/plan.json" "$DEST/plan.json" "$SRC/$NAME.plan.json" "gd:PX_build/$JOB/$NAME/plan.json" "vb2drive:BUILDS/_gd/PX_build/$JOB/$NAME/plan.json"; do rclone copyto "$q" "$W/plan.json" -q 2>/dev/null && break; done; }
 retake() { reads; plan; bash "$S/../voice/listen/setup.sh" >/dev/null; (cd "$W"; $P "$S/retake.py" "$S/../voice/voice_check.py" "$@"); }   # takes of all lines picked together: no jumps between high and low
 [ "$STEP" = render ] || { command -v ffmpeg >/dev/null || (sudo apt-get -qq update; sudo apt-get -qq install -y ffmpeg) >/dev/null; }
