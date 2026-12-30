@@ -117,7 +117,7 @@ jobs:
         env: { WHAT: "${{ github.event.inputs.video_id }}" }
         run: |
           python yt_desc.py plan "$WHAT"
-          if [ "$MODE" = desc_plan ]; then f=$(rclone lsf vbdrive:VB_meta --include "desc_before_*" | sort | tail -1); rclone copyto "vbdrive:VB_meta/$f" last.json -q; python - <<'P'
+          if [ "$MODE" = desc_plan ]; then rclone lsl vbdrive:VB_meta 2>&1 | grep desc_before | sed 's/^/VB file /'; f=$(rclone lsf vbdrive:VB_meta 2>/dev/null | grep desc_before | sort | tail -1); [ -n "$f" ] || { echo "VB no backup found"; exit 1; }; rclone copyto "vbdrive:VB_meta/$f" last.json -q; python - <<'P'
           import json
           for v in json.load(open("last.json")): print("VB was", v["id"], {k: v["snippet"].get(k) for k in ("defaultAudioLanguage", "defaultLanguage", "categoryId")})
           P
