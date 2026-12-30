@@ -1,0 +1,16 @@
+name: vb-motion-judge
+# jobs/motion.txt: 1 = private Drive folder, 2 = files, 3 = name of the result. Marks only in the log.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/motion.txt] }
+permissions: { contents: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          bash px/drive.sh; D=$(sed -n 1p jobs/motion.txt); F=$(sed -n 2p jobs/motion.txt); N=$(sed -n 3p jobs/motion.txt)
+          for f in $F; do rclone copy "gd:$D" v --include "$f" -q; done
+          cd v; python3 ../voice/motion_judge.py ../out.json $F; cd ..; rclone copyto out.json "gd:$D/$N" -q && echo saved
