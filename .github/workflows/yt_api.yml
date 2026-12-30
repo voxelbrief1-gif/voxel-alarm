@@ -114,8 +114,9 @@ jobs:
       - name: Guide line in descriptions
         if: env.MODE == 'desc_plan' || env.MODE == 'desc_apply'
         working-directory: ytapi
-        env: { WHAT: "${{ github.event.inputs.video_id }}" }
+        env: { WHAT: "${{ github.event.inputs.video_id }}", AFTER: "${{ github.event.inputs.text }}" }
         run: |
+          if [[ "$AFTER" =~ ^20[0-9-]+T[0-9:]+Z$ ]]; then w=$(( $(date -d "$AFTER" +%s) - $(date +%s) )); [ $w -gt 0 ] && [ $w -lt 14400 ] && { echo "VB waiting $w s for the new daily allowance"; sleep $w; }; fi
           python yt_desc.py plan "$WHAT"
           if [ "$MODE" = desc_plan ]; then rclone lsl vbdrive:VB_meta 2>&1 | grep desc_before | sed 's/^/VB file /'; f=$(rclone lsf vbdrive:VB_meta 2>/dev/null | grep desc_before | sort | tail -1); [ -n "$f" ] || { echo "VB no backup found"; exit 1; }; rclone copyto "vbdrive:VB_meta/$f" last.json -q; python - <<'P'
           import json

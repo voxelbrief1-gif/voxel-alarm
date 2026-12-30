@@ -14,8 +14,10 @@ PAGE = {"7wcDkJ484_E": "blog/clean-ps5-dust-vacuum/", "FJQzsRcXDL0": "blog/clean
 def secs(d):
     m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", d or ""); return sum(int(x or 0) * f for x, f in zip(m.groups(), (3600, 60, 1))) if m else 0
 def line(vid, short):
-    s = ("Free step-by-step guide: " + SITE + PAGE[vid]) if vid in PAGE else ("Free step-by-step console guides: " + SITE)
-    return s + (" (tap the link on our channel page)" if short else "")   # links in Shorts descriptions are not clickable
+    kind = "Free step-by-step guide: " if vid in PAGE else "Free step-by-step console guides: "
+    if short: return kind + "getvoxelbrief.com (or tap the link on our channel page)"   # links in Shorts are not clickable, so a name people can type
+    return kind + SITE + PAGE.get(vid, "")
+OLD = re.compile(r"Free step-by-step (?:guide|console guides): https://getvoxelbrief\.com/\S* \(tap the link on our channel page\)")
 def insert(old, ln):
     if not old.strip(): return ln, ln
     m = re.match(r"(\s*[^\n]+)(\n*)", old)
@@ -53,9 +55,11 @@ for v in vids:
     if v["snippet"]["channelId"] != CH: print("VB STOP: other channel", vid); sys.exit(1)
     short = secs(v["contentDetails"].get("duration")) <= 180
     if not pub and not st.get("publishAt"): print("VB skip (private, no time)", vid); continue
-    if "getvoxelbrief.com" in old.lower(): print("VB skip (has it)", vid); continue
-    new, add = insert(old, line(vid, short))
-    assert new.replace(add, "", 1) == old
+    if short and len(OLD.findall(old)) == 1: new = OLD.sub(lambda m: line(vid, True), old)   # first wording -> second wording
+    elif "getvoxelbrief.com" in old.lower(): print("VB skip (has it)", vid); continue
+    else:
+        new, add = insert(old, line(vid, short))
+        assert new.replace(add, "", 1) == old
     if len(new.encode()) > 5000: print("VB skip (too long)", vid, len(new.encode())); continue
     if mode == "plan":
         print("VB plan", vid, "Short" if short else "long", "len", len(old), "hub" if "vid.site" in old else "-", "|", " // ".join(new.split("\n")[:4])[:330] if pub else "(not public yet)"); continue
