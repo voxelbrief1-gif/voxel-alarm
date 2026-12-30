@@ -9,6 +9,7 @@
 import sys,os,json,re,glob,subprocess,difflib
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); sys.path.insert(0,os.getcwd()); D=json.load(open('day.json')); V=D.get('voice',{}); run=lambda *a,**k:subprocess.run([str(x) for x in a],check=True,**k); PY=[sys.executable,'-W','ignore']
 NUM=dict(zip('0 1 2 3 4 5 6 7 8 9 10 12'.split(),'zero one two three four five six seven eight nine ten twelve'.split()))
+BIG={'30':['thirty'],'1200':['twelve','hundred'],'1200s':['twelve','hundred']}   # numbers the transcript writes as digits
 def nm(w): w=re.sub(r"[^a-z0-9]",'',str(w).lower()); return NUM.get(w,w)
 def toks(ws):   # [[word,a,b]] -> [(token,a,b,index)], hyphens and "PS 5" made equal on both sides
     out=[]
@@ -16,6 +17,7 @@ def toks(ws):   # [[word,a,b]] -> [(token,a,b,index)], hyphens and "PS 5" made e
         for q in re.split(r"[-\s]+",str(w)):
             q=nm(q)
             if not q: continue
+            if q in BIG: out+=[(x,a,b,i) for x in BIG[q]]; continue
             if out and q=='five' and out[-1][0]=='ps': out[-1]=('ps5',out[-1][1],b,out[-1][3]); continue
             out.append((q,a,b,i))
     return out
