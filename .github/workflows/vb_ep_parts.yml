@@ -1,0 +1,27 @@
+name: vb-ep-parts
+# Instagram and Facebook files of a finished episode. jobs/ep_parts.txt: 1 = run folder, 2 = Drive folder with the cover jpgs, then one line per file: name start end video_kbit denoise. Cover = last 2 frames, two-pass, short sound fade. Out: vbpool BUILDS/PS5_EP1/farm/<run>/parts and vb2drive BUILDS/PS5_EP1/show in pieces.
+on:
+  push: { branches: [ps5-ep1], paths: [jobs/ep_parts.txt] }
+permissions: { contents: read }
+env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}" }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, matrix: { l: [3, 4, 5, 6] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; bash drive2/setup.sh | tail -3
+          R=$(sed -n 1p jobs/ep_parts.txt); D=$(sed -n 2p jobs/ep_parts.txt); set -- $(sed -n ${{ matrix.l }}p jobs/ep_parts.txt); N=$1; A=$2; B=$3; K=$4; DN=$5
+          rclone copyto "vbpool:BUILDS/PS5_EP1/farm/$R/film.mp4" film.mp4 -q; [ "${{ matrix.l }}" = 3 ] && sha256sum film.mp4
+          rclone copyto "gd:$D/COVER_$N.jpg" c.jpg -q; ls -la c.jpg
+          L=$(python3 -c "print(round((round($B*24)-round($A*24))/24,6))"); FO=$(python3 -c "print($L-.35)")
+          V="[0:v]setpts=PTS-STARTPTS${DN:+,hqdn3d=$DN},format=yuv420p[a];[1:v]scale=1920:1080,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=.05,afade=t=out:st=$FO:d=.35,apad=pad_dur=.083333[s]"
+          C="-c:v libx264 -preset slow -b:v ${K}k -maxrate $((K*2))k -bufsize $((K*4))k -color_primaries bt709 -color_trc bt709 -colorspace bt709 -force_key_frames expr:gte(t,$L)"
+          I="-ss $A -t $L -i film.mp4 -loop 1 -framerate 24 -t 0.0833 -i c.jpg"
+          ffmpeg -y -v error $I -filter_complex "$V" -map "[v]" -map "[s]" $C -pass 1 -c:a aac -f null /dev/null
+          ffmpeg -y -v error $I -filter_complex "$V" -map "[v]" -map "[s]" $C -pass 2 -c:a aac -b:a 160k -movflags +faststart $N.mp4
+          ffprobe -v error -count_packets -select_streams v -show_entries stream=width,height,nb_read_packets,duration,bit_rate -of default=nw=1 $N.mp4; ls -la $N.mp4; sha256sum $N.mp4
+          rclone copyto $N.mp4 "vbpool:BUILDS/PS5_EP1/farm/$R/parts/$N.mp4" -q
+          split -b 8900000 -d -a 2 $N.mp4 part_$N.; rclone copy . "vb2drive:BUILDS/PS5_EP1/show" --include "part_$N.*" -q; ls part_$N.*
