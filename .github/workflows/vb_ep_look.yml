@@ -20,3 +20,15 @@ jobs:
           tar cf ${R}_look.tar -C l .; ls -la ${R}_look.tar
           if [ -n "$G" ]; then ffmpeg -y -v error -i film.mp4 -vf scale=960:-2 -c:v libx264 -crf 27 -preset slow -c:a aac -b:a 128k -movflags +faststart rv.mp4; split -b 8900000 -d -a 1 rv.mp4 ${R}_rv.; fi
           split -b 8900000 -d -a 1 ${R}_look.tar ${R}_look.; for f in ${R}_look.? ${R}_rv.?; do [ -f $f ] && rclone copyto $f "vb2drive:BUILDS/PS5_EP1/show/$f" -q; done; ls -la ${R}_*
+  deliver:   # line 5 = "crf maxrate": a smaller full-size copy beside the master (film.mp4 stays), for Facebook and Instagram parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -- $(sed -n 5p jobs/ep_look.txt); [ -z "$1" ] && exit 0
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait; bash drive2/setup.sh | tail -3
+          R=$(sed -n 1p jobs/ep_look.txt); rclone copyto "vbpool:BUILDS/PS5_EP1/farm/$R/film.mp4" film.mp4 -q
+          ffmpeg -y -v error -i film.mp4 -c:v libx264 -preset medium -crf $1 -maxrate $2 -bufsize 20M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a copy -movflags +faststart deliver.mp4
+          ffmpeg -v error -i film.mp4 -map 0:a -c copy -f md5 -; ffmpeg -v error -i deliver.mp4 -map 0:a -c copy -f md5 -; ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets,duration,bit_rate -of default=nw=1 deliver.mp4; ls -la deliver.mp4
+          rclone copyto deliver.mp4 "vbpool:BUILDS/PS5_EP1/farm/$R/deliver.mp4" -q
