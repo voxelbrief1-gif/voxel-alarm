@@ -2,7 +2,7 @@ PX_build/PS5_EP1/farm
 code18.txz
 1 16 12
 shortAloop
-6
+8
 301 32 151
 
 
