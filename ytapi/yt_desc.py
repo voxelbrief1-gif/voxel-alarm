@@ -38,7 +38,7 @@ def same(a, b, desc):
     A, B = dict(a["snippet"]), dict(b["snippet"]); bad = []
     for k in set(A) | set(B):
         if k in ("description", "localized", "thumbnails"): continue
-        if A.get(k) != B.get(k): bad.append(k)
+        if A.get(k) != B.get(k): bad.append(k if k == "title" else f"{k}: {A.get(k)} -> {B.get(k)}")
     if B["description"] != desc: bad.append("description")
     for k in ("privacyStatus", "publishAt", "license", "embeddable", "madeForKids", "selfDeclaredMadeForKids", "containsSyntheticMedia"):
         if a["status"].get(k) != b["status"].get(k): bad.append("status." + k)
