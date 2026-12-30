@@ -17,7 +17,7 @@ jobs:
           rclone copyto "vbpool:BUILDS/PS5_EP1/farm/$R/film.mp4" film.mp4 -q; [ "${{ matrix.l }}" = 3 ] && sha256sum film.mp4
           rclone copyto "gd:$D/COVER_$N.jpg" c.jpg -q; ls -la c.jpg
           L=$(python3 -c "print(round((round($B*24)-round($A*24))/24,6))"); FO=$(python3 -c "print($L-.35)")
-          V="[0:v]setpts=PTS-STARTPTS${DN:+,hqdn3d=$DN},format=yuv420p[a];[1:v]scale=1920:1080,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=$FO:d=0.35,apad=pad_dur=.083333[s]"
+          V="[0:v]setpts=PTS-STARTPTS${DN:+,hqdn3d=$DN},format=yuv420p[a];[1:v]scale=1920:1080,format=yuv420p,setsar=1[b];[a][b]concat=n=2:v=1:a=0[v];[0:a]asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=$FO:d=0.35,apad=pad_dur=0.083333[s]"
           C="-c:v libx264 -preset slow -b:v ${K}k -maxrate $((K*2))k -bufsize $((K*4))k -color_primaries bt709 -color_trc bt709 -colorspace bt709 -force_key_frames expr:gte(t,$L)"
           I="-ss $A -t $L -i film.mp4 -loop 1 -framerate 24 -t 0.0833 -i c.jpg"
           ffmpeg -y -v error $I -filter_complex "$V" -map "[v]" -map "[s]" $C -pass 1 -c:a aac -f null /dev/null
