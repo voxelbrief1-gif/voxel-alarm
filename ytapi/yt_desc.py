@@ -18,7 +18,10 @@ def line(vid, short):
     return s + (" (tap the link on our channel page)" if short else "")   # links in Shorts descriptions are not clickable
 def insert(old, ln):
     if not old.strip(): return ln, ln
-    m = re.match(r"(\s*[^\n]+)(\n*)", old); gap = "\n\n" if len(m.group(2)) != 1 else "\n"
+    m = re.match(r"(\s*[^\n]+)(\n*)", old)
+    if re.search(r":\s*$", m.group(1)) or m.group(1).startswith("Gaming News Today"):   # heading of a list: go under the whole list
+        m = re.match(r"(\s*[^\n]+(?:\n[^\n]+)*)(\n*)", old); return old[:m.end(1)] + "\n\n" + ln + old[m.end(1):], "\n\n" + ln
+    gap = "\n\n" if len(m.group(2)) != 1 else "\n"
     add = gap + ln; return old[:m.end(1)] + add + old[m.end(1):], add
 def get(ids):
     out = []
