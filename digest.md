@@ -1,13 +1,12 @@
-# VoxelBrief digest (2026-12-30 04:04 UTC)
+# VoxelBrief digest (2026-12-30 05:07 UTC)
 
 ## Stories by number of sites (last 14 h)
+- [4] Warhammer 40,000 Dark Heresy's release date gets delayed - GosuGamers | Google News, IGN, Kotaku, Push Square | LAUNCH,CONTROVERSY,REWARD,SALE
 - [3] Actor Claims Rockstar Stole His Likeness For GTA 6′s Boobie Ike In New Lawsuit | Eurogamer, IGN, Kotaku | CONTROVERSY
 - [3] Marbles on Stream Dev Defiant in the Face of AI Backlash | Eurogamer, IGN, Kotaku | CONTROVERSY,STREAMER
-- [3] Anticipated Warhammer RPG Dark Heresy Retreats from January Release Date | IGN, Kotaku, Push Square | LAUNCH,CONTROVERSY
 - [2] Marvel Is Encouraging Repeat Viewings of Avengers: Doomsday Thanks to New Director's Commentary | IGN, Kotaku | -
 - [2] YouTuber Any Austin Responds To Criticism For Vibe-Coding App Used In GTA 6 Video | IGN, Kotaku | STREAMER
 - [2] The 15 Best Gaming Surprises In 2026 | Kotaku, Push Square | -
-- [2] Rumour: Another LEGO 'Smart Play' Pokémon Set Might Have Been Leaked | Google News, Nintendo Life | LEAK
 - [2] Feature: Love Thy Timburr, Or How I Learned To Love All Pokémon In Pokopia | Google News, Nintendo Life | -
 - [1] Michael C. Hall Had to Stop Watching Dexter: Original Sin Because It Was 'Weird' to See Someone Imitating Him | IGN | -
 - [1] Dave Filoni Insists Returning to Clone Wars and Rebels Characters Doesn't Mean Star Wars Is Playing It Safe | IGN | -
@@ -23,7 +22,6 @@
 - [1] Huge Game of Thrones Mod for Mount and Blade 2 Taken Down Amid Allegations of Bigotry and Copyright Infringement | IGN | PROBLEM->FIX
 - [1] Better Than Black Friday: The Audible Holiday Sale Now Gives You 4 Months of Paid Membership for $0.99/mo | IGN | SALE
 - [1] Today’s Top Deals: Apple Watch Series 12, Thrustmaster T248 X Racing Wheel, and MTG x Marvel Collector’s Commander Decks | IGN | SALE
-- [1] GTA 6 Is an Entirely Different World When You Explore It on Foot | IGN | -
 - [1] Meta AI Boss Says People Are ‘Retards,’ Worries Tech Giants Will Hollow Out Entirety Of Human Society ‘Like Slurping A Bone Marrow’ | Kotaku | -
 - [1] Kenneth Shepard’s Top 10 Games Of 2026 | Kotaku | -
 - [1] GameCube Emulator Devs Criticized For Suddenly Relying On AI To Code 23-Year-Old Software | Kotaku | -
@@ -37,15 +35,17 @@
 - [1] Sony updates PlayStation privacy policy allowing it to 'develop and train AI' on users' data with no way to opt out | PC Gamer | -
 - [1] GTA 6 just made me love Crimson Desert even more | PC Gamer | -
 - [1] I've loved a few painfully expensive laptops this year, but the utterly endearing Framework 13 Pro still has hold of my heart | PC Gamer | -
-- [1] 2026 was an all-timer year for classic games, including some that seemed totally dead | PC Gamer | -
 - [1] Intergalactic: The Heretic Prophet could mark Naughty Dog’s biggest creative risk in decades | VGC | -
-- [1] Konami wants "second and third waves" of Silent Hill games, with more Silent Hill 1 remake news to come | Eurogamer | -
 - [1] 10 Hidden Gem Games of 2026 | Insider Gaming | -
 - [1] 10 Best Games You Must Play On Nintendo Switch Online In 2026 | Insider Gaming | -
 - [1] Hans Niemann accuses Magnus Carlsen of breaking chess rules by swearing loudly during match | Dexerto | -
 - [1] Spore-inspired game devs call Asmongold’s AI game “extraordinarily uninspired” and threaten legal action | Dexerto | -
 - [1] GTA 6 players discover hidden scam call center & bot farm but can’t get revenge | Dexerto | -
 - [1] Real-life Last of Us fungus makes zombie ants bite onto leaves and hang there for months after death | Dexerto | -
+- [1] Warriors send Draymond Green, Kristaps Porzingis, and Moses Moody to Wizards for Anthony Davis | Dexerto | -
+- [1] WWE reportedly using AI & social media to decide which wrestlers get pushed | Dexerto | LEAK
+- [1] Apple typo reportedly causes AirPods Pro 3 to eat through over 120GB of iPhone storage | Dexerto | LEAK
+- [1] Hatsune Miku fans can unlock exclusive merch by eating 15 plates of sushi | Dexerto | -
 
 ## Google Trends US (game related)
 
