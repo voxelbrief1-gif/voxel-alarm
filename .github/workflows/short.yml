@@ -31,7 +31,7 @@ jobs:
     if: always() && contains(inputs.steps, 'render') && (needs.pick.result == 'success' || needs.pick.result == 'skipped' && !contains(inputs.steps, 'voice'))
     runs-on: ubuntu-latest
     timeout-minutes: 175
-    strategy: { fail-fast: false, max-parallel: 4, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
+    strategy: { fail-fast: false, max-parallel: 8, matrix: { p: "${{ fromJSON(inputs.shards) }}" } }
     steps: [ { uses: actions/checkout@v4 }, { uses: actions/setup-python@v5, with: { python-version: '3.13' } }, { run: "bash short/run.sh render ${{ matrix.p }}" } ]
   dry:   # only shows which takes would fit together, changes nothing
     if: contains(inputs.steps, 'dry')

@@ -65,7 +65,7 @@ def frame(i,D):
     if src.shape[0]!=H: src=cv2.resize(src,(W,H),interpolation=cv2.INTER_CUBIC)
     f=grade(sharp(src[:,:,::-1]))
     u=t-s[1]; 
-    if s[0]!='s1' and u<.10: f=np.clip(f*(1+.18*(1-u/.10)),0,255)
+    if s[0]!='s1' and u<.10: f=np.clip(f*(1+.06*(1-u/.10)),0,255)
     for st in STAMPS:
         if st[0]<=t<st[1]: u=t-st[0]; blit(f,cross(),st[2],st[3],min(1,(st[1]-t)/.08),st[4]*(1+.8*max(0,1-u/.10)**2),st[5])
     cd=next((q for q in CARDS if q[0]<=t<q[1]),None)
