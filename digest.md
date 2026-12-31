@@ -1,12 +1,13 @@
-# VoxelBrief digest (2026-12-31 02:11 UTC)
+# VoxelBrief digest (2026-12-31 03:02 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] First PlayStation Plus Games for 2027 Confirmed | Google News, IGN, Kotaku, Push Square | REWARD
 - [4] Here Are Japan's Best-Selling Physical Games Of 2026 | Eurogamer, Google News, Nintendo Life, PC Gamer | -
 - [2] Game of the Year: Best PS5 Developer of 2026 | Insider Gaming, Push Square | LEAK
-- [2] STALKER 2’s Second DLC Teased With 2027 Window | Google News, Insider Gaming | -
 - [2] Ex-GTA dev says Rockstar paid someone $64K to campaign “against the game” to boost sales | Dexerto, GamesRadar | SALE
-- [2] Free browser game tests how well you remember random events from 2026 | Dexerto, Google News | REWARD
+- [2] Pull a Seed codes (December 2026) | Dexerto, Google News | -
+- [2] Former PlayStation Boss Shares a Harsh Truth About the Console Wars - ComicBook.com | GamesRadar, Google News | LAUNCH
+- [2] Two First-Party Xbox Games Earn Digital Foundry Graphics Honors - www.explosion.com | Google News, Pure Xbox | -
 - [2] Hamster Corporation Releases Its Final Arcade Archives Game Of 2026 | Google News, Nintendo Life | -
 - [1] The Baseus 20,000mAh 100W Power Bank With Dual USB-C Cables Drops to Just $33.29 | IGN | -
 - [1] Doctor Doom Actor From Unreleased Fantastic Four Movie Calls for Its Release Following Avengers: Doomsday | IGN | -
@@ -38,7 +39,6 @@
 - [1] Kingdom Hearts’ Ending Still Makes Me Cry Almost 25 Years Later | Kotaku | -
 - [1] GTA 6 Dataminers Claim To Have Discovered An Unused Setting That Addresses One Of The Game’s Most Debated Features | Kotaku | -
 - [1] Vibe-Coded Website Steals 6 Years Of Work From Beloved Game UI Database: ‘I Won’t Lie, This Felt Like A Knife In My Chest’ | Kotaku | -
-- [1] Sunsoft Had No Choice But To Sell A Million Copies Of A Terrible NES Game, Here’s How They Pulled It Off | Kotaku | -
 - [1] WoW: Forever Uber-style taxi mod caught giving advantages to real money supporters | PC Gamer | -
 - [1] My favorite game of 2026 looks like it comes from 1996 | PC Gamer | -
 - [1] The definition of a PC is changing, and I don't mind | PC Gamer | -
@@ -48,7 +48,6 @@
 - [1] Can Crazy Taxi World Tour deliver the goods as well as it delivers passengers? | VGC | -
 
 ## Google Trends US (game related)
-- mario cristobal
 
 ## Epic free now
 - Another Crab's Treasure
