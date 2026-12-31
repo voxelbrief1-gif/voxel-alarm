@@ -1,7 +1,6 @@
-# VoxelBrief digest (2026-12-31 23:17 UTC)
+# VoxelBrief digest (2026-12-31 23:59 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [5] Feature: Our PS5 Predictions for 2026 - Results Revealed | GamesRadar, Google News, Nintendo Life, PC Gamer, Push Square | -
 - [5] Slitterhead Could Be Coming to Nintendo Switch 2 - KeenGamer | GamesRadar, Google News, Insider Gaming, Nintendo Life, Pure Xbox | -
 - [3] GTA 6 actor responds to backlash for calling gaming a “waste of time” | Dexerto, Google News, IGN | CONTROVERSY
 - [3] GTA 6 sales reach 65.4 million copies worldwide - KarloBag.eu | Eurogamer, GamesRadar, Google News | LAUNCH,SALE
@@ -10,13 +9,14 @@
 - [2] The Best Video Game Moments Of 2026 | Google News, Kotaku | -
 - [2] Warren Spector's Thick as Thieves goes open source now that development has ended | Eurogamer, PC Gamer | CONTROVERSY
 - [2] Queen's Domain Sequel Is Unlikely, But Next Game Will Take Place In "Connected Universe" | Nintendo Life, PC Gamer | -
-- [2] We cannot allow Grand Theft Auto 6 to be the last game of its kind | Eurogamer, Google News | -
+- [2] PC Gamer Hardware Awards 2026: All the best hardware from what's been a tough year for PC gamers | GamesRadar, PC Gamer | -
 - [2] 7 Best Gaming-Related Christmas Gifts of the Past 20 Years | Google News, Insider Gaming | LEAK
-- [2] 8 Weird Things That Happened in Gaming in 2026 | Google News, Insider Gaming | -
 - [2] Asmongold dares devs to make a better game than Concord in 28 days for $100,000 | Dexerto, Google News | -
 - [2] Elden Ring director had the cast watch him play the game as prep for movie | Dexerto, Google News | -
 - [2] Baldur's Gate 3 Karlach actor is hopeful that "something has to shift" is the games industry | GamesRadar, Google News | -
 - [2] Game of the Year: Top 10 PS5 Soundtracks of 2026 | Google News, Push Square | -
+- [2] Zenless Zone Zero 3.5 Release Date and New Agents - KarloBag.eu | Google News, Push Square | LAUNCH
+- [2] Feature: Our PS5 Predictions for 2026 - Results Revealed | Nintendo Life, Push Square | -
 - [2] Silent Hill Creator's Body-Swapping Horror Has Been Rated For Switch 2 | Google News, Nintendo Life | -
 - [1] Look Back Review | IGN | -
 - [1] Baywatch Revival Episode 1 — 'Lost Girl' Review | IGN | -
@@ -48,7 +48,6 @@
 - [1] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer | -
 
 ## Google Trends US (game related)
-- playstation plus monthly games
 
 ## Epic free now
 - PAYDAY 3
