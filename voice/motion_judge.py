@@ -12,10 +12,14 @@ PW='''You are a picky film editor and a US gamer. This is a finished 3D story fi
 Return only JSON: {"overall":n,"story":n,"movement":n,"look":n,"voice":n,"sound":n,"faults":[{"at":"m:ss","what":"..","how_bad":"stops the upload|noticeable|small"}],"best_moment":"..","for_next_episode":["the 5 changes that would make the next episode better, most important first"]} n = 0-10, harsh and honest.'''   # WHOLE
 def asktext(f,m0):
     t0=open(f).read()
-    for k,m in enumerate((pool[m0:]+pool[:m0])*4):
-        if k and k%len(pool)==0: time.sleep(70)
+    for k,m in enumerate(pool[m0:]+pool[:m0]):
         try:
             d=req(B+m+':generateContent',{'contents':[{'parts':[{'text':t0}]}],'generationConfig':{'temperature':.6,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; return j
+        except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(5)
+    for u,k,m in [('https://api.groq.com/openai/v1/chat/completions','GROQ_API_KEY',x) for x in ('openai/gpt-oss-120b','qwen/qwen3-32b','llama-3.3-70b-versatile')][m0:]+[('https://openrouter.ai/api/v1/chat/completions','OPENROUTER_API_KEY',x) for x in ('deepseek/deepseek-chat-v3.1:free','openai/gpt-oss-120b:free')]:
+        try:
+            q=urllib.request.Request(u,data=json.dumps({'model':m,'messages':[{'role':'user','content':t0}],'temperature':.6}).encode(),headers={'Authorization':'Bearer '+os.environ.get(k,''),'Content-Type':'application/json','User-Agent':'python-requests/2.32'})
+            t=json.load(urllib.request.urlopen(q,timeout=200))['choices'][0]['message']['content']; j=json.loads(re.search(r'\{.*\}',t.split('</think>')[-1],re.S).group(0)); j['model']=m; return j
         except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(5)
     return {}
 def ask(f,m0=0):
