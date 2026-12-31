@@ -6,7 +6,8 @@ const ORIGINS = ['https://getvoxelbrief.com', 'https://www.getvoxelbrief.com'];
 const EU = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' '));
 const PER_VISITOR = 6, PER_DAY = 450;
 let MODEL = null;  // picked from Google's live list: free Search grounding is only on the 2.5 Flash family
-async function pickModel(key) {
+async function pickModel(key, force) {
+  if (force) return force;
   if (MODEL) return MODEL;
   const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
   if (!r.ok) return null;
@@ -29,8 +30,8 @@ const J = (o, s = 200, h = {}) => new Response(JSON.stringify(o), { status: s, h
 const day = () => new Date().toISOString().slice(0, 10);
 async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
 
-export async function askGemini(key, q, c) {
-  const model = await pickModel(key); if (!model) return { err: 'nomodel' };
+export async function askGemini(key, q, c, force) {
+  const model = await pickModel(key, force); if (!model) return { err: 'nomodel' };
   const body = { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: (c ? `[Console picked on the site: ${c}] ` : '') + q }] }],
     tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 700 } };
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
@@ -62,7 +63,7 @@ export default {
     if (await count(env, 'v:' + ip) >= (+env.VLIM || PER_VISITOR)) { await save(env, q, c, 'limit'); return J({ mode: 'limit' }, 200, H); }
     if (await count(env, 'd:' + d) >= PER_DAY) { await save(env, q, c, 'full'); return J({ mode: 'full' }, 200, H); }
     await bump(env, 'v:' + ip); await bump(env, 'd:' + d);
-    const a = await askGemini(env.GEMINI_API_KEY, q, c);
+    const a = await askGemini(env.GEMINI_API_KEY, q, c, env.FORCE_MODEL);
     if (a.err) { await save(env, q, c, 'err' + String(a.err).split(' ')[0]); return J({ mode: 'busy', why: String(a.err) }, 200, H); }
     const t = a.text.replace(/[*#`]/g, '').trim();
     if (/^OFFTOPIC/.test(t)) { await save(env, q, c, 'off'); return J({ mode: 'off' }, 200, H); }

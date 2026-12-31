@@ -4,6 +4,7 @@ on:
     inputs:
       vlim: { description: "questions per visitor per day", default: "6" }
       job: { description: "deploy | stats | test", default: "deploy" }
+      model: { description: "force a Gemini model (test only)", default: "" }
       pub: { description: "base64 public key for test output", default: "" }
 jobs:
   run:
@@ -32,7 +33,7 @@ jobs:
           set -e
           ID=$(npx -y wrangler@4 d1 list --json | jq -r '.[]|select(.name=="askmike")|.uuid')
           if [ -z "$ID" ]; then npx -y wrangler@4 d1 create askmike >/dev/null; ID=$(npx -y wrangler@4 d1 list --json | jq -r '.[]|select(.name=="askmike")|.uuid'); fi
-          sed -i "s/DBID/$ID/;s/VLIMV/${{ inputs.vlim }}/" wrangler.toml
+          sed -i "s/DBID/$ID/;s/VLIMV/${{ inputs.vlim }}/;s/FMV/${{ inputs.model }}/" wrangler.toml
           npx -y wrangler@4 d1 execute askmike --remote --file=schema.sql
       - name: deploy
         if: inputs.job == 'deploy'

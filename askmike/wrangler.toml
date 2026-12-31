@@ -4,6 +4,7 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 [vars]
 VLIM = "VLIMV"
+FORCE_MODEL = "FMV"
 [triggers]
 crons = ["5 0 * * *"]
 [[d1_databases]]
