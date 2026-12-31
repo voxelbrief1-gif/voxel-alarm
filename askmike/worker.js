@@ -66,8 +66,7 @@ export async function answerTavily(env, q, c, spend = async () => {}) {
   if (res === null) return { err: 't' };
   if (res.length < 2) { await spend(); const more = await tav({ exclude_domains: ['facebook.com', 'tiktok.com', 'instagram.com', 'x.com', 'twitter.com', 'quora.com', 'pinterest.com'] }); if (more) res = res.concat(more); }
   res = res.slice(0, 5);
-  if (!res.length) return { kind: 'nosrc' };
-  const ctx = res.map((x, i) => `[${i + 1}] ${x.title} (${x.url})\n${String(x.content || '').slice(0, 900)}`).join('\n\n');
+  const ctx = res.length ? res.map((x, i) => `[${i + 1}] ${x.title} (${x.url})\n${String(x.content || '').slice(0, 900)}`).join('\n\n') : '(no search results: answer only from the Voxelbrief checked facts, or say you are not sure)';
   const a = await llm(env, WRITE, `Question: ${(c ? `[Console: ${c}] ` : '') + q}\n\nVoxelbrief checked facts:\n${FACTS}\n\nSearch results:\n${ctx}`, 600);
   if (a.err) return { err: a.err };
   const t = a.t.replace(/[*#`]/g, '').trim();
