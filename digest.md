@@ -1,23 +1,21 @@
-# VoxelBrief digest (2026-12-31 00:05 UTC)
+# VoxelBrief digest (2026-12-31 01:12 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [5] First PlayStation Plus Games for 2027 Confirmed | GameSpot, Google News, IGN, Kotaku, Push Square | REWARD
+- [4] First PlayStation Plus Games for 2027 Confirmed | Google News, IGN, Kotaku, Push Square | REWARD
 - [4] Here Are Japan's Best-Selling Physical Games Of 2026 | Eurogamer, Google News, Nintendo Life, PC Gamer | -
 - [3] How To Find Nudist Key Lento Bar In GTA 6—Tiki Touchdown Location | Google News, IGN, Insider Gaming | PROBLEM->FIX,STREAMER
-- [3] GTA 6 Update Quietly Makes It Harder To Maintain Your Relationship | IGN, Pure Xbox, Push Square | PROBLEM->FIX
 - [2] 17 Biggest PC Games & Exclusives Coming in 2027 | IGN, Insider Gaming | -
-- [2] Metro 2039 Developers Backlisted In Russia Over Being “Undesirable” - TheGamer | Google News, IGN | -
 - [2] 19 Of The Biggest Games That Were Pronounced Dead Or Disappeared Forever In 2026 | Google News, Kotaku | -
-- [2] Church Of Scientology 'Speedrunner' Charged With Hate Crime - Kotaku | Google News, Kotaku | -
-- [2] Twitch removes new TotalBiscuit LUL emote after widow calls out “ghoulish” redesign | Dexerto, Kotaku | STREAMER
 - [2] Game of the Year: Best PS5 Developer of 2026 | Insider Gaming, Push Square | LEAK
+- [2] STALKER 2’s Second DLC Teased With 2027 Window | Google News, Insider Gaming | -
 - [2] Ex-GTA dev says Rockstar paid someone $64K to campaign “against the game” to boost sales | Dexerto, GamesRadar | SALE
 - [2] GTA 6 Chapter 3 has a secret character death cutscene that most players completely missed | Dexerto, Google News | -
 - [2] Free browser game tests how well you remember random events from 2026 | Dexerto, Google News | REWARD
-- [2] AI discovers Super Mario Bros glitch to beat 41-year-old NES game in under a minute | Dexerto, Google News | -
-- [2] Pull a Seed codes (December 2026) | Dexerto, Google News | STREAMER
+- [2] GTA 6 Update Quietly Makes It Harder To Maintain Your Relationship | Pure Xbox, Push Square | -
 - [2] STALKER 2 Team Teases Its 'Next Chapter' Coming In 2027 | Google News, Pure Xbox | -
 - [2] GTA 6 wins Digital Foundry’s 2026 graphics crown, 30fps target and all - Digg | Google News, Pure Xbox | -
+- [1] Doctor Doom Actor From Unreleased Fantastic Four Movie Calls for Its Release Following Avengers: Doomsday | IGN | -
+- [1] Pirates of the Caribbean 6 Will Reportedly See Johnny Depp Return as Jack Sparrow in Smaller but 'Essential' Role | IGN | LEAK
 - [1] The Baseus 20,000mAh 45W Power Bank With Dual USB-C Cables Drops to $20.99 After Coupon | IGN | -
 - [1] Save 43% Off This Massive 49" Samsung OLED G9 144Hz DQHD Gaming Monitor From Amazon | IGN | -
 - [1] Proton’s Holiday Deal Brings Our Favorite VPN Down to Its Lowest Price Yet | IGN | PROBLEM->FIX,SALE
@@ -35,6 +33,8 @@
 - [1] Hogwarts Legacy Map and Guide: Your Comprehensive Companion Tool | IGN | -
 - [1] That Jurassic Park Survival Horror Game Is Still Coming As CEO Admits He’s ‘A Little Frustrated’ By How Long It’s Taking | Kotaku | -
 - [1] Queen’s Domain 2 Isn’t Happening, Devs Say, But They Want To Make A Resident Evil-Like In The Same Universe | Kotaku | -
+- [1] Scientology ‘Speedrunner’ Charged With Hate Crime Over Social Media Stunt | Kotaku | -
+- [1] TotalBiscuit’s Widow Condems Twitch’s ‘Ghoulish’ New Lootbox-Style Emotes Based On Her Deceased Husband’s Likeness [Update] | Kotaku | STREAMER
 - [1] Games Of The Year 2026, According To Kotaku Readers | Kotaku | -
 - [1] It’s Wild Watching Steam Become Useless In Real Time | Kotaku | -
 - [1] Rebekah Valentine’s Top 10 Games Of 2026 | Kotaku | -
