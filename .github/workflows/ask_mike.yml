@@ -49,8 +49,8 @@ jobs:
         run: |
           set -e
           while IFS='|' read -r c q; do printf '\n### [%s] %s\n' "$c" "$q"
-            jq -nc --arg q "$q" --arg c "$c" '{q:$q,c:$c,adult:true}' | curl -s -m 60 -X POST https://ask-mike.voxelbrief.workers.dev/ask -H 'origin: https://getvoxelbrief.com' -H 'content-type: application/json' --data-binary @- ; echo
-          done < test_qs.txt > out.txt
+            jq -nc --arg q "$q" --arg c "$c" '{q:$q,c:$c,adult:true}' | curl -s -m 60 -X POST https://ask-mike.voxelbrief.workers.dev/ask -H 'origin: https://getvoxelbrief.com' -H 'content-type: application/json' --data-binary @- --retry 3 --retry-all-errors --retry-delay 5 || echo "curl failed $?"; echo
+          done < test_qs.txt > out.txt || true
           echo "${{ inputs.pub }}" | base64 -d > pub.pem
           openssl rand -hex 32 > k.txt
           openssl enc -aes-256-cbc -pbkdf2 -salt -in out.txt -out out.enc -pass file:k.txt
