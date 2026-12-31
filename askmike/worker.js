@@ -4,7 +4,17 @@
 // and never stored. We store ONLY the question text (no IP, no answer).
 const ORIGINS = ['https://getvoxelbrief.com', 'https://www.getvoxelbrief.com'];
 const EU = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' '));
-const PER_VISITOR = 6, PER_DAY = 450, MODEL = 'gemini-2.5-flash';
+const PER_VISITOR = 6, PER_DAY = 450;
+let MODEL = null;  // picked from Google's live list: free Search grounding is only on the 2.5 Flash family
+async function pickModel(key) {
+  if (MODEL) return MODEL;
+  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+  if (!r.ok) return null;
+  const n = ((await r.json()).models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.split('/').pop());
+  const order = [/^gemini-2\.5-flash$/, /^gemini-2\.5-flash-\d{3}$/, /^gemini-2\.5-flash-lite$/, /^gemini-2\.5-flash(?!.*(image|tts|live|audio))/];
+  for (const re of order) { const h = n.filter(x => re.test(x)).sort().pop(); if (h) return (MODEL = h); }
+  return null;
+}
 export const SYSTEM = `You are Mike, the helper on Voxelbrief (getvoxelbrief.com), a small channel with free fixes for game consoles.
 Answer ONLY questions about game consoles and their parts: PlayStation (PS5, PS5 Slim, PS5 Pro, PS4, older PlayStations), Xbox, Nintendo Switch, controllers, headsets, cables, TVs and monitors used with them, accounts, settings, games on them, prices and sales of them.
 Rules:
@@ -20,14 +30,15 @@ const day = () => new Date().toISOString().slice(0, 10);
 async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 export async function askGemini(key, q, c) {
+  const model = await pickModel(key); if (!model) return { err: 'nomodel' };
   const body = { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: (c ? `[Console picked on the site: ${c}] ` : '') + q }] }],
     tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 700 } };
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
-  if (!r.ok) return { err: r.status };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+  if (!r.ok) { if (r.status === 404) MODEL = null; return { err: r.status }; }
   const d = await r.json(), k = (d.candidates || [])[0] || {}, g = k.groundingMetadata || {};
   const text = ((k.content || {}).parts || []).map(p => p.text || '').join('').trim();
   const src = []; for (const ch of g.groundingChunks || []) { const w = ch.web; if (w && w.uri && src.length < 4) src.push({ t: w.title || 'Source', u: w.uri }); }
-  return { text, src, sug: (g.searchEntryPoint || {}).renderedContent || '' };
+  return { text, src, sug: (g.searchEntryPoint || {}).renderedContent || '', m: model };
 }
 
 async function count(env, k) { const r = await env.DB.prepare('SELECT n FROM lim WHERE k=?').bind(k).first(); return r ? r.n : 0; }
@@ -52,7 +63,7 @@ export default {
     if (await count(env, 'd:' + d) >= PER_DAY) { await save(env, q, c, 'full'); return J({ mode: 'full' }, 200, H); }
     await bump(env, 'v:' + ip); await bump(env, 'd:' + d);
     const a = await askGemini(env.GEMINI_API_KEY, q, c);
-    if (a.err) { await save(env, q, c, 'err' + a.err); return J({ mode: 'busy' }, 200, H); }
+    if (a.err) { await save(env, q, c, 'err' + a.err); return J({ mode: 'busy', why: String(a.err) }, 200, H); }
     const t = a.text.replace(/[*#`]/g, '').trim();
     if (/^OFFTOPIC/.test(t)) { await save(env, q, c, 'off'); return J({ mode: 'off' }, 200, H); }
     if (/^UNSAFE/.test(t)) { await save(env, q, c, 'unsafe'); return J({ mode: 'unsafe' }, 200, H); }
