@@ -34,6 +34,7 @@ jobs:
       - name: Offline tests
         run: python comment_bot/test_bot.py
       - name: Private folder
+        id: folder
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
         run: |
           [ -n "$TOK" ] || { echo "STOP: no Drive token"; exit 1; }
@@ -55,7 +56,7 @@ jobs:
           PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot -q
         run: python comment_bot/bot.py
       - name: Instagram and Facebook (comment_bot/SWITCH_SOCIAL)
-        if: ${{ !cancelled() && env.EDIT_ONLY == '' }}
+        if: ${{ !cancelled() && steps.folder.outcome == 'success' && env.EDIT_ONLY == '' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

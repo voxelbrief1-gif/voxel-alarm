@@ -1,6 +1,7 @@
 """Offline tests: no network, fake YouTube, fake A.I.   python3 test_bot.py"""
 import os, sys, json, tempfile, datetime as dt, io, contextlib
 os.environ["OUT"] = tempfile.mkdtemp(); os.environ["STATE_OK"] = "new"
+for k in ("REPLAY", "ASKMIKE_DRY", "FORCE_DRY", "PUSH", "EDIT_ONLY"): os.environ.pop(k, None)      # the tests want the normal case
 import bot
 CTX = lambda i, c, title: bot.fits(next(e for e in E if e["id"] == i), c, title)
 E = json.load(open(os.path.join(bot.HERE, "answers.json")))["entries"]; ME = "UCme"
