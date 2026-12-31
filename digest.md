@@ -1,8 +1,7 @@
-# VoxelBrief digest (2026-12-31 04:03 UTC)
+# VoxelBrief digest (2026-12-31 05:06 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] First PlayStation Plus Games for 2027 Confirmed | Google News, IGN, Kotaku, Push Square | REWARD
-- [2] Valve's Best of 2026 list confirms Steam's most played games of 2026 were mostly old ones | Eurogamer, PC Gamer | -
 - [2] Ex-GTA dev says Rockstar paid someone $64K to campaign “against the game” to boost sales | Dexerto, GamesRadar | SALE
 - [2] Former PlayStation Boss Shares a Harsh Truth About the Console Wars - ComicBook.com | GamesRadar, Google News | LAUNCH
 - [2] Hamster Corporation Releases Its Final Arcade Archives Game Of 2026 | Google News, Nintendo Life | -
@@ -22,8 +21,6 @@
 - [1] The 65" LG Evo C6 4K OLED TV Drops Below $1,200 on Amazon, Better Than Black Friday Pricing | IGN | -
 - [1] YouTuber Travels to Real Key Lento and Meets GTA 6 NPCs While Touring Iconic Locations | IGN | STREAMER
 - [1] Today’s Top Deals: SCUF Envision Pro v2 Controller, Samsung 27" 5K Dual Mode Gaming Monitor, and 50% Off Hardcover Books | IGN | SALE
-- [1] Resident Evil Has Ruled Horror Gaming for 30 Years by Always Being Ahead of the Curve | IGN | -
-- [1] Streamer Stableronaldo Is Subjecting Himself to 72 Hours of White Room Torture | IGN | STREAMER
 - [1] That Jurassic Park Survival Horror Game Is Still Coming As CEO Admits He’s ‘A Little Frustrated’ By How Long It’s Taking | Kotaku | -
 - [1] 19 Of The Biggest Games That Were Pronounced Dead Or Disappeared Forever In 2026 | Kotaku | -
 - [1] Queen’s Domain 2 Isn’t Happening, Devs Say, But They Want To Make A Resident Evil-Like In The Same Universe | Kotaku | -
@@ -38,7 +35,7 @@
 - [1] WoW: Forever Uber-style taxi mod caught giving advantages to real money supporters | PC Gamer | -
 - [1] My favorite game of 2026 looks like it comes from 1996 | PC Gamer | -
 - [1] The definition of a PC is changing, and I don't mind | PC Gamer | -
-- [1] PC Gamer chief cozy officer Lauren Morton's top 10 games of 2026 | PC Gamer | -
+- [1] It's not a great sign that the most exciting MMO of 2026 was a restart of a 22 year old game | PC Gamer | -
 - [1] Can Crazy Taxi World Tour deliver the goods as well as it delivers passengers? | VGC | -
 - [1] Warhammer 40,000: Dark Heresy delayed by four weeks as Owlcat takes more time to polish | Eurogamer | CONTROVERSY
 - [1] PlayStation's new privacy policy lets Sony use your data to train AI, and there's no dedicated opt-out | Eurogamer | -
@@ -46,6 +43,9 @@
 - [1] The Future of Insider Gaming and a Thank You to Our Readers | Insider Gaming | LEAK
 - [1] 10 Biggest 2027 Gaming Leaks Everyone Hopes Are True | Insider Gaming | LEAK
 - [1] Florida man arrested after fight over who gets to play PS5 ends with fire at grandma’s house | Dexerto | -
+- [1] Viral squirrel Maxine dies after being hit by car on Christmas Day | Dexerto | -
+- [1] Bar apologizes for playing HBO’s Harry Potter series after receiving death threats | Dexerto | -
+- [1] Florida driver arrested after allegedly charging 90-year-old $26,500 for an $18 ride | Dexerto | -
 
 ## Google Trends US (game related)
 
