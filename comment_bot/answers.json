@@ -705,6 +705,20 @@
    "no_q": true
   },
   {
+   "id": "disc_switch",
+   "use": "does the disc screw / stuck disc fix also work on a Nintendo Switch or Switch 2",
+   "must": "\\bswitch\\b",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
+   "not": "\\bps ?[1-5]\\b|xbox|\\bvid(eo)?s?\\b|controller|joy ?con|lite.*dust|\\bnext\\b|\\b(please|pls|plz)\\b|\\bmake\\b",
+   "fix": [
+    "No need for it there. The Switch and the Switch 2 use small game cards, not discs, so there's no disc drive that could eat one.",
+    "The Switch 2 has no disc drive at all, and neither does the first Switch. They run on small game cards, so this one is only for disc consoles."
+   ],
+   "topic": [
+    "disc"
+   ]
+  },
+  {
    "id": "request",
    "use": "asks us to make a video on another console or handheld we have no video for (Switch, PS3, PS2, Xbox One, Xbox 360, Steam Deck, PS Portal and so on)",
    "must": "switch|\\bps ?[123]\\b|vita|psp|\\b360\\b|xbox one|one ?s\\b|steam deck|rog ally|portal|\\bwii\\b|gamecube",
@@ -716,7 +730,8 @@
    ],
    "topic": [
     "none named"
-   ]
+   ],
+   "not": "(does|do|will|can|is|would) (it|this|that|these|they)\\b|\\bworks?\\b|same (for|with|on|thing)"
   },
   {
    "id": "guide",
