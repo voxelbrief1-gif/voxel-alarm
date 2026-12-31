@@ -123,8 +123,8 @@ ok(ids("is this the same thing with PS4?", IX) == ["disc_ps4"] and "ps4_video" i
 # subject must fit (Dec 31: a dust answer went out under the disc video)
 OPEN5 = "How Do You Open Your PS5 Without Breaking It?"; SLIMD = "Your PS5 Slim Has No Dust Holes... So Where Does It Go?"
 for c, title, want in [("And wit slim?", IX, ["disc_slim_pro"]), ("ps5 slim?", IX, ["disc_slim_pro"]), ("does it work on the slim", IX, ["disc_slim_pro"]), ("what about ps4?", IX, ["disc_ps4"]), ("what about ps4?", OPEN5, []), ("what about the slim?", OPEN5, ["slim_open"]), ("and the pro?", OPEN5, ["pro_open"]),
-    ("what about the slim?", DUST, ["slim_video"]), ("and the pro?", DUST, ["pro_video"]), ("xbox series x?", IX, []), ("what about the digital one?", IX, []), ("what about the digital one?", SLIMD, ["slim_digital"]), ("slim?", "Why Can't Anyone Make a Fake PS5 That Works?", []),
-    ("how much is the slim?", DUST, None), ("is there lag on the slim?", DUST, []), ("does the slim have the hdmi problem?", DUST, []), ("my ps5 disc is stuck", DUST, ["disc_ps5"]), ("how do i clean the dust on ps5 slim?", IX, ["slim_video"]), ("what about ps4?", "Why Does Your PS5 Controller Move by Itself?", [])]:
+    ("what about the slim?", DUST, ["slim_video"]), ("and the pro?", DUST, ["pro_video"]), ("xbox series x?", IX, ["disc_xbox"]), ("xbox series s?", IX, []), ("what about the digital one?", IX, ["disc_digital"]), ("what about the digital one?", SLIMD, ["slim_digital"]), ("slim?", "Why Can't Anyone Make a Fake PS5 That Works?", []),
+    ("how much is the slim?", DUST, None), ("is there lag on the slim?", DUST, []), ("does the slim have the hdmi problem?", DUST, []), ("my ps5 disc is stuck", DUST, ["disc_ps5"]), ("how do i clean the dust on ps5 slim?", IX, ["slim_video"]), ("what about ps4?", "Why Does Your PS5 Controller Move by Itself?", ["drift_ps4"])]:
     if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
 # corrections of our own replies
 class ED:
@@ -139,4 +139,46 @@ e_ = ED({"p.1": C("old dust words"), "p.2": C("old dust words", "UCother"), "p.3
 with contextlib.redirect_stdout(io.StringIO()): bot.edit_replies(e_, {bot.h(i): {"was": "dust", "text": "Right words."} for i in ("p.1", "p.2", "p.3", "p.4")})
 ok(e_.put == [("p.1", "Right words.")], ("only our own wrong reply", e_.put))
 F = json.load(open(os.path.join(bot.HERE, "fixes.json"))); ok(len(F) == 3 and all(not bot.rx(bot.LINK, f["text"]) for f in F.values()), "fixes clean")
+# new answers from Instagram, Dec 31, + Ask Mike flag + social.py
+PADV = "Why Does Your PS5 Controller Move by Itself?"
+for c, title, want in [("What about ps4", PADV, ["drift_ps4"]), ("What for ps4 controller", PADV, ["drift_ps4"]), ("What about Xbox?", PADV, ["drift_xbox"]), ("What do I pin in the hole?", PADV, ["reset_tool"]), ("How ab Xbox", IX, ["disc_xbox"]),
+    ("How about a digital", IX, ["disc_digital"]), ("What if it doesn't take the disc", IX, ["disc_refuse"]), ("What about ps4", IX, ["disc_ps4"]), ("What about Xbox?", DUST, ["xbox_x"]), ("which hole do i vacuum", DUST, None), ("my ps5 won't read the disc", DUST, ["disc_refuse"]), ("i can't take the disc out of my ps5", DUST, ["disc_ps5"]), ("is the digital one ok?", DUST, [])]:
+    if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
+    else: ok("reset_tool" not in ids(c, title), c)
+Q = "how do i know if my ps5 is overheating"
+ok("ask_mike" not in ids(Q, DUST), "Ask Mike is off"); bot.FLAGS.add("ASKMIKE")
+ok("ask_mike" in ids(Q, DUST) and "ask_mike" not in ids("why?", DUST) and "ask_mike" not in ids("how much does the ps5 price drop", DUST) and "ask_mike" not in ids("when is gta 6 out on ps5 bro", DUST), "Ask Mike only for real questions")
+y = YT([th("q", Q)]); go(y, ai=fake_ai("ask_mike")); ok(len(y.sent) == 1 and "Mike" in y.sent[0][1] and "A.I." in y.sent[0][1], ("sends to Ask Mike", y.sent))
+y = YT([th("q", "my battery is swollen what do i do with the ps5")]); go(y, ai=fake_ai("ask_mike")); ok(not y.sent, "risk topic never to Ask Mike"); bot.FLAGS.clear()
+import social
+for e in E:
+    for f in e.get("fix", []) + e.get("out_any", []) + [x.format(label="the one") for x in e.get("out", []) + e.get("soon", []) + e.get("tail_out", []) + e.get("tail_soon", [])] + [e.get("fix", [""])[0] + " " + g for g in bot.GUIDE_TAIL]:
+        if e["id"] != "guide": ok(not bot.rx(r"channel page|subscribe|\bour channel\b|\bthe channel\b", social.local(f)), ("wording for Instagram", social.local(f)))
+CAP = {"disc": "PS5 owners, don't miss this: your console is hiding one secret screw, and it's not holding anything together. Save this for the day it eats your disc. Turn it off first. #PS5 #PlayStation", "pad": "Nobody's touching this controller, and he still walks off the roof. That's stick drift. Three free fixes: 5 second reset. Save this before yours starts."}
+def ic(i, text, cap="disc", who=None, at=1): return {"id": i, "text": text, "timestamp": T(at).replace("Z", "+0000"), "username": who or "u" + i, "user": {"id": who or "u" + i}, "like_count": 0}
+class UP_:
+    def __init__(s, cs, bad=None, own=()): s.cs, s.bad, s.own, s.done = cs, bad, own, []
+    def __call__(s, m, path, params=None, body=None):
+        if m == "POST":
+            if s.bad: raise s.bad
+            s.done.append((path, body["platform"], body.get("comment_id"), body.get("message") or body.get("action"))); return {}
+        if path == "media": return {"media": [{"id": "p1", "caption": CAP["disc"]}] if params["platform"] == "instagram" else []}
+        if params.get("comment_id"): return {"comments": [ic("r", "hi", who="voxelbrief")] if params["comment_id"] in s.own else []}
+        return {"comments": s.cs}
+def sgo(cs, mode="LIVE", keep=False, bad=None, own=(), ans="disc_slim_pro", good=True):
+    if not keep and os.path.exists(social.STATE): os.remove(social.STATE)
+    u = UP_(cs, bad, own)
+    with contextlib.redirect_stdout(io.StringIO()): social.run(mode, E, YT([]), up=u, ai=fake_ai(ans, ok=good), sleep=lambda s: 0, site_up=lambda p="": True)
+    return u.done, json.load(open(social.STATE))
+C1 = [ic("1", "PS 5 slim too?"), ic("2", "Thanks, great tip!"), ic("3", "I used wd40 and it worked for a month"), ic("4", "Voids the warranty btw"), ic("5", "Up next: something?", who="voxelbrief"), ic("6", "slim?", at=90)]
+d, st = sgo(C1); rep_ = [x for x in d if x[0] == "comments/create"]; lk = [x[2] for x in d if x[0] == "comments/action"]
+ok(len(rep_) == 1 and rep_[0][2] == "1" and "Slim" in rep_[0][3] and "channel page" not in rep_[0][3], ("one reply", rep_)); ok(sorted(lk) == ["1", "2"], ("likes only questions and thanks", lk))
+d, _ = sgo(C1, keep=True); ok(not d, ("nothing twice", d))
+ok(not sgo(C1, mode="DRY")[0], "dry sends nothing"); ok(not [x for x in sgo(C1, own=("1",))[0] if x[0] == "comments/create"], "already answered by us")
+ok(not [x for x in sgo(C1, good=False)[0] if x[0] == "comments/create"], "second check no = no reply")
+d, st = sgo(C1, bad=social.Refused("x")); ok(st["stopped"].get("instagram") and not d, "first refusal stops the platform"); d, _ = sgo(C1, keep=True); ok(not d, "stays stopped")
+d, st = sgo(C1, bad=social.Later("x")); ok(not st["stopped"] and not d, "limit reached is no refusal")
+MANY = [ic(str(i), "does it work on the ps5 slim?") for i in range(9)]
+d, _ = sgo(MANY); ok(len([x for x in d if x[0] == "comments/create"]) <= social.REPLY_RUN and len([x for x in d if x[0] == "comments/action"]) <= social.LIKE_RUN, "ceilings per run")
+ok(social.subject_line(CAP["pad"]) and bot.subjects(social.subject_line(CAP["disc"])) == {"disc"} and "pad" in bot.subjects(social.subject_line(CAP["pad"])), "subject from the caption")
 print("all", done, "checks passed")

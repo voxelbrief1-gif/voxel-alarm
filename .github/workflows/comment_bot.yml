@@ -3,7 +3,7 @@ name: comment_bot
 # PUBLIC repo: the log shows numbers only. State, list for us and dry runs live in our private Drive folder VB_comment_bot.
 on:
   schedule:
-    - cron: "20 1,7,13,19 * * *"   # 6:50 AM, 12:50 PM, 6:50 PM, 12:50 AM IST
+    - cron: "20 1,7,13,19 * * *"   # 6:50 AM, 12:50 PM, 6:50 PM, 12:50 AM IST. After the go: "23 */2 * * *" = every 2 hours
   push:
     branches: [comment-bot]
     paths: ["comment_bot/**", ".github/workflows/comment_bot.yml"]
@@ -21,8 +21,11 @@ jobs:
     timeout-minutes: 40
     env:
       OUT: /tmp/cbot
-      LOOKBACK_H: ${{ github.event_name == 'push' && '96' || '48' }}
+      LOOKBACK_H: ${{ '48' }}
       EDIT_ONLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.edit_only == 'yes' && '1' || '' }}
+      REPLAY: ${{ github.event_name == 'push' && '1' || '' }}       # test: judge the last 2 days again, answered or not
+      ASKMIKE_DRY: ${{ github.event_name == 'push' && '1' || '' }}
+      DRY_MAX: '40'
       FORCE_DRY: ${{ github.event_name == 'push' && '1' || '' }}   # a push can never post
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +44,7 @@ jobs:
           rclone mkdir vbdrive:VB_comment_bot -q
           LIST="$(rclone lsf vbdrive:VB_comment_bot)" || { echo "STOP: folder not readable"; exit 1; }
           if printf '%s\n' "$LIST" | grep -qx state.json; then rclone copyto vbdrive:VB_comment_bot/state.json "$OUT/state.json" -q; else echo "STATE_OK=new" >> "$GITHUB_ENV"; echo "no state yet"; fi
+          for F in social_state.json ${FORCE_DRY:+social_in.json}; do if printf '%s\n' "$LIST" | grep -qx "$F"; then rclone copyto "vbdrive:VB_comment_bot/$F" "$OUT/$F" -q; fi; done
       - name: Bot
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -50,9 +54,20 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot -q
         run: python comment_bot/bot.py
+      - name: Instagram and Facebook (comment_bot/SWITCH_SOCIAL)
+        if: ${{ !cancelled() && env.EDIT_ONLY == '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPLOAD_POST_KEY: ${{ secrets.UPLOAD_POST_KEY }}
+          PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot --include "*social*" -q
+        run: python comment_bot/social.py
       - name: Dry run to the private folder
         if: always()
-        run: '[ -f "$OUT/dry_run.json" ] && rclone copyto "$OUT/dry_run.json" "vbdrive:VB_comment_bot/dry_run_$(date -u +%m%d_%H%M).json" -q && echo stored || true'
+        run: '[ -f "$OUT/dry_run.json" ] && rclone copyto "$OUT/dry_run.json" "vbdrive:VB_comment_bot/dry_run_$(date -u +%m%d_%H%M).json" -q && echo stored || true; [ -f "$OUT/dry_social.json" ] && rclone copyto "$OUT/dry_social.json" "vbdrive:VB_comment_bot/dry_run_social_$(date -u +%m%d_%H%M).json" -q || true'
       - name: Old dry runs out (comment data is kept 30 days at most)
         if: always()
         run: rclone delete vbdrive:VB_comment_bot --include "dry_run_*.json" --min-age 25d -q || true
