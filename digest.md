@@ -1,19 +1,26 @@
-# VoxelBrief digest (2026-12-31 16:30 UTC)
+# VoxelBrief digest (2026-12-31 17:28 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] Seven Original Xbox Games We Hope To See More Of In 2027 | GamesRadar, Google News, Nintendo Life, Pure Xbox | -
-- [3] GTA 6 actor responds to backlash for calling gaming a “waste of time” | Dexerto, Google News, IGN | CONTROVERSY
 - [3] The Best Video Game Moments Of 2026 | Google News, Kotaku, PC Gamer | -
+- [2] GTA 6: Rockstar may add a vignette reduction setting - KarloBag.eu | Google News, IGN | -
+- [2] My Friend Died Before GTA 6. Now I’m Playing for Both of Us | Google News, IGN | -
+- [2] GTA 6 actor responds to backlash for calling gaming a “waste of time” | Dexerto, IGN | CONTROVERSY
+- [2] Zack Zwiezen’s Top 10 Games Of 2026 | Google News, Kotaku | -
 - [2] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Google News, Kotaku | -
+- [2] PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026 | Google News, PC Gamer | -
 - [2] Mega Man: Dual Override is giving fans what they wanted, but is it one-and-done? | Google News, VGC | -
 - [2] There might never be another Nintendo Switch 2 game like The Duskbloods | Google News, VGC | -
-- [2] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer, Google News | -
+- [2] GTA 6 has sold over 65 million copies, according to new analyst estimates | Eurogamer, Google News | -
+- [2] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer, Google News | TRAILER
 - [2] Daniel Vávra builds an AI-assisted open-world RPG game - KarloBag.eu | Eurogamer, Google News | -
 - [2] We cannot allow Grand Theft Auto 6 to be the last game of its kind | Eurogamer, Google News | -
 - [2] 8 Weird Things That Happened in Gaming in 2026 | Google News, Insider Gaming | LEAK
 - [2] Year In Review: Did GTA 6 Live Up To The Hype? | Google News, Insider Gaming | LEAK
-- [2] Baldur's Gate 3 Karlach actor is hopeful that "something has to shift" is the games industry | GamesRadar, Google News | -
+- [2] Palworld lead says Crimson Desert is "like Red Dead Redemption 2 on steroids" | GamesRadar, Google News | -
 - [2] Zenless Zone Zero Teases Its New Cast of Characters as Competition Hots Up in 2027 | Google News, Push Square | REWARD
+- [2] Feature: Our PS5 Predictions for 2026 - Results Revealed | Nintendo Life, Push Square | -
+- [1] Today’s Top Deals: Pokémon TCG Restocks, LG xboom Speaker, Logitech G PRO X Superlight Mouse, and More | IGN | SALE
 - [1] The 43 Biggest Upcoming Movies to Watch in 2027 | IGN | -
 - [1] Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide | IGN | -
 - [1] What if the Emperor Actually Woke Up? We Asked 3 Warhammer 40,000 Lore Experts What That Might Look Like, and What Might Happen Next | IGN | -
@@ -21,8 +28,8 @@
 - [1] Pragmata Director Says It's Up to the Player to Decide Whether to Accept Diana as a Real Person, Reveals His Stance | IGN | -
 - [1] Sony Sues Trump Government To Get Its Full Tariff Refund Back | Kotaku | -
 - [1] The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For | Kotaku | -
-- [1] PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026 | PC Gamer | -
-- [1] 'This is a call to arms,' says Game UI Database creator after AI-generated copycat website crops up | PC Gamer | -
+- [1] 2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back | PC Gamer | -
+- [1] Russia declares Metro developer 4A Games "undesirable" weeks before Metro 2039's release | Eurogamer | -
 - [1] Warren Spector's Thick as Thieves goes open source now that development has ended | Eurogamer | -
 - [1] GTA 6 is Eurogamer's game of the year 2026: Five developers from across the industry tell us why it's so special | Eurogamer | -
 - [1] How To Find Nudist Rooftop Bar In GTA 6—Calique Bar Location | Insider Gaming | -
@@ -37,15 +44,8 @@
 - [1] Elden Ring director had the cast watch him play the game as prep for movie | Dexerto | -
 - [1] Asmongold wants Twitch to ban 24/7 rerun streams calling them “harmful” | Dexerto | STREAMER
 - [1] GTA 4 devs were told to make driving more like San Andreas, but laughed the idea off, lead says | GamesRadar | -
-- [1] Palworld lead says Crimson Desert is "like Red Dead Redemption 2 on steroids" | GamesRadar | -
+- [1] Baldur's Gate 3 Karlach actor is hopeful that "something has to shift" is the games industry | GamesRadar | -
 - [1] Where to start with Warhammer, from tools to games like 40K and Age of Sigmar | GamesRadar | -
-- [1] Game of the Year: #2 - 007 First Light Brings the Best of Hitman and Uncharted in One Chaotic Campaign | Push Square | -
-- [1] Feature: Our PS5 Predictions for 2026 - Results Revealed | Push Square | -
-- [1] Here Are All The Games Coming To The eShop This Week (31st December) | Nintendo Life | -
-- [1] Silent Hill Creator's Body-Swapping Horror Has Been Rated For Switch 2 | Nintendo Life | -
-- [1] Queen's Domain Sequel Is Unlikely, But Next Game Will Take Place In "Connected Universe" | Nintendo Life | -
-- [1] Guide: 60+ Of The Best Switch 1 & 2 Games Discounted In Nintendo's 'Play The Hits' Sale (North America) | Nintendo Life | SALE
-- [1] Opinion: I've Had Enough, I'm Binning The Backlog In 2027 | Nintendo Life | -
 
 ## Google Trends US (game related)
 
