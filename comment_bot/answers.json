@@ -22,13 +22,15 @@
    ],
    "soon": [
     "{label} is lined up on our channel. The Slim has no dust holes like the first PS5, its fan sits under the small top cover."
+   ],
+   "topic": [
+    "dust"
    ]
   },
   {
    "id": "slim_open",
    "use": "asks how to open the PS5 Slim or how to take its cover off, or says the Slim cover is stuck",
    "must": "\\bslim\\b",
-   "must2": "open|cover|panel|plate|off|remove|stuck|inside",
    "not": "\\bps ?4\\b",
    "videos": [
     {
@@ -46,6 +48,13 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
+   ],
+   "topic": [
+    "cover",
+    "dust"
+   ],
+   "core": [
+    "cover"
    ]
   },
   {
@@ -67,6 +76,10 @@
    ],
    "tail_out": [
     "{label} on our channel shows it."
+   ],
+   "topic": [
+    "dust",
+    "cover"
    ]
   },
   {
@@ -84,13 +97,15 @@
     "{label} is already on our channel. The Pro does have a dust catcher, under the big cover on the logo side.",
     "We already made {label}, it's up on the channel. Its dust catcher sits under the big cover on the logo side.",
     "Yep, {label} is out on our channel. Look under the big cover on the logo side, that's where the Pro hides its dust catcher."
+   ],
+   "topic": [
+    "dust"
    ]
   },
   {
    "id": "pro_open",
    "use": "asks how to open the PS5 Pro or how to take its cover off",
    "must": "\\bpro\\b",
-   "must2": "open|cover|panel|plate|off|remove|stuck",
    "not": "\\bps ?4\\b|controller|dualsense",
    "videos": [
     {
@@ -104,6 +119,13 @@
    ],
    "tail_out": [
     "{label} on the channel shows it."
+   ],
+   "topic": [
+    "cover",
+    "dust"
+   ],
+   "core": [
+    "cover"
    ]
   },
   {
@@ -116,7 +138,14 @@
     "For the first PS5: unplug it, let it cool, stand off. PS logo up, power button pointing away from you. Take the lower left corner, lift it slightly and pull it to your right.",
     "On the original PS5, start with it unplugged, cool and off its stand. Logo up, power button away from you, then lift the lower left corner a little and pull to the right."
    ],
-   "guide": "blog/clean-ps5-dust-vacuum/"
+   "guide": "blog/clean-ps5-dust-vacuum/",
+   "topic": [
+    "cover",
+    "dust"
+   ],
+   "core": [
+    "cover"
+   ]
   },
   {
    "id": "dust_holes_which",
@@ -132,6 +161,9 @@
    "fix": [
     "Those two dust holes are on the original PS5 from 2020, hidden under the cover. The Slim doesn't have them, and the Pro has its own dust catcher.",
     "The original 2020 PS5 is the one with the two dust holes, under its cover. No such holes on the Slim, and the Pro has a dust catcher of its own."
+   ],
+   "topic": [
+    "dust"
    ]
   },
   {
@@ -143,7 +175,10 @@
     "With the PS5 unplugged, rest one finger on a fan blade so it can't spin while you vacuum. Gentle is enough.",
     "Just one finger on a blade, with the console unplugged. The point is that the fan doesn't spin while you clean it."
    ],
-   "guide": "blog/clean-ps5-dust-vacuum/"
+   "guide": "blog/clean-ps5-dust-vacuum/",
+   "topic": [
+    "dust"
+   ]
   },
   {
    "id": "vacuum_ok",
@@ -154,7 +189,10 @@
     "Sony's own safety guides say to vacuum the dust out. Unplug it first, stay on low power and hold the fan still.",
     "Yes, vacuuming is in Sony's own safety guides. Console unplugged, low power, one finger on the fan so it doesn't spin."
    ],
-   "guide": "blog/clean-ps5-dust-vacuum/"
+   "guide": "blog/clean-ps5-dust-vacuum/",
+   "topic": [
+    "dust"
+   ]
   },
   {
    "id": "what_stand",
@@ -165,6 +203,9 @@
    "fix": [
     "The stand is the round base that came in the box with the first PS5. For the Slim and the Pro the upright stand is sold separately.",
     "That's the round base from the first PS5's box. On the Slim and the Pro the upright stand is sold separately, so yours may not have one."
+   ],
+   "topic": [
+    "stand"
    ]
   },
   {
@@ -188,6 +229,13 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
+   ],
+   "topic": [
+    "stand",
+    "heat"
+   ],
+   "core": [
+    "stand"
    ]
   },
   {
@@ -212,7 +260,15 @@
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
    ],
-   "guide": "guides/ps5-overheating/"
+   "guide": "guides/ps5-overheating/",
+   "topic": [
+    "heat",
+    "dust",
+    "cover"
+   ],
+   "core": [
+    "heat"
+   ]
   },
   {
    "id": "stick_drift",
@@ -240,7 +296,10 @@
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
    ],
-   "guide": "guides/ps5-controller-fix/"
+   "guide": "guides/ps5-controller-fix/",
+   "topic": [
+    "pad"
+   ]
   },
   {
    "id": "pad_connect",
@@ -264,7 +323,10 @@
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
    ],
-   "guide": "guides/ps5-controller-fix/"
+   "guide": "guides/ps5-controller-fix/",
+   "topic": [
+    "pad"
+   ]
   },
   {
    "id": "ps4_loud",
@@ -288,7 +350,12 @@
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
    ],
-   "guide": "guides/ps4-loud-fan/"
+   "guide": "guides/ps4-loud-fan/",
+   "topic": [
+    "loud",
+    "dust",
+    "heat"
+   ]
   },
   {
    "id": "ps4_blue",
@@ -311,7 +378,10 @@
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
    ],
-   "guide": "guides/ps4-blue-light/"
+   "guide": "guides/ps4-blue-light/",
+   "topic": [
+    "power"
+   ]
   },
   {
    "id": "ps4_video",
@@ -333,7 +403,12 @@
     "{label} is already scheduled on our channel, subscribe so you don't miss it.",
     "{label} is lined up, it's coming on our channel."
    ],
-   "not_title": "\\bscrew\\b|\\bdis[ck]\\b"
+   "not_title": "\\bscrew\\b|\\bdis[ck]\\b",
+   "topic": [
+    "loud",
+    "dust",
+    "heat"
+   ]
   },
   {
    "id": "xbox_x",
@@ -354,7 +429,12 @@
     "{label} is already on our channel, it's about one that keeps shutting off.",
     "We already have {label} up on the channel, for a console that keeps shutting off."
    ],
-   "guide": "guides/xbox-keeps-shutting-off/"
+   "guide": "guides/xbox-keeps-shutting-off/",
+   "topic": [
+    "power",
+    "dust",
+    "heat"
+   ]
   },
   {
    "id": "xbox_s",
@@ -372,6 +452,9 @@
    "soon": [
     "{label} is coming on our channel, it asks if the console can survive GTA 6, subscribe so you don't miss it.",
     "{label} is already lined up on our channel, about whether it survives GTA 6."
+   ],
+   "topic": [
+    "video ask"
    ]
   },
   {
@@ -382,6 +465,9 @@
    "fix": [
     "With PS Plus you can turn on auto-sync for your saves. Without it, back up the PS5 to a USB drive. Our free checklist is the first link on our channel page.",
     "Two ways: auto-sync with PS Plus, or a PS5 backup on a USB drive without it. The free checklist is the first link on our channel page."
+   ],
+   "topic": [
+    "saves"
    ]
   },
   {
@@ -403,7 +489,10 @@
    "tail_out": [
     "{label} is on our channel."
    ],
-   "plain_q": true
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ]
   },
   {
    "id": "disc_slim_pro",
@@ -416,7 +505,10 @@
     "Sony doesn't say so for the Slim or the Pro. It has one PS5 guide for this screw and never names a model, so compare yours with the guide before you turn anything.",
     "We can't promise that for the Slim or the Pro. Sony's guide for this screw just says PS5, so look if yours matches the steps first, and ask Sony if it doesn't."
    ],
-   "plain_q": true
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ]
   },
   {
    "id": "disc_ps4",
@@ -429,7 +521,10 @@
     "The PS4 has one too, just in another place. On the PS4 Slim and Pro: unplugged and upside down, it's the hole right above the PS logo, turn left. Older ones differ, so check the CUH number first.",
     "Yes, every PS4 has a release screw, but the spot changes with the model. Read the CUH number on the label first, one of them even turns the other way."
    ],
-   "plain_q": true
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ]
   },
   {
    "id": "disc_ps3",
@@ -440,7 +535,14 @@
     "Try the button first. On most PS3 Slims you turn the console off so the light is red, then hold eject for 10 seconds or more. The last PS3 has a lid you just slide open by hand.",
     "No screw needed at first on a PS3. With the red standby light on, hold the eject button for at least 10 seconds. If yours has the sliding lid, open that by hand."
    ],
-   "plain_q": true
+   "plain_q": true,
+   "topic": [
+    "disc",
+    "game"
+   ],
+   "core": [
+    "disc"
+   ]
   },
   {
    "id": "screwdriver",
@@ -452,6 +554,9 @@
    "fix": [
     "A #1 Phillips, the normal cross-shaped one. That's the size Sony names for this screw.",
     "Cross-shaped, size #1 Phillips. Sony lists that one and a small flashlight if the light is bad."
+   ],
+   "topic": [
+    "disc"
    ]
   },
   {
@@ -464,7 +569,10 @@
     "Better use one. Sony says to always attach the base on the first PS5 and to screw it on when it stands up. The Slim and the Pro need the upright stand, sold separately.",
     "We wouldn't stand it up without one. Sony wants the base screwed on when the first PS5 stands upright, and the Slim and Pro have their own upright stand, sold separately."
    ],
-   "plain_q": true
+   "plain_q": true,
+   "topic": [
+    "stand"
+   ]
   },
   {
    "id": "cover_side",
@@ -476,6 +584,10 @@
    "fix": [
     "Start with the top one, the cover with the PS logo, the dust holes of the first PS5 are under it. Unplugged, logo up, power button away from you: lift the lower left corner slightly and pull right.",
     "Top first, that's the one with the PS logo. The bottom one comes off too: unplugged, flip it logo down, power button towards you, lift the upper left corner slightly and pull right."
+   ],
+   "topic": [
+    "cover",
+    "dust"
    ]
   },
   {
@@ -487,6 +599,9 @@
     "That one is on our request list now, and the most asked consoles get picked first.",
     "Noted, it goes on our request list. The most asked ones get made first.",
     "Good call, that's on the request list now. We pick the most asked console first."
+   ],
+   "topic": [
+    "none named"
    ]
   },
   {
