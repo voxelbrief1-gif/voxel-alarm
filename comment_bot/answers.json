@@ -164,7 +164,8 @@
    ],
    "topic": [
     "dust"
-   ]
+   ],
+   "not_title": "controller|drift|\\bstick"
   },
   {
    "id": "hold_fan",
@@ -474,7 +475,7 @@
    "id": "disc_ps5",
    "use": "PS5 disc is stuck, won't eject or was eaten, or how to get it out (no Slim, Pro or PS4 named)",
    "must": "(disc|disk|game|cd)\\b.*\\b(stuck|eject|out|eats?|ate|spit)|\\b(stuck|eject|eats?|ate|get|take)\\b.*\\b(disc|disk)",
-   "not": "\\bslim\\b|\\bpro\\b|\\bps ?[1-4]\\b|xbox|switch|digital|gta",
+   "not": "\\bslim\\b|\\bpro\\b|\\bps ?[1-4]\\b|xbox|switch|digital|gta|^(?!.*\\bout\\b).*(doesn'?t|does not|won'?t|not|can'?t) (\\w+ ){0,3}(take|accept|read|insert)\\b",
    "videos": [
     {
      "id": "IXLE_P6Pi9E",
@@ -499,7 +500,7 @@
    "use": "does the disc screw / stuck disc fix also work on the PS5 Slim or the PS5 Pro",
    "must": "\\bslim\\b|\\bpro\\b",
    "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject|secret screw",
-   "not": "\\bps ?4\\b|digital|without|no dis[ck]|controller|dust|fan|clean",
+   "not": "\\bps ?4\\b|digital|without|no dis[ck]|controller|dust|fan|clean|\\bvid(eo)?s?\\b",
    "guide": "guides/ps5-disc-stuck/",
    "fix": [
     "Sony doesn't say so for the Slim or the Pro. It has one PS5 guide for this screw and never names a model, so compare yours with the guide before you turn anything.",
@@ -518,7 +519,7 @@
    "not": "loud|jet|noise|noisy|\\bfan\\b|dust|clean|blue|blink",
    "guide": "guides/ps4-disc-stuck/",
    "fix": [
-    "The PS4 has one too, just in another place. On the PS4 Slim and Pro: unplugged and upside down, it's the hole right above the PS logo, turn left. Older ones differ, so check the CUH number first.",
+    "The PS4 has one too, just in another place. On the PS4 Slim and Pro: unplugged and upside down, the screw sits in the hole right above the PS logo, turn it left. Older ones differ, so check the CUH number first.",
     "Yes, every PS4 has a release screw, but the spot changes with the model. Read the CUH number on the label first, one of them even turns the other way."
    ],
    "plain_q": true,
@@ -589,6 +590,119 @@
     "cover",
     "dust"
    ]
+  },
+  {
+   "id": "drift_ps4",
+   "use": "stick drift or the controller reset on a PS4 controller (DualShock 4)",
+   "must": "\\bps ?4\\b|dualshock",
+   "about": "controller|drift|\\bsticks?\\b|\\bpad\\b|by itself",
+   "not": "xbox|switch|loud|jet|dust|dis[ck]\\b|blue|blink",
+   "fix": [
+    "The PS4 controller has a reset hole on its back too. PS4 off and unplugged, press inside the hole for 5 seconds with a straightened paper clip, then plug it in and press PS. Still drifting? Then the stick is likely worn.",
+    "Same first try on a PS4 controller: PS4 off and unplugged, straightened paper clip into the tiny hole on the back for 5 seconds, cable back in, press PS. A worn out stick needs a new part, though."
+   ],
+   "plain_q": true,
+   "topic": [
+    "pad"
+   ]
+  },
+  {
+   "id": "drift_xbox",
+   "use": "stick drift on an Xbox controller",
+   "must": "xbox|series [sx]\\b",
+   "about": "controller|drift|\\bsticks?\\b|\\bpad\\b|by itself",
+   "not": "\\b360\\b|switch|\\bps ?[45]\\b|dust|dis[ck]\\b|shut|turns? off",
+   "fix": [
+    "Xbox has its own tool for that: open the Xbox Accessories app on the console or a PC and recalibrate the sticks. It helps with small problems, not with a stick that is simply worn out.",
+    "For an Xbox controller try the recalibration in the Xbox Accessories app first, on the console or a PC. It's free, but it can't save a stick that is worn out."
+   ],
+   "plain_q": true,
+   "topic": [
+    "pad"
+   ]
+  },
+  {
+   "id": "reset_tool",
+   "use": "asks what to push into the small reset hole on the back of the controller, or where that hole is",
+   "must": "(what|which|how|where|needle|pin|paper ?clip).*\\b(hole|reset|button)\\b|\\b(hole|reset|button)\\b.*(what|which|how|where)",
+   "title": "controller|drift|stick",
+   "not": "xbox|switch|dust|dis[ck]\\b|screw",
+   "fix": [
+    "A straightened paper clip does it. The hole is on the back of the controller by the Sony logo, there's a tiny button inside, press it gently for 5 seconds with the PS5 off.",
+    "Just a straightened paper clip. The tiny hole is on the controller's back near the Sony logo, and you press the button in there gently for 5 seconds with the PS5 off."
+   ],
+   "guide": "guides/ps5-controller-fix/",
+   "plain_q": true,
+   "topic": [
+    "pad",
+    "dust"
+   ],
+   "core": [
+    "pad"
+   ],
+   "title_core": true
+  },
+  {
+   "id": "disc_xbox",
+   "use": "does the disc fix exist on an Xbox, or a disc is stuck in an Xbox One or Series X",
+   "must": "xbox|series x|one [sx]\\b",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
+   "not": "series s\\b|\\b360\\b|digital|\\bps ?[1-5]\\b|switch|dust|shut|turns? off|thank god|glad",
+   "fix": [
+    "Xbox does it another way. Restart it and press eject first. Still stuck? The Xbox One and the Series X have a small eject hole for a straightened paper clip. Unplug the console before you use it.",
+    "Xbox uses a small eject hole instead. On an Xbox One or Series X: restart and press eject first, then unplug it and push a long straightened paper clip into that hole."
+   ],
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ]
+  },
+  {
+   "id": "disc_digital",
+   "use": "asks what the disc screw or a stuck disc means for the digital PS5, the one without a disc drive",
+   "must": "digital|(no|without|don'?t have) (a |the |any )?dis[ck]",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
+   "not": "xbox|switch|\\bps ?4\\b|dust|clean|fan",
+   "fix": [
+    "You're safe there, the digital PS5 has no disc drive, so nothing can swallow a disc. It only matters if you add Sony's disc drive to a Slim or a Pro.",
+    "The digital one has no disc drive, so there's no disc that could get stuck. It only gets interesting if you add Sony's drive to a Slim or a Pro."
+   ],
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ],
+   "title_core": true
+  },
+  {
+   "id": "disc_refuse",
+   "use": "the PS5 doesn't take in, read or accept a disc (NOT a stuck disc)",
+   "must": "(doesn'?t|does not|won'?t|not|can'?t|isn'?t|never) (\\w+ ){0,3}(take|taking|accept|accepting|read|reading|insert|go in|pull)",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b",
+   "not": "xbox|switch|\\bps ?[1-4]\\b|digital|stuck|eject|come out|\\bout\\b",
+   "fix": [
+    "Check the side first: with the PS5 standing up, the label looks to the left. Then wipe the disc with a soft cloth and try another one. If it takes none of them, Sony sends you to its repair page.",
+    "First the simple things: label to the left when the PS5 stands up, wipe the disc with a soft cloth, then test a different one. If no disc goes in at all, that's a repair for Sony."
+   ],
+   "plain_q": true,
+   "topic": [
+    "disc"
+   ]
+  },
+  {
+   "id": "ask_mike",
+   "flag": "ASKMIKE",
+   "use": "a real question about using, fixing, cleaning, storing or choosing a console or controller that NONE of the other answers fits. NOT praise, jokes, opinions, news, prices, rumors, game talk, 'when' questions or video requests",
+   "must": "\\b(how|why|what|which|where|can|could|should|does|do|is|are|will)\\b",
+   "not": "\\b(when|release|price|cost|bucks?|gta|video|next|you guys|you make|this channel)\\b",
+   "out_any": [
+    "Good question, and we haven't checked that one ourselves yet. Ask Mike, the free A.I. helper on our site. Link on our channel page.",
+    "We don't have a tested answer for that yet, so we won't guess. Mike, the A.I. helper on our website, looks it up for you. The link is on our channel page.",
+    "That one isn't on our tested list so far. Type it to Mike, the free A.I. helper on our site, link on our channel page.",
+    "We haven't tested that one so far. Mike can look it up and show you where the answer comes from. He's the A.I. helper on our site, link on our channel page.",
+    "No guess from us on that one. Put it to Mike, our free A.I. helper, he shows his sources. You find him with the link on our channel page.",
+    "We'd have to test that first. Until then ask Mike, the A.I. helper on our site, he searches it for you. Link on our channel page."
+   ],
+   "no_q": true
   },
   {
    "id": "request",
