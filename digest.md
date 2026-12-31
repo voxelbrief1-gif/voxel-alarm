@@ -1,19 +1,22 @@
-# VoxelBrief digest (2026-12-31 20:23 UTC)
+# VoxelBrief digest (2026-12-31 21:08 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [6] The Best Video Game Moments Of 2026 | GamesRadar, Google News, Kotaku, Nintendo Life, PC Gamer, Push Square | -
-- [5] Cinelinx’s Most Anticipated Video Games of 2027 - Cinelinx | GamesRadar, Google News, Insider Gaming, Nintendo Life, Pure Xbox | -
+- [5] Cinelinx’s Most Anticipated Video Games of 2027 - Cinelinx | GamesRadar, Google News, Insider Gaming, Nintendo Life, Pure Xbox | LEAK
 - [3] GTA 6 actor responds to backlash for calling gaming a “waste of time” | Dexerto, Google News, IGN | CONTROVERSY
-- [3] GTA 6 has sold over 65 million copies, according to new analyst estimates | Eurogamer, GamesRadar, Google News | LAUNCH
+- [3] Resident Evil’s Next Protagonist Teased By Series Producer - ScreenRant | Google News, Nintendo Life, PC Gamer | -
+- [3] GTA 6 sales reach 65.4 million copies worldwide - KarloBag.eu | Eurogamer, GamesRadar, Google News | LAUNCH,SALE
 - [2] Sony Sues US Government to Get Full Tariff Refund Back | IGN, Kotaku | -
 - [2] Pragmata Director Says It's Up to the Player to Decide Whether to Accept Diana as a Real Person, Reveals His Stance | Google News, IGN | -
 - [2] Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings | Google News, Kotaku | LEAK
-- [2] Zack Zwiezen’s Top 10 Games Of 2026 | Google News, Kotaku | -
-- [2] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Google News, Kotaku | -
+- [2] GTA 6‘s Podcasts Are A Nightmare, And I Need More Of Them | Google News, Kotaku | -
 - [2] Russia declares Metro developer 4A Games "undesirable" weeks before Metro 2039's release | Eurogamer, Google News | -
+- [2] Kingdom Come: Deliverance 2 director Daniel Vávra is building an open-world RPG on his own with AI | Eurogamer, Google News | -
 - [2] We cannot allow Grand Theft Auto 6 to be the last game of its kind | Eurogamer, Google News | -
 - [2] 7 Best Gaming-Related Christmas Gifts of the Past 20 Years | Google News, Insider Gaming | LEAK
 - [2] NYT Connections Hints Today (#1299)—Answers for Thursday, December 31 | Google News, Insider Gaming | -
+- [2] Elden Ring director had the cast watch him play the game as prep for movie | Dexerto, Google News | -
+- [2] Doom's John Romero: "Our goal was to just destroy the previous game we made" | GamesRadar, Google News | -
 - [2] Procedural Generation: The curous case of the detective game boom | GamesRadar, Google News | -
 - [2] Resident Evil Requiem is still a winner of 2026 in my eyes, and it doesn't need physical trophies to prove it | GamesRadar, Google News | -
 - [2] GameSir Reveals Project Tarantula 2, A Controller Than Can Swap Between Xbox And PlayStation Layouts | Google News, Pure Xbox | -
@@ -28,7 +31,8 @@
 - [1] Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide | IGN | -
 - [1] What if the Emperor Actually Woke Up? We Asked 3 Warhammer 40,000 Lore Experts What That Might Look Like, and What Might Happen Next | IGN | -
 - [1] India Bans Robert Eggers' Werwulf, Reportedly Due to Depictions of Satanism and Cannibalism | IGN | LEAK
-- [1] GTA 6‘s Podcasts Are A Nightmare, And I Need More Of Them | Kotaku | -
+- [1] Zack Zwiezen’s Top 10 Games Of 2026 | Kotaku | -
+- [1] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Kotaku | -
 - [1] The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For | Kotaku | -
 - [1] 2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back | PC Gamer | -
 - [1] PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026 | PC Gamer | -
@@ -36,16 +40,12 @@
 - [1] There might never be another Nintendo Switch 2 game like The Duskbloods | VGC | -
 - [1] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer | -
 - [1] Warren Spector's Thick as Thieves goes open source now that development has ended | Eurogamer | -
-- [1] Kingdom Come: Deliverance 2 director Daniel Vávra is building an open-world RPG on his own with AI | Eurogamer | -
 - [1] GTA 6 is Eurogamer's game of the year 2026: Five developers from across the industry tell us why it's so special | Eurogamer | -
 - [1] 8 Weird Things That Happened in Gaming in 2026 | Insider Gaming | -
 - [1] Year In Review: Did GTA 6 Live Up To The Hype? | Insider Gaming | -
 - [1] How To Find Nudist Rooftop Bar In GTA 6—Calique Bar Location | Insider Gaming | -
 - [1] Games I’d Love to See Become Esports in 2027 | Insider Gaming | -
 - [1] Pink Power Ranger hacker fills hidden-camera site with videos of herself on the toilet | Dexerto | -
-- [1] World of Warcraft Uber mod shuts down after pay-to-win claims | Dexerto | PROBLEM->FIX
-- [1] Asmongold dares devs to make a better game than Concord in 28 days for $100,000 | Dexerto | -
-- [1] Erling Haaland admits he’s surprised by YouTube success & explains why he started it | Dexerto | -
 
 ## Google Trends US (game related)
 
