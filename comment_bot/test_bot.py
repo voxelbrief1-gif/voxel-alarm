@@ -20,7 +20,7 @@ class YT:
         if k == "commentThreads": return {"items": s.t}
         if k == "comments" and "id" in p: return {"items": [] if s.gone else [{"id": i} for i in p["id"].split(",")]}
         if k == "comments": return {"items": [{"snippet": {"authorChannelId": {"value": ME if p["parentId"] in s.hidden else "UCx"}}}]}
-        if k == "videos": return {"items": [{"id": v, "snippet": {"title": "PS5 video " + v, "channelId": ME}, "status": {"privacyStatus": "private", "publishAt": T(-24)} if v in s.sched else {"privacyStatus": "public"}} for v in p["id"].split(",")]}
+        if k == "videos": return {"items": [{"id": v, "snippet": {"title": "PS5 dust video " + v, "channelId": ME}, "status": {"privacyStatus": "private", "publishAt": T(-24)} if v in s.sched else {"privacyStatus": "public"}} for v in p["id"].split(",")]}
 def fake_ai(id_="auto", q=None, ok=True, **f):
     n = [0]
     qs = ["What is yours doing right now?", "Have you ever looked inside yours?", "What else do you want to know about it?", "Does the fan get loud on yours?"]
@@ -120,4 +120,10 @@ for e in E:
 y = YT([th("q", "Does this screw work on the ps5 slim?")]); go(y, ai=fake_ai("disc_slim_pro", q="Did you try the fix on your Slim yet?")); ok(len(y.sent) == 1 and "Did you try" not in y.sent[0][1], ("no try question after a warning", y.sent))
 ok(all(not bot.rx(bot.OLD_TEXT, f) for e in E for f in e.get("fix", []) + e.get("out", [])), "never 'away from the logo'")
 ok(ids("is this the same thing with PS4?", IX) == ["disc_ps4"] and "ps4_video" in ids("ps4 please", DUST), "PS4 under the screw video = the screw")
+# subject must fit (Dec 31: a dust answer went out under the disc video)
+OPEN5 = "How Do You Open Your PS5 Without Breaking It?"; SLIMD = "Your PS5 Slim Has No Dust Holes... So Where Does It Go?"
+for c, title, want in [("And wit slim?", IX, ["disc_slim_pro"]), ("ps5 slim?", IX, ["disc_slim_pro"]), ("does it work on the slim", IX, ["disc_slim_pro"]), ("what about ps4?", IX, ["disc_ps4"]), ("what about ps4?", OPEN5, []), ("what about the slim?", OPEN5, ["slim_open"]), ("and the pro?", OPEN5, ["pro_open"]),
+    ("what about the slim?", DUST, ["slim_video"]), ("and the pro?", DUST, ["pro_video"]), ("xbox series x?", IX, []), ("what about the digital one?", IX, []), ("what about the digital one?", SLIMD, ["slim_digital"]), ("slim?", "Why Can't Anyone Make a Fake PS5 That Works?", []),
+    ("how much is the slim?", DUST, None), ("is there lag on the slim?", DUST, []), ("does the slim have the hdmi problem?", DUST, []), ("my ps5 disc is stuck", DUST, ["disc_ps5"]), ("how do i clean the dust on ps5 slim?", IX, ["slim_video"]), ("what about ps4?", "Why Does Your PS5 Controller Move by Itself?", [])]:
+    if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
 print("all", done, "checks passed")

@@ -104,9 +104,30 @@ def with_context(text, title):
     m = rx(r"ps5 slim|ps5 pro|\bps ?[45]\b|xbox series [sx]|xbox", title or "")
     return text + " (" + m.group(0) + ")" if m else text
 
+# what a comment or a title is about; an answer goes out only when its own subject fits
+SUBJECT = {"disc": r"\bdis[ck]s?\b|\bscrews?|eject|phillips", "dust": r"dust|\bholes?\b|\bfans?\b|vacuum|hoover|clean|dirty|black lines", "cover": r"\bopen(ing|ed)?\b|\bcovers?\b|\bpanels?\b|\bplates?\b|(take|get|took) .{0,12}(off|apart)",
+ "heat": r"overheat|\bhot\b|\bheat|temperature", "loud": r"\bloud|noise|noisy|\bjet\b|\bsounds?\b", "power": r"blue light|blink|won'?t (turn|start|boot)|turn(s|ing)? (itself )?(off|on\b)|shut(s|ting)? (itself )?(off|down)|crash|\bdying\b",
+ "pad": r"controller|dualsense|drift|\b(joy)?sticks?\b|move by itself|pair|sync", "stand": r"\bstand(s|ing)?\b|\bbase\b|upright|vertical|horizontal|(lay|lie|lying|laying) .{0,20}(flat|down|side)", "saves": r"\bsaves?\b|save data|back ?up",
+ "picture": r"hdmi|signal|\btv\b|black screen|no picture", "storage": r"\bssd\b|storage|m\.?2\b|hard drive|\bhdd\b", "lag": r"\blag|\bfps\b|freez|stutter", "price": r"\bprice|\bbucks?\b|\bcosts?\b|\bcheap|\bdollars?\b|\$|\bbuy\b", "game": r"\bgta|fortnite|call of duty|minecraft|\bfake\b|liquid metal"}
+NO_DRIVE = r"digital|(no|without|with ?out|don'?t have) (a |the |any )?dis[ck]( ?(drive|port|slot|tray))?|dis[ck] ?(drive|port|slot|edition|version)"
+def subjects(t):
+    t = re.sub(NO_DRIVE, " ", t or "", flags=re.I)          # "the digital one" is a model, not a stuck disc
+    return {k for k, p in SUBJECT.items() if rx(p, t)}
+
+def on_subject(e, text, title):
+    """named in the comment: every subject must be the answer's own. Not named: the video's subject counts. Neither: unsure, so no"""
+    want = set(e.get("topic") or [])
+    if not want: return True
+    own = subjects(text)
+    if "none named" in want: return not own
+    if "video ask" in want: return not own and bool(rx(r"\bvideos?\b|\bnext\b|\bmake\b|\b(please|pls|plz)\b", text))
+    core = set(e.get("core") or want)                       # the subject that has to be there, the others may come with it
+    return own <= want and bool(own & core) if own else bool(subjects(title) & core)
+
 def fits(e, text, title=""):
     if e.get("direct"): return False                    # never offered to the A.I.
     if "fix" in e: text = with_context(text, title)     # how-to answers may use the video's console, "make a video" answers may not
+    if not on_subject(e, text, title): return False
     if e.get("title") and not rx(e["title"], title): return False                          # only under videos on this subject
     if e.get("not_title") and rx(e["not_title"], title): return False
     if e.get("about") and not rx(e["about"], text + " | " + (title or "")): return False   # subject named in the comment or the title
@@ -182,8 +203,9 @@ JUDGE = """Check replies before they are posted under videos about game consoles
 Be strict. ok is true only if ALL hold:
 1. The reply answers the very thing the comment asks. A reply on a nearby topic is NOT an answer. Free first checks are an answer to "help, it has this problem".
 2. It is about the same console. If the comment names none, the console of the video counts.
-3. The viewer would not feel misunderstood, and the last question makes sense after this comment.
-If the comment is a statement, a joke or unclear, ok is false.
+3. It is about the same subject. If the comment names no subject ("does it work on the slim?", "and ps4?"), the subject of the video counts: an answer about dust under a video about a stuck disc is wrong, and so is the other way round.
+4. The viewer would not feel misunderstood, and the last question makes sense after this comment.
+If the comment is a statement, a joke or unclear, or you are not sure, ok is false.
 ITEMS (JSON): %s
 JSON list only, one object per item: [{"n": 0, "ok": true, "why": "few words"}]"""
 
@@ -236,7 +258,7 @@ def make_replies(batch, entries, status, st, ai=ai, pages=()):
             if why: out[i] = (None, e["id"], "check: " + why); continue
             st["questions"] = (st["questions"] + [q])[-60:]
             out[i] = (reply, e["id"], "")
-            if "fix" in e or len(words(batch[i]["text"])) > 6: check.append(i)      # a bare "slim?" needs no second look: the fixed line names that video
+            check.append(i)
     if check:
         try: res = by_n(ai(JUDGE % json.dumps([{"n": i, "comment": batch[i]["text"], "video": batch[i]["title"], "reply": out[i][0]} for i in check]), JUDGE_ROUTE))
         except Exception: res = None
@@ -246,7 +268,7 @@ def make_replies(batch, entries, status, st, ai=ai, pages=()):
     return out
 
 FALLBACK_Q = ["What else do you want to know about yours?", "Is there something else about your console that bothers you?", "Which part should we open up next?",
- "Have you ever looked inside yours?", "What should we fix for you next?", "Anything else you always wondered about it?", "Does yours get loud too?", "What would you want to see in the next one?",
+ "Have you ever looked inside yours?", "What should we fix for you next?", "Anything else you always wondered about it?", "What would you want to see in the next one?",
  "How dusty was yours the last time you looked?", "What bugs you the most about yours?", "Which console problem should we solve next?", "Did you ever clean yours before?", "What else should we check on it?",
  "Is there another part you want to see up close?", "What do you want us to open next?", "Anything on yours that sounds strange?", "Which fix would help you the most right now?", "Is yours new or have you had it for years?"]
 
@@ -419,6 +441,14 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
         if live: save_state(st)
     if live: save_state(st)
     else:
+        sent = []                                          # what really went out, beside the comment it answered: for a look back
+        try:
+            L = st["last_replies"][-30:]; got = {i["id"]: i["snippet"] for i in call(YT + "comments", {"part": "snippet", "textFormat": "plainText", "id": ",".join([r["id"] for r in L])}).get("items", [])} if L else {}
+            par = {i["id"]: i["snippet"] for i in call(YT + "commentThreads", {"part": "snippet", "textFormat": "plainText", "id": ",".join(sorted({r["id"].split(".")[0] for r in L}))}).get("items", [])} if L else {}
+            _, tt = video_info(call, sorted({v["videoId"] for v in par.values()})) if par else (0, {})
+            for r in L:
+                t = par.get(r["id"].split(".")[0]); sent.append({"at": r["at"], "id": r["id"], "video": tt.get(t["videoId"], ("?",))[0] if t else "?", "comment": clean(t["topLevelComment"]["snippet"]["textOriginal"] if "textOriginal" in t["topLevelComment"]["snippet"] else t["topLevelComment"]["snippet"]["textDisplay"]) if t else "gone", "reply": got.get(r["id"], {}).get("textDisplay", "gone")})
+        except Exception as x: sent.append({"error": type(x).__name__})
         p = os.path.join(HERE, "dry_samples.json")          # made-up questions, to see new answers before anybody asks
         if os.path.exists(p):
             sam = json.load(open(p))[:8]; sleep(65)
@@ -426,7 +456,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
             for b, (reply, eid, why) in zip(sam, make_replies([dict(b, here="") for b in sam], entries, status, st, ai=ai, pages=pages)):
                 rows.append({"comment": b["text"], "video": b["title"], "result": "SAMPLE", "answer": eid, "reply": reply, "why": why})
         rows.sort(key=lambda r: r["result"] not in ("REPLY", "SAMPLE"))
-        json.dump({"at": iso(now()), "pages_up": sorted(pages), "counts": n, "why": why_n, "ai_errors": AI_ERR, "questions_refused": Q_BAD, "rows": rows}, open(os.path.join(OUT, "dry_run.json"), "w"), indent=1, ensure_ascii=False)
+        json.dump({"at": iso(now()), "pages_up": sorted(pages), "sent": sent, "counts": n, "why": why_n, "ai_errors": AI_ERR, "questions_refused": Q_BAD, "rows": rows}, open(os.path.join(OUT, "dry_run.json"), "w"), indent=1, ensure_ascii=False)
     print("mode", mode, "|", n, "| reasons", why_n)
     return 0
 
