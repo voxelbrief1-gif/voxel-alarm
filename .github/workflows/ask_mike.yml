@@ -3,7 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       vlim: { description: "questions per visitor per day", default: "6" }
-      job: { description: "deploy | stats", default: "deploy" }
+      job: { description: "deploy | stats | test", default: "deploy" }
+      pub: { description: "base64 public key for test output", default: "" }
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -43,3 +44,15 @@ jobs:
       - name: stats (question counts only)
         if: inputs.job == 'stats'
         run: npx -y wrangler@4 d1 execute askmike --remote --command "SELECT kind, count(*) n FROM q GROUP BY kind"
+      - name: test (output encrypted, only we can read it)
+        if: inputs.job == 'test'
+        run: |
+          set -e
+          while IFS='|' read -r c q; do printf '\n### [%s] %s\n' "$c" "$q"
+            jq -nc --arg q "$q" --arg c "$c" '{q:$q,c:$c,adult:true}' | curl -s -m 60 -X POST https://ask-mike.voxelbrief.workers.dev/ask -H 'origin: https://getvoxelbrief.com' -H 'content-type: application/json' --data-binary @- ; echo
+          done < test_qs.txt > out.txt
+          echo "${{ inputs.pub }}" | base64 -d > pub.pem
+          openssl rand -hex 32 > k.txt
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in out.txt -out out.enc -pass file:k.txt
+          openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out k.enc
+          echo "KEY_B64:$(base64 -w0 k.enc)"; echo "OUT_B64:$(base64 -w0 out.enc)"
