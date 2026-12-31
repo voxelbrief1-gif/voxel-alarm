@@ -10,7 +10,16 @@ PS='''You are a senior animation director. Each numbered shot of a 3D film is sh
 Return only JSON: {"rows":[{"n":"number","more_alive":"LEFT|RIGHT|SAME","left_mark":n,"right_mark":n,"left_fault":"second + fault or none","right_fault":"second + fault or none"}]} marks 0-10.'''   # SIDE
 PW='''You are a picky film editor and a US gamer. This is a finished 3D story film (or Short) for YouTube about Mike and his PS5, before upload. Watch and LISTEN to all of it. Report real faults a viewer would notice: a picture that freezes, jumps, flickers or goes black; a cut to a wrong picture; a finger, hand or object going through another thing; sound that breaks, clicks, stops, or a voice that is cut off or suddenly another person; lips far away from the voice; text that is cut off, misspelled or hard to read; anything confusing.
 Return only JSON: {"overall":n,"story":n,"movement":n,"look":n,"voice":n,"sound":n,"faults":[{"at":"m:ss","what":"..","how_bad":"stops the upload|noticeable|small"}],"best_moment":"..","for_next_episode":["the 5 changes that would make the next episode better, most important first"]} n = 0-10, harsh and honest.'''   # WHOLE
+def asktext(f,m0):
+    t0=open(f).read()
+    for k,m in enumerate((pool[m0:]+pool[:m0])*4):
+        if k and k%len(pool)==0: time.sleep(70)
+        try:
+            d=req(B+m+':generateContent',{'contents':[{'parts':[{'text':t0}]}],'generationConfig':{'temperature':.6,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; return j
+        except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(5)
+    return {}
 def ask(f,m0=0):
+    if f.endswith('.md'): return asktext(f,m0)
     v=base64.b64encode(open(f,'rb').read()).decode()
     for k,m in enumerate((pool[m0:]+pool[:m0])*4):
         if k and k%len(pool)==0: time.sleep(70)   # the free line is busy: wait, then round again
@@ -20,6 +29,6 @@ def ask(f,m0=0):
     return {}
 out={}
 for f in sys.argv[2:]:
-    for r in range(int(os.environ.get('ROUNDS','3' if 'side' in sys.argv[-1] else '1'))):
+    for r in range(int(os.environ.get('ROUNDS','3' if 'side' in sys.argv[-1] or sys.argv[-1].endswith('.md') else '1'))):
         j=ask(f,r); out.setdefault(os.path.basename(f),[]).append(j); print(os.path.basename(f),r,j.get('model'),[(q.get('n'),q.get('more_alive'),q.get('left_mark'),q.get('right_mark')) for q in j.get('rows',[])],{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); time.sleep(8)
 json.dump(out,open(sys.argv[1],'w'),indent=1)
