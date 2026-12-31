@@ -3,7 +3,7 @@ name: comment_bot
 # PUBLIC repo: the log shows numbers only. State, list for us and dry runs live in our private Drive folder VB_comment_bot.
 on:
   schedule:
-    - cron: "20 1,7,13,19 * * *"   # 6:50 AM, 12:50 PM, 6:50 PM, 12:50 AM IST. After the go: "23 */2 * * *" = every 2 hours
+    - cron: "23 */2 * * *"   # every 2 hours
   push:
     branches: [comment-bot]
     paths: ["comment_bot/**", ".github/workflows/comment_bot.yml"]
