@@ -151,6 +151,8 @@ ok("ask_mike" not in ids(Q, DUST), "Ask Mike is off"); bot.FLAGS.add("ASKMIKE")
 ok("ask_mike" in ids(Q, DUST) and "ask_mike" not in ids("why?", DUST) and "ask_mike" not in ids("how much does the ps5 price drop", DUST) and "ask_mike" not in ids("when is gta 6 out on ps5 bro", DUST), "Ask Mike only for real questions")
 y = YT([th("q", Q)]); go(y, ai=fake_ai("ask_mike")); ok(len(y.sent) == 1 and "Mike" in y.sent[0][1] and "A.I." in y.sent[0][1], ("sends to Ask Mike", y.sent))
 y = YT([th("q", "my battery is swollen what do i do with the ps5")]); go(y, ai=fake_ai("ask_mike")); ok(not y.sent, "risk topic never to Ask Mike"); bot.FLAGS.clear()
+bot.FLAGS.add("ASKMIKE"); y = YT([th("q", "is it ok to stand my ps5 without the stand?")]); go(y, ai=fake_ai("no_stand")); ok(len(y.sent) == 1 and "Mike" in y.sent[0][1], ("Ask Mike line where we have no guide", y.sent))
+y = YT([th("q%d" % i, "is it ok to stand my ps5 without the stand?", vid="V%d" % i) for i in range(1, 4)]); _, _, st = go(y, ai=fake_ai("no_stand")); ok(st["mike"] and sum("Mike" in x[1] for x in y.sent) <= bot.ASK_DAY, "Ask Mike ceiling"); bot.FLAGS.clear()
 import social
 for e in E:
     for f in e.get("fix", []) + e.get("out_any", []) + [x.format(label="the one") for x in e.get("out", []) + e.get("soon", []) + e.get("tail_out", []) + e.get("tail_soon", [])] + [e.get("fix", [""])[0] + " " + g for g in bot.GUIDE_TAIL]:

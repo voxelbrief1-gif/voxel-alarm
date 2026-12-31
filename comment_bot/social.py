@@ -13,7 +13,7 @@ NEW_POSTS, OLD_POSTS = 15, 10                    # newest posts every run, older
 LOOKBACK_H = 48
 STATE = os.path.join(bot.OUT, "social_state.json")
 EMPTY = {"ids": {}, "authors": {}, "texts": [], "questions": [], "used": {}, "days": {}, "liked": {}, "for_us": {}, "stopped": {}, "sending": "", "turn": 0}
-NICE = r"\b(thanks?|thank you|thx|ty|helped|helpful|worked for me|it worked|love (this|it|your)|great (video|vid|tip|job)|good (video|vid|tip|job)|nice (video|vid|tip|one)|amazing|awesome|useful|so cool|well explained|subscribed|followed)\b"
+NICE = r"\b(thanks|thank (you|u)|thx|ty|helped|helpful|worked for me|it worked|love (this|it|your)|great (video|vid|tip|job)|good (video|vid|tip|job)|nice (video|vid|tip|one)|amazing|awesome|useful|so cool|well explained|subscribed|followed)\b"
 NOT_NICE = r"\b(not|no|never|don'?t|doesn'?t|didn'?t|isn'?t|won'?t|hate|bad|wrong|fake|lol|sarcas)\b|wd ?-?40|\bai\b|slop"
 
 class Refused(Exception): pass
@@ -81,10 +81,10 @@ def answered(c, up):
     d = up("GET", "comments", {"platform": c["platform"], "user": PROFILE, "post_id": c["post"], "comment_id": c["id"], "limit": 50})
     return any(r["own"] for r in rows_of(c["platform"], {"id": c["post"]}, d))
 
-def likeable(c):
-    """a real question or a thank you; never a claim, a joke, a risk topic or a child: a like looks like our yes"""
+def likeable(c, real=()):
+    """a question the A.I. took for a real one (real = ids), an ask for the guide, or a thank you; never a claim, a joke, a risk topic or a child: a like looks like our yes"""
     k = bot.sort_comment(c["text"]); t = clean(c["text"])
-    if k in ("ask", "guide"): return bool(k == "guide" or rx(bot.DEVICE, t) or rx(bot.TOPIC, t))
+    if k in ("ask", "guide"): return k == "guide" or c["id"] in real
     return k == "skip:no question" and bool(rx(NICE, t)) and not rx(NOT_NICE, t) and not rx(bot.RISK, t)
 
 def choose(comments, entries, status, st, ai=bot.ai, pages=(), sleep=time.sleep, most=24):
@@ -115,30 +115,32 @@ def status_of(call, entries):
 def run(mode, entries, call, up=up, ai=bot.ai, sleep=time.sleep, site_up=bot.site_up):
     st = load(); live = mode == "LIVE"; day = now().strftime("%Y-%m-%d"); today = st["days"].get(day, {"replies": 0, "likes": {}, "posts": {}, "mike": 0}); st["days"] = {day: today}
     if st["sending"]: st["ids"][st["sending"]] = iso(now()); st["sending"] = ""
+    bot.MIKE["left"] = 2 - today["mike"]
     status = status_of(call, entries); pages = {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)}; count = {}
     for platform in ("instagram", "facebook"):
-        n = {"read": 0, "replied": 0, "liked": 0}; count[platform] = n
+        real = set(); n = {"read": 0, "replied": 0, "liked": 0}; count[platform] = n
         if st["stopped"].get(platform): n["stopped"] = 1; continue
         try:
             cs = read(platform, st, up, sleep); n["read"] = len(cs)
             done = choose(cs, entries, status, st, ai=ai, pages=pages, sleep=sleep) if today["replies"] < REPLY_DAY else []
+            real = {c["id"] for c, r, eid, why in done if eid and eid != "ask_mike" or r}
             for c, r, eid, why in done:
                 if not r:
                     if not why.startswith(("skip", "guide", "A.I.", "second check not")): st["for_us"][c["id"]] = {k: c[k] for k in ("at", "platform", "text", "link")} | {"why": why.replace("us:", "")}
                     continue
                 if not live or n["replied"] >= REPLY_RUN or today["replies"] >= REPLY_DAY or today["posts"].get(c["post"], 0) >= POST_DAY: continue
-                if eid == "ask_mike" and today["mike"] >= 2: continue
+                if "Mike" in r and today["mike"] >= 2: continue
                 if answered(c, up): st["ids"][h(c["id"])] = iso(now()); continue
                 if n["replied"]: sleep(random.uniform(*PAUSE))
                 st["sending"] = h(c["id"]); save(st)               # written down BEFORE posting
                 up("POST", "comments/create", body={"platform": platform, "user": PROFILE, "comment_id": c["id"], "message": r})
                 st["sending"] = ""; st["ids"][h(c["id"])] = st["authors"][h(platform + c["author"])] = iso(now()); st["texts"].append({"t": r, "at": iso(now())})
-                today["replies"] += 1; today["posts"][c["post"]] = today["posts"].get(c["post"], 0) + 1; today["mike"] += eid == "ask_mike"; n["replied"] += 1
+                today["replies"] += 1; today["posts"][c["post"]] = today["posts"].get(c["post"], 0) + 1; today["mike"] += "Mike" in r; n["replied"] += 1
                 st["for_us"].pop(c["id"], None); save(st)
         except Later: n["limit reached"] = 1; st["sending"] = ""
         except Refused as x: st["stopped"][platform] = "%s at %s" % (x, iso(now())); st["sending"] = ""; n["stopped"] = 1; save(st); continue   # first refusal: this platform stops until we looked
         try:
-            for c in sorted([c for c in cs if likeable(c) and h(c["id"]) not in st["liked"]], key=lambda c: h(c["id"]) in st["ids"], reverse=True):
+            for c in sorted([c for c in cs if (likeable(c, real) or h(c["id"]) in st["ids"]) and h(c["id"]) not in st["liked"]], key=lambda c: h(c["id"]) in st["ids"], reverse=True):
                 if not live or n["liked"] >= LIKE_RUN or today["likes"].get(platform, 0) >= LIKE_DAY: break
                 if n["liked"]: sleep(random.uniform(*LIKE_PAUSE))
                 st["liked"][h(c["id"])] = iso(now())
@@ -152,9 +154,9 @@ def test_file(path, entries, call, site_up=bot.site_up):
     st = json.loads(json.dumps(EMPTY)); cs = json.load(open(path)); pages = {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)}
     for c in cs: c.setdefault("likes", 0); c.setdefault("post", "x"); c.setdefault("link", "")
     done = choose(cs, entries, status_of(call, entries), st, pages=pages, most=48)
-    json.dump([{"platform": c["platform"], "video": subject_line(c["caption"])[:80], "comment": clean(c["text"]), "reply": r, "answer": eid, "why": why, "like": likeable(c)} for c, r, eid, why in done],
+    json.dump([{"platform": c["platform"], "video": subject_line(c["caption"])[:80], "comment": clean(c["text"]), "reply": r, "answer": eid, "why": why, "like": likeable(c, {c["id"]} if eid and eid != "ask_mike" or r else ()), "check": bot.JUDGE_WHY.get(clean(c["text"])[:350])} for c, r, eid, why in done],
         open(os.path.join(bot.OUT, "dry_social.json"), "w"), indent=1, ensure_ascii=False)
-    print("social test |", {"comments": len(cs), "replies": len([1 for d in done if d[1]]), "likes": len([1 for c in cs if likeable(c)])}); return 0
+    print("social test |", {"comments": len(cs), "replies": len([1 for d in done if d[1]]), "likes": len([1 for c, r, eid, why in done if likeable(c, {c["id"]} if eid and eid != "ask_mike" or r else ())])}); return 0
 
 if __name__ == "__main__":
     from yt_auth import call
