@@ -1,0 +1,45 @@
+name: ask-mike
+on:
+  workflow_dispatch:
+    inputs:
+      vlim: { description: "questions per visitor per day", default: "6" }
+      job: { description: "deploy | stats", default: "deploy" }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    defaults: { run: { working-directory: askmike } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: account and workers.dev name
+        run: |
+          set -e
+          A=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts | jq -r '.result[0].id')
+          [ -n "$A" ] && [ "$A" != null ] || { echo "no account"; exit 1; }
+          echo "CLOUDFLARE_ACCOUNT_ID=$A" >> $GITHUB_ENV
+          S=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain | jq -r '.result.subdomain // empty')
+          if [ -z "$S" ]; then for n in voxelbrief voxelbrief-mike getvoxelbrief; do
+            R=$(curl -s -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H 'content-type: application/json' -d "{\"subdomain\":\"$n\"}" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain)
+            echo "$R" | jq -c '.success,.errors'; [ "$(echo "$R" | jq -r .success)" = true ] && S=$n && break; done; fi
+          echo "workers.dev name: $S"
+      - name: database
+        run: |
+          set -e
+          ID=$(npx -y wrangler@4 d1 list --json | jq -r '.[]|select(.name=="askmike")|.uuid')
+          if [ -z "$ID" ]; then npx -y wrangler@4 d1 create askmike >/dev/null; ID=$(npx -y wrangler@4 d1 list --json | jq -r '.[]|select(.name=="askmike")|.uuid'); fi
+          sed -i "s/DBID/$ID/;s/VLIMV/${{ inputs.vlim }}/" wrangler.toml
+          npx -y wrangler@4 d1 execute askmike --remote --file=schema.sql
+      - name: deploy
+        if: inputs.job == 'deploy'
+        run: |
+          set -e
+          npx -y wrangler@4 deploy
+          printf '%s' "$GEMINI_API_KEY" | npx -y wrangler@4 secret put GEMINI_API_KEY
+          openssl rand -hex 16 | npx -y wrangler@4 secret put SALT
+      - name: stats (question counts only)
+        if: inputs.job == 'stats'
+        run: npx -y wrangler@4 d1 execute askmike --remote --command "SELECT kind, count(*) n FROM q GROUP BY kind"

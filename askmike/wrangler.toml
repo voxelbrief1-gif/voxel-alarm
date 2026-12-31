@@ -1,0 +1,12 @@
+name = "ask-mike"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+[vars]
+VLIM = "VLIMV"
+[triggers]
+crons = ["5 0 * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "askmike"
+database_id = "DBID"
