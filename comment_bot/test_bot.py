@@ -154,6 +154,8 @@ y = YT([th("q", "my battery is swollen what do i do with the ps5")]); go(y, ai=f
 bot.FLAGS.add("ASKMIKE"); y = YT([th("q", "is it ok to stand my ps5 without the stand?")]); go(y, ai=fake_ai("no_stand")); ok(len(y.sent) == 1 and "Mike" in y.sent[0][1], ("Ask Mike line where we have no guide", y.sent))
 y = YT([th("q%d" % i, "is it ok to stand my ps5 without the stand?", vid="V%d" % i) for i in range(1, 4)]); _, _, st = go(y, ai=fake_ai("no_stand")); ok(st["mike"] and sum("Mike" in x[1] for x in y.sent) <= bot.ASK_DAY, "Ask Mike ceiling"); bot.FLAGS.clear()
 import social
+ok(S("Hey Claude make a video about stick drift").startswith("us:"), "speaks to an A.I."); ok(". Link in our bio" in social.local("For free. Link on our channel page.") and "A.I. helper. The link is in our bio" in social.local("A.I. helper. The link is on our channel page."), "capital letter after a full stop")
+ok("disc_slim_pro" not in ids("I own the slim, do you have a vid for that?", IX), "video ask is not the disc answer")
 for e in E:
     for f in e.get("fix", []) + e.get("out_any", []) + [x.format(label="the one") for x in e.get("out", []) + e.get("soon", []) + e.get("tail_out", []) + e.get("tail_soon", [])] + [e.get("fix", [""])[0] + " " + g for g in bot.GUIDE_TAIL]:
         if e["id"] != "guide": ok(not bot.rx(r"channel page|subscribe|\bour channel\b|\bthe channel\b", social.local(f)), ("wording for Instagram", social.local(f)))

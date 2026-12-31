@@ -69,6 +69,7 @@ def sort_comment(text):
     if rx(CHILD, t) and not rx(r"(ps ?\d|mine|it|console|one|xbox|slim|pro)\W*(s|is|has been|was)\W+(like |about |almost |over )?[\d.]+ ", t): return "skip:child"
     if rx(RUDE, t): return "skip:rude"
     if rx(BOTQ, t) and rx(r"\?|are you|is this", t): return "us:asks if we are a bot"
+    if rx(r"\b(claude|chat ?gpt|gemini|grok)\b", t): return "us:speaks to an A.I."
     if rx(INJECT, t): return "us:tries to steer the bot"
     if wants_guide(t): return "guide"
     if not rx(ASKS, t) and not (rx(r"slim|\bpro\b|\bps ?4\b|series|switch", t) and set(words(t)) <= BARE): return "skip:no question"
@@ -249,6 +250,7 @@ def by_n(rows): return {int(r["n"]): r for r in rows if isinstance(r, dict) and 
 def make_replies(batch, entries, status, st, ai=ai, pages=()):
     """batch = [{text, title, here}] -> [(reply or None, entry id, why)] in the same order"""
     out, cands = [None] * len(batch), [[e for e in entries if fits(e, b["text"], b["title"])] for b in batch]
+    cands = [[e for e in c if not e.get("flag")] or c for c in cands]        # Ask Mike only when no checked answer fits
     todo = [i for i, c in enumerate(cands) if c]
     for i in range(len(batch)):
         if not cands[i]: out[i] = (None, "", "no answer in our list")

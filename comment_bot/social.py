@@ -42,7 +42,7 @@ BIO = [(r"first link on our channel page", "link in our bio"), (r"\bthe link is 
        (r"\bsubscribe so you don't miss it", "follow so you don't miss it"), (r"\bon (our|the) channel\b", "on our YouTube channel")]
 def local(reply):
     for a, b in BIO: reply = re.sub(a, b, reply, flags=re.I)
-    return reply
+    return re.sub(r"(?<!A\.I)([.?!] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), reply)
 
 def load():
     st = json.loads(json.dumps(EMPTY))
