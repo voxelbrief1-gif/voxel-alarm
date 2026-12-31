@@ -37,6 +37,7 @@ jobs:
           if [ -z "$ID" ]; then npx -y wrangler@4 d1 create askmike >/dev/null; ID=$(npx -y wrangler@4 d1 list --json | jq -r '.[]|select(.name=="askmike")|.uuid'); fi
           sed -i "s/DBID/$ID/;s/VLIMV/${{ inputs.vlim }}/;s/FMV/${{ inputs.model }}/" wrangler.toml
           npx -y wrangler@4 d1 execute askmike --remote --file=schema.sql
+          if [ "${{ inputs.job }}" = test ]; then npx -y wrangler@4 d1 execute askmike --remote --command "DELETE FROM lim" >/dev/null; fi
       - name: deploy
         if: inputs.job == 'deploy'
         run: |

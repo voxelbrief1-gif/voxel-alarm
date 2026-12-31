@@ -45,13 +45,14 @@ async function llm(env, system, user, max = 600) {
   if (!r.ok) return { err: 'g' + g.status + 'q' + r.status };
   const d = await r.json(); return { t: ((d.choices || [])[0] || {}).message?.content?.trim() || '', by: 'groq' };
 }
-export async function answerTavily(env, q, c) {
+export async function answerTavily(env, q, c, spend = async () => {}) {
   const p = await llm(env, PLAN, (c ? `[Console picked on the site: ${c}] ` : '') + q, 80);
   if (p.err) return { err: p.err };
   const line = p.t.replace(/[*`]/g, '').trim();
   if (/^UNSAFE/i.test(line)) return { kind: 'unsafe' };
   if (!/^SEARCH:/i.test(line)) return { kind: 'off' };
   const query = line.replace(/^SEARCH:\s*/i, '').slice(0, 200);
+  await spend();  // only real searches use the day's Tavily share
   const s = await fetch('https://api.tavily.com/search', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.TAVILY_API_KEY },
     body: JSON.stringify({ query, search_depth: 'basic', max_results: 5 }) });
   if (!s.ok) return { err: 't' + s.status };
@@ -104,8 +105,8 @@ export default {
     const d = day(), ip = await sha((req.headers.get('cf-connecting-ip') || '') + d + (env.SALT || ''));
     if (await count(env, 'v:' + ip) >= (+env.VLIM || PER_VISITOR)) { await save(env, q, c, 'limit'); return J({ mode: 'limit' }, 200, H); }
     if (await count(env, 'd:' + d) >= PER_DAY) { await save(env, q, c, 'full'); return J({ mode: 'full' }, 200, H); }
-    await bump(env, 'v:' + ip); await bump(env, 'd:' + d);
-    const a = await answerTavily(env, q, c);
+    await bump(env, 'v:' + ip);
+    const a = await answerTavily(env, q, c, () => bump(env, 'd:' + d));
     if (a.err) { await save(env, q, c, 'err-' + a.err); return J({ mode: 'busy', why: a.err }, 200, H); }
     await save(env, q, c, a.kind);
     if (a.kind !== 'ai') return J({ mode: a.kind }, 200, H);
