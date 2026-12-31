@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           bash px/drive.sh; D=$(sed -n 1p jobs/motion.txt); F=$(sed -n 2p jobs/motion.txt); N=$(sed -n 3p jobs/motion.txt)
-          for f in $F; do rclone copy "gd:$D" v --include "$f" -q; done
+          if [ "$D" = SHOW ]; then bash drive2/setup.sh | tail -1; mkdir -p v; for f in $F; do rclone copy "vb2drive:BUILDS/PS5_EP1/show" t --include "$f.*" -q; cat t/$f.* > v/$f; done; D=PX_build/PS5_EP1/farm; else for f in $F; do rclone copy "gd:$D" v --include "$f" -q; done; fi; ls -la v
           cd v; python3 ../voice/motion_judge.py ../out.json $F; cd ..; rclone copyto out.json "gd:$D/$N" -q && echo saved
