@@ -1,27 +1,26 @@
-# VoxelBrief daily brief (2026-12-30 07:58 IST)
+# VoxelBrief daily brief (2026-12-31 07:57 IST)
 
 Score /100 = hotness 20 + tags 10 + YouTube demand 30 + gap 25 + US fit 15. 80+ make, 60-79 Short/new angle, <60 skip.
 Demand = best views/hour of same-topic videos in last 48 h; supply = how many such videos.
 
 | # | Score | Story | Search keyword | Same-topic videos 48h | Best views/h | Tags |
 |---|---|---|---|---|---|---|
-| 1 | 72 | The 15 Best Gaming Surprises In 2026 | 2026 gaming surprise list | 11 | 3679 | - |
-| 2 | 60 | Marbles on Stream Dev Defiant in the Face of AI Backlash | Marbles on Stream AI controversy | 4 | 199 | CONTROVERSY,STREAMER |
-| 3 | 50 | Boobie Ike Actor Calls Latest 'GTA 6' Lawsuit Pure CAP - Hip-Hop Wired | GTA 6 lawsuit boobie ike | 25 | 1183 | CONTROVERSY |
-| 4 | 48 | 10 SNES RPG Masterpieces That Aren't Final Fantasy - Comic Book Resources | SNES RPGs not Final Fantasy | 0 | 0 | - |
-| 5 | 48 | Video: Here Are Mai's Top 5 Switch 2 Games Of 2026 | Mai top Switch 2 games 2026 | 5 | 206 | - |
-| 6 | 47 | Konami wants "second and third waves" of Silent Hill games, with more Silent Hil | Silent Hill new wave remake | 1 | 0 | - |
-| 7 | 45 | Anticipated Warhammer RPG Dark Heresy Retreats from January Release Date | Dark Heresy release delay | 25 | 206 | LAUNCH,CONTROVERSY |
-| 8 | 45 | YouTuber Any Austin Responds To Criticism For Vibe-Coding App Used In GTA 6 Vide | Any Austin GTA 6 app criticism | 3 | 21 | STREAMER |
-| 9 | 41 | Kingdom Come director is making an “AI slop” RPG all by himself in three weeks | AI slop RPG Kingdom Come | 2 | 0 | - |
-| 10 | 40 | Half Ragdoll codes (December 2026) | Half Ragdoll December 2026 | ? | ? | - |
+| 1 | 76 | First PlayStation Plus Games for 2027 Confirmed | PlayStation Plus 2027 games list | 20 | 7072 | REWARD |
+| 2 | 58 | STALKER 2’s Second DLC Teased With 2027 Window | STALKER 2 second DLC 2027 teaser | 1 | 593 | - |
+| 3 | 54 | Ex-GTA dev says Rockstar paid someone $64K to campaign “against the game” to boo | Rockstar paid $64k anti‑campaign story | 0 | 0 | SALE |
+| 4 | 50 | Game of the Year: Best PS5 Developer of 2026 | 2026 PS5 game of the year developer leak | 0 | 0 | LEAK |
+| 5 | 49 | Proton’s Holiday Deal Brings Our Favorite VPN Down to Its Lowest Price Yet | Proton VPN holiday sale price | 0 | 0 | PROBLEM->FIX,SALE |
+| 6 | 48 | Here Are Japan's Best-Selling Physical Games Of 2026 | Japan best selling physical games 2026 | 0 | 0 | - |
+| 7 | 47 | Free browser game tests how well you remember random events from 2026 | free browser memory game 2026 events | 0 | 0 | REWARD |
+| 8 | 46 | Hamster Corporation Releases Its Final Arcade Archives Game Of 2026 | Hamster final Arcade Archives 2026 | 1 | 159 | - |
+| 9 | 46 | YouTuber Travels to Real Key Lento and Meets GTA 6 NPCs While Touring Iconic Loc | YouTuber GTA 6 NPC real world meet | 1 | 0 | STREAMER |
 
 ## Top 3 angles
-- **The 15 Best Gaming Surprises In 2026** (72): highlights the biggest unexpected releases and updates you might have missed this year | top rival now: Matty's Top 10 BEST Games Of 2026...
-- **Marbles on Stream Dev Defiant in the Face of AI Backlash** (60): covers the developer’s stance on AI and what it means for streamers using the platform | top rival now: La controversia que está destruyendo este juego ⚠️ #aiart #marblesonst
-- **Boobie Ike Actor Calls Latest 'GTA 6' Lawsuit Pure CAP - Hip-Hop Wired** (50): summarizes the lawsuit claim and whether it affects GTA 6 gameplay or release | top rival now: Rockstar Is Being Sued Over A GTA 6 Character...
+- **First PlayStation Plus Games for 2027 Confirmed** (76): see which titles are coming to PS Plus next year so you can plan your library | top rival now: PlayStation Plus Monthly Games - January 2027
+- **STALKER 2’s Second DLC Teased With 2027 Window** (58): get the basics on the upcoming DLC’s release window and what new content to expect | top rival now: Stalker 2 NEW DLC TEASED! 🚨
+- **Ex-GTA dev says Rockstar paid someone $64K to campaign “against the game” to boost sales** (54): understand the controversy behind Rockstar’s alleged spend and whether it affects GTA sales
 
 ## Free right now (from digest)
-- Epic Free Now: The Survivalists
+- Epic Free Now: Another Crab's Treasure
 
 Competitors: see competitors.md. Sources per story: digest.md.
