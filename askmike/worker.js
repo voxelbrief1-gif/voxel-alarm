@@ -34,7 +34,7 @@ export async function askGemini(key, q, c) {
   const body = { systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: (c ? `[Console picked on the site: ${c}] ` : '') + q }] }],
     tools: [{ google_search: {} }], generationConfig: { temperature: 0.2, maxOutputTokens: 700 } };
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
-  if (!r.ok) { if (r.status === 404) MODEL = null; return { err: r.status }; }
+  if (!r.ok) { if (r.status === 404) MODEL = null; let m = ''; try { m = ((await r.json()).error || {}).message || ''; } catch {} return { err: r.status + ' ' + model + ' ' + m.slice(0, 160) }; }
   const d = await r.json(), k = (d.candidates || [])[0] || {}, g = k.groundingMetadata || {};
   const text = ((k.content || {}).parts || []).map(p => p.text || '').join('').trim();
   const src = []; for (const ch of g.groundingChunks || []) { const w = ch.web; if (w && w.uri && src.length < 4) src.push({ t: w.title || 'Source', u: w.uri }); }
@@ -63,7 +63,7 @@ export default {
     if (await count(env, 'd:' + d) >= PER_DAY) { await save(env, q, c, 'full'); return J({ mode: 'full' }, 200, H); }
     await bump(env, 'v:' + ip); await bump(env, 'd:' + d);
     const a = await askGemini(env.GEMINI_API_KEY, q, c);
-    if (a.err) { await save(env, q, c, 'err' + a.err); return J({ mode: 'busy', why: String(a.err) }, 200, H); }
+    if (a.err) { await save(env, q, c, 'err' + String(a.err).split(' ')[0]); return J({ mode: 'busy', why: String(a.err) }, 200, H); }
     const t = a.text.replace(/[*#`]/g, '').trim();
     if (/^OFFTOPIC/.test(t)) { await save(env, q, c, 'off'); return J({ mode: 'off' }, 200, H); }
     if (/^UNSAFE/.test(t)) { await save(env, q, c, 'unsafe'); return J({ mode: 'unsafe' }, 200, H); }
