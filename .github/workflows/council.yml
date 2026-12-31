@@ -19,7 +19,7 @@ jobs:
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}" }
         run: |
           bash px/drive.sh
-          rclone copyto "gd:PX_build/vb_saves_1229/council_dark.tar" c.tar -q; rm -rf site; mkdir site; tar xf c.tar -C site
+          rclone copyto "gd:PX_build/vb_saves_1229/council_live_1231.tar" c.tar -q; rm -rf site; mkdir site; tar xf c.tar -C site
       - name: council
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
