@@ -6,7 +6,7 @@ import os, sys, re, json, time, random, datetime as dt, subprocess, urllib.reque
 import bot
 from bot import h, clean, now, iso, parse, rx, words
 API = "https://api.upload-post.com/api/uploadposts/"; PROFILE = "voxelbrief"
-REPLY_DAY, REPLY_RUN, POST_DAY = 6, 2, 3         # both platforms together; per run; per post and day
+REPLY_DAY, REPLY_RUN, POST_DAY = 6, min(2, int(os.environ.get("SOCIAL_MAX") or 2)), 3         # both platforms together; per run; per post and day
 LIKE_DAY, LIKE_RUN = 24, 4                       # per platform
 PAUSE, LIKE_PAUSE, READ_PAUSE = (90, 240), (15, 45), 1.6
 NEW_POSTS, OLD_POSTS = 15, 10                    # newest posts every run, older ones in turn
@@ -113,7 +113,7 @@ def status_of(call, entries):
     return bot.video_info(call, [v["id"] for e in entries for v in e.get("videos", [])])[0]
 
 def run(mode, entries, call, up=up, ai=bot.ai, sleep=time.sleep, site_up=bot.site_up):
-    st = load(); live = mode == "LIVE"; day = now().strftime("%Y-%m-%d"); today = st["days"].get(day, {"replies": 0, "likes": {}, "posts": {}, "mike": 0}); st["days"] = {day: today}
+    dry = []; st = load(); live = mode == "LIVE"; day = now().strftime("%Y-%m-%d"); today = st["days"].get(day, {"replies": 0, "likes": {}, "posts": {}, "mike": 0}); st["days"] = {day: today}
     if st["sending"]: st["ids"][st["sending"]] = iso(now()); st["sending"] = ""
     bot.MIKE["left"] = 2 - today["mike"]
     status = status_of(call, entries); pages = {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)}; count = {}
@@ -124,6 +124,7 @@ def run(mode, entries, call, up=up, ai=bot.ai, sleep=time.sleep, site_up=bot.sit
             cs = read(platform, st, up, sleep); n["read"] = len(cs)
             done = choose(cs, entries, status, st, ai=ai, pages=pages, sleep=sleep) if today["replies"] < REPLY_DAY else []
             real = {c["id"] for c, r, eid, why in done if eid and eid != "ask_mike" or r}
+            if not live: dry += [{"platform": platform, "link": c["link"], "comment": clean(c["text"]), "reply": r, "answer": eid, "why": why, "like": likeable(c, real)} for c, r, eid, why in done]
             for c, r, eid, why in done:
                 if not r:
                     if not why.startswith(("skip", "guide", "A.I.", "second check not")): st["for_us"][c["id"]] = {k: c[k] for k in ("at", "platform", "text", "link")} | {"why": why.replace("us:", "")}
@@ -138,7 +139,11 @@ def run(mode, entries, call, up=up, ai=bot.ai, sleep=time.sleep, site_up=bot.sit
                 today["replies"] += 1; today["posts"][c["post"]] = today["posts"].get(c["post"], 0) + 1; today["mike"] += "Mike" in r; n["replied"] += 1
                 st["for_us"].pop(c["id"], None); save(st)
         except Later: n["limit reached"] = 1; st["sending"] = ""
-        except Refused as x: st["stopped"][platform] = "%s at %s" % (x, iso(now())); st["sending"] = ""; n["stopped"] = 1; save(st); continue   # first refusal: this platform stops until we looked
+        except Refused as x:
+            print("social", platform, "refused:", re.sub(r"[^\w /.>-]", "", str(x))[:120])       # path and code only
+            st["sending"] = ""; n["stopped"] = 1
+            if live: st["stopped"][platform] = "%s at %s" % (x, iso(now()))
+            save(st); continue   # first refusal: this platform stops until we looked
         try:
             for c in sorted([c for c in cs if (likeable(c, real) or h(c["id"]) in st["ids"]) and h(c["id"]) not in st["liked"]], key=lambda c: h(c["id"]) in st["ids"], reverse=True):
                 if not live or n["liked"] >= LIKE_RUN or today["likes"].get(platform, 0) >= LIKE_DAY: break
@@ -148,6 +153,7 @@ def run(mode, entries, call, up=up, ai=bot.ai, sleep=time.sleep, site_up=bot.sit
                 n["liked"] += 1; today["likes"][platform] = today["likes"].get(platform, 0) + 1
         except Later: n["like limit reached"] = 1
         except Refused as x: st["stopped"][platform] = "like: %s at %s" % (x, iso(now())); n["stopped"] = 1
+    if not live: json.dump(dry, open(os.path.join(bot.OUT, "dry_social.json"), "w"), indent=1, ensure_ascii=False)
     st["turn"] += 1; save(st); print("social mode", mode, "|", count); return 0
 
 def test_file(path, entries, call, site_up=bot.site_up):

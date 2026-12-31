@@ -1,7 +1,7 @@
 """Offline tests: no network, fake YouTube, fake A.I.   python3 test_bot.py"""
 import os, sys, json, tempfile, datetime as dt, io, contextlib
 os.environ["OUT"] = tempfile.mkdtemp(); os.environ["STATE_OK"] = "new"
-for k in ("REPLAY", "ASKMIKE_DRY", "FORCE_DRY", "PUSH", "EDIT_ONLY"): os.environ.pop(k, None)      # the tests want the normal case
+for k in ("REPLAY", "ASKMIKE_DRY", "FORCE_DRY", "PUSH", "EDIT_ONLY", "LOOK_ONLY"): os.environ.pop(k, None)      # the tests want the normal case
 import bot
 CTX = lambda i, c, title: bot.fits(next(e for e in E if e["id"] == i), c, title)
 E = json.load(open(os.path.join(bot.HERE, "answers.json")))["entries"]; ME = "UCme"
@@ -179,7 +179,7 @@ C1 = [ic("1", "PS 5 slim too?"), ic("2", "Thanks, great tip!"), ic("3", "I used 
 d, st = sgo(C1); rep_ = [x for x in d if x[0] == "comments/create"]; lk = [x[2] for x in d if x[0] == "comments/action"]
 ok(len(rep_) == 1 and rep_[0][2] == "1" and "Slim" in rep_[0][3] and "channel page" not in rep_[0][3], ("one reply", rep_)); ok(sorted(lk) == ["1", "2"], ("likes only questions and thanks", lk))
 d, _ = sgo(C1, keep=True); ok(not d, ("nothing twice", d))
-ok(not sgo(C1, mode="DRY")[0], "dry sends nothing"); ok(not [x for x in sgo(C1, own=("1",))[0] if x[0] == "comments/create"], "already answered by us")
+ok(not sgo(C1, mode="DRY")[0], "dry sends nothing"); ok(len(json.load(open(os.path.join(os.environ["OUT"], "dry_social.json")))) >= 3, "dry list written"); ok(not sgo(C1, mode="DRY", bad=social.Refused("x"))[1]["stopped"], "a dry run never stops the platform"); ok(not [x for x in sgo(C1, own=("1",))[0] if x[0] == "comments/create"], "already answered by us")
 ok(not [x for x in sgo(C1, good=False)[0] if x[0] == "comments/create"], "second check no = no reply")
 d, st = sgo(C1, bad=social.Refused("x")); ok(st["stopped"].get("instagram") and not d, "first refusal stops the platform"); d, _ = sgo(C1, keep=True); ok(not d, "stays stopped")
 d, st = sgo(C1, bad=social.Later("x")); ok(not st["stopped"] and not d, "limit reached is no refusal")

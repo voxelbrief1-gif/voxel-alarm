@@ -10,6 +10,8 @@ on:
   workflow_dispatch:
     inputs:
       edit_only: { description: 'yes = only correct our own wrong replies (fixes.json)', default: '' }
+      look_only: { description: 'yes = only write the list of sent replies again', default: '' }
+      social_max: { description: 'Instagram and Facebook: at most so many replies in this run', default: '' }
 permissions:
   contents: read
   models: read
@@ -23,6 +25,7 @@ jobs:
       OUT: /tmp/cbot
       LOOKBACK_H: ${{ '48' }}
       EDIT_ONLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.edit_only == 'yes' && '1' || '' }}
+      LOOK_ONLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.look_only == 'yes' && '1' || '' }}
       REPLAY: ${{ github.event_name == 'push' && '1' || '' }}       # test: judge the last 2 days again, answered or not
       ASKMIKE_DRY: ${{ github.event_name == 'push' && '1' || '' }}
       DRY_MAX: '40'
@@ -56,7 +59,7 @@ jobs:
           PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot -q
         run: python comment_bot/bot.py
       - name: Instagram and Facebook (comment_bot/SWITCH_SOCIAL)
-        if: ${{ !cancelled() && steps.folder.outcome == 'success' && env.EDIT_ONLY == '' }}
+        if: ${{ !cancelled() && steps.folder.outcome == 'success' && env.EDIT_ONLY == '' && env.LOOK_ONLY == '' }}
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -64,6 +67,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           UPLOAD_POST_KEY: ${{ secrets.UPLOAD_POST_KEY }}
+          SOCIAL_MAX: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.social_max || '' }}
           PUSH: rclone copy /tmp/cbot vbdrive:VB_comment_bot --include "*social*" -q
         run: python comment_bot/social.py
       - name: Dry run to the private folder

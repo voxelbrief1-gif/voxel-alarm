@@ -370,6 +370,19 @@ def video_info(call, ids):
             st[v["id"]] = "public" if s["privacyStatus"] == "public" else ("scheduled" if s["privacyStatus"] == "private" and s.get("publishAt") and parse(s["publishAt"]) > now() else "no")
     return st, ti
 
+def sent_list(call, st):
+    """what really went out, beside the comment it answered: for a look back (private file)"""
+    sent = []
+    try:
+        L = st["last_replies"][-30:]; got = {i["id"]: i["snippet"] for i in call(YT + "comments", {"part": "snippet", "textFormat": "plainText", "id": ",".join([r["id"] for r in L])}).get("items", [])} if L else {}
+        par = {i["id"]: i["snippet"] for i in call(YT + "commentThreads", {"part": "snippet", "textFormat": "plainText", "id": ",".join(sorted({r["id"].split(".")[0] for r in L}))}).get("items", [])} if L else {}
+        _, tt = video_info(call, sorted({v["videoId"] for v in par.values()})) if par else (0, {})
+        for r in L:
+            t = par.get(r["id"].split(".")[0]); c = t["topLevelComment"]["snippet"] if t else {}
+            sent.append({"at": r["at"], "id": r["id"], "video": tt.get(t["videoId"], ("?",))[0] if t else "?", "comment": clean(c.get("textOriginal") or c.get("textDisplay") or "gone"), "reply": got.get(r["id"], {}).get("textDisplay", "gone")})
+    except Exception as x: sent.append({"error": type(x).__name__})
+    return sent
+
 def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
     ver = h(json.dumps(entries, sort_keys=True))
     st = load_state(); MIKE["left"] = ASK_DAY - st.get("mike", {}).get(now().strftime("%Y-%m-%d"), 0) if mode == "LIVE" else 99; n = {"read": 0, "ask": 0, "replied": 0, "for_us": 0}
@@ -472,16 +485,11 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
         st["texts"].append({"t": reply, "at": iso(now())}); n["replied"] += 1
         rows.append({"comment": t[:350], "video": titles[c["video"]][0], "result": "REPLY", "answer": eid, "reply": reply, "id": c["id"], "at": c["at"]})
         if live: save_state(st)
-    if live: save_state(st)
+    if live:
+        json.dump(sent_list(call, st), open(os.path.join(OUT, "sent.json"), "w"), indent=1, ensure_ascii=False)      # read this one to check the bot
+        save_state(st)
     else:
-        sent = []                                          # what really went out, beside the comment it answered: for a look back
-        try:
-            L = st["last_replies"][-30:]; got = {i["id"]: i["snippet"] for i in call(YT + "comments", {"part": "snippet", "textFormat": "plainText", "id": ",".join([r["id"] for r in L])}).get("items", [])} if L else {}
-            par = {i["id"]: i["snippet"] for i in call(YT + "commentThreads", {"part": "snippet", "textFormat": "plainText", "id": ",".join(sorted({r["id"].split(".")[0] for r in L}))}).get("items", [])} if L else {}
-            _, tt = video_info(call, sorted({v["videoId"] for v in par.values()})) if par else (0, {})
-            for r in L:
-                t = par.get(r["id"].split(".")[0]); sent.append({"at": r["at"], "id": r["id"], "video": tt.get(t["videoId"], ("?",))[0] if t else "?", "comment": clean(t["topLevelComment"]["snippet"]["textOriginal"] if "textOriginal" in t["topLevelComment"]["snippet"] else t["topLevelComment"]["snippet"]["textDisplay"]) if t else "gone", "reply": got.get(r["id"], {}).get("textDisplay", "gone")})
-        except Exception as x: sent.append({"error": type(x).__name__})
+        sent = sent_list(call, st)
         p = os.path.join(HERE, "dry_samples.json")          # made-up questions, to see new answers before anybody asks
         if os.path.exists(p):
             sam = json.load(open(p))[:8]; sleep(65)
@@ -520,6 +528,8 @@ if __name__ == "__main__":
     if os.environ.get("FORCE_DRY"): mode = "DRY"
     from yt_auth import call
     if ask_mike_on(): FLAGS.add("ASKMIKE")
+    if os.environ.get("LOOK_ONLY"):         # no A.I., nothing posted: only write sent.json again
+        json.dump(sent_list(call, load_state()), open(os.path.join(OUT, "sent.json"), "w"), indent=1, ensure_ascii=False); subprocess.call(["bash", "-c", os.environ.get("PUSH", "true")]); print("mode LOOK"); sys.exit(0)
     if os.environ.get("EDIT_ONLY") and mode == "LIVE": sys.exit(edit_replies(call, json.load(open(os.path.join(HERE, "fixes.json")))))
     try: sys.exit(run(call, mode, json.load(open(os.path.join(HERE, "answers.json")))["entries"]))
     except Exception as x:                 # public log: only the kind of error
