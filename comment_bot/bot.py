@@ -460,11 +460,33 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
     print("mode", mode, "|", n, "| reasons", why_n)
     return 0
 
+def edit_replies(call, fixes):
+    """rewrites replies of our own that were wrong (fixes.json: hash of the reply id -> old words, new text). Never deletes, never touches anybody else's comment."""
+    st = load_state(); n = {"edited": 0, "already right": 0, "not found": 0, "left alone": 0}
+    me = call(YT + "channels", {"part": "snippet", "mine": "true"})["items"][0]
+    if me["snippet"]["title"].lower().replace(" ", "") != CHANNEL_NAME: print("STOP: wrong channel"); return 1
+    for r in st["last_replies"]:
+        f = fixes.get(h(r["id"]))
+        if not f: continue
+        it = call(YT + "comments", {"part": "snippet", "textFormat": "plainText", "id": r["id"]}).get("items", [])
+        if not it: n["not found"] += 1; continue
+        c = it[0]["snippet"]; old = c.get("textOriginal") or c["textDisplay"]
+        if old.strip() == f["text"]: n["already right"] += 1; continue
+        if c["authorChannelId"]["value"] != me["id"] or f["was"] not in old or rx(LINK, f["text"]): n["left alone"] += 1; continue
+        call(YT + "comments", {"part": "snippet"}, "PUT", {"id": r["id"], "snippet": {"textOriginal": f["text"]}})
+        n["edited"] += 1
+        for t in st["texts"]:
+            if t["t"] == old.strip(): t["t"] = f["text"]
+        save_state(st)
+    print("mode EDIT |", n)
+    return 0
+
 if __name__ == "__main__":
     mode = open(os.path.join(HERE, "SWITCH")).read().split()[0].upper()
     if mode not in ("DRY", "LIVE"): print("switch is OFF, nothing done"); sys.exit(0)
     if os.environ.get("FORCE_DRY"): mode = "DRY"
     from yt_auth import call
+    if os.environ.get("EDIT_ONLY") and mode == "LIVE": sys.exit(edit_replies(call, json.load(open(os.path.join(HERE, "fixes.json")))))
     try: sys.exit(run(call, mode, json.load(open(os.path.join(HERE, "answers.json")))["entries"]))
     except Exception as x:                 # public log: only the kind of error
         m = re.search(r"-> (\d+): .*?\"reason\": \"(\w+)\"", str(x), re.S)

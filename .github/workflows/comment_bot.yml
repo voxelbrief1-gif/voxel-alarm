@@ -8,6 +8,8 @@ on:
     branches: [comment-bot]
     paths: ["comment_bot/**", ".github/workflows/comment_bot.yml"]
   workflow_dispatch:
+    inputs:
+      edit_only: { description: 'yes = only correct our own wrong replies (fixes.json)', default: '' }
 permissions:
   contents: read
   models: read
@@ -20,6 +22,7 @@ jobs:
     env:
       OUT: /tmp/cbot
       LOOKBACK_H: ${{ github.event_name == 'push' && '96' || '48' }}
+      EDIT_ONLY: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.edit_only == 'yes' && '1' || '' }}
       FORCE_DRY: ${{ github.event_name == 'push' && '1' || '' }}   # a push can never post
     steps:
       - uses: actions/checkout@v4

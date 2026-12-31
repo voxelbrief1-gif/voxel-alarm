@@ -126,4 +126,17 @@ for c, title, want in [("And wit slim?", IX, ["disc_slim_pro"]), ("ps5 slim?", I
     ("what about the slim?", DUST, ["slim_video"]), ("and the pro?", DUST, ["pro_video"]), ("xbox series x?", IX, []), ("what about the digital one?", IX, []), ("what about the digital one?", SLIMD, ["slim_digital"]), ("slim?", "Why Can't Anyone Make a Fake PS5 That Works?", []),
     ("how much is the slim?", DUST, None), ("is there lag on the slim?", DUST, []), ("does the slim have the hdmi problem?", DUST, []), ("my ps5 disc is stuck", DUST, ["disc_ps5"]), ("how do i clean the dust on ps5 slim?", IX, ["slim_video"]), ("what about ps4?", "Why Does Your PS5 Controller Move by Itself?", [])]:
     if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
+# corrections of our own replies
+class ED:
+    def __init__(s, c): s.c, s.put = c, []
+    def __call__(s, url, p=None, method="GET", body=None):
+        if "channels" in url: return {"items": [{"id": ME, "snippet": {"title": "Voxelbrief"}}]}
+        if method == "PUT": s.put.append((body["id"], body["snippet"]["textOriginal"])); return {}
+        assert method == "GET"; return {"items": [{"snippet": s.c[p["id"]]}] if p["id"] in s.c else []}
+C = lambda t, a=ME: {"textOriginal": t, "authorChannelId": {"value": a}}
+json.dump(dict(bot.EMPTY, last_replies=[{"id": i, "at": T(1)} for i in ("p.1", "p.2", "p.3", "p.4", "p.5")]), open(p, "w"))
+e_ = ED({"p.1": C("old dust words"), "p.2": C("old dust words", "UCother"), "p.3": C("something else"), "p.5": C("old dust words")})
+with contextlib.redirect_stdout(io.StringIO()): bot.edit_replies(e_, {bot.h(i): {"was": "dust", "text": "Right words."} for i in ("p.1", "p.2", "p.3", "p.4")})
+ok(e_.put == [("p.1", "Right words.")], ("only our own wrong reply", e_.put))
+F = json.load(open(os.path.join(bot.HERE, "fixes.json"))); ok(len(F) == 3 and all(not bot.rx(bot.LINK, f["text"]) for f in F.values()), "fixes clean")
 print("all", done, "checks passed")
