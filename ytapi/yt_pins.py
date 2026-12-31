@@ -1,6 +1,7 @@
 """Our own comments on our own PUBLIC videos, from a job file: post one, or change one line of an old one. Reads back.
 Usage: python yt_pins.py look|apply jobs/x.json
-job: {"post": {vid: text}, "swap": {vid: [find, old line, new line]}, "desc_first": {vid: [old line, new first line]}}"""
+job: {"post": {vid: text}, "swap": {vid: [find, old line, new line]}, "desc_first": {vid: [old line, new first line]},
+"reply": {comment id: text}} (only under a viewer's comment on our video, never where we answered already)"""
 import json, sys, time
 from yt_auth import call
 D = "https://www.googleapis.com/youtube/v3/"; CH = "UC-L887lbfM2DsW5RoH--Jew"
@@ -40,4 +41,15 @@ for v, (old, first) in job.get("desc_first", {}).items():
         call(D + "videos", {"part": "snippet"}, "PUT", {"id": v, "snippet": sn}); time.sleep(3); a = vid_(v)
         good = a["snippet"]["description"] == n and a["snippet"]["title"] == x["snippet"]["title"] and a["snippet"].get("tags") == x["snippet"].get("tags")
         ok &= good; print("VB OK description" if good else "VB CHECK FAIL description", v)
+for c, t in job.get("reply", {}).items():
+    it = call(D + "comments", {"part": "snippet", "id": c, "textFormat": "plainText"})["items"]
+    who = lambda x: x["snippet"].get("authorChannelId", {}).get("value")
+    old = lambda: [r for r in call(D + "comments", {"part": "snippet", "parentId": c, "maxResults": 100, "textFormat": "plainText"})["items"]]
+    if not it or who(it[0]) == CH: print("VB skip", c[-6:], "gone or our own"); continue
+    if any(who(r) == CH for r in old()): print("VB skip", c[-6:], "we answered already"); continue
+    print("VB", c[-6:], "free to answer")
+    if mode == "apply":
+        call(D + "comments", {"part": "snippet"}, "POST", {"snippet": {"parentId": c, "textOriginal": t}})
+        time.sleep(8); good = any(who(r) == CH for r in old()); ok &= good; print("VB OK replied" if good else "VB CHECK: sent, not seen yet", c[-6:])
+        time.sleep(20)
 sys.exit(0 if ok else 1)
