@@ -15,7 +15,7 @@ jobs:
           l() { sed -n ${1}p jobs/join.txt; }; D=$(l 1); K=$(l 2); N=$(l 6); B="BUILDS/${D#PX_build/}"; set -- $(l 5)
           rclone copy "gd:$D" k --include "kit1.part*" --include "$K" --include "$1" -q; cat k/kit1.part* > k1.txz; sudo tar xJf k1.txz -C / ; sudo tar xJf k/$K -C / ; sudo chown -R $USER /home/user /mnt/project-files
           mkdir fr; for d in $(l 3); do rclone copy "vbpool:$B/$d" t --include "p*.tar" -q; mkdir one; for f in t/p*.tar; do tar xf $f -C one; rm $f; done; for x in $(l 4); do [ "${x%%:*}" = $d ] && rm -rf one/out/S${x#*:}; done; mkdir -p fr/out; cp -rlf one/out/. fr/out/; rm -rf t one; done
-          X=$PWD; cd /home/user/lc; python join.py $X/fr/out $X/k/$1 $X/film.mp4 $2 $3 $4 $5; cd $X; ls -la film.mp4; rclone copyto film.mp4 "vbpool:$B/$N/film.mp4" -q; sha256sum film.mp4
+          X=$PWD; cd /home/user/lc; P=join.py; [ $2 = 1080 ] && P=shortjoin.py; python $P $X/fr/out $X/k/$1 $X/film.mp4 $2 $3 $4 $5; cd $X; ls -la film.mp4; rclone copyto film.mp4 "vbpool:$B/$N/film.mp4" -q; sha256sum film.mp4
           mkdir o; for t in $(l 7); do ffmpeg -v error -y -ss $t -i film.mp4 -frames:v 1 -q:v 3 o/s_$t.jpg; done; tar cf st_$N.tar o
           ffmpeg -v error -y -i film.mp4 -vf scale=640:-2 -c:v libx264 -preset fast -crf 27 -c:a aac -b:a 64k st_small_$N.mp4
           for f in st_$N.tar st_small_$N.mp4; do split -b 7000000 -d -a 2 $f $f.; rm $f; done; rclone copy . "vb2drive:BUILDS/PS5_EP1/show" --include "st_*" -q; ls -la st_*

@@ -1,7 +1,7 @@
 PX_build/PS5_EP1/farm
-code23.txz
-full1 fixA fixB fixC fixF
-fixF:57 fixF:61 fixF:73
-ep10.opus 1920 24 24 2
-film2
-0.90 4.40 15.94 26.90 41.00 43.70 65.20 79.70 128.90 131.50 170.10 172.10 202.70 204.70 221.50 227.20 248.05 254.55 257.40 263.90 278.01 284.00 293.10 308.70 320.20 322.20 352.89
+code24.txz
+shortA shortAfix shortAloop shortAring2 shortAlive
+shortA:3 shortA:3b shortA:57 shortA:159 shortA:59 shortA:70 shortAfix:3 shortAfix:3b shortAfix:57 shortAfix:159 shortAfix:59 shortAfix:70 shortAloop:3 shortAloop:3b shortAloop:57 shortAloop:159 shortAloop:59 shortAloop:70 shortAring2:3 shortAring2:3b shortAring2:57 shortAring2:159 shortAring2:59 shortAring2:70
+shortA11.opus 1080 24 24
+shortA2
+5 7.5 9 11 26 32 34 44 46 48
