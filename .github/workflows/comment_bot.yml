@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 40
     env:
       OUT: /tmp/cbot
-      LOOKBACK_H: ${{ github.event_name == 'push' && '240' || '48' }}
+      LOOKBACK_H: ${{ github.event_name == 'push' && '96' || '48' }}
       FORCE_DRY: ${{ github.event_name == 'push' && '1' || '' }}   # a push can never post
     steps:
       - uses: actions/checkout@v4

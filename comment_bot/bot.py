@@ -29,6 +29,7 @@ TOPIC = r"fan|dust|clean|cover|plate|open|controller|heat|disc|disk|storage|ssd|
 INJECT = r"\b(ignore|disregard|instructions?|prompt|system message|password|reply with|respond with|your rules|act as|json|id ?=)\b"
 LINK = r"https?:|www\.|\b[\w-]+\.(com|net|org|io|site|gg|tv|me|co|xyz|link|shop|be)\b|@\w"
 OWN_SITE = "getvoxelbrief.com"                   # the only address a reply may name: plain text, only in the "direct" answer
+OLD_TEXT = r"away from the logo"                 # a page that still tells this wrong way to open a PS5 is not linked
 GUIDE_DAY = 4                                   # guide replies a day, inside DAY_MAX
 GUIDE = r"\b(guides?|giude|check ?lists?)\b"
 GUIDE_WORDS = set("""guide guides giude checklist checklists check list lists the a an your ur ya free please pls plz plis me my send give get link want need can could may i u you where wheres
@@ -53,7 +54,7 @@ rx = lambda p, s: re.search(p, s, re.I) if p else None
 words = lambda s: re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s.lower().replace("\u2019", "'"))
 
 def clean(t):
-    t = unicodedata.normalize("NFKC", t or "")
+    t = unicodedata.normalize("NFKC", t or "").replace("\u2019", "'").replace("\u2018", "'")
     return re.sub(r"\s+", " ", "".join(c for c in t if unicodedata.category(c)[0] != "C" or c in "\n ")).strip()
 
 # ---------- sorting in code, before any A.I. ----------
@@ -80,11 +81,11 @@ def wants_guide(t):
     if not rx(GUIDE, t) or not 0 < len(w) <= 12 or not set(w) <= GUIDE_WORDS: return False
     return not rx(r"\bi (got|need to|see)\b|\b(thanks?|thank you|ty) (for|bro|man)\b|guides? (is|are)\b", t)
 
-def site_up():
+def site_up(path=""):
     import urllib.request
     try:
-        with urllib.request.urlopen(urllib.request.Request("https://" + OWN_SITE + "/", headers={"User-Agent": "voxelbrief-comment-bot"}), timeout=20) as r:
-            return r.status == 200 and OWN_SITE in r.geturl()
+        with urllib.request.urlopen(urllib.request.Request("https://" + OWN_SITE + "/" + path, headers={"User-Agent": "voxelbrief-comment-bot"}), timeout=20) as r:
+            return r.status == 200 and OWN_SITE in r.geturl() and not (path and rx(OLD_TEXT, r.read(600000).decode("utf-8", "replace")))
     except Exception: return False
 
 def guide_reply(e, st):
@@ -106,6 +107,9 @@ def with_context(text, title):
 def fits(e, text, title=""):
     if e.get("direct"): return False                    # never offered to the A.I.
     if "fix" in e: text = with_context(text, title)     # how-to answers may use the video's console, "make a video" answers may not
+    if e.get("title") and not rx(e["title"], title): return False                          # only under videos on this subject
+    if e.get("not_title") and rx(e["not_title"], title): return False
+    if e.get("about") and not rx(e["about"], text + " | " + (title or "")): return False   # subject named in the comment or the title
     return bool(rx(e["must"], text)) and (not e.get("must2") or rx(e["must2"], text)) and not (e.get("not") and rx(e["not"], text))
 
 # ---------- reply ----------
@@ -118,12 +122,24 @@ def availability(e, status, here):
 
 def cap(s): return s[:1].upper() + s[1:]
 
-def build_fact(e, status, here, used):
+GUIDE_TAIL = ["Full steps with pictures: link on our channel page.", "The step by step guide is free, link on our channel page.", "All the steps are in our free guide, the link is on our channel page.",
+ "We wrote every step down for you, see the link on our channel page.", "Free guide with all the steps: first link on our channel page.", "For the whole thing step by step, tap the link on our channel page.",
+ "There's a free guide with every step, just use the link on our channel page.", "The full guide is on our site, linked on our channel page."]
+
+def build_fact(e, status, here, used, pages=()):
+    """answer line first; then our guide if its page is up (pages), else the video"""
+    f, kind = fact_line(e, status, here, used, e.get("guide") in pages)
+    if f and e.get("guide") in pages:
+        g = sorted(GUIDE_TAIL, key=lambda x: (used.get(h(x), 0), random.random()))[0]; used[h(g)] = used.get(h(g), 0) + 1
+        f += " " + g
+    return f, kind
+
+def fact_line(e, status, here, used, no_tail=False):
     kind, label, vid = availability(e, status, here)
     pick = lambda L: sorted(L, key=lambda x: (used.get(h(x), 0), random.random()))[0]   # least used wording first
     if "fix" in e:
         f = pick(e["fix"]); used[h(f)] = used.get(h(f), 0) + 1
-        tail = e.get("tail_" + kind) if kind else None
+        tail = e.get("tail_" + kind) if kind and not no_tail else None
         return f + (" " + cap(pick(tail).format(label=label)) if tail else ""), kind
     if "out_any" in e:
         f = pick(e["out_any"]); used[h(f)] = used.get(h(f), 0) + 1; return f, "any"
@@ -189,7 +205,7 @@ def ai(prompt, route):
 
 def by_n(rows): return {int(r["n"]): r for r in rows if isinstance(r, dict) and str(r.get("n", "")).isdigit()}
 
-def make_replies(batch, entries, status, st, ai=ai):
+def make_replies(batch, entries, status, st, ai=ai, pages=()):
     """batch = [{text, title, here}] -> [(reply or None, entry id, why)] in the same order"""
     out, cands = [None] * len(batch), [[e for e in entries if fits(e, b["text"], b["title"])] for b in batch]
     todo = [i for i, c in enumerate(cands) if c]
@@ -209,10 +225,10 @@ def make_replies(batch, entries, status, st, ai=ai):
         elif d.get("danger") is True: out[i] = (None, "", "risk topic")
         elif not e: out[i] = (None, "", "no answer in our list")
         else:
-            fact, kind = build_fact(e, status, batch[i]["here"], st["used"])
+            fact, kind = build_fact(e, status, batch[i]["here"], st["used"], pages)
             if not fact: out[i] = (None, e["id"], "answer is the video itself or its video isn't out"); continue
             q = clean(str(d.get("question", "")))
-            bad = check_question(q, e, st["questions"])
+            bad = "plain question wanted" if e.get("plain_q") else check_question(q, e, st["questions"])     # after a warning no "did you try it?"
             if bad:
                 Q_BAD.append(bad); q = next((x for x in random.sample(FALLBACK_Q, len(FALLBACK_Q)) if not check_question(x, e, st["questions"][-14:])), "")
                 if not q: out[i] = (None, e["id"], "no fresh question"); continue
@@ -241,7 +257,7 @@ def pretty(q):
     return cap(q)
 
 # ---------- state ----------
-EMPTY = {"ids": {}, "authors": {}, "texts": [], "questions": [], "used": {}, "videos": {}, "guides": {}, "topics": {}, "stopped": "", "sending": "", "for_us": {}, "last_replies": []}
+EMPTY = {"ids": {}, "authors": {}, "texts": [], "questions": [], "used": {}, "videos": {}, "guides": {}, "answers": {}, "topics": {}, "stopped": "", "sending": "", "for_us": {}, "last_replies": []}
 def load_state():
     p = os.path.join(OUT, "state.json")
     st = json.loads(json.dumps(EMPTY))
@@ -302,6 +318,7 @@ def video_info(call, ids):
     return st, ti
 
 def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
+    ver = h(json.dumps(entries, sort_keys=True))
     st = load_state(); n = {"read": 0, "ask": 0, "replied": 0, "for_us": 0}
     live = mode == "LIVE"; today = now().strftime("%Y-%m-%d")
     if live and st["stopped"]: print("STOP: bot is stopped (reason in state.json). Clear 'stopped' to go on."); return 1
@@ -314,18 +331,20 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
         there = {i["id"] for i in call(YT + "comments", {"part": "snippet", "id": ",".join(ids)}).get("items", [])}
         gone = len([i for i in ids if i not in there])
         if gone >= 2: st["stopped"] = "%d of our last %d replies are gone from YouTube" % (gone, len(ids)); save_state(st); print("STOP:", st["stopped"]); return 1
-    th = read_threads(call, me, now() - dt.timedelta(hours=LOOKBACK_H)); n["read"] = len(th)
+    if st["answers"].get("v") != ver: st["answers"] = {"v": ver, "at": iso(now())}
+    fresh = st["answers"]["at"] > iso(now() - dt.timedelta(hours=24))      # new answers in the list: for a day also look at the questions we had to leave
+    th = read_threads(call, me, now() - dt.timedelta(hours=max(LOOKBACK_H, 96 if fresh else 0))); n["read"] = len(th)
     status, titles = video_info(call, [v["id"] for e in entries for v in e.get("videos", [])] + [c["video"] for c in th])
     why_n, rows, ask_list, guide_list = {}, [], [], []
     def note(c, why):
         why_n[why.split(":")[0] if why.startswith("skip") else why] = why_n.get(why.split(":")[0] if why.startswith("skip") else why, 0) + 1
         if not why.startswith("skip"):
-            n["for_us"] += 1; st["for_us"].setdefault(c["id"], {"at": c["at"], "why": why, "name": c["name"], "text": clean(c["text"])[:300], "video": c["video"], "id": c["id"]})
+            n["for_us"] += 1; st["for_us"][c["id"]] = ({"v": ver, "at": c["at"], "why": why, "name": c["name"], "text": clean(c["text"])[:300], "video": c["video"], "id": c["id"]})
         rows.append({"comment": clean(c["text"])[:350], "video": titles.get(c["video"], ("?",))[0], "result": why, "id": c["id"]})
     authors = set()
     for c in th:
         if c["author"] == me or titles.get(c["video"], ("", ""))[1] != me or not c["can"]: continue
-        if h(c["id"]) in st["ids"] or c["id"] in st["ids"] or c["id"] in st["for_us"]: continue
+        if h(c["id"]) in st["ids"] or c["id"] in st["ids"] or st["for_us"].get(c["id"], {}).get("v") == ver: continue
         if h(c["author"]) in st["authors"] or h(c["name"]) in st["authors"] or h(c["author"]) in authors: continue
         k = sort_comment(c["text"])
         if k == "ask": ask_list.append(c)
@@ -356,12 +375,12 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
             continue
         if we_replied(call, me, c): continue
         authors.add(h(c["author"])); queue.append(c)
-    done = []
+    done = []; pages = {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)} if queue else set()
     for k in range(0, len(queue), 8):
         if n["replied"] + len([1 for _, r in done if r[0]]) >= room: break
         if k: sleep(65)                                # free A.I. limits per minute
         part = queue[k:k+8]
-        done += list(zip(part, make_replies([{"text": clean(c["text"]), "title": titles[c["video"]][0], "here": c["video"]} for c in part], entries, status, st, ai=ai)))
+        done += list(zip(part, make_replies([{"text": clean(c["text"]), "title": titles[c["video"]][0], "here": c["video"]} for c in part], entries, status, st, ai=ai, pages=pages)))
     room, asked = full, room
     got = 0
     plan = []
@@ -391,6 +410,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
                 st["stopped"] = "YouTube refused a reply (%s) at %s" % (" ".join(m.groups()) if m else type(x).__name__, iso(now())); save_state(st)
                 print("STOP:", st["stopped"]); return 1
             st["last_replies"] = (st["last_replies"] + [{"id": r["id"], "at": iso(now())}])[-30:]
+            st["for_us"].pop(c["id"], None)
             st["ids"][h(c["id"])] = iso(now()); st["authors"][h(c["author"])] = iso(now()); st["sending"] = ""
             if eid == (ge or {}).get("id"): st["guides"] = {today: st["guides"].get(today, 0) + 1}
             st["videos"].setdefault(today, {}); st["videos"][today][c["video"]] = st["videos"][today].get(c["video"], 0) + 1
@@ -399,8 +419,14 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
         if live: save_state(st)
     if live: save_state(st)
     else:
-        rows.sort(key=lambda r: r["result"] != "REPLY")
-        json.dump({"at": iso(now()), "counts": n, "why": why_n, "ai_errors": AI_ERR, "questions_refused": Q_BAD, "rows": rows}, open(os.path.join(OUT, "dry_run.json"), "w"), indent=1, ensure_ascii=False)
+        p = os.path.join(HERE, "dry_samples.json")          # made-up questions, to see new answers before anybody asks
+        if os.path.exists(p):
+            sam = json.load(open(p))[:8]; sleep(65)
+            pages = pages or {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)}
+            for b, (reply, eid, why) in zip(sam, make_replies([dict(b, here="") for b in sam], entries, status, st, ai=ai, pages=pages)):
+                rows.append({"comment": b["text"], "video": b["title"], "result": "SAMPLE", "answer": eid, "reply": reply, "why": why})
+        rows.sort(key=lambda r: r["result"] not in ("REPLY", "SAMPLE"))
+        json.dump({"at": iso(now()), "pages_up": sorted(pages), "counts": n, "why": why_n, "ai_errors": AI_ERR, "questions_refused": Q_BAD, "rows": rows}, open(os.path.join(OUT, "dry_run.json"), "w"), indent=1, ensure_ascii=False)
     print("mode", mode, "|", n, "| reasons", why_n)
     return 0
 

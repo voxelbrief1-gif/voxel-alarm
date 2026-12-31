@@ -35,7 +35,7 @@ def go(yt, mode="LIVE", ai=None, keep=False):
     p = os.path.join(os.environ["OUT"], "state.json")
     if not keep and os.path.exists(p): os.remove(p)
     b = io.StringIO()
-    with contextlib.redirect_stdout(b): rc = bot.run(yt, mode, E, ai=ai or fake_ai(), sleep=lambda s: None, site_up=lambda: UP[0])
+    with contextlib.redirect_stdout(b): rc = bot.run(yt, mode, E, ai=ai or fake_ai(), sleep=lambda s: None, site_up=lambda p="": UP[0])
     return rc, b.getvalue(), json.load(open(p)) if os.path.exists(p) else None
 done = 0; UP = [True]
 def ok(c, what):
@@ -68,7 +68,7 @@ for q in ["Send me your password?", "Want free money from my page?", "Visit evil
     ok(bot.check_question(q, E[0], []), "question refused: " + q)
 y = YT([th("i", "do the slim please")]); go(y, ai=fake_ai(q="Give me your password now?")); ok(len(y.sent) == 1 and "password" not in y.sent[0][1], "bad question replaced")
 y = YT([th("i", "how do i open the ps5 slim?")]); go(y, ai=fake_ai(ok=False)); ok(not y.sent, "second check says no"); y = YT([th("i", "do the slim please")]); _, _, st = go(y, ai=fake_ai(danger=True)); ok(not y.sent and st["for_us"], "danger to us")
-y = YT([th("i", "ps4 blinking blue light, how to fix?")], sched=("DecYDbcdaPk",)); go(y); ok("coming" in y.sent[0][1] and "is on our" not in y.sent[0][1], y.sent)
+UP[0] = False; y = YT([th("i", "ps4 blinking blue light, how to fix?")], sched=("mg6EEtlEp8w",)); go(y); ok("coming" in y.sent[0][1] and "is on our" not in y.sent[0][1], y.sent); UP[0] = True
 y = YT([th("i", "series s please")], sched=("lwTjRcvtCzE",)); go(y); ok("is up on" not in y.sent[0][1], y.sent)
 y = YT([th("i", "do the ps5 slim please", vid="FJQzsRcXDL0")], sched=("EnXKA1fJBGs",)); go(y); ok("PS5 Slim one" not in (y.sent or [("", "")])[0][1], "never names the video it stands under")
 os.environ["STATE_OK"] = ""; os.remove(os.path.join(os.environ["OUT"], "state.json"))
@@ -101,4 +101,23 @@ st = json.loads(json.dumps(bot.EMPTY)); seen = []
 for i in range(30):
     r = bot.guide_reply(G, st); ok(r, "fresh wording %d" % i); ok(not bot.check_reply(r, G, []), r); st["texts"].append({"t": r}); seen.append(r)
 ok(len(set(seen)) >= 20 and all(r not in seen[max(0, i-15):i] for i, r in enumerate(seen)), ("wordings rotate", len(set(seen))))
+# answers added Dec 31
+IX = "What Is This Screw Inside Your PS5?"; DUST = "What Are These 2 Secret Holes in Your PS5?"
+ids = lambda c, title: [e["id"] for e in E if bot.fits(e, bot.clean(c), title)]
+for c, title, want in [("Does it work on the ps5 slim", IX, "disc_slim_pro"), ("is this the same thing with PS4?", IX, "disc_ps4"), ("What kind of screw m driver", IX, "screwdriver"), ("How about PS3 it kinda eat tye disk of call of duty: black ops", IX, "disc_ps3"),
+    ("Is it bad if I don\u2019t use the stand when my ps is standing", IX, "no_stand"), ("how do you take the cover off to clean the fan... top or bottom", DUST, "cover_side"), ("my disc is stuck in my ps5 how do i get it out?", DUST, "disc_ps5"), ("how to eject a disc from ps4 slim?", DUST, "disc_ps4")]:
+    ok(S(c) == "ask" and want in ids(c, title), (c, S(c), ids(c, title)))
+for c, title, no in [("does the slim have dust holes?", DUST, "disc_slim_pro"), ("ps5 slim pls", DUST, "disc_slim_pro"), ("what screwdriver?", DUST, "screwdriver"), ("what stand?", DUST, "no_stand"), ("which side do i clean on the slim?", DUST, "cover_side"), ("Gta6 on a disc?", IX, "disc_ps5"), ("how to clean my ps4 fan?", IX, "disc_ps4"), ("is it bad to have it standing?", DUST, "no_stand")]:
+    ok(no not in ids(c, title), ("must not match", c, no))
+ok("what_stand" not in ids("is it ok without the stand?", DUST), "no stand is its own answer")
+y = YT([th("q", "my disc is stuck in my ps5 how do i get it out?")]); go(y, ai=fake_ai("disc_ps5")); ok(len(y.sent) == 1 and any(x in y.sent[0][1] for x in bot.GUIDE_TAIL) and "getvoxel" not in y.sent[0][1], ("guide line", y.sent))
+UP[0] = False; y = YT([th("q", "my disc is stuck in my ps5 how do i get it out?")]); go(y, ai=fake_ai("disc_ps5")); ok(len(y.sent) == 1 and "guide" not in y.sent[0][1], ("page down: no guide line", y.sent)); UP[0] = True
+y = YT([th("w", "my vacuum cleaner is what?")]); _, _, st = go(y, ai=fake_ai(ok=False)); ok("w" in st["for_us"], "left for us"); go(y, keep=True); ok(not y.sent, "not asked again with the same list")
+p = os.path.join(os.environ["OUT"], "state.json"); st = json.load(open(p)); st["for_us"]["w"]["v"] = "old"; json.dump(st, open(p, "w")); _, _, st = go(y, keep=True); ok(len(y.sent) == 1 and "w" not in st["for_us"], "asked again once the list has changed")
+for g in bot.GUIDE_TAIL: ok(not bot.rx(bot.LINK, g) and "\u2014" not in g, g)
+for e in E:
+    for f in e.get("fix", []): ok(len(f) + max(map(len, bot.GUIDE_TAIL)) + 90 < 420, ("room for the question", e["id"], len(f)))
+y = YT([th("q", "Does this screw work on the ps5 slim?")]); go(y, ai=fake_ai("disc_slim_pro", q="Did you try the fix on your Slim yet?")); ok(len(y.sent) == 1 and "Did you try" not in y.sent[0][1], ("no try question after a warning", y.sent))
+ok(all(not bot.rx(bot.OLD_TEXT, f) for e in E for f in e.get("fix", []) + e.get("out", [])), "never 'away from the logo'")
+ok(ids("is this the same thing with PS4?", IX) == ["disc_ps4"] and "ps4_video" in ids("ps4 please", DUST), "PS4 under the screw video = the screw")
 print("all", done, "checks passed")

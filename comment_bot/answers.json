@@ -37,9 +37,8 @@
     }
    ],
    "fix": [
-    "On the Slim the clips are on the front edge. Unplug it, let it cool, then lift that front edge until it pops, the pop is normal.",
-    "Go for the front edge on the Slim, the back only sits on hooks. Unplug it, let it cool, then lift the front until the clips pop.",
-    "Slim covers lift from the front edge, and the loud pop is normal. Unplug it and let it cool first."
+    "The Slim's covers are held by clips. Unplug it, let it cool, then lift the cover slightly until the clips let go. The pop is normal.",
+    "On the Slim you lift, nothing slides. Unplug it, let it cool, and raise the cover a little until its clips come free, the pop is normal."
    ],
    "tail_out": [
     "{label} is on our channel."
@@ -100,8 +99,8 @@
     }
    ],
    "fix": [
-    "On the Pro, unplug it, let it cool, lay it flat with the logo up and lift the front edge of the big cover. It pops loud, that's normal.",
-    "Lay the Pro flat with the logo up and lift the big cover by its front edge, the loud pop is normal. Unplug it and let it cool first."
+    "The Pro's covers sit on clips. Unplug it, let it cool, then lift the cover slightly until the clips let go. It pops loud, that's normal.",
+    "On the Pro you lift, nothing slides. Unplug it, let it cool, and raise the cover a little until the clips come free, the loud pop is normal."
    ],
    "tail_out": [
     "{label} on the channel shows it."
@@ -112,19 +111,12 @@
    "use": "asks how to open the ORIGINAL (first, 2020) PS5 or how to get its cover off, no Slim or Pro named",
    "must": "open|cover|panel|plate|remove|take .*off",
    "not": "\\bslim\\b|\\bpro\\b|\\bps ?4\\b|xbox|switch|controller",
-   "videos": [
-    {
-     "id": "yYK0EbSRt2A",
-     "label": "the full opening video"
-    }
-   ],
+   "videos": [],
    "fix": [
-    "For the first PS5: unplug it, let it cool, lay it down with the PlayStation logo up, lift that corner a little and slide the cover the long way, away from the logo.",
-    "On the original PS5 you don't pull, you slide. Unplug it, let it cool, logo side up, lift that corner a little, then slide the cover away from the logo."
+    "For the first PS5: unplug it, let it cool, stand off. PS logo up, power button pointing away from you. Take the lower left corner, lift it slightly and pull it to your right.",
+    "On the original PS5, start with it unplugged, cool and off its stand. Logo up, power button away from you, then lift the lower left corner a little and pull to the right."
    ],
-   "tail_out": [
-    "{label} is on our channel."
-   ]
+   "guide": "blog/clean-ps5-dust-vacuum/"
   },
   {
    "id": "dust_holes_which",
@@ -150,7 +142,8 @@
    "fix": [
     "With the PS5 unplugged, rest one finger on a fan blade so it can't spin while you vacuum. Gentle is enough.",
     "Just one finger on a blade, with the console unplugged. The point is that the fan doesn't spin while you clean it."
-   ]
+   ],
+   "guide": "blog/clean-ps5-dust-vacuum/"
   },
   {
    "id": "vacuum_ok",
@@ -160,14 +153,15 @@
    "fix": [
     "Sony's own safety guides say to vacuum the dust out. Unplug it first, stay on low power and hold the fan still.",
     "Yes, vacuuming is in Sony's own safety guides. Console unplugged, low power, one finger on the fan so it doesn't spin."
-   ]
+   ],
+   "guide": "blog/clean-ps5-dust-vacuum/"
   },
   {
    "id": "what_stand",
    "use": "asks what stand, which stand is meant, or says they have no stand on their PS5",
    "must": "stand",
    "must2": "\\b(what|which|where|no|the|a) (\\w+ )?stand\\b",
-   "not": "xbox|switch|\\bps ?4\\b|bad|kill|upright|vertical",
+   "not": "xbox|switch|\\bps ?4\\b|bad|kill|upright|vertical|without|don'?t use|not us(e|ing)",
    "fix": [
     "The stand is the round base that came in the box with the first PS5. For the Slim and the Pro the upright stand is sold separately.",
     "That's the round base from the first PS5's box. On the Slim and the Pro the upright stand is sold separately, so yours may not have one."
@@ -217,7 +211,8 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
-   ]
+   ],
+   "guide": "guides/ps5-overheating/"
   },
   {
    "id": "stick_drift",
@@ -244,7 +239,8 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
-   ]
+   ],
+   "guide": "guides/ps5-controller-fix/"
   },
   {
    "id": "pad_connect",
@@ -267,7 +263,8 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
-   ]
+   ],
+   "guide": "guides/ps5-controller-fix/"
   },
   {
    "id": "ps4_loud",
@@ -290,7 +287,8 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
-   ]
+   ],
+   "guide": "guides/ps4-loud-fan/"
   },
   {
    "id": "ps4_blue",
@@ -299,7 +297,7 @@
    "must2": "blue|blink",
    "videos": [
     {
-     "id": "DecYDbcdaPk",
+     "id": "mg6EEtlEp8w",
      "label": "a full PS4 blue light video"
     }
    ],
@@ -312,7 +310,8 @@
    "tail_soon": [
     "{label} is coming on our channel, subscribe so you don't miss it.",
     "{label} is coming on our channel."
-   ]
+   ],
+   "guide": "guides/ps4-blue-light/"
   },
   {
    "id": "ps4_video",
@@ -322,20 +321,19 @@
     {
      "id": "Brnx-MduwPw",
      "label": "a PS4 video"
-    },
-    {
-     "id": "DecYDbcdaPk",
-     "label": "a second PS4 video"
     }
    ],
    "out": [
     "{label} is already up on our channel, and it's about the fan that sounds like a jet.",
-    "We made {label}, it's on the channel now. That one is for a PS4 that sounds like a jet."
+    "We made {label}, it's on the channel now. That one is for a PS4 that sounds like a jet.",
+    "PS4 owners got one too: {label} is on our channel, for a console that sounds like a jet.",
+    "Yes, the PS4 got one too: {label} is up on the channel, about the fan getting loud."
    ],
    "soon": [
     "{label} is already scheduled on our channel, subscribe so you don't miss it.",
     "{label} is lined up, it's coming on our channel."
-   ]
+   ],
+   "not_title": "\\bscrew\\b|\\bdis[ck]\\b"
   },
   {
    "id": "xbox_x",
@@ -355,7 +353,8 @@
    "out": [
     "{label} is already on our channel, it's about one that keeps shutting off.",
     "We already have {label} up on the channel, for a console that keeps shutting off."
-   ]
+   ],
+   "guide": "guides/xbox-keeps-shutting-off/"
   },
   {
    "id": "xbox_s",
@@ -383,6 +382,100 @@
    "fix": [
     "With PS Plus you can turn on auto-sync for your saves. Without it, back up the PS5 to a USB drive. Our free checklist is the first link on our channel page.",
     "Two ways: auto-sync with PS Plus, or a PS5 backup on a USB drive without it. The free checklist is the first link on our channel page."
+   ]
+  },
+  {
+   "id": "disc_ps5",
+   "use": "PS5 disc is stuck, won't eject or was eaten, or how to get it out (no Slim, Pro or PS4 named)",
+   "must": "(disc|disk|game|cd)\\b.*\\b(stuck|eject|out|eats?|ate|spit)|\\b(stuck|eject|eats?|ate|get|take)\\b.*\\b(disc|disk)",
+   "not": "\\bslim\\b|\\bpro\\b|\\bps ?[1-4]\\b|xbox|switch|digital|gta",
+   "videos": [
+    {
+     "id": "IXLE_P6Pi9E",
+     "label": "our PS5 screw video"
+    }
+   ],
+   "guide": "guides/ps5-disc-stuck/",
+   "fix": [
+    "Sony built in a way out. PS5 off, every cable out, logo side down, cover off, then turn the hidden screw clockwise until the disc is almost out. Never pull it.",
+    "There's a hidden screw for that, turned clockwise with a #1 Phillips. PS5 off and unplugged first, logo side down, cover off. Don't pull on the disc."
+   ],
+   "tail_out": [
+    "{label} is on our channel."
+   ],
+   "plain_q": true
+  },
+  {
+   "id": "disc_slim_pro",
+   "use": "does the disc screw / stuck disc fix also work on the PS5 Slim or the PS5 Pro",
+   "must": "\\bslim\\b|\\bpro\\b",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject|secret screw",
+   "not": "\\bps ?4\\b|digital|without|no dis[ck]|controller|dust|fan|clean",
+   "guide": "guides/ps5-disc-stuck/",
+   "fix": [
+    "Sony doesn't say so for the Slim or the Pro. It has one PS5 guide for this screw and never names a model, so compare yours with the guide before you turn anything.",
+    "We can't promise that for the Slim or the Pro. Sony's guide for this screw just says PS5, so look if yours matches the steps first, and ask Sony if it doesn't."
+   ],
+   "plain_q": true
+  },
+  {
+   "id": "disc_ps4",
+   "use": "does the disc screw / stuck disc fix also exist on the PS4, or a disc is stuck in a PS4",
+   "must": "\\bps ?4\\b",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
+   "not": "loud|jet|noise|noisy|\\bfan\\b|dust|clean|blue|blink",
+   "guide": "guides/ps4-disc-stuck/",
+   "fix": [
+    "The PS4 has one too, just in another place. On the PS4 Slim and Pro: unplugged and upside down, it's the hole right above the PS logo, turn left. Older ones differ, so check the CUH number first.",
+    "Yes, every PS4 has a release screw, but the spot changes with the model. Read the CUH number on the label first, one of them even turns the other way."
+   ],
+   "plain_q": true
+  },
+  {
+   "id": "disc_ps3",
+   "use": "a disc is stuck in a PS3 / the PS3 ate a disc / how to get it out",
+   "must": "\\bps ?3\\b",
+   "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
+   "fix": [
+    "Try the button first. On most PS3 Slims you turn the console off so the light is red, then hold eject for 10 seconds or more. The last PS3 has a lid you just slide open by hand.",
+    "No screw needed at first on a PS3. With the red standby light on, hold the eject button for at least 10 seconds. If yours has the sliding lid, open that by hand."
+   ],
+   "plain_q": true
+  },
+  {
+   "id": "screwdriver",
+   "use": "which screwdriver or tool is needed for the PS5 disc screw",
+   "must": "screw.{0,5}driver|phillips|(what|which) (kind of |type of |size )?(tool|screw ?driver|bit)|what size",
+   "title": "\\bscrew\\b|\\bdisc\\b|\\bdisk\\b",
+   "not": "\\bps ?[34]\\b|xbox|switch",
+   "guide": "guides/ps5-disc-stuck/",
+   "fix": [
+    "A #1 Phillips, the normal cross-shaped one. That's the size Sony names for this screw.",
+    "Cross-shaped, size #1 Phillips. Sony lists that one and a small flashlight if the light is bad."
+   ]
+  },
+  {
+   "id": "no_stand",
+   "use": "is it bad or allowed to stand the PS5 up, or use it, without its stand or base",
+   "must": "\\b(stand|base)\\b",
+   "must2": "without|no (stand|base)|don'?t (use|have)|not us(e|ing)|need (the|a) (stand|base)",
+   "not": "xbox|switch|\\bps ?[34]\\b|understand",
+   "fix": [
+    "Better use one. Sony says to always attach the base on the first PS5 and to screw it on when it stands up. The Slim and the Pro need the upright stand, sold separately.",
+    "We wouldn't stand it up without one. Sony wants the base screwed on when the first PS5 stands upright, and the Slim and Pro have their own upright stand, sold separately."
+   ],
+   "plain_q": true
+  },
+  {
+   "id": "cover_side",
+   "use": "which cover comes off to clean the fan or dust: top or bottom, which side (original PS5, no Slim or Pro)",
+   "must": "top or (the )?bottom|bottom or (the )?top|(which|what) (side|cover|plate|panel|one)|(left|right) (side )?or (the )?(left|right)|both (sides|covers|plates)",
+   "about": "cover|plate|panel|\\bfan\\b|dust|clean|open",
+   "not": "\\bslim\\b|\\bpro\\b|\\bps ?[34]\\b|xbox|switch|controller",
+   "guide": "blog/clean-ps5-dust-vacuum/",
+   "fix": [
+    "Start with the top one, the cover with the PS logo, the dust holes of the first PS5 are under it. Unplugged, logo up, power button away from you: lift the lower left corner slightly and pull right.",
+    "Top first, that's the one with the PS logo. The bottom one comes off too: unplugged, flip it logo down, power button towards you, lift the upper left corner slightly and pull right."
    ]
   },
   {
