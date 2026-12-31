@@ -18,7 +18,7 @@ def asktext(f,m0):
         except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(5)
     for u,k,m in [('https://api.groq.com/openai/v1/chat/completions','GROQ_API_KEY',x) for x in ('openai/gpt-oss-120b','qwen/qwen3-32b','llama-3.3-70b-versatile')][m0:]+[('https://openrouter.ai/api/v1/chat/completions','OPENROUTER_API_KEY',x) for x in ('deepseek/deepseek-chat-v3.1:free','openai/gpt-oss-120b:free')]:
         try:
-            q=urllib.request.Request(u,data=json.dumps({'model':m,'messages':[{'role':'user','content':t0}],'temperature':.6}).encode(),headers={'Authorization':'Bearer '+os.environ.get(k,''),'Content-Type':'application/json','User-Agent':'python-requests/2.32'})
+            q=urllib.request.Request(u,data=json.dumps({'model':m,'messages':[{'role':'user','content':t0}],'temperature':.6}).encode(),headers={'Authorization':'Bearer '+os.environ.get(k,'').strip(),'Content-Type':'application/json','User-Agent':'python-requests/2.32'})
             t=json.load(urllib.request.urlopen(q,timeout=200))['choices'][0]['message']['content']; j={'raw':t.split('</think>')[-1],'model':m}; return j
         except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(5)
     return {}
