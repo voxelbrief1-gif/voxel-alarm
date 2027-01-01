@@ -1,27 +1,28 @@
-# VoxelBrief digest (2027-01-01 17:45 UTC)
+# VoxelBrief digest (2027-01-01 18:18 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [3] Skyblivion gets a release date after 14 years of development | Dexerto, Google News, Insider Gaming | LAUNCH,LEAK
+- [4] It's happening! Skyblivion finally has a release date | Dexerto, Google News, Insider Gaming, PC Gamer | LAUNCH,LEAK
+- [3] 16 Biggest Games Releasing in 2027 | GameSpot, Google News, Insider Gaming | LEAK
 - [3] Happy New Year! | Google News, Pure Xbox, Push Square | -
-- [2] The Biggest New Game Releases Of January 2027 | GameSpot, Google News | -
 - [2] PC Gamer crusty RPG obsessive Ted Litchfield's top 10 games of the year | Google News, PC Gamer | -
-- [2] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | Google News, PC Gamer | LEAK
 - [2] GTA 6 Actor Breaks His Silence After Recent Gaming Backlash - FandomWire | Google News, VGC | CONTROVERSY
-- [2] Clockwork Revolution has more riding on it than developer InXile may have hoped | Google News, VGC | -
 - [2] Plants Vs Pets Codes (January 2027) - GameRant | Google News, Insider Gaming | REWARD
 - [2] NYT Connections Hints Today (#1300)—Answers for Friday, January 1 | Google News, Insider Gaming | -
-- [2] Insider Gaming’s Game of the Year 2026 | Google News, Insider Gaming | LEAK
+- [2] Dying is an inevitable part of games - but when it happens so often, how can devs make it have an impact? | GamesRadar, Google News | -
 - [2] Feature: 50 Xbox Series X|S Games To Look Forward To In 2027 | Google News, Pure Xbox | -
-- [2] Guide: Upcoming Nintendo Switch 2 Games & Accessories For January & February 2027 | Google News, Nintendo Life | -
+- [1] Mattel Reveals an Epic Lineup of DC Comics Figures for 2027 | IGN | -
 - [1] Today’s Top Deals: 512GB Switch 2 Memory Card for $70, 77" Sony Bravia 6 OLED TV, and Mac mini M6 | IGN | SALE
 - [1] Final Fantasy Resonance Map and Guide: Your 100% Completion Companion | IGN | -
+- [1] What we expect to see at CES 2027 – from next-gen Intel and AMD CPUs to stunning new OLED gaming monitors, I'm off to Vegas to cover the lot | PC Gamer | -
 - [1] The cozy game launches in January are bringing all the flavors of simulation from godly prophecies to animal villages | PC Gamer | LAUNCH
 - [1] EverQuest Legends and WoW: Forever won over this MMO hater by recalling the best parts of MUDs | PC Gamer | -
+- [1] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | PC Gamer | LEAK
+- [1] Clockwork Revolution has more riding on it than developer InXile may have hoped | VGC | -
 - [1] Eurogamer readers' top 50 games of 2026 - "I really didn't want to be this basic" | Eurogamer | -
 - [1] How To Find Nudist Yachts In GTA 6—Topless Party Boat Location | Insider Gaming | -
 - [1] PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends | Insider Gaming | -
 - [1] Metro 2039 Dev Labeled ‘Undesirable’ by Russian Government a Month From Launch | Insider Gaming | LAUNCH
-- [1] 11 Best Remakes and Remasters Releasing in 2027 | Insider Gaming | -
+- [1] Insider Gaming’s Game of the Year 2026 | Insider Gaming | LEAK
 - [1] Pepito’s 24/7 cat cam catches mystery cat breaking into his owner’s home | Dexerto | -
 - [1] Hidden crypto miner runs on laptop for 817 days and survives a Windows reinstall | Dexerto | -
 - [1] Google investigates after fake five-star reviews turn a puddle into a global tourist attraction | Dexerto | -
@@ -40,12 +41,11 @@
 - [1] Sony Sues US Government Over Tariff Refunds, After Judge Ruled It Doesn't Need to Share Windfall with Consumers | Push Square | -
 - [1] Eight Announcements We're Expecting To See From Xbox This Year | Pure Xbox | -
 - [1] Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game | Nintendo Life | -
+- [1] Guide: Upcoming Nintendo Switch 2 Games & Accessories For January & February 2027 | Nintendo Life | -
 - [1] Editorial: Happy 2027 From Team Nintendo Life | Nintendo Life | -
+- [1] Video game remakes, remasters, rereleases: What’s the difference? - The Daily Illini | Google News | -
 - [1] The 30 Biggest Video Games to Look Out for in 2027: God of War, Fable, Tomb Raider and More - The Arts Shelf | Google News | -
-- [1] This tiny Swedish city is a video game giant. What's its secret? - Euronews.com | Google News | -
-- [1] My Most Anticipated New Games Releasing in 2027 - Cosmic Circus | Google News | -
 - [1] Marino's Top 10 Games of 2026 - Giant Bomb | Google News | -
-- [1] Blogcritics Presents: The Top 10 Games of 2026 - Blogcritics | Google News | -
 
 ## Google Trends US (game related)
 
