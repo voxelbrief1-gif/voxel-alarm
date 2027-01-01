@@ -1,3 +1,7 @@
-# Dec 29 Tuesday list: our own videos live on YouTube + Instagram + Facebook (Veronica long + parts + dragonfly Short; fake PS5 Short). Voice (wav/mp3), json, txt, kits left in place.
-PX_build/2026-12-28_RE|<650|*|-|*.bin,*.mp4,*.zip,*.jpg||dirsha=65e1cc81341620fe
-PX_build/vb_copyps5_1229|<200|*|-|*.mp4,*.p0[0-9]||dirsha=b5c39eacf71768a8
+# Jan 1 Friday list: video pieces of our own videos live on YouTube + Instagram + Facebook (ledger). Voice, music, kits, json, images left. vb_ps5_3am skipped (may hold the scheduled orange light Short).
+PX_build/px_cheat_1227|179.2|33|-|*.mp4,*.mov,*.mkv,*.ts,*.bin,*.p0[0-9]||idsha=0d57cf3340659b8f;dirsha=568025ccd2ef6274
+PX_build/vb_slimopen_1228|<460|*|-|*.mp4,*.part0[0-9]||dirsha=e70192f72a8bfea5
+PX_build/vb_dust_1231|214.7|56|-|*.mp4,*.mov,*.mkv,*.ts,*.bin,*.p0[0-9]||idsha=c9c0001b7b230310;dirsha=74941dbdd15749e6
+PX_build/vb_fears_1226|170.1|43|-|*.mp4,*.mov,*.mkv,*.ts,*.bin,*.p0[0-9]||idsha=3ffcff553a61862f;dirsha=aa7bd269b0f73f30
+PX_build/2026-12-30_GTAWALLS|78.8|16|-|*.mp4,*.mov,*.mkv,*.ts,*.bin,*.p0[0-9]||idsha=b697377352a65c55;dirsha=2f720d4e085a25cd
+PX_build/vb_series_s|15.9|1|-|*.mp4,*.mov,*.mkv,*.ts,*.bin,*.p0[0-9]||idsha=8b442e2b7a795e6b;dirsha=d80de4369689ecc3
