@@ -53,7 +53,7 @@ jobs:
           npx -y wrangler@4 d1 execute askmike --remote --command "SELECT kind, count(*) n FROM q GROUP BY kind"
           # viewer questions stay out of this public log: printed only encrypted, with our key
           if [ -n "${{ inputs.pub }}" ]; then
-            npx -y wrangler@4 d1 execute askmike --remote --json --command "SELECT n, c, q FROM votes ORDER BY n DESC LIMIT 50" > out.txt
+            npx -y wrangler@4 d1 execute askmike --remote --json --command "SELECT n, video, guide, c, q FROM req ORDER BY n DESC LIMIT 100" > out.txt
             echo "${{ inputs.pub }}" | base64 -d > pub.pem; openssl rand -hex 32 > k.txt
             openssl enc -aes-256-cbc -pbkdf2 -salt -in out.txt -out out.enc -pass file:k.txt
             openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out k.enc
