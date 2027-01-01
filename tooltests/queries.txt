@@ -1,4 +1,5 @@
-# 1798805703
-ps5 controller not charging
-ps5 controller won't turn on
-spare ps5 controller battery
+# 1798820565
+monitor plugged into motherboard
+hdmi in motherboard instead of graphics card
+pc dust filter gpu sticker
+pc wont turn on after cleaning
