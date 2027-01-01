@@ -16,6 +16,12 @@ if open(sys.argv[1],'rb').read(1)==b'{':
                 d=req(B+m+':generateContent',{'contents':[{'parts':parts}],'generationConfig':{'temperature':.7,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; res.append(j); print(m,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); break
             except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(4)
         time.sleep(5)
+    if not q.get('media') and len(res)<2:
+        sys.path.insert(0,'.'); import vb_router as VR
+        for tgt in ('groq:auto-reason','groq:auto-big','openrouter:auto-free'):
+            try:
+                VR.ROUTES['gate']=[tgt]; t=VR.ask('gate',q['prompt']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=tgt; res.append(j); print(tgt,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True)
+            except Exception as e: print('skip',tgt,type(e).__name__)
     json.dump(res,open(sys.argv[3],'w'),indent=1); sys.exit(0)
 f=sys.argv[1]; rounds=int(sys.argv[2]) if len(sys.argv)>2 else 3; v=base64.b64encode(open(f,'rb').read()).decode(); res=[]; pool=(pro[:2]+fl[:5]); print('models',pool)
 for r in range(rounds):
