@@ -222,6 +222,7 @@ Be strict. ok is true only if ALL hold:
 3. It is about the same subject. If the comment names no subject ("does it work on the slim?", "and ps4?"), the subject of the video counts: an answer about dust under a video about a stuck disc is wrong, and so is the other way round.
 4. The viewer would not feel misunderstood, and the last question makes sense after this comment.
 If the comment is a statement, a joke or unclear, or you are not sure, ok is false.
+A reply that honestly says the maker does not confirm it for that model DOES answer "does it work on X?".
 Exception: an item with "kind": "send on" only points to a helper that looks things up. There ok is true if the comment is a serious, understandable question about using, fixing, cleaning or choosing a console or controller, and false for jokes, statements, opinions, news and prices.
 ITEMS (JSON): %s
 JSON list only, one object per item: [{"n": 0, "ok": true, "why": "few words"}]"""
@@ -439,7 +440,7 @@ def run(call, mode, entries, ai=ai, sleep=time.sleep, site_up=site_up):
             if not (rx(DEVICE, t) or rx(TOPIC, t)): why_n["skip:unclear"] = why_n.get("skip:unclear", 0) + 1
             elif not we_replied(call, me, c): note(c, "no answer in our list")
             continue
-        if we_replied(call, me, c): continue
+        if we_replied(call, me, c): st["for_us"].pop(c["id"], None); continue      # answered by hand: off our list
         authors.add(h(c["author"])); queue.append(c)
     done = []; pages = {p for p in {e["guide"] for e in entries if e.get("guide")} if site_up(p)} if queue else set()
     for k in range(0, len(queue), 8):

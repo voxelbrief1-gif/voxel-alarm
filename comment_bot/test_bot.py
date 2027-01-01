@@ -154,6 +154,11 @@ y = YT([th("q", "my battery is swollen what do i do with the ps5")]); go(y, ai=f
 bot.FLAGS.add("ASKMIKE"); y = YT([th("q", "is it ok to stand my ps5 without the stand?")]); go(y, ai=fake_ai("no_stand")); ok(len(y.sent) == 1 and "Mike" in y.sent[0][1], ("Ask Mike line where we have no guide", y.sent))
 y = YT([th("q%d" % i, "is it ok to stand my ps5 without the stand?", vid="V%d" % i) for i in range(1, 4)]); _, _, st = go(y, ai=fake_ai("no_stand")); ok(st["mike"] and sum("Mike" in x[1] for x in y.sent) <= bot.ASK_DAY, "Ask Mike ceiling"); bot.FLAGS.clear()
 for c, title, want in [("Does it work on Nintendo switch 2", IX, ["disc_switch"]), ("switch 2 next please", IX, ["request"]), ("switch 2 next please", DUST, ["request"]), ("does it work on the switch 2?", DUST, []), ("can you do the steam deck please", DUST, ["request"])]: ok(ids(c, title) == want, (c, title, ids(c, title), want))
+HOT = "Why Is Your PS5 Still Overheating After Cleaning?"
+for c, title, want in [("What about the slim", HOT, ["heat_slim"]), ("What about the slim", DUST, ["slim_video"]), ("so guys my ps5 slim fan is dusty asf but I dont have that small screw to unscrew the fan where could I get one?", SLIMD, None), ("Bro, Wdym by Orginal PS5?", IX, ["original_ps5"]),
+    ("my ps5 disc is not working. Every time i put a disc to play the game, the game is not going in the disc drive.Does anyone know how i can fix this ?", IX, ["disc_refuse"]), ("what about the pro", HOT, []), ("does the first ps5 have dust holes?", DUST, None)]:
+    if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
+ok("slim_fan_screw" in ids("so guys my ps5 slim fan is dusty asf but I dont have that small screw to unscrew the fan where could I get one?", SLIMD) and "original_ps5" not in ids("does the first ps5 have dust holes?", DUST), "fan screw")
 import social
 ok(S("Hey Claude make a video about stick drift").startswith("us:"), "speaks to an A.I."); ok(". Link in our bio" in social.local("For free. Link on our channel page.") and "A.I. helper. The link is in our bio" in social.local("A.I. helper. The link is on our channel page."), "capital letter after a full stop")
 ok("disc_slim_pro" not in ids("I own the slim, do you have a vid for that?", IX), "video ask is not the disc answer")

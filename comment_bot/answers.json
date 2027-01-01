@@ -25,7 +25,8 @@
    ],
    "topic": [
     "dust"
-   ]
+   ],
+   "not_title": "overheat|\\bhot\\b"
   },
   {
    "id": "slim_open",
@@ -100,7 +101,8 @@
    ],
    "topic": [
     "dust"
-   ]
+   ],
+   "not_title": "overheat|\\bhot\\b"
   },
   {
    "id": "pro_open",
@@ -676,7 +678,7 @@
   {
    "id": "disc_refuse",
    "use": "the PS5 doesn't take in, read or accept a disc (NOT a stuck disc)",
-   "must": "(doesn'?t|does not|won'?t|not|can'?t|isn'?t|never) (\\w+ ){0,3}(take|taking|accept|accepting|read|reading|insert|go in|pull)",
+   "must": "(doesn'?t|does not|won'?t|not|can'?t|isn'?t|never) (\\w+ ){0,3}(take|taking|accept|accepting|read|reading|insert|go in|going in|pull)",
    "about": "\\bdiscs?\\b|\\bdisks?\\b",
    "not": "xbox|switch|\\bps ?[1-4]\\b|digital|stuck|eject|come out|\\bout\\b",
    "fix": [
@@ -717,6 +719,58 @@
    "topic": [
     "disc"
    ]
+  },
+  {
+   "id": "heat_slim",
+   "use": "asks whether the overheating checks also count for the PS5 Slim",
+   "must": "\\bslim\\b",
+   "not": "\\bps ?4\\b|xbox|switch|\\bpro\\b|(doesn'?t|don'?t|never|not|isn'?t|no) (\\w+ )?(overheat|hot|heat)",
+   "about": "overheat|\\bhot\\b|heat",
+   "fix": [
+    "Same checks on the Slim. Sony's Slim guide also says it can overheat when the covers aren't on right, so unplug it, push them until they click and leave 4 inches of space all around.",
+    "Yes, they count for the Slim too. With it unplugged, push the covers until they click, then give it 4 inches of space on every side. Both are in Sony's own Slim guide."
+   ],
+   "guide": "guides/ps5-overheating/",
+   "topic": [
+    "heat",
+    "dust",
+    "cover"
+   ],
+   "core": [
+    "heat"
+   ]
+  },
+  {
+   "id": "slim_fan_screw",
+   "use": "which screwdriver or tool takes the fan out of a PS5 Slim, or where to get one",
+   "must": "\\bslim\\b",
+   "must2": "screw|torx|tool",
+   "about": "\\bfans?\\b",
+   "not": "\\bps ?4\\b|xbox|\\bpro\\b",
+   "fix": [
+    "The Slim's fan sits on four T8 Torx security screws, so look for a T8 security bit, the one with a hole in the tip. For plain dust you can leave the fan in: unplug it and vacuum on low power.",
+    "You need a T8 Torx security bit, with the small hole in the tip. iFixit's Slim guide uses it for all four fan screws. Just dusty? Then unplug it and vacuum on low power, the fan can stay in."
+   ],
+   "plain_q": true,
+   "topic": [
+    "dust",
+    "disc",
+    "cover"
+   ],
+   "core": [
+    "dust"
+   ]
+  },
+  {
+   "id": "original_ps5",
+   "use": "asks what the original or first PS5 means, or how to tell it from the Slim and the Pro",
+   "must": "(what|wdym|which|mean|meaning|how).*\\b(original|orginal|orignal|og|first)\\b.*\\b(ps ?5|one|model)\\b|\\b(original|orginal|orignal|og|first) (ps ?5|one|model)\\b.*(mean|\\?)",
+   "not": "disc|disk|dust|clean|stuck|open|game|xbox|\\bps ?[1-4]\\b",
+   "fix": [
+    "That's the first model from 2020, before the Slim came out. Look at the big side: one smooth cover is the original, one thin line is the Slim, three black lines are the Pro.",
+    "The very first PS5, the big one from 2020. Quick check on the big side: smooth cover means original, one thin line means Slim, three black lines mean Pro."
+   ],
+   "guide": "guides/which-ps5/"
   },
   {
    "id": "request",
