@@ -63,6 +63,7 @@ def frames():
 _W=[]
 def hear(f):
     if not _W: from faster_whisper import WhisperModel; _W.append(WhisperModel('small.en',device='cpu',compute_type='int8'))
+    if isinstance(f,str): import librosa; f=librosa.load(f,sr=16000,mono=True)[0]   # numpy in: newer faster_whisper + older av can't open files
     return [[w.word.strip(),w.start,w.end] for s in _W[0].transcribe(f,language='en',word_timestamps=True)[0] for w in s.words]
 def lost(f):
     "script words that the transcript of f does not have: [(shot, word, time)]"
