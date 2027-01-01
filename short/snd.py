@@ -9,6 +9,13 @@ def sweep(x,f0,f1,bw=.5):
     "moving band noise (STFT gain)"
     S=librosa.stft(x.astype('f4'),n_fft=1024,hop_length=256); f=librosa.fft_frequencies(sr=SR,n_fft=1024)[:,None]; u=np.linspace(0,1,S.shape[1])[None]; c=f0*(f1/f0)**u; return librosa.istft(S*np.exp(-(np.log((f+1)/c)/bw)**2),hop_length=256,length=len(x))
 def fx(k):
+    if k in('v8','v8down'):   # our own V8-like rev (PC fan turned engine): firing pulses at rpm/15 Hz, cross-plane burble, fan whine on top
+        if k=='v8': d=2.3; K=[(0,900),(.12,900),(.5,5200),(.82,2600),(1.15,5900),(1.6,4700),(2.3,4500)]
+        else: d=2.1; K=[(0,4500),(.25,3900),(1.2,1300),(1.7,800),(2.1,650)]
+        t=tm(d); rpm=np.interp(t,[a for a,b in K],[b for a,b in K]); ph=np.cumsum(rpm/15)/SR; j=1+.04*rng.normal(size=len(t)).cumsum()/np.sqrt(np.arange(1,len(t)+1))
+        s=sum((1/h)*np.sin(2*np.pi*h*ph+h*.7) for h in range(1,9))*(1+.38*np.sin(np.pi*ph)); s=s+bp(nz(t),70,2400)*(rpm/5000)*.5; s=np.tanh(2.2*s)*.55
+        w=np.sin(2*np.pi*np.cumsum(rpm*.85)/SR)*.05*(rpm/5000); env=np.minimum(1,t/.03)*(np.minimum(1,(d-t)/.5) if k=='v8down' else 1)*(np.clip(1.2-t/d,0,1)**.5 if k=='v8down' else 1)
+        return bp(s+w,40,6000)*env*.9
     if k=='whoosh': t=tm(.42); return sweep(nz(t),400,3800)*np.sin(np.pi*t/.42)**2*.55
     if k=='whooshlow': t=tm(.6); return sweep(nz(t),1800,220)*np.sin(np.pi*t/.6)**2*.7
     if k=='slide': t=tm(.62); return (sweep(nz(t),900,2600,.35)*(.6+.4*np.sin(2*np.pi*31*t))*np.minimum(1,t/.03)*np.exp(-t*3.2))*.55

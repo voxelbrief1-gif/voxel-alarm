@@ -38,7 +38,7 @@ def job(): json.dump(dict(ref='refs/cole.wav',ref_text=V.get('ref_text',open(H+'
 def pick():
     R=json.load(open('rep.json')) if os.path.exists('rep.json') else {'lines':{}}; real={}
     for v in R['lines'].values(): real.setdefault(v['from'],[]).append(v.get('real',0))
-    P=dict(start=0,lead=.08,lines=[],gap={},cap={'*':.20,**V.get('cap',{})},tempo={'*':1.05},gain={},scene={}); g=V.get('gap',{}); n=0; IDS={}
+    P=dict(start=V.get('start',0),lead=.08,lines=[],gap={},cap={'*':.20,**V.get('cap',{})},tempo={'*':1.05},gain={},scene={}); g=V.get('gap',{}); n=0; IDS={}
     for part in D['script']:
         C=[]
         for f in sorted(glob.glob(f'reads/{part[0]}_*.json')):
