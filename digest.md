@@ -1,14 +1,16 @@
-# VoxelBrief digest (2027-01-01 02:05 UTC)
+# VoxelBrief digest (2027-01-01 02:59 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] Our most anticipated games of 2027 - GameSpew | Google News, Insider Gaming, Nintendo Life, Pure Xbox | -
 - [2] Sony Sues US Government to Get Full Tariff Refund Back | IGN, Kotaku | -
 - [2] Zack Zwiezen’s Top 10 Games Of 2026 | Google News, Kotaku | -
+- [2] The Best Video Game Moments Of 2026 | Google News, Kotaku | -
+- [2] The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For | Google News, Kotaku | -
 - [2] Warren Spector's Thick as Thieves goes open source now that development has ended | Eurogamer, PC Gamer | CONTROVERSY
 - [2] Queen's Domain Sequel Is Unlikely, But Next Game Will Take Place In "Connected Universe" | Nintendo Life, PC Gamer | -
 - [2] GTA 6 has sold over 65 million copies, according to new analyst estimates | Eurogamer, GamesRadar | LAUNCH
 - [2] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer, Google News | TRAILER
-- [2] Baldur's Gate 3 Karlach actor is hopeful that "something has to shift" is the games industry | GamesRadar, Google News | -
+- [2] Game of the Year: Top 10 PS5 Soundtracks of 2026 | Google News, Push Square | -
 - [2] Feature: 20 Xbox Game Pass Titles To Get Excited About In 2027 | Google News, Pure Xbox | -
 - [1] Look Back Review | IGN | -
 - [1] Baywatch Revival Episode 1 — 'Lost Girl' Review | IGN | -
@@ -28,9 +30,7 @@
 - [1] Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide | IGN | -
 - [1] Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings | Kotaku | LEAK
 - [1] GTA 6‘s Podcasts Are A Nightmare, And I Need More Of Them | Kotaku | -
-- [1] The Best Video Game Moments Of 2026 | Kotaku | -
 - [1] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Kotaku | -
-- [1] The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For | Kotaku | -
 - [1] 2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back | PC Gamer | -
 - [1] PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026 | PC Gamer | -
 - [1] Mega Man: Dual Override is giving fans what they wanted, but is it one-and-done? | VGC | -
