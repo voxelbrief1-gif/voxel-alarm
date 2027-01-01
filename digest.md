@@ -1,13 +1,11 @@
-# VoxelBrief digest (2027-01-01 02:59 UTC)
+# VoxelBrief digest (2027-01-01 03:54 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [4] Our most anticipated games of 2027 - GameSpew | Google News, Insider Gaming, Nintendo Life, Pure Xbox | -
+- [4] The 27 Most Anticipated Video Games of 2027 - Men's Journal | Google News, Insider Gaming, Nintendo Life, Pure Xbox | -
 - [2] Sony Sues US Government to Get Full Tariff Refund Back | IGN, Kotaku | -
-- [2] Zack Zwiezen’s Top 10 Games Of 2026 | Google News, Kotaku | -
 - [2] The Best Video Game Moments Of 2026 | Google News, Kotaku | -
-- [2] The 10 Upcoming Winter 2027 Anime You Should Be Most Excited For | Google News, Kotaku | -
+- [2] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Google News, Kotaku | -
 - [2] Warren Spector's Thick as Thieves goes open source now that development has ended | Eurogamer, PC Gamer | CONTROVERSY
-- [2] Queen's Domain Sequel Is Unlikely, But Next Game Will Take Place In "Connected Universe" | Nintendo Life, PC Gamer | -
 - [2] GTA 6 has sold over 65 million copies, according to new analyst estimates | Eurogamer, GamesRadar | LAUNCH
 - [2] Stalker 2's next chapter teased in cryptic New Year video pointing to 2027 | Eurogamer, Google News | TRAILER
 - [2] Game of the Year: Top 10 PS5 Soundtracks of 2026 | Google News, Push Square | -
@@ -27,10 +25,10 @@
 - [1] Why GTA 6 Players Believe Rockstar Will Soon Add an Options Toggle to Reduce the Vignette Effect | IGN | -
 - [1] My Friend Died Before GTA 6. Now I’m Playing for Both of Us | IGN | -
 - [1] The 43 Biggest Upcoming Movies to Watch in 2027 | IGN | -
-- [1] Explore Vale Sangora With IGN's The Blood of Dawnwalker Map and Guide | IGN | -
 - [1] Anti-Piracy Measure Reportedly Morphs Cutesy New Ant Colony Sim Into A Horror Game With Multiple Endings | Kotaku | LEAK
 - [1] GTA 6‘s Podcasts Are A Nightmare, And I Need More Of Them | Kotaku | -
-- [1] The 7 Best Zelda Games To Play After Finishing The Ocarina Of Time Remake | Kotaku | -
+- [1] Zack Zwiezen’s Top 10 Games Of 2026 | Kotaku | -
+- [1] Queen's Domain devs agreed on no sequels, but want to make a Resident Evil-style game next | PC Gamer | -
 - [1] 2026 was meant to be the year of Linux, but I reckon 2027 will be the year Windows gets its mojo back | PC Gamer | -
 - [1] PC Gamer indie fanatic Jody Macgregor's top 10 games of 2026 | PC Gamer | -
 - [1] Mega Man: Dual Override is giving fans what they wanted, but is it one-and-done? | VGC | -
@@ -45,7 +43,9 @@
 - [1] Asmongold dares devs to make a better game than Concord in 28 days for $100,000 | Dexerto | -
 - [1] Erling Haaland admits he’s surprised by YouTube success & explains why he started it | Dexerto | -
 - [1] Gucci bosses apologize after leaked video says big spenders are milked “like cows” | Dexerto | LEAK
-- [1] Viral BTS fan responds after quitting job for concert as boss wouldn’t give her day off | Dexerto | -
+- [1] Ace Combat 8: Wings of Theve succeeds, in part, because it sticks to "three basic concepts" that are "vital to the series" | GamesRadar | -
+- [1] 2026 might have been the strangest year yet for Star Wars, but it delivered some important lessons for the saga | GamesRadar | -
+- [1] Doom's John Romero: "Our goal was to just destroy the previous game we made" | GamesRadar | -
 
 ## Google Trends US (game related)
 
