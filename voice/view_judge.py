@@ -20,7 +20,7 @@ if open(sys.argv[1],'rb').read(1)==b'{':
         sys.path.insert(0,'.'); import vb_router as VR
         for tgt in ('groq:auto-reason','groq:auto-big','openrouter:auto-free'):
             try:
-                VR.ROUTES['gate']=[tgt]; t=VR.ask('gate',q['prompt']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=tgt; res.append(j); print(tgt,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True)
+                VR.ROUTES['gate']=[tgt]; t=VR.ask('gate',q['prompt'],max_tokens=5000)[0]; j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=tgt; res.append(j); print(tgt,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True)
             except Exception as e: print('skip',tgt,type(e).__name__)
     json.dump(res,open(sys.argv[3],'w'),indent=1); sys.exit(0)
 f=sys.argv[1]; rounds=int(sys.argv[2]) if len(sys.argv)>2 else 3; v=base64.b64encode(open(f,'rb').read()).decode(); res=[]; pool=(pro[:2]+fl[:5]); print('models',pool)
