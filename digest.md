@@ -1,11 +1,9 @@
-# VoxelBrief digest (2027-01-01 22:46 UTC)
+# VoxelBrief digest (2027-01-01 23:27 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [4] It's happening! Skyblivion finally has a release date | Dexerto, Google News, Insider Gaming, PC Gamer | LAUNCH,REWARD
-- [2] 16 Biggest Games Releasing in 2027 | GameSpot, Insider Gaming | -
 - [2] XBOX CEO Believes Gaming Will Drive ‘Superintelligent’ AI in 2027 | Google News, Insider Gaming | LEAK
 - [2] SPT Shutting Down As Battlestate Games Serves Cease-and-Desist Order | Google News, Insider Gaming | LEAK,PROBLEM->FIX
-- [2] The Woods Codes (January 2027) - GameRant | Google News, Insider Gaming | REWARD
 - [2] Metro 2039 Dev Labeled ‘Undesirable’ by Russian Government a Month From Launch | Google News, Insider Gaming | LAUNCH
 - [2] Feature: Happy New Year from the Push Square Team | Google News, Push Square | -
 - [1] Today Only: Snag a 512GB SanDisk Memory Card for Switch 2 for Just $69.99 | IGN | -
@@ -20,8 +18,12 @@
 - [1] ‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots | VGC | -
 - [1] Clockwork Revolution has more riding on it than developer InXile may have hoped | VGC | -
 - [1] Eurogamer readers' top 50 games of 2026 - "I really didn't want to be this basic" | Eurogamer | -
+- [1] 16 Biggest Games Releasing in 2027 | Insider Gaming | -
 - [1] How To Find Nudist Yachts In GTA 6—Topless Party Boat Location | Insider Gaming | -
 - [1] PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends | Insider Gaming | -
+- [1] STALZONE Promo Codes for January 2027—STALCRAFT Codes, Explained | Insider Gaming | -
+- [1] Free Diamonds in Free Fire—All Free Fire Redeem Codes (January 2027) | Insider Gaming | REWARD
+- [1] Free Diamonds in Free Fire MAX—All Codes for January 2027 | Insider Gaming | REWARD
 - [1] Ryan Trahan is quitting YouTube after 10 years with one last $10M challenge | Dexerto | -
 - [1] Pepito’s 24/7 cat cam catches mystery cat breaking into his owner’s home | Dexerto | -
 - [1] Hidden crypto miner runs on laptop for 817 days and survives a Windows reinstall | Dexerto | -
@@ -44,8 +46,6 @@
 - [1] Feature: 50 Xbox Series X|S Games To Look Forward To In 2027 | Pure Xbox | -
 - [1] Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game | Nintendo Life | -
 - [1] Guide: Upcoming Nintendo Switch 2 Games & Accessories For January & February 2027 | Nintendo Life | -
-- [1] Editorial: Happy 2027 From Team Nintendo Life | Nintendo Life | -
-- [1] The Best Action Video Games Released in 2026 - Men's Journal | Google News | -
 
 ## Google Trends US (game related)
 
