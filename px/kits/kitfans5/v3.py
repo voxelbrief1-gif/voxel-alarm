@@ -24,14 +24,18 @@ def bz(u,A,B,C,f=6):
     p=q(A[0],B[0],C[0]); t=q(A[1],B[1],C[1]); ln=(1-e)**2*A[2]+2*e*(1-e)*B[2]+e*e*C[2]
     return cam(L(p),L(t),ln,L(t),f)
 WP=((8,22,17.5),(-6,6.5,8.5),31)
+CU=((3.0,13.6,5.4),(.2,8.4,4.3),44)        # frame 0 = loop point: the two front fans, close
 W0=((11,27,13),(-3,8,6),29)          # frame 0: whole setup, fans revving
 W1=((10,25.2,12.4),(-3,8,6),30.5)    # slow push in while the engine revs
 MON0=((4.0,16.5,12.2),(-8.5,5.5,9.6),36); MON1=((3.2,15.6,12.0),(-8.5,5.5,9.6),39); MON2=((3.0,15.3,11.95),(-8.5,5.5,9.6),40)
 @shot
 def A():
-    "frame 0 = loop point: the whole desk, fans rev into a red blur, the mug rattles, empty desktop on the monitor"
+    "frame 0 = loop point: close on the fans, the roar hits, blades whip red; by 1.5 s the camera has pulled out to the WHOLE desk (monitor, keyboard, mouse, mug)"
     R=room3()
-    def pose(t,d): R['show'](screen('desk',t)); engine(R,t,ez(sg(t,0,.45))); hc(min(1,t/d),W0,W1,6,(-3,8,6))
+    def pose(t,d):
+        R['show'](screen('desk',t)); engine(R,t,ez(sg(t,0,.35)))
+        if t<1.5: bz(t/1.5,CU,((6,19,8.5),(-1.5,8.2,5.2),36),W0,6)
+        else: hc(min(1,(t-1.5)/max(.01,d-1.5)),W0,W1,6,(-3,8,6))
     return pose
 @shot
 def B():
@@ -49,8 +53,10 @@ def C():
         cl=1 if t>a*.8 else 0; gone=1 if t>a*.9 else 0
         R['show'](screen('tm' if t<a+.5 else 'desk',t,cur if t<a+.5 else None,cl,gone))
         k=1-ez(sg(t,a,min(d,a+1.6))); engine(R,t+5,k)
+        b=getattr(pose,'b',d-1.6)                           # start of the share line: push from the desk back into the fans
         if t<a: hc(t/a,MON1,MON2,5)
-        else: bz(min(1,(t-a)/max(.01,d-a)),MON2,WP,W0,6)
+        elif t<b: bz(min(1,(t-a)/max(.01,b-a)),MON2,WP,W0,6)
+        else: bz(min(1,(t-b)/max(.01,d-b)),W0,((6,19,8.5),(-1.5,8.2,5.2),36),CU,6)
     return pose
 if __name__=='__main__':
     if sys.argv[1]=='test':
@@ -78,6 +84,6 @@ if __name__=='__main__':
         TL['shots']=out
         try:
             c0=next(x for x in out if x[3]=='C'); lc=next(v for k,v in TL['lines'].items() if any(w[0].lower().startswith('need') for w in v['words']))
-            tn=next(w[1] for w in lc['words'] if w[0].lower().startswith('need')); TL['marks']={c0[0]:{'a':round(tn-c0[1]+.15,3)}}; print('click at',TL['marks'])
+            tn=next(w[1] for w in lc['words'] if w[0].lower().startswith('need')); ts=next(w[1] for v in TL['lines'].values() for w in v['words'] if w[0].lower().startswith('send')); TL['marks']={c0[0]:{'a':round(tn-c0[1]+.15,3),'b':round(ts-c0[1]-.2,3)}}; print('click at',TL['marks'])
         except StopIteration: print('WARN no need mark')
         json.dump(TL,open('tl_farm.json','w')); DB.TLF='tl_farm.json'; DB.farm(int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),sys.argv[5].split(',') if len(sys.argv)>5 and sys.argv[5]!='all' else None)
