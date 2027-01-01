@@ -107,6 +107,14 @@ export default {
     const q = String(b.q || '').replace(/\s+/g, ' ').trim().slice(0, 200), c = String(b.c || '').slice(0, 10);
     if (q.length < 4) return J({ e: 'short' }, 400, H);
     const url = new URL(req.url);
+    if (url.pathname === '/vote') {  // one counter per question, no personal data; max 20 votes a day per visitor
+      const vd = day(), vip = await sha((req.headers.get('cf-connecting-ip') || '') + vd + (env.SALT || ''));
+      if (await count(env, 'vv:' + vip) >= 20) return J({ ok: 0 }, 200, H);
+      await bump(env, 'vv:' + vip);
+      const k = q.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 120);
+      await env.DB.prepare('INSERT INTO votes(k,q,c,n,ts) VALUES(?1,?2,?3,1,?4) ON CONFLICT(k) DO UPDATE SET n=n+1, ts=?4').bind(k, q, c, new Date().toISOString()).run();
+      return J({ ok: 1 }, 200, H);
+    }
     if (url.pathname === '/log') { await save(env, q, c, 'list'); return J({ ok: 1 }, 200, H); }  // matched our checked list
     if (EU.has((req.cf || {}).country)) { await save(env, q, c, 'eu'); return J({ mode: 'eu' }, 200, H); }
     if (b.adult !== true) return J({ mode: 'age' }, 200, H);

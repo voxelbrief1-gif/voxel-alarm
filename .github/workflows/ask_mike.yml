@@ -49,7 +49,16 @@ jobs:
           openssl rand -hex 16 | npx -y wrangler@4 secret put SALT
       - name: stats (question counts only)
         if: inputs.job == 'stats'
-        run: npx -y wrangler@4 d1 execute askmike --remote --command "SELECT kind, count(*) n FROM q GROUP BY kind"
+        run: |
+          npx -y wrangler@4 d1 execute askmike --remote --command "SELECT kind, count(*) n FROM q GROUP BY kind"
+          # viewer questions stay out of this public log: printed only encrypted, with our key
+          if [ -n "${{ inputs.pub }}" ]; then
+            npx -y wrangler@4 d1 execute askmike --remote --json --command "SELECT n, c, q FROM votes ORDER BY n DESC LIMIT 50" > out.txt
+            echo "${{ inputs.pub }}" | base64 -d > pub.pem; openssl rand -hex 32 > k.txt
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in out.txt -out out.enc -pass file:k.txt
+            openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out k.enc
+            echo "KEY_B64:$(base64 -w0 k.enc)"; echo "OUT_B64:$(base64 -w0 out.enc)"
+          fi
       - name: test (output encrypted, only we can read it)
         if: inputs.job == 'test'
         run: |
