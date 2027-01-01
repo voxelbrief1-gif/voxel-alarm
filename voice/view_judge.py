@@ -7,6 +7,16 @@ bad=('omni','image','tts','live','audio','robot','embed','lite','banana','lyria'
 P='''You are scrolling Shorts on your phone late at night. You are a US gamer in your 20s who owns a PS5. This vertical video comes up with sound on. You know nothing about it. Watch and LISTEN to all of it. Be a harsh, honest viewer: most Shorts deserve 4-6, only videos that would clearly beat what is in the feed get 8+.
 Return only JSON: {"frame0":n,"first2s":n,"clarity":n,"pace":n,"visual_quality":n,"voice":n,"music_sfx":n,"ending":n,"wish_to_share":n,"overall":n,
 "swipe_at":"second where you would most likely swipe away, or none","what_it_said":"two sentences: what did the video tell you","confusing":[".."],"looks_cheap_or_wrong":["mm:ss what"],"voice_notes":"does it sound like a real man or a robot, which words sound odd","text_problems":["caption cut, covered, misspelled, late"],"top_fixes":["the 3 changes that would keep more people watching, most important first"],"best_moment":".."} All n are 0-10, one decimal allowed.'''
+# GATE: the file is JSON {"prompt":..,"media":[{"mime":..,"data":base64}]} instead of a video: script, still or voice gate before a render. Log = numbers only.
+if open(sys.argv[1],'rb').read(1)==b'{':
+    q=json.load(open(sys.argv[1])); parts=[{'inline_data':{'mime_type':x['mime'],'data':x['data']}} for x in q.get('media',[])]+[{'text':q['prompt']}]; res=[]; pool=pro[:2]+fl[:5]
+    for r in range(int(sys.argv[2])):
+        for m in pool[r%len(pool):]+pool[:r%len(pool)]:
+            try:
+                d=req(B+m+':generateContent',{'contents':[{'parts':parts}],'generationConfig':{'temperature':.7,'responseMimeType':'application/json'}}); t=''.join(p.get('text','') for p in d['candidates'][0]['content']['parts']); j=json.loads(re.search(r'\{.*\}',t,re.S).group(0)); j['model']=m; res.append(j); print(m,{k:x for k,x in j.items() if isinstance(x,(int,float))},flush=True); break
+            except Exception as e: print('skip',m,getattr(e,'code',type(e).__name__)); time.sleep(4)
+        time.sleep(5)
+    json.dump(res,open(sys.argv[3],'w'),indent=1); sys.exit(0)
 f=sys.argv[1]; rounds=int(sys.argv[2]) if len(sys.argv)>2 else 3; v=base64.b64encode(open(f,'rb').read()).decode(); res=[]; pool=(pro[:2]+fl[:5]); print('models',pool)
 for r in range(rounds):
     for m in pool[r%len(pool):]+pool[:r%len(pool)]:
