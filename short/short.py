@@ -65,7 +65,7 @@ def frames():
 _W=[]
 def hear(f):
     if not _W: from faster_whisper import WhisperModel; _W.append(WhisperModel('small.en',device='cpu',compute_type='int8'))
-    return [[w.word.strip(),w.start,w.end] for s in _W[0].transcribe(f,language='en',word_timestamps=True)[0] for w in s.words]
+    return [[w.word.strip(),w.start,w.end] for s in _W[0].transcribe(__import__('numpy').frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-i',f,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,'f4'),language='en',word_timestamps=True)[0] for w in s.words]
 def lost(f):
     "script words that the transcript of f does not have: [(shot, word, time)]"
     TL=json.load(open('tl_use.json')); A=[(s[3],*w) for s in TL['shots'] for w in TL['lines']['l'+s[0][1:]]['words']]; a=toks([[w,x,y] for _,w,x,y in A]); b=[q[0] for q in toks(hear(f))]; ok=set()
