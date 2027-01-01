@@ -1,30 +1,25 @@
 name: council
+# Branch px-pcfans3 only: pre-render gate of the loud-fans PC Short with the project's own Anthropic API credit (user's idea, Jan 2 2027).
 on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Council question (plain text)"
+        description: "Gate text (plain)"
         required: true
-permissions:
-  contents: read
-  models: read
+permissions: { contents: read }
 jobs:
   ask:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - name: council
+        with: { python-version: "3.13" }
+      - name: gate
         env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PROMPT: ${{ inputs.prompt }}
         run: |
-          printf '%s' "$PROMPT" > prompt.txt
-          python vb_router.py all prompt.txt council_out.md || true
-          cat council_out.md
-      - uses: actions/upload-artifact@v4
-        with: { name: council_out, path: council_out.md, retention-days: 3 }
+          sudo apt-get -qq update && sudo apt-get -qq install -y libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1 >/dev/null
+          pip -q install bpy==5.3.1 pillow numpy
+          python px/claude_gate.py px/kits/kitfans5 "A,0,3 A,0.3,3 A,1.0,3 A,1.6,3 B,1.5,2.6 C,1.2,5 C,3.0,5 C,4.99,5" claude-sonnet-5-6
