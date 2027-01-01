@@ -123,7 +123,7 @@ export default {
       await env.DB.prepare('INSERT INTO req(k,c,q,n,video,guide,ts) VALUES(?1,?2,?3,1,?4,?5,?6) ON CONFLICT(k) DO UPDATE SET n=n+1, video=video+?4, guide=guide+?5, ts=?6').bind(k, cc, q, v, 1 - v, new Date().toISOString()).run();
       return J({ ok: 1 }, 200, H);
     }
-    if (url.pathname === '/log') { await save(env, q, c, 'list'); return J({ ok: 1 }, 200, H); }  // matched our checked list
+    if (url.pathname === '/log') { await save(env, q, c, b.kind === 'no' ? 'no' : 'list'); return J({ ok: 1 }, 200, H); }  // matched our checked list
     if (EU.has((req.cf || {}).country)) { await save(env, q, c, 'eu'); return J({ mode: 'eu' }, 200, H); }
     if (b.adult !== true) return J({ mode: 'age' }, 200, H);
     const d = day(), ip = await sha((req.headers.get('cf-connecting-ip') || '') + d + (env.SALT || ''));

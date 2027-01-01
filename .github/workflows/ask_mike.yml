@@ -1,9 +1,10 @@
 name: ask-mike
 on:
+  schedule: [{ cron: "20 0 * * *" }]  # 5:50 AM IST: daily training list to Drive
   workflow_dispatch:
     inputs:
       vlim: { description: "questions per visitor per day", default: "6" }
-      job: { description: "deploy | stats | test", default: "deploy" }
+      job: { description: "deploy | stats | test | train", default: "deploy" }
       model: { description: "force a Gemini model (test only)", default: "" }
       pub: { description: "base64 public key for test output", default: "" }
 jobs:
@@ -14,6 +15,9 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      TOK: ${{ secrets.RCLONE_DRIVE_TOKEN }}
+      CID: ${{ secrets.RCLONE_CLIENT_ID }}
+      CSEC: ${{ secrets.RCLONE_CLIENT_SECRET }}
     defaults: { run: { working-directory: askmike } }
     steps:
       - uses: actions/checkout@v4
@@ -71,3 +75,20 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -salt -in out.txt -out out.enc -pass file:k.txt
           openssl pkeyutl -encrypt -pubin -inkey pub.pem -in k.txt -out k.enc
           echo "KEY_B64:$(base64 -w0 k.enc)"; echo "OUT_B64:$(base64 -w0 out.enc)"
+      - name: train list (last 7 days) to private Drive, never to this public log
+        if: github.event_name == 'schedule' || inputs.job == 'train'
+        run: |
+          set -e
+          W(){ npx -y wrangler@4 d1 execute askmike --remote --json --command "$1"; }
+          W "SELECT kind, c, lower(q) q, count(*) n FROM q WHERE kind<>'list' AND ts >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-7 days') GROUP BY kind, lower(q) ORDER BY n DESC LIMIT 400" > qs.json
+          W "SELECT n, video, guide, c, q FROM req ORDER BY n DESC LIMIT 200" > rq.json
+          W "SELECT kind, count(*) n FROM q WHERE ts >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-7 days') GROUP BY kind ORDER BY n DESC" > kinds.json
+          python3 train_list.py > train.md
+          curl -sSL https://rclone.org/install.sh | sudo bash >/dev/null 2>&1 || true
+          T="$(printf '%s' "$TOK" | grep -oE '\{.*\}' | head -1)"; mkdir -p ~/.config/rclone
+          printf '[vbdrive]\ntype = drive\ntoken = %s\n' "$T" > ~/.config/rclone/rclone.conf; chmod 600 ~/.config/rclone/rclone.conf
+          if [ -n "$CID" ]; then printf 'client_id = %s\nclient_secret = %s\n' "$CID" "$CSEC" >> ~/.config/rclone/rclone.conf; fi
+          rclone mkdir vbdrive:VB_askmike -q
+          rclone copyto train.md vbdrive:VB_askmike/ask_mike_train.md -q
+          rclone copyto train.md "vbdrive:VB_askmike/train_$(date -u +%Y%m%d).md" -q
+          echo "train list stored: $(wc -l < train.md) lines"
