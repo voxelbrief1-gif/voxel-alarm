@@ -1,11 +1,10 @@
-# VoxelBrief digest (2027-01-01 23:27 UTC)
+# VoxelBrief digest (2027-01-02 00:03 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [4] It's happening! Skyblivion finally has a release date | Dexerto, Google News, Insider Gaming, PC Gamer | LAUNCH,REWARD
+- [3] It's happening! Skyblivion finally has a release date | Dexerto, Insider Gaming, PC Gamer | LAUNCH
 - [2] XBOX CEO Believes Gaming Will Drive ‘Superintelligent’ AI in 2027 | Google News, Insider Gaming | LEAK
 - [2] SPT Shutting Down As Battlestate Games Serves Cease-and-Desist Order | Google News, Insider Gaming | LEAK,PROBLEM->FIX
 - [2] Metro 2039 Dev Labeled ‘Undesirable’ by Russian Government a Month From Launch | Google News, Insider Gaming | LAUNCH
-- [2] Feature: Happy New Year from the Push Square Team | Google News, Push Square | -
 - [1] Today Only: Snag a 512GB SanDisk Memory Card for Switch 2 for Just $69.99 | IGN | -
 - [1] Mattel Reveals an Epic Lineup of DC Comics Figures for 2027 | IGN | -
 - [1] Today’s Top Deals: 512GB Switch 2 Memory Card for $70, 77" Sony Bravia 6 OLED TV, and Mac mini M6 | IGN | SALE
@@ -17,7 +16,6 @@
 - [1] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | PC Gamer | LEAK
 - [1] ‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots | VGC | -
 - [1] Clockwork Revolution has more riding on it than developer InXile may have hoped | VGC | -
-- [1] Eurogamer readers' top 50 games of 2026 - "I really didn't want to be this basic" | Eurogamer | -
 - [1] 16 Biggest Games Releasing in 2027 | Insider Gaming | -
 - [1] How To Find Nudist Yachts In GTA 6—Topless Party Boat Location | Insider Gaming | -
 - [1] PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends | Insider Gaming | -
@@ -39,13 +37,15 @@
 - [1] Legend of Zelda Nintendo Switch 2 stock is on its way this month, here's where to buy the special edition handheld | GamesRadar | -
 - [1] Where to start with Magic: The Gathering: Everything a beginner needs to begin playing MTG | GamesRadar | -
 - [1] Creative XF1 review: "A studio-looking speaker but at half the price and size" | GamesRadar | SALE
+- [1] Talking Point: What Are You Playing This Weekend? - Issue 665 | Push Square | -
+- [1] Game of the Year: 20 Most Anticipated PS5 Games of 2027 | Push Square | -
 - [1] PS5's Arknights: Endfield Doubles Down on Management Sim in Sequel-Sized Update | Push Square | REWARD,PROBLEM->FIX
 - [1] Sony Sues US Government Over Tariff Refunds, After Judge Ruled It Doesn't Need to Share Windfall with Consumers | Push Square | -
 - [1] Game of the Year: #1 - GTA 6 Is the Game of the Generation | Push Square | -
+- [1] Feature: Happy New Year from the Push Square Team | Push Square | -
 - [1] Eight Announcements We're Expecting To See From Xbox This Year | Pure Xbox | -
 - [1] Feature: 50 Xbox Series X|S Games To Look Forward To In 2027 | Pure Xbox | -
-- [1] Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game | Nintendo Life | -
-- [1] Guide: Upcoming Nintendo Switch 2 Games & Accessories For January & February 2027 | Nintendo Life | -
+- [1] Rumour: Another LEGO 'Smart Play' Pokémon Set Might Have Been Leaked | Nintendo Life | LEAK
 
 ## Google Trends US (game related)
 
