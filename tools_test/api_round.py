@@ -4,7 +4,7 @@ Prints token use and cost only (public repo)."""
 import json, os, sys, urllib.request
 M = os.environ.get("MODEL", "claude-sonnet-5-6")
 script = open(sys.argv[1]).read()[:12000]
-body = {"model": M, "max_tokens": 1500, "messages": [{"role": "user", "content":
+body = {"model": M, "max_tokens": 4000, "messages": [{"role": "user", "content":
   "You are the script doctor for a realistic-3D PS5 fix YouTube Short. Check: hook in first 2 s, one fix only, "
   "each line maps to a visible shot, full sentences at 2.6-2.8 words/s, debate question early + answer near end, "
   "perfect loop (last line runs into first word), no wrong facts. Return JSON {score:0-10, fixes:[...max 8], "
