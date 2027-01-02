@@ -1,0 +1,13 @@
+You are a video editor measuring a viral "problem + fix" gaming video (console or PC). Watch AND listen to the whole video. Measure, do not guess; write "unsure" where you cannot tell. Answer in plain English, in this exact order, short lines:
+
+1. BASICS: length in seconds; Short (vertical) or long; real footage, screen recording, 3D/CGI, or face-cam; one person talking or voice-over.
+2. TRANSCRIPT: every spoken sentence with its start time [m:ss.s]. Keep the words exact.
+3. SPEED: total spoken words; seconds with speech; words per second while speaking; longest pause and where. Are sentences full sentences or clipped fragments? Does any sentence get cut off?
+4. HOOK (0-3 s): what is SEEN in frame 0 and at 1 s; exact words said in the first 2 s; any on-screen hook text (exact words, size, position, style); when the problem is first visible (seconds).
+5. STRUCTURE: list each part with start-end seconds: hook / problem shown / why it happens / fix steps / proof it worked / call to action / ending. For each fix step: start-end s, how many seconds, is the step SHOWN on screen at the same moment it is said, is there a close-up.
+6. CUTS AND CAMERA: time of every cut or scene change; number of cuts; average seconds per shot in the first 10 s and after; camera moves (zoom, push-in, pan, static); when the background/room changes.
+7. CAPTIONS: are there word captions? words per caption card; font weight, colour, outline/shadow/box (describe exactly); size as % of frame width; vertical position as % from top; do captions ever cover the important object or hands; do they change position.
+8. OTHER TEXT ON SCREEN: arrows, circles, labels, numbers, step numbers (when, where, how long each stays).
+9. SOUND: music yes/no, style, volume compared to voice (much lower / a bit lower / same), when music changes or stops; every sound effect with its time (whoosh, click, pop, ding, screw, fan...), loud or soft.
+10. ENDING: last spoken words; call to action or question (exact words, at what second); does the end loop back into the start (seconds of gap)?
+11. WHY IT WORKS: 5 short points on why a viewer understands the fix and watches to the end. 3 short points on what is weak.
