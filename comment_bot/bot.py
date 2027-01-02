@@ -68,6 +68,7 @@ def sort_comment(text):
     if rx(LINK, t): return "skip:link"
     if rx(CHILD, t) and not rx(r"(ps ?\d|mine|it|console|one|xbox|slim|pro)\W*(s|is|has been|was)\W+(like |about |almost |over )?[\d.]+ ", t): return "skip:child"
     if rx(RUDE, t): return "skip:rude"
+    if rx(r"\b(want|here'?s|there'?s|i know|i have) (an?|the) (much )?(easier|better|faster|quicker|simpler) way\b|\b(pro|quick) ?tip\b", t): return "us:gives a tip"      # they explain, they don't ask
     if rx(BOTQ, t) and rx(r"\?|are you|is this", t): return "us:asks if we are a bot"
     if rx(r"\b(claude|chat ?gpt|gemini|grok)\b", t): return "us:speaks to an A.I."
     if rx(INJECT, t): return "us:tries to steer the bot"
@@ -221,7 +222,7 @@ Be strict. ok is true only if ALL hold:
 2. If the comment names a console, the reply is about THAT console, also when the video shows another one. If the comment names none, the console of the video counts.
 3. It is about the same subject. If the comment names no subject ("does it work on the slim?", "and ps4?"), the subject of the video counts: an answer about dust under a video about a stuck disc is wrong, and so is the other way round.
 4. The viewer would not feel misunderstood, and the last question makes sense after this comment.
-If the comment is a statement, a joke or unclear, or you are not sure, ok is false.
+If the comment is a statement, a joke or unclear, explains its own way to do it, or you are not sure, ok is false.
 A reply that honestly says the maker does not confirm it for that model DOES answer "does it work on X?".
 Exception: an item with "kind": "send on" only points to a helper that looks things up. There ok is true if the comment is a serious, understandable question about using, fixing, cleaning or choosing a console or controller, and false for jokes, statements, opinions, news and prices.
 ITEMS (JSON): %s

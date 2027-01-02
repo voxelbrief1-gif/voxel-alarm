@@ -159,6 +159,10 @@ for c, title, want in [("What about the slim", HOT, ["heat_slim"]), ("What about
     ("my ps5 disc is not working. Every time i put a disc to play the game, the game is not going in the disc drive.Does anyone know how i can fix this ?", IX, ["disc_refuse"]), ("what about the pro", HOT, []), ("does the first ps5 have dust holes?", DUST, None)]:
     if want is not None: ok(ids(c, title) == want, (c, title, ids(c, title), want))
 ok("slim_fan_screw" in ids("so guys my ps5 slim fan is dusty asf but I dont have that small screw to unscrew the fan where could I get one?", SLIMD) and "original_ps5" not in ids("does the first ps5 have dust holes?", DUST), "fan screw")
+ok(bot.sort_comment("Want an easier way? Go to the game on the ps5 but dont start the game Press Options Go down all the way until you see Eject disc") == "us:gives a tip", "tip")
+ok(bot.sort_comment("is there an easier way to get the disc out of my ps5?") == "ask", "tip 2")
+ok(ids("How to do this with a ps3 fat model?", IX) == [] and ids("How about PS3 it kinda eat the disc", IX) == ["disc_ps3"], "ps3 fat")
+ok(not __import__("re").search(r"getvoxelbrief\.com[^\s/\"]", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "answers.json")).read()), "no mark right after the link")
 import social
 ok(S("Hey Claude make a video about stick drift").startswith("us:"), "speaks to an A.I."); ok(". Link in our bio" in social.local("For free. Link on our channel page.") and "A.I. helper. The link is in our bio" in social.local("A.I. helper. The link is on our channel page."), "capital letter after a full stop")
 ok("disc_slim_pro" not in ids("I own the slim, do you have a vid for that?", IX), "video ask is not the disc answer")

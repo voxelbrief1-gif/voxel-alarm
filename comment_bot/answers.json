@@ -536,7 +536,7 @@
    "about": "\\bdiscs?\\b|\\bdisks?\\b|screw|eject",
    "fix": [
     "Try the button first. On most PS3 Slims you turn the console off so the light is red, then hold eject for 10 seconds or more. The last PS3 has a lid you just slide open by hand.",
-    "No screw needed at first on a PS3. With the red standby light on, hold the eject button for at least 10 seconds. If yours has the sliding lid, open that by hand."
+    "Most PS3 Slims don't need a screw for it. With the red standby light on, hold the eject button for at least 10 seconds. If yours has the sliding lid, open that by hand."
    ],
    "plain_q": true,
    "topic": [
@@ -545,7 +545,8 @@
    ],
    "core": [
     "disc"
-   ]
+   ],
+   "not": "\\bfat\\b|\\bphat\\b|super slim"
   },
   {
    "id": "screwdriver",
@@ -792,11 +793,11 @@
    "direct": true,
    "use": "comment is just 'guide' or a short ask for the guide / checklist (matched in code, no A.I.)",
    "out_any": [
-    "Here you go: our free guides are on getvoxelbrief.com, and the link is on our channel page too.",
-    "The free guides are all on getvoxelbrief.com. You can also open our channel page and tap the link there.",
+    "Here you go: our free guides are on getvoxelbrief.com and the link is on our channel page too.",
+    "Head to getvoxelbrief.com for all the free guides. You can also open our channel page and tap the link there.",
     "Sure, tap the link on our channel page, or type getvoxelbrief.com in your browser. The guides are free.",
-    "Got you. Our free guides live on getvoxelbrief.com, same link as on our channel page.",
-    "Yep, it's free: go to getvoxelbrief.com, or use the link on our channel page."
+    "Got you. Go to getvoxelbrief.com for our free guides, same link as on our channel page.",
+    "Yep, it's free: go to getvoxelbrief.com or use the link on our channel page."
    ],
    "ask": [
     "Which problem is yours having?",
