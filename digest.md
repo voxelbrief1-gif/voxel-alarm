@@ -1,10 +1,7 @@
-# VoxelBrief digest (2027-01-02 00:03 UTC)
+# VoxelBrief digest (2027-01-02 01:12 UTC)
 
 ## Stories by number of sites (last 14 h)
-- [3] It's happening! Skyblivion finally has a release date | Dexerto, Insider Gaming, PC Gamer | LAUNCH
-- [2] XBOX CEO Believes Gaming Will Drive ‘Superintelligent’ AI in 2027 | Google News, Insider Gaming | LEAK
-- [2] SPT Shutting Down As Battlestate Games Serves Cease-and-Desist Order | Google News, Insider Gaming | LEAK,PROBLEM->FIX
-- [2] Metro 2039 Dev Labeled ‘Undesirable’ by Russian Government a Month From Launch | Google News, Insider Gaming | LAUNCH
+- [2] It's happening! Skyblivion finally has a release date | Insider Gaming, PC Gamer | LAUNCH
 - [1] Today Only: Snag a 512GB SanDisk Memory Card for Switch 2 for Just $69.99 | IGN | -
 - [1] Mattel Reveals an Epic Lineup of DC Comics Figures for 2027 | IGN | -
 - [1] Today’s Top Deals: 512GB Switch 2 Memory Card for $70, 77" Sony Bravia 6 OLED TV, and Mac mini M6 | IGN | SALE
@@ -16,12 +13,15 @@
 - [1] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | PC Gamer | LEAK
 - [1] ‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots | VGC | -
 - [1] Clockwork Revolution has more riding on it than developer InXile may have hoped | VGC | -
+- [1] XBOX CEO Believes Gaming Will Drive ‘Superintelligent’ AI in 2027 | Insider Gaming | -
+- [1] SPT Shutting Down As Battlestate Games Serves Cease-and-Desist Order | Insider Gaming | PROBLEM->FIX
 - [1] 16 Biggest Games Releasing in 2027 | Insider Gaming | -
 - [1] How To Find Nudist Yachts In GTA 6—Topless Party Boat Location | Insider Gaming | -
 - [1] PlayStation Plus Monthly Games for January Include Standalone Ghost of Yotei Legends | Insider Gaming | -
 - [1] STALZONE Promo Codes for January 2027—STALCRAFT Codes, Explained | Insider Gaming | -
 - [1] Free Diamonds in Free Fire—All Free Fire Redeem Codes (January 2027) | Insider Gaming | REWARD
 - [1] Free Diamonds in Free Fire MAX—All Codes for January 2027 | Insider Gaming | REWARD
+- [1] Metro 2039 Dev Labeled ‘Undesirable’ by Russian Government a Month From Launch | Insider Gaming | LAUNCH
 - [1] Ryan Trahan is quitting YouTube after 10 years with one last $10M challenge | Dexerto | -
 - [1] Pepito’s 24/7 cat cam catches mystery cat breaking into his owner’s home | Dexerto | -
 - [1] Hidden crypto miner runs on laptop for 817 days and survives a Windows reinstall | Dexerto | -
@@ -32,11 +32,9 @@
 - [1] Dunkin’ is giving away 1 million free coffees today only: How to claim yours | Dexerto | REWARD
 - [1] UK officially bans cigarette sales to anyone born after 2008 for life | Dexerto | SALE
 - [1] Umamusume kicks off 2027 with new horse girl Maurice | Dexerto | STREAMER
-- [1] Riot Games promises AI cheating crackdown as TFT devs look to overhaul gameplay | Dexerto | PROBLEM->FIX
 - [1] Dying is an inevitable part of games - but when it happens so often, how can devs make it have an impact? | GamesRadar | -
 - [1] Legend of Zelda Nintendo Switch 2 stock is on its way this month, here's where to buy the special edition handheld | GamesRadar | -
 - [1] Where to start with Magic: The Gathering: Everything a beginner needs to begin playing MTG | GamesRadar | -
-- [1] Creative XF1 review: "A studio-looking speaker but at half the price and size" | GamesRadar | SALE
 - [1] Talking Point: What Are You Playing This Weekend? - Issue 665 | Push Square | -
 - [1] Game of the Year: 20 Most Anticipated PS5 Games of 2027 | Push Square | -
 - [1] PS5's Arknights: Endfield Doubles Down on Management Sim in Sequel-Sized Update | Push Square | REWARD,PROBLEM->FIX
@@ -45,7 +43,9 @@
 - [1] Feature: Happy New Year from the Push Square Team | Push Square | -
 - [1] Eight Announcements We're Expecting To See From Xbox This Year | Pure Xbox | -
 - [1] Feature: 50 Xbox Series X|S Games To Look Forward To In 2027 | Pure Xbox | -
+- [1] Switch 1 & 2 F2P 'The New Denpa Men' Is Getting An Offline Version | Nintendo Life | -
 - [1] Rumour: Another LEGO 'Smart Play' Pokémon Set Might Have Been Leaked | Nintendo Life | LEAK
+- [1] Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game | Nintendo Life | -
 
 ## Google Trends US (game related)
 
