@@ -1,0 +1,34 @@
+name: free-pipe-test
+# Dry runs of the free/low-cost pipeline moves (Jan 2 2027). Nothing is uploaded or posted.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { required: true }          # gemini_cli | backup_check | api_round
+      job: { required: false, default: '' }
+      file: { required: false, default: '' }
+      only: { required: false, default: '' }
+permissions: { contents: read, models: read }
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - if: inputs.mode == 'gemini_cli'
+        id: gem
+        uses: google-github-actions/run-gemini-cli@v0
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          prompt: "Reply with exactly one line: the number of words in this sentence: 'PS5 fan noise fix in three steps'."
+      - if: inputs.mode == 'gemini_cli'
+        env: { OUT: "${{ steps.gem.outputs.summary }}" }
+        run: echo "gemini-cli said: $OUT"
+      - if: inputs.mode == 'backup_check'
+        env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", ONLY: "${{ inputs.only }}" }
+        run: |
+          (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait
+          rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q
+          python3 voice/view_backup.py v.mp4 marks_backup.json
+      - if: inputs.mode == 'api_round'
+        env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", F: "${{ inputs.file }}" }
+        run: python3 tools_test/api_round.py "$F"
