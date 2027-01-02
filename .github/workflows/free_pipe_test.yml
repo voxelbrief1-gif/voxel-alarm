@@ -32,6 +32,13 @@ jobs:
           (sudo apt-get -qq install -y ffmpeg >/dev/null) & bash px/drive.sh; wait
           rclone copyto "gd:PX_build/$JOB/$F" v.mp4 -q
           python3 voice/view_backup.py v.mp4 marks_backup.json
+      - if: inputs.mode == 'eevee'
+        run: |
+          sudo apt-get -qq install -y xvfb libgl1-mesa-dri libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          curl -sL -o b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz && tar xf b.tar.xz
+          B=blender-4.2.5-linux-x64/blender
+          (xvfb-run -a -s "-screen 0 1280x1024x24" $B -b --python tools_test/eevee_still.py 2>&1 | grep -E "EEVEE_RESULT|Error|error|GPU|OpenGL" | head -20) || true
+          ls -la /tmp/eevee_test.png || echo "NO STILL"
       - if: inputs.mode == 'api_round'
         env: { ANTHROPIC_API_KEY: "${{ secrets.ANTHROPIC_API_KEY }}", F: "${{ inputs.file }}" }
         run: python3 tools_test/api_round.py "$F"
