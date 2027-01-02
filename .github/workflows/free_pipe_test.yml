@@ -7,7 +7,9 @@ on:
       job: { required: false, default: '' }
       file: { required: false, default: '' }
       only: { required: false, default: '' }
-permissions: { contents: read, models: read }
+permissions:
+  contents: read
+  models: read
 jobs:
   j:
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
           prompt: "Reply with exactly one line: the number of words in this sentence: 'PS5 fan noise fix in three steps'."
       - if: inputs.mode == 'gemini_cli'
         env: { OUT: "${{ steps.gem.outputs.summary }}" }
-        run: echo "gemini-cli said: $OUT"
+        run: 'echo "gemini-cli answer -> $OUT"'
       - if: inputs.mode == 'backup_check'
         env: { TOK: "${{ secrets.RCLONE_DRIVE_TOKEN }}", CID: "${{ secrets.RCLONE_CLIENT_ID }}", CSEC: "${{ secrets.RCLONE_CLIENT_SECRET }}", GROQ_API_KEY: "${{ secrets.GROQ_API_KEY }}", OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}", GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}", JOB: "${{ inputs.job }}", F: "${{ inputs.file }}", ONLY: "${{ inputs.only }}" }
         run: |
