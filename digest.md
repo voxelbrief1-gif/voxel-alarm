@@ -1,4 +1,4 @@
-# VoxelBrief digest (2027-01-02 02:05 UTC)
+# VoxelBrief digest (2027-01-02 02:56 UTC)
 
 ## Stories by number of sites (last 14 h)
 - [2] It's happening! Skyblivion finally has a release date | Insider Gaming, PC Gamer | LAUNCH
@@ -12,8 +12,8 @@
 - [1] What we expect to see at CES 2027 – from next-gen Intel and AMD CPUs to stunning new OLED gaming monitors, I'm off to Vegas to cover the lot | PC Gamer | -
 - [1] PC Gamer crusty RPG obsessive Ted Litchfield's top 10 games of the year | PC Gamer | -
 - [1] The cozy game launches in January are bringing all the flavors of simulation from godly prophecies to animal villages | PC Gamer | LAUNCH
-- [1] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | PC Gamer | LEAK
 - [1] EverQuest Legends and WoW: Forever won over this MMO hater by recalling the best parts of MUDs | PC Gamer | -
+- [1] Does gaming finally have its own D.B. Cooper? After 4 months and numerous brazen leaks, Cyberleek remains anonymous and at large | PC Gamer | LEAK
 - [1] ‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots | VGC | -
 - [1] Clockwork Revolution has more riding on it than developer InXile may have hoped | VGC | -
 - [1] SPT Shutting Down As Battlestate Games Serves Cease-and-Desist Order | Insider Gaming | PROBLEM->FIX
@@ -32,7 +32,6 @@
 - [1] Viral TikTok monkey Dex dies at age 13 after kidney failure diagnosis | Dexerto | -
 - [1] Dunkin’ is giving away 1 million free coffees today only: How to claim yours | Dexerto | REWARD
 - [1] UK officially bans cigarette sales to anyone born after 2008 for life | Dexerto | SALE
-- [1] Umamusume kicks off 2027 with new horse girl Maurice | Dexerto | STREAMER
 - [1] Dying is an inevitable part of games - but when it happens so often, how can devs make it have an impact? | GamesRadar | -
 - [1] Legend of Zelda Nintendo Switch 2 stock is on its way this month, here's where to buy the special edition handheld | GamesRadar | -
 - [1] Talking Point: What Are You Playing This Weekend? - Issue 665 | Push Square | -
@@ -45,7 +44,8 @@
 - [1] Switch 1 & 2 F2P 'The New Denpa Men' Is Getting An Offline Version | Nintendo Life | -
 - [1] Rumour: Another LEGO 'Smart Play' Pokémon Set Might Have Been Leaked | Nintendo Life | LEAK
 - [1] Feature: The Master Of Multiplayer - Finally Playing N64's Only 8-Player Game | Nintendo Life | -
-- [1] 10 Best Marvel Arcade Games Ever, Ranked - Comic Book Resources | Google News | -
+- [1] 5 Beloved Video Game Franchises Finally Getting New Games After Years of Waiting - VICE | Google News | -
+- [1] Top 11 Sealed Games I Did Not Get To in 2026 - Giant Bomb | Google News | -
 
 ## Google Trends US (game related)
 
